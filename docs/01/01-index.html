@@ -330,7 +330,7 @@
         <button type="button" class="demo-step" data-demo-step="1" role="tab" aria-selected="false"><span class="step-circle">2</span><span><div class="step-text">ChatGPTで整理</div><div class="step-sub">3分 · 要件を明確に</div></span></button>
         <button type="button" class="demo-step" data-demo-step="2" role="tab" aria-selected="false"><span class="step-circle">3</span><span><div class="step-text">Codexに実装を依頼</div><div class="step-sub">6分 · コード修正とテスト</div></span></button>
         <button type="button" class="demo-step" data-demo-step="3" role="tab" aria-selected="false"><span class="step-circle">4</span><span><div class="step-text">PRの内容を確認</div><div class="step-sub">5分 · 差分と動作を確認</div></span></button>
-        <button type="button" class="demo-step" data-demo-step="4" role="tab" aria-selected="false"><span class="step-circle">5</span><span><div class="step-text">Mergeして完成</div><div class="step-sub">3分 · 変更を統合</div></span></button>
+        <button type="button" class="demo-step" data-demo-step="4" role="tab" aria-selected="false"><span class="step-circle">5</span><span><div class="step-text">マージ前の確認</div><div class="step-sub">3分 · 今回は統合しない</div></span></button>
       </div>
       <div class="demo-right">
         <div class="screenshot" id="demoScreenshot" data-image="images/demo-issue.png"><span class="shot-title" id="demoShotTitle">GitHub：Issue作成</span><div class="shot-fallback"><svg class="svg-icon"><use href="#ico-camera"/></svg><strong id="demoFallbackTitle">実際の操作画面をここに表示</strong><small>左側の手順を押すと表示が切り替わります</small><span class="file-hint" id="demoFileHint">images/demo-issue.png</span></div></div>
@@ -404,7 +404,7 @@
         {image:'images/demo-chatgpt.png',shot:'ChatGPT：Issueの内容を整理',title:'ChatGPTに実装条件を整理してもらう',desc:'変更する内容と変更しない内容を分けて、AIに伝わる依頼文にする。'},
         {image:'images/demo-codex.png',shot:'Codex：修正依頼の入力例',title:'Codexにコードの修正をお願いする',desc:'対象リポジトリ、Issue、既存のPRを指定し、実装の確認と必要な修正を依頼する。'},
         {image:'images/demo-pr.png',shot:'GitHub：Pull Request',title:'Pull Requestで差分と動作を確認',desc:'指示した改善になっているか、余計な変更がないかを確認する。'},
-        {image:'images/demo-merge.png',shot:'GitHub：マージ前のPR（未マージ）',title:'レビュー後にMergeする',desc:'「Ready to merge」で状態を確認する。研修用のPR #2は未マージのままにする。'}
+        {image:'images/demo-merge.png',shot:'GitHub：マージ前のPR（未マージ）',title:'マージできる状態か確認する',desc:'「Ready to merge」で状態を確認する。研修用のPR #2は未マージのままにする。'}
       ];
       function loadShot(frame,src){
         const old=frame.querySelector('img'); if(old)old.remove();frame.classList.remove('has-image');
