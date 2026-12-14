@@ -13,7 +13,7 @@
 | [index.html](index.html) | 投影用スライド（本編30枚＋付録3枚） |
 | [instructor-notes.md](instructor-notes.md) | 講師用ガイド・90分／120分の進行例・スライド別ノート |
 | [prompts.md](prompts.md) | 相談、作成、確認、改善の実習プロンプト |
-| [worksheet.html](worksheet.html) | 入力・印刷できる実習ワークシート |
+| [worksheet.html](worksheet.html) | 課題・確認結果・次の一手を記録する入力・印刷用シート |
 
 ## 開き方
 
