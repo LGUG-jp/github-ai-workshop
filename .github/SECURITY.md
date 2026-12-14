@@ -11,5 +11,7 @@
 
 ### 報告方法
 
-GitHub の **Private Vulnerability Reporting**（Security タブ → Advisories → Report a vulnerability）が有効な場合はそちらからご報告ください。
-利用できない場合は、LGUG-jp Organization の管理者へ直接ご連絡ください。
+GitHub の [Private Vulnerability Reporting（非公開で脆弱性を報告）](https://github.com/LGUG-jp/github-ai-workshop/security/advisories/new) が利用できる場合は、そちらからご報告ください。
+利用できない場合は、LGUG-jp Organization の管理者へ直接ご連絡ください。非公開の連絡方法が不明な場合は、公開Issueには連絡方法を確認したい旨だけを記載し、問題の詳細・再現手順・秘密値・個人情報は投稿しないでください。
+
+通常の誤記や教材の改善提案は、公開IssueまたはPRで歓迎します。

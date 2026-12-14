@@ -1,32 +1,50 @@
-# GitHub × AI 勉強会資料（github-ai-workshop）
+# GitHub × AI 勉強会
 
-## 目的
+自治体職員を中心とした、プログラミングやシステム開発の初心者向けの勉強会資料です。
 
-本リポジトリは、LGUG-jp における「GitHub × AI 勉強会」の資料（HTMLスライド、インタラクティブな図解教材、講師用ノート、ロードマップ、共通テンプレート等）を継続的に作成・更新・公開するための管理用リポジトリです。
+GitHubと生成AIを活用し、身近な業務課題を解決するアプリの開発から、品質管理、共同開発までを段階的に学びます。プログラミングやGitHubの利用経験がない方でも、AIと相談しながら自分でアプリを作り、改善できるようになることを目指しています。
 
-GitHub Pages を通じて参加者がブラウザで教材を閲覧できる環境を整備するとともに、勉強会資料の作成・改善自体を GitHub と AI を活用した開発の実践事例とすることを目的としています。
+## 教材を見る
 
-## 対象者
+**[GitHub × AI 勉強会 教材ポータル](https://lgug-jp.github.io/github-ai-workshop/)**
 
-- 主な対象者：非エンジニアの自治体職員等
-- GitHub や AI を活用したアプリ開発・共同開発の基礎を学びたい方
+各回のスライドや実習教材をブラウザから閲覧できます。勉強会に参加していない方もご利用いただけます。
 
-## 勉強会全体の構成
-
-| 回 | テーマ | 状態 |
+| 回 | テーマ | 教材 |
 |---|---|---|
-| 第1回 | GitHub × AIではじめるアプリ開発 | 公開中（[HTMLスライド](docs/01/01-index.html)） |
-| 第2回 | AIを使いこなす | 公開中（[HTMLスライド](docs/02/02-index.html)） |
-| 第2.5回 | AI開発の第一歩 | 公開中（[HTMLスライド](docs/02-5/02-5-index-ai-first.html)） |
-| 第3回 | AIの開発環境を育てる | 公開中（[HTMLスライド](docs/03/03-index.html)） |
+| 第1回 | GitHub × AIではじめるアプリ開発 | [スライド](https://lgug-jp.github.io/github-ai-workshop/01/01-index.html) |
+| 第2回 | AIを使いこなす | [スライド](https://lgug-jp.github.io/github-ai-workshop/02/02-index.html) |
+| 第2.5回（補足） | AI開発の第一歩 | [スライド](https://lgug-jp.github.io/github-ai-workshop/02-5/02-5-index-ai-first.html) |
+| 第3回 | AIの開発環境を育てる | [スライド](https://lgug-jp.github.io/github-ai-workshop/03/03-index.html)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/03/ai-workspace.html) |
 | 第4回 | AI開発の品質を高める | 準備中 |
 | 第5回 | AIと一緒につくる共同開発基盤 | 準備中 |
 
-## 教材の閲覧方法
+全体の学習目標や今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
 
-公開されている教材ポータルは、以下の GitHub Pages URL からブラウザで閲覧できます。
+## この勉強会で大切にしていること
 
-- https://lgug-jp.github.io/github-ai-workshop/
+- プログラミングやGitの操作をすべて覚えることを目的としない。
+- AIに任せられる作業はAIに任せ、人は目的・要件・制約・成果物の確認と最終判断に集中する。
+- 特定のAI製品や開発手法を前提とせず、自分の環境に合うものを選ぶ。
+- AIの進化に合わせて、必要な指示やスキル、開発環境を継続的に見直す。
+- 実業務データや個人情報を使わず、安全性と品質を意識して開発する。
+
+教材には作成時点の製品仕様や操作例、勉強会独自の整理、講師の実践例が含まれます。所属自治体の規程や利用環境、最新の公式情報を確認して活用してください。
+
+## 教材の改善にご協力ください
+
+本教材は実際のAI開発の経験をもとに作成し、継続的に改善しています。AIや関連技術の進化が速いため、説明が古くなったり、内容に誤りや分かりにくい部分が含まれたりすることもあります。
+
+誤字脱字、技術的な誤り、より分かりやすい説明、実践事例の追加など、改善提案を歓迎します。小さな修正でも、[Issue](https://github.com/LGUG-jp/github-ai-workshop/issues) や [Pull Request](https://github.com/LGUG-jp/github-ai-workshop/pulls) でお気軽にお寄せください。PRの経験がない方はIssueでの提案だけでも歓迎します。
+
+詳しい参加方法は [CONTRIBUTING.md](CONTRIBUTING.md)、AIを用いた教材作成のルールは [AGENTS.md](AGENTS.md) を参照してください。機密情報や脆弱性の報告には [セキュリティポリシー](.github/SECURITY.md) に記載された非公開経路を利用してください。
+
+## 実習用リポジトリ
+
+- [github-ai-workshop-demo](https://github.com/LGUG-jp/github-ai-workshop-demo)：開発実習用のおみくじアプリ
+- [教材用アプリ](https://lgug-jp.github.io/github-ai-workshop-demo/)：動作を確認するための公開ページ
+
+本リポジトリは教材の管理・公開用です。開発実習では実習用リポジトリを自分のアカウントにForkして使用し、共有リポジトリを無断で変更しないでください。
 
 ## ディレクトリ構成
 
@@ -36,51 +54,25 @@ github-ai-workshop/
 ├── AGENTS.md
 ├── CONTRIBUTING.md
 ├── LICENSE
-├── .gitignore
-├── .github/          # セキュリティポリシー等のGitHub設定
-└── docs/             # GitHub Pagesで公開する教材
-    ├── index.html    # 教材ポータル
-    └── .nojekyll     # Jekyll無効化設定
+├── .github/             # セキュリティポリシー等
+├── docs/                # GitHub Pagesの公開対象
+│   ├── index.html       # 教材ポータル
+│   ├── 01/              # 第1回スライド・画像
+│   ├── 02/              # 第2回スライド・画像・配布資料・ノート
+│   ├── 02-5/            # 第2.5回スライド
+│   └── 03/              # 第3回スライド・AI Workspace・ノート
+└── planning/
+    └── workshop-roadmap.md
 ```
 
-### 今後の配置方針
-
-教材の整備に合わせて、以下のディレクトリを順次追加・運用する予定です。
-
-- `docs/01/` ～ `docs/05/`（`docs/02-5/` 含む）：各回のHTMLスライド等
-- `docs/examples/`：複数回で再利用する図解・デモ教材
-- `docs/assets/`：公開教材で使用する共通CSS・JavaScript・画像等
-- `instructor/`：公開可能な講師用ノート・進行ガイド
-- `planning/`：公開可能なロードマップ・構成案
-- `templates/`：教材作成用の共通テンプレート
-
-## 実習用リポジトリとの関係
-
-- **本リポジトリ（`LGUG-jp/github-ai-workshop`）**：勉強会の教材・資料を管理・公開するリポジトリ
-- **実習用リポジトリ（[`LGUG-jp/github-ai-workshop-demo`](https://github.com/LGUG-jp/github-ai-workshop-demo)）**：参加者が実際に手を動かして開発実習を行うためのリポジトリ
-
-役割を明確に分離しており、実習中の変更は実習用リポジトリで行います。
-
-## 教材の作成・改善への参加方法
-
-Issue や Pull Request を通じた教材の改善を歓迎します。作業手順やルールについては [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
-AI を活用して教材を作成・修正する場合は、[AGENTS.md](AGENTS.md) のルールに従ってください。
+今後、必要に応じて第4・5回の教材、共通アセットやテンプレートを追加します。
 
 ## ライセンス
 
-現在、コード部分（MIT License）と教材コンテンツ部分（CC BY 4.0）の適用を含め、責任者にて最終確認中です。詳細は [LICENSE](LICENSE) を参照してください。
+本リポジトリの権利を保有するオリジナル部分は、コード（HTML・CSS・JavaScript等の実装）にMIT License、教材コンテンツ（文章・オリジナル図解等）にCC BY 4.0を適用します。第三者の素材、製品画面・ロゴ等には一律にこれらのライセンスを適用しません。詳しくは [LICENSE](LICENSE) を参照してください。
 
 ## 公開情報の取り扱い
 
-本リポジトリは **Public（公開）** です。GitHub Pages の対象外となるファイル、コミット履歴、Issue、Pull Request 等もすべて公開されます。
+本リポジトリは **Public（公開）** です。GitHub Pagesの対象外のファイル、コミット履歴、Issue、PR、HTML内の講師用ノートやコメント、画像等も公開されます。
 
-以下の情報は登録しないでください。
-
-- 自治体の実業務データ
-- 個人情報・参加者情報
-- トークン・APIキー・認証情報
-- 非公開リポジトリの内部情報
-- 公開許可を得ていない講師用資料
-- 個人環境の機密設定・公開を前提としていない調査記録
-
-HTML内に埋め込まれた講師用ノート、JavaScript、コメント、画像等も公開対象として扱います。
+実業務データ、個人情報、参加者情報、認証情報、非公開リポジトリの内部情報、公開許可のない素材・資料は登録しないでください。内部向け資料は公開リポジトリの外で管理します。
