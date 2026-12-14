@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GitHub × AI 勉強会 #2｜AIを使いこなす</title>
+  <style>
+    :root { --navy:#14213b; --ink:#202e44; --muted:#61718a; --teal:#008f83; --mint:#bdf5e5; --blue:#4169d5; --paper:#f6f8fc; --line:#dbe3ed; --yellow:#ffdb8a; --scale:1; }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;background:#e9edf3;color:var(--ink)}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible,a:focus-visible{outline:4px solid #26b5a6;outline-offset:4px}
+    #stage{position:fixed;inset:0 0 76px;background:radial-gradient(circle at 60% 30%,#f7f9fc,#dce3ed);overflow:hidden}
+    #deck{position:absolute;width:1280px;height:720px;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;background:white;box-shadow:0 30px 100px #17243f33;border-radius:12px;overflow:hidden}
+    .slide{position:absolute;inset:0;padding:55px 70px 44px;display:none;overflow:hidden;background:#fff}
+    .slide.active{display:block}
+    .slide.light{background:#f7f9fc}
+    .slide.dark{background:var(--navy);color:#fff}
+    .grain{position:absolute;inset:0;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+    .kicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:900;letter-spacing:.13em;color:var(--teal);text-transform:uppercase}
+    .dark .kicker{color:#83ead3}
+    .kicker .line{width:36px;height:3px;background:currentColor;border-radius:4px}
+    .title{font-size:45px;line-height:1.28;letter-spacing:-.03em;margin:17px 0 10px;font-weight:850}
+    .subtitle{font-size:20px;color:var(--muted);margin:0;line-height:1.58}
+    .dark .subtitle{color:#bdcee3}
+    .slide-index{position:absolute;left:70px;bottom:26px;font-size:12px;color:#8899ac;font-weight:800;letter-spacing:.08em}
+    .dark .slide-index{color:#8ea1be}
+    .brand{position:absolute;right:70px;bottom:25px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#7e8fa5}
+    .dark .brand{color:#91a7c6}
+    .brand .brand-mark{width:9px;height:9px;border-radius:3px;background:#07a993;transform:rotate(45deg)}
+    .slide:not(.dark):before{content:"";position:absolute;height:10px;width:100%;left:0;top:0;background:linear-gradient(90deg,var(--teal),#4b8ccc 65%,#dce5f4)}
+    .row{display:flex;gap:20px}.col{display:flex;flex-direction:column;gap:16px}.grow{flex:1}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 7px 22px #1a3a6010}
+    .surface{background:#eef2f8;border:1px solid #e0e6ef;border-radius:16px}
+    .tag{display:inline-flex;align-items:center;border-radius:999px;gap:8px;padding:9px 15px;font-size:14px;font-weight:800;background:#e3f7f2;color:#06786e}
+    .tag.blue{background:#e8edfe;color:#3657b8}.tag.orange{background:#fff3d8;color:#91610c}.tag.white{background:#ffffff18;color:#fff;border:1px solid #ffffff45}
+    .pill{display:inline-block;padding:10px 15px;border-radius:10px;background:#e6f8f3;font-weight:800;color:#05776c;font-size:15px}
+    .small-label{font-size:14px;font-weight:900;letter-spacing:.04em;color:var(--teal)}
+    .svg-icon{width:28px;height:28px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+    .icon-lg{width:40px;height:40px}.icon-xl{width:54px;height:54px}
+    .icon-box{width:70px;height:70px;display:grid;place-items:center;border-radius:18px;background:#e4f8f3;color:#007f75}
+    .icon-box.blue{background:#e6ecff;color:#4164bc}.icon-box.purple{background:#efe8ff;color:#7759b6}
+    .round-number{width:37px;height:37px;border-radius:13px;background:#e0f6f0;color:#007e75;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
+    .strong{font-weight:900;color:var(--navy)}
+    /* slide 1 */
+    .intro-ring{position:absolute;width:710px;height:710px;border:1px solid #f8ffff26;border-radius:50%;right:-158px;top:-168px;box-shadow:0 0 0 105px #f8ffff08,0 0 0 230px #f8ffff05}
+    .intro-highlight{display:inline-block;color:#83e9d2}
+    .hero-title{font-size:71px;line-height:1.26;letter-spacing:-.04em;margin:47px 0 24px;position:relative;z-index:1}
+    .hero-lead{font-size:25px;line-height:1.75;color:#c1d3e7;max-width:700px;position:relative;z-index:1}
+    .hero-footer{position:absolute;left:70px;bottom:82px;display:flex;align-items:center;gap:14px;z-index:1}
+    .hero-metric{border:1px solid #ffffff40;padding:14px 20px;border-radius:15px;color:#fff;font-size:18px;font-weight:800}
+    .hero-side{position:absolute;right:84px;top:170px;width:315px;z-index:1;transform:rotate(5deg)}
+    .hero-side .mini-panel{background:#f9fbff;color:var(--navy);padding:24px;border-radius:20px;box-shadow:0 17px 47px #0004;margin-bottom:14px}
+    .hero-side .mini-panel:nth-child(2){transform:translateX(22px);background:#d5faf0}
+    .hero-side .mini-panel:nth-child(3){transform:translateX(43px);background:#fef4df}
+    .hero-side b{font-size:23px}.hero-side p{font-size:15px;color:#526175;margin:7px 0 0;font-weight:650}
+    /* slide 2 */
+    .s2-layout{display:grid;grid-template-columns:430px 1fr;grid-template-rows:minmax(0,1fr);gap:26px;margin-top:24px;height:376px}
+    .concept-card{padding:13px 16px;display:flex;gap:19px;align-items:center}
+    .concept-card h3{margin:0 0 4px;font-size:23px}.concept-card p{margin:0;font-size:16px;color:#66778b;line-height:1.45}
+    .concept-card + .concept-card{margin-top:13px}
+    .screenshot{min-width:0;min-height:0;border:2px dashed #b6c6d7;border-radius:16px;background:linear-gradient(140deg,#f9fbff,#e9eff7);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;color:#63758b}
+    .screenshot .shot-fallback{padding:25px 16px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .screenshot .shot-fallback svg{width:56px;height:56px;opacity:.48}
+    .screenshot .shot-fallback strong{font-size:23px;color:#465a73}
+    .screenshot .shot-fallback small{font-size:14px;line-height:1.5}
+    .screenshot img{position:static;width:100%;height:0;flex:1 1 0%;min-height:0;object-fit:contain;display:none;background:#fff}
+    .screenshot.has-image{border:1px solid #d7e1ec;background:#fff;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+    .screenshot.has-image .shot-title{position:static;border-radius:0;background:#f4f7fb;border-bottom:1px solid #e4ebf2;padding:6px 12px;text-align:left;flex:none;color:#475a72;font-size:12px}
+    .screenshot.has-image .shot-fallback{display:none}
+    .screenshot.has-image img{display:block;padding:4px}
+    .file-hint{font-size:12px;padding:5px 9px;background:#fff;border:1px solid #d8e2ec;border-radius:7px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#687b8f}
+    .concept-note{background:#e4f7f1;border-radius:14px;padding:15px 20px;color:#146f66;font-weight:850;font-size:18px;margin-top:15px}
+    /* slide 3 */
+    .glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+    .term-card{height:178px;padding:24px;position:relative;display:flex;flex-direction:column;gap:10px}
+    .term-card .term{font-size:26px;font-weight:900;color:#192843}
+    .term-card .term-en{font-size:14px;color:#8090a4;font-weight:850;letter-spacing:.01em;margin-left:5px}
+    .term-card .desc{font-size:18px;color:#5e6e83;line-height:1.5;margin-top:auto}
+    .term-num{position:absolute;right:19px;top:18px;font-size:14px;font-weight:900;color:#a1afc0}
+    .term-card:nth-child(4),.term-card:nth-child(5),.term-card:nth-child(6){border-top:4px solid #3a8fd0}
+    .term-card:nth-child(-n+3){border-top:4px solid #0aa993}
+    /* slide 4 */
+    .workflow{display:flex;align-items:center;gap:9px;margin-top:78px}
+    .flow-card{width:211px;height:247px;padding:23px 19px;background:#fff;border:1px solid #d9e3ed;border-radius:20px;box-shadow:0 8px 24px #1d365512;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+    .flow-card.highlight{background:#e7f9f3;border-color:#70dbc8}
+    .flow-card.accent{background:#edf1ff;border-color:#b7c7f8}
+    .flow-card .step{font-size:13px;color:#5f7389;font-weight:900;letter-spacing:.09em}
+    .flow-card .svg-icon{width:40px;height:40px;color:#007d74}
+    .flow-card.accent .svg-icon{color:#4c6ec8}
+    .flow-card h3{font-size:24px;line-height:1.3;margin:0;color:#162940}
+    .flow-card p{font-size:15px;line-height:1.55;margin:0;color:#66778b}
+    .flow-arrow{font-size:30px;color:#8aa0b9;flex-shrink:0}
+    .legend{display:flex;align-items:center;gap:26px;font-size:17px;margin-top:31px;color:#546a80}
+    .legend b{color:#162c43}
+    .legend-dot{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:#0eaf9a}
+    .legend-dot.blue{background:#577ae0}
+    /* slide 5 */
+    .roles{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;gap:10px;align-items:center;margin-top:51px}
+    .role-card{height:331px;border-radius:23px;padding:30px 25px;display:flex;flex-direction:column;gap:16px;background:white;border:1px solid #dce5ef;box-shadow:0 13px 33px #24426c0e}
+    .role-card h3{font-size:32px;margin:2px 0 0;color:#172842}
+    .role-card .role-name{font-size:16px;font-weight:900;color:#007b75}
+    .role-card .role-copy{font-size:18px;color:#647388;line-height:1.6;margin-top:6px}
+    .role-card .svg-icon{width:47px;height:47px;color:#008f82}
+    .roles .role-arrow{font-size:41px;color:#a5b5c5;text-align:center}
+    .roles-note{margin-top:24px;background:#e6f7f2;border-radius:14px;padding:18px 23px;font-size:20px;color:#176d65;font-weight:850}
+    /* slide 6 */
+    .setup-grid{display:grid;grid-template-columns:465px 1fr;grid-template-rows:minmax(0,1fr);gap:24px;margin-top:26px;height:448px}
+    .setup-steps{display:flex;flex-direction:column;gap:12px}
+    .setup-step{display:flex;align-items:center;gap:16px;background:#fff;padding:15px 16px;border:1px solid #e0e7ee;border-radius:14px;font-size:19px;font-weight:790}
+    .setup-step .round-number{width:36px;height:36px;font-size:16px}
+    .setup-note{font-size:16px;line-height:1.6;padding:16px 18px;border-radius:14px;background:#fff4dc;color:#7c5916;font-weight:700}
+    .setup-shots{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:100%;min-height:0}
+    .shot-title{position:absolute;left:13px;top:11px;font-size:13px;font-weight:850;color:#65778d;background:#ffffffd9;border-radius:8px;padding:5px 9px;z-index:2}
+    /* slide 8 */
+    .safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+    .safety-card{height:330px;padding:28px 26px;border-radius:20px;background:#fff;border:1px solid #dfe7f0;display:flex;flex-direction:column;gap:18px}
+    .safety-card .svg-icon{height:49px;width:49px;color:#0b9989}
+    .safety-card:nth-child(3) .svg-icon{color:#ba7b29}
+    .safety-card h3{font-size:25px;line-height:1.42;margin:0;color:#1b2e46}
+    .safety-card p{font-size:18px;line-height:1.65;margin:0;color:#65778d}
+    .safety-bottom{margin-top:24px;background:#fef4df;border-radius:14px;padding:16px 24px;font-size:19px;color:#76581c;font-weight:800}
+    /* slide 9 */
+    .outro-title{font-size:66px;line-height:1.28;margin:55px 0 13px;letter-spacing:-.035em}
+    .outro-flow{display:flex;align-items:center;gap:11px;margin:40px 0 35px}
+    .outro-flow span{padding:17px 19px;border-radius:12px;background:#ffffff15;border:1px solid #ffffff36;color:#fff;font-size:23px;font-weight:850}
+    .outro-flow i{color:#79dcca;font-size:25px;font-style:normal}
+    .takeaway{font-size:23px;color:#bdd0e7;line-height:1.8;max-width:870px}
+    .refs{position:absolute;right:70px;bottom:78px;display:flex;gap:14px}
+    .refs a{font-size:15px;color:#e0f4f1;text-decoration:none;border:1px solid #4d6c80;padding:12px 16px;border-radius:10px}
+    /* controls */
+    #toolbar{position:fixed;inset:auto 0 0;height:76px;background:#111d32;color:#e8f2ff;display:flex;align-items:center;justify-content:space-between;padding:10px 30px;gap:18px;z-index:50}
+    .toolbar-group{display:flex;align-items:center;gap:9px}
+    .toolbar-title{font-size:15px;color:#bac9dd;font-weight:800;letter-spacing:.02em}
+    .tool-button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:40px;height:40px;border-radius:10px;background:#ffffff10;color:#f4f8ff;border:1px solid #ffffff20;font-size:14px;font-weight:750;padding:0 12px}
+    .tool-button:hover{background:#ffffff20}
+    .tool-button .svg-icon{width:19px;height:19px}
+    .tool-button:disabled{opacity:.25;cursor:default}
+    #page-count{min-width:76px;text-align:center;font-weight:850;font-variant-numeric:tabular-nums}
+    #progress{position:fixed;left:0;bottom:76px;height:4px;background:#0eb49d;width:0;z-index:60;transition:width .25s}
+    #overview,#helpPanel{position:fixed;inset:0 0 76px;background:#13233eeb;display:none;z-index:30;padding:55px 8vw;color:#fff;overflow-y:auto}
+    #overview[open],#helpPanel.open{display:block}
+    #overview{width:auto;height:auto;margin:0;border:0;max-width:none;max-height:none;overscroll-behavior:contain;scroll-padding-top:70px}
+    #overview::backdrop{background:transparent;overflow:hidden;overscroll-behavior:contain}
+    #overview .overlay-heading{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;background:var(--navy)}
+    .overlay-heading{font-size:34px;font-weight:850;margin:0 0 20px}
+    .overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:1100px;margin:auto}
+    .overview-item{display:flex;flex-direction:column;gap:9px;text-align:left;background:#ffffff12;border:1px solid #ffffff33;border-radius:15px;color:#fff;padding:23px;min-height:140px}
+    .overview-item:hover,.overview-item.selected{background:#0f9a8833;border-color:#6ce4cb}
+    .overview-item small{color:#92e6cf;font-weight:900;letter-spacing:.07em}
+    .overview-item strong{font-size:19px;line-height:1.45}
+    #notesPanel{position:fixed;right:38px;bottom:100px;z-index:40;width:min(570px,calc(100vw - 70px));background:#12223e;color:#fff;border:1px solid #637a9d;border-radius:16px;box-shadow:0 18px 50px #0005;display:none;padding:23px 25px}
+    #notesPanel.open{display:block} #notesPanel{max-height:calc(100vh - 130px);overflow-y:auto;overscroll-behavior:contain}
+    #notesPanel h3{color:#81e6cd;font-size:14px;letter-spacing:.07em;margin:0 0 10px}
+    #notesText{font-size:17px;line-height:1.85;white-space:pre-line}
+    .help-keys{max-width:850px;margin:30px auto;display:grid;grid-template-columns:210px 1fr;gap:14px 25px;align-items:center;font-size:21px;line-height:1.6}
+    kbd{font-family:ui-monospace,monospace;background:#ffffff24;padding:8px 13px;border-radius:9px;display:inline-block;color:#fff}
+    #click-next{position:fixed;top:0;right:0;width:4vw;height:calc(100vh - 80px);z-index:5;cursor:e-resize;opacity:0}
+    @media(max-width:770px){#toolbar{padding:8px 6px;gap:6px}#toolbar>.toolbar-group:first-child{display:none}.toolbar-group{gap:4px}.tool-button{padding:0 5px;min-width:32px;height:44px}.tool-button .label-short{display:none}#page-count{min-width:52px}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.help-keys{grid-template-columns:120px minmax(0,1fr);gap:12px;font-size:17px}.help-keys kbd{font-size:15px;padding:5px 7px}}
+    @media print{
+      @page{size:13.333in 7.5in;margin:0}
+      html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+      #stage{position:static!important;overflow:visible!important;background:#fff!important;height:auto!important}
+      #deck{position:static!important;transform:none!important;width:1280px!important;height:auto!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+      .slide,.slide.active{display:block!important;position:relative!important;inset:auto!important;width:1280px!important;height:720px!important;page-break-after:always;break-after:page;overflow:hidden!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .slide:last-child{page-break-after:auto;break-after:auto}
+      #toolbar,#progress,#overview,#helpPanel,#notesPanel,#click-next{display:none!important}
+      .screenshot .shot-fallback{print-color-adjust:exact}
+    }
+  
+    /* Workshop #2: extension of the original design system */
+    .w-body{margin-top:24px;height:442px;display:flex;flex-direction:column;gap:16px;min-height:0}
+    .w-grid{display:grid;gap:18px;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+    .w-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.w-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .w-card{padding:22px 24px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+    .w-card h3{font-size:27px;line-height:1.3;letter-spacing:-.02em;margin:0;color:var(--navy);overflow-wrap:anywhere}
+    .w-card p{font-size:19px;line-height:1.55;margin:0;color:var(--muted)}
+    .w-card .tag{padding:6px 12px;font-size:13px}.w-card .icon-box{width:62px;height:62px}
+    .w-card.focus,.w-node.focus,.w-graph-node.focus{background:#e4f8f3;border-color:#7bd9c9}
+    .w-grid:has(>.w-card:nth-child(5)) .w-card{padding:16px 20px;gap:8px}.w-grid:has(>.w-card:nth-child(5)) h3{font-size:23px}.w-grid:has(>.w-card:nth-child(5)) p{font-size:17px}
+    .w-note{flex:none;background:#e4f7f1;border-radius:14px;padding:14px 20px;color:#146f66;font-weight:850;font-size:18px;line-height:1.5}
+    .w-flow{flex:1;display:flex;align-items:center;gap:9px;min-height:0}.w-node{flex:1;min-width:0;min-height:192px;padding:24px 16px;display:flex;flex-direction:column;justify-content:center;gap:12px}.w-node b{font-size:24px;line-height:1.4;color:var(--navy)}.w-node p{font-size:17px;line-height:1.5;color:var(--muted);margin:0}.w-arrow{font-size:25px;color:#8aa0b9;flex:none}
+    .w-split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.w-stack{min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:12px}.w-stack .w-card{padding:13px 19px;gap:5px}.w-stack .w-card h3{font-size:22px}.w-stack .w-card p{font-size:17px;line-height:1.45}
+    .w-prompt{flex:1;min-height:0;border:1px solid #b2d9d1;border-radius:16px;background:#f0fbf8;display:flex;flex-direction:column;padding:18px 24px;gap:10px;overflow:hidden}.w-prompt.neutral{background:#eef2f8;border-color:#dbe3ed}.w-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--navy);font-size:19px}.copy-button{background:white;border:1px solid #b9d4cd;color:#087c6f;font-weight:800;font-size:14px;padding:7px 13px;border-radius:8px;flex:none}.copy-button:hover{background:#dff5ee}.w-prompt pre{font:inherit;font-size:20px;line-height:1.53;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--ink);user-select:text}.w-split .w-prompt pre{font-size:19px}.copy-status{color:#087c6f;font-size:13px;min-height:16px;margin-top:auto}
+    .w-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:white;font-size:19px;line-height:1.4;flex:1}.w-table th{text-align:left;background:#e6f7f2;color:#176d65;font-size:17px}.w-table th,.w-table td{padding:13px 19px;border-bottom:1px solid var(--line)}.w-table td:first-child{font-weight:850;color:var(--navy);white-space:nowrap}.w-table tr:last-child td{border-bottom:0}.w-table tbody tr:nth-child(even){background:#f8fafc}
+    .w-graph{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}.w-graph-node,.w-graph-branches>div{border:1px solid var(--line);background:white;border-radius:14px;padding:15px 30px;font-size:22px;font-weight:850;text-align:center;color:var(--navy)}.w-graph-branches{display:flex;gap:20px}.w-down{font-size:26px;line-height:1;color:#8aa0b9}.w-graph-return{font-size:16px;color:var(--teal);font-weight:800}
+    .slide .w-body .screenshot{min-height:0}.hero-title{font-size:70px}.hero-lead{max-width:735px}.outro-title{font-size:62px;margin-top:40px}.outro-flow{margin:28px 0 22px}
+    figure.screenshot{margin:0}
+    .w-note a,.w-card a{color:inherit}
+    .w-paths{flex:1;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    .w-path{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:18px;padding:12px 20px}
+    .w-path h3{font-size:22px;margin:0;color:var(--navy)}
+    .w-path>p{margin:0;color:var(--muted);font-size:19px;line-height:1.4}
+    .w-path .w-node{min-height:0;padding:12px;font-size:18px;font-weight:800;text-align:center}
+    .w-steps{margin:0;padding-left:1.5em;color:var(--navy);font-size:21px;line-height:1.55}
+    .w-steps li+li{margin-top:9px}
+    .w-steps-card{justify-content:flex-start}
+    @media print{.copy-button,.copy-status{display:none!important}}
+
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="ico-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol>
+    <symbol id="ico-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="ico-git" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="6" cy="20" r="2"/><path d="M6 6v12M6 12a6 6 0 0 0 6-6h4"/></symbol>
+    <symbol id="ico-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M9 3h6M8 12h.01M16 12h.01M8 16h8M1 11v5M23 11v5"/></symbol>
+    <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.3 9.3 0 0 1-4-.9L3 21l1.8-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8M8 15h5"/></symbol>
+    <symbol id="ico-pr" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m12 0V9a5 5 0 0 0-5-5H10m3-3-3 3 3 3"/></symbol>
+    <symbol id="ico-merge" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m0-10a12 12 0 0 0 12 12"/></symbol>
+    <symbol id="ico-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M1 12h7m8 0h7"/></symbol>
+    <symbol id="ico-upload" viewBox="0 0 24 24"><path d="M12 16V2m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="ico-ticket" viewBox="0 0 24 24"><circle cx="5" cy="7" r="2"/><path d="M8 7h12M4 12h16M4 17h16"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ico-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+    <symbol id="ico-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="m7 6 1-3h8l1 3"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="ico-spark" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></symbol>
+    <symbol id="ico-fs" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="ico-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="ico-notes" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="ico-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="15" width="12" height="6"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
+  </svg>
+  <div id="stage">
+  <main id="deck" aria-label="GitHub × AI 勉強会 第2回スライド">
+
+<section class="slide dark active" data-note="【トークスクリプト】
+
+第1回は、GitHubで課題と変更を管理し、AIに実装を手伝ってもらう流れを体験しました。今回はその一歩先です。AIに何を伝えるか、提案をどう判断するか、どのように使い分けるかを、実際に手を動かしながら考えていきます。専門用語をすべて覚える必要はありません。
+
+【補足・振り返り】
+
+第2回は90分。プロンプトとコンテキストが中心で、Skillsなどは次回への導入です。前半に回答比較、後半に開発実習を行います。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>BEGINNER WORKSHOP #02 · 90 MINUTES</div><h1 class="hero-title">GitHub <span class="intro-highlight">× AI</span><br>AIを使いこなす</h1><p class="hero-lead">AIへの指示の出し方とツールの使い分け。<br>AIと相談し、開発の主導権を持とう。</p><div class="hero-footer"><span class="hero-metric">初心者向け</span><span class="hero-metric">実践・ハンズオン</span></div><div class="hero-side"><div class="mini-panel"><b>01　伝える</b><p>目的・条件を明確にする</p></div><div class="mini-panel"><b>02　相談する</b><p>提案を比較し、方針を決める</p></div><div class="mini-panel"><b>03　使い分ける</b><p>作業に合うAIを選ぶ</p></div></div><div class="slide-index">01 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+前回は、Issueにやりたいことを書き、ブランチを分け、AIに修正を頼み、PRで確認してから取り込む流れを紹介しました。今回は、このIssueを書く前に何を考えるかにも注目します。何を直したいのかが曖昧なままでは、AIが実装しても目的に合わないことがあります。
+
+【補足・振り返り】
+
+Issueは課題・要望の記録、ブランチは作業場所の分離、PRは変更の取り込みを提案する仕組みです。マージとアプリの公開は同じではありません。"><div class="kicker"><span class="line"></span>PART 01 · 振り返り</div><h2 class="title">前回の振り返り</h2><p class="subtitle">GitHubとAIで、小さな改善を進める流れを学びました。</p><div class="w-body"><div class="w-flow"><div class="w-node card focus"><b>Issue</b><p>やることを決める</p></div><span class="w-arrow">→</span><div class="w-node card "><b>ブランチ</b><p>作業場所を分ける</p></div><span class="w-arrow">→</span><div class="w-node card "><b>AIで実装</b><p>修正・テスト</p></div><span class="w-arrow">→</span><div class="w-node card "><b>PR</b><p>変更を確認する</p></div><span class="w-arrow">→</span><div class="w-node card "><b>Merge</b><p>確認後に統合</p></div></div><div class="w-note">今回は、Issueを作る前の「考える・相談する」部分にも注目します。</div></div><div class="slide-index">02 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+今回のテーマは、参加者の皆さんからいただいた意見がきっかけです。AIへの指示の仕方が分からない、言われるがまま進めたら複雑になった、他のAIはどう使えばよいのか。こういった経験はありませんか。今日はその疑問を、一緒に考えていきます。
+
+【補足・振り返り】
+
+参加者の意見は匿名で要約しています。AIに相談する際に困ることは、利用者の経験だけでなく、前提情報やツールの機能にも左右されます。"><div class="kicker"><span class="line"></span>PART 01 · 振り返り</div><h2 class="title">AIを使っていて、こんなことは？</h2><p class="subtitle">参加者から寄せられた声を要約しました。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-chat"/></svg></div><h3>どう指示すればいい？</h3><p>やりたいことを、どう伝えるとよいか分からない。</p></div><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-alert"/></svg></div><h3>なぜ複雑になる？</h3><p>AIに言われるまま進めたら、必要以上に手順が増えた。</p></div><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-bot"/></svg></div><h3>どのAIを使う？</h3><p>いつも同じAIだけを使っている。他の使い方も知りたい。</p></div></div><div class="w-note">今回は、この3つの疑問を実演と実習で考えます。</div></div><div class="slide-index">03 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+今日のゴールは、AIに丸ごと任せるのではなく、相談しながら方向性を決められるようになることです。全部のAIを使う必要はありません。後半は小さな改善について、実装をお願いできる状態までIssue案を整理してみましょう。
+
+【補足・振り返り】
+
+必須目標はIssue案の作成。実装・PRは環境や時間に応じた追加課題です。設定変更やGitHub操作に慣れていない方は、講師の実演を見て進めても構いません。"><div class="kicker"><span class="line"></span>PART 01 · 振り返り</div><h2 class="title">今日のゴール</h2><p class="subtitle">AIに任せるだけでなく、AIと一緒に考えられるようになる。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card "><span class="tag">01</span><h3>伝える</h3><p>目的・条件・完了の基準を伝える。</p></div><div class="w-card card "><span class="tag">02</span><h3>判断する</h3><p>提案を比較し、不要な複雑さを減らす。</p></div><div class="w-card card "><span class="tag">03</span><h3>選ぶ</h3><p>用途に応じてAIを使い分ける。</p></div><div class="w-card card "><span class="tag">04</span><h3>整える</h3><p>カスタム指示を使い、今後の学びを知る。</p></div></div><div class="w-note">今日の最低到達目標：AIと相談して、実装できるIssueを1件整理する。</div></div><div class="slide-index">04 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+AI活用というと、プロンプトをどう書くかを思い浮かべるかもしれません。しかし、毎回同じ説明をする必要はあるでしょうか。AIが参照する情報を整えたり、テストできる環境を用意したりすることも、使いこなすための工夫です。
+
+【補足・振り返り】
+
+プロンプトが不要になったという意味ではありません。指示・参照情報・手順・実行環境を組み合わせ、目的に合う結果を得やすくします。"><div class="kicker"><span class="line"></span>PART 02 · AI駆動開発の全体像</div><h2 class="title">AI活用はプロンプトだけではない</h2><p class="subtitle">【05–15分】AIをうまく使うために、設計する対象は広がっている。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-chat"/></svg></div><h3>指示を工夫する</h3><p>AIに何をしてほしいか、どう伝えるか。</p></div><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-notes"/></svg></div><h3>情報・手順を整える</h3><p>毎回伝えなくても、必要な情報やルールを使えるようにする。</p></div><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-git"/></svg></div><h3>作業の仕組みを整える</h3><p>実行・検証・連携を安全に進める仕組みを作る。</p></div></div><div class="w-note">難しい用語は、困りごとを解決するための「考え方」として捉えよう。</div></div><div class="slide-index">05 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+今日はAI駆動開発を六つの設計視点に分けて紹介します。指示、情報、手順、実行環境、反復、処理の連携です。今回は最初の二つが中心です。残りの四つは、今後AIを使う中で困ったときに役立つ考え方として覚えておいてください。
+
+【補足・振り返り】
+
+六分類は本勉強会の整理であり、統一された技術標準や習熟度の序列ではありません。特にスキル、ハーネス、ループ、グラフの用法には重なりがあります。"><div class="kicker"><span class="line"></span>PART 02 · AI駆動開発の全体像</div><h2 class="title">AI駆動開発の6つの設計視点</h2><p class="subtitle">すべて「〜エンジニアリング」。今回は1・2を中心に学びます。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card focus"><span class="tag">01　今回の中心</span><h3>プロンプトエンジニアリング</h3><p>指示を設計する</p></div><div class="w-card card focus"><span class="tag">02　今回の中心</span><h3>コンテキストエンジニアリング</h3><p>情報・前提を設計する</p></div><div class="w-card card "><span class="tag">03　今後の学び</span><h3>スキルエンジニアリング</h3><p>再利用する手順・知識を設計する</p></div><div class="w-card card "><span class="tag">04　今後の学び</span><h3>ハーネスエンジニアリング</h3><p>実行環境と制御を設計する</p></div><div class="w-card card "><span class="tag">05　今後の学び</span><h3>ループエンジニアリング</h3><p>実行・検証・改善の反復を設計する</p></div><div class="w-card card "><span class="tag">06　今後の学び</span><h3>グラフエンジニアリング</h3><p>処理の連携・分岐を設計する</p></div></div><div class="w-note">この6分類は勉強会用の整理。標準化された階層・習熟度・優先順位ではありません。</div></div><div class="slide-index">06 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+前回のおみくじアプリを例にします。「結果に応じて色を変えて」がプロンプトです。既存のコードや変更してはいけない機能を伝えることがコンテキストの工夫です。さらに、UIの確認手順を毎回使える形にしておくことがスキルの活用です。
+
+【補足・振り返り】
+
+コンテキストには会話、仕様、コード、設定、ツールの結果などが含まれます。Skillsは再利用可能な手順や知識を提供する仕組みの一例で、具体的な読み込み方は製品によって異なります。"><div class="kicker"><span class="line"></span>PART 02 · AI駆動開発の全体像</div><h2 class="title">指示・情報・手順を整える</h2><p class="subtitle">例：おみくじアプリを改善したい。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card "><span class="tag">何をして？</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-chat"/></svg></div><h3>プロンプト</h3><p>「結果に応じて色を変えて」と今回の要望を伝える。</p></div><div class="w-card card "><span class="tag">何を知る？</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-archive"/></svg></div><h3>コンテキスト</h3><p>既存コード、Issue、変更しない機能、開発ルールを参照させる。</p></div><div class="w-card card "><span class="tag">どう作業する？</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-notes"/></svg></div><h3>スキル</h3><p>UIレビューやテストなど、繰り返し使う作業手順を整える。</p></div></div><div class="w-note">同じ指示でも、AIが参照できる情報や手順が違えば結果も変わります。</div></div><div class="slide-index">07 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+次はAIが作業する仕組みです。コードの編集やテスト、権限や承認を整えるのがハーネス。実装してテストし、失敗したら修正する繰り返しがループ。さらに複数の処理を分岐・連携させる考え方がグラフです。
+
+【補足・振り返り】
+
+ループには合格条件、試行回数の上限や人への差し戻しを設けます。グラフは複数AIに限らず、単一AIと通常のプログラムでも構成できます。"><div class="kicker"><span class="line"></span>PART 02 · AI駆動開発の全体像</div><h2 class="title">AIが作業する仕組みを整える</h2><p class="subtitle">実装した後まで考えると、品質や安全性も設計対象になります。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card "><span class="tag">実行環境</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-shield"/></svg></div><h3>ハーネス</h3><p>編集・テスト用のツール、権限、承認、ログなどを整える。</p></div><div class="w-card card "><span class="tag">反復</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-commit"/></svg></div><h3>ループ</h3><p>実装 → テスト → 修正。合格条件や回数上限を決める。</p></div><div class="w-card card "><span class="tag">連携・分岐</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-git"/></svg></div><h3>グラフ</h3><p>仕様整理 → 実装 → 複数のレビュー → 人の承認。</p></div></div><div class="w-note">AIが自動で作業できる範囲を広げても、停止条件と人の確認は必要です。</div></div><div class="slide-index">08 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+今後の勉強会は、この六つの視点を軸に広げていく予定です。今日は指示と情報の与え方を実践し、次回以降はルールやスキル、品質確認、共同開発に進むイメージです。
+
+【補足・振り返り】
+
+ロードマップは案です。次回以降の内容や開催は、参加者の希望と習熟度を踏まえて決めます。"><div class="kicker"><span class="line"></span>PART 02 · AI駆動開発の全体像</div><h2 class="title">今回学ぶこと、今後学ぶこと</h2><p class="subtitle">勉強会シリーズのロードマップ（案）</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">回</th><th scope="col">テーマ</th><th scope="col">主な設計視点</th></tr></thead><tbody><tr><td>第1回（開催済）</td><td>GitHubとAIで開発を始める</td><td>基本操作・開発フロー</td></tr><tr><td>第2回（今回）</td><td>AIを使いこなす</td><td>プロンプト・コンテキスト</td></tr><tr><td>第3回</td><td>AIの開発環境を整える</td><td>AGENTS.md・Skills・ハーネス</td></tr><tr><td>第4回</td><td>開発品質を高める</td><td>テスト・レビュー・ループ</td></tr><tr><td>第5回</td><td>AIを活用した共同開発</td><td>グラフ・開発標準</td></tr></tbody></table><div class="w-note">今後の回は参加者の関心や習熟度に応じて調整します。</div></div><div class="slide-index">09 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+AIが複雑な方法を提案することには理由があります。誰が使うのか、どこで動かすのか、何が必要なのかが伝わっていないと、一般的な構成や便利な機能も含めて考えるからです。複雑な方法が悪いのではなく、今回の目的に本当に必要かを考えます。
+
+【補足・振り返り】
+
+例えば一人用アプリと部署全体で使うアプリでは、データ共有・認証・バックアップなどの必要性が異なります。安全性や保守性に必要な仕組みまで省くことは避けます。"><div class="kicker"><span class="line"></span>PART 03 · 指示と壁打ち</div><h2 class="title">AIはなぜ複雑な方法を提案する？</h2><p class="subtitle">【15–30分】AIは、伝えられた条件に基づいて解決策を考えます。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-chat"/></svg></div><h3>前提が足りない</h3><p>誰が、どの環境で使うのか分からない。</p></div><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-alert"/></svg></div><h3>制約が曖昧</h3><p>使える技術・使えない技術が決まっていない。</p></div><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-spark"/></svg></div><h3>要望が広すぎる</h3><p>便利な機能まで含めて提案する場合がある。</p></div></div><div class="w-note">必要な複雑さもある。目的に照らして、必要かどうかを判断する。</div></div><div class="slide-index">10 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+指示を考えるときは、目的、背景、要件、制約、成果物の五つが参考になります。今回何をしてほしいのか、まだ相談なのか実装なのかも大切です。一度に全部決めなくても構いません。分からないことはAIに質問してもらいましょう。
+
+【補足・振り返り】
+
+五要素は確認表であって必須の書式ではありません。例えば「不明点を質問し、選択肢と推奨案を示して」と依頼すると、対話で不足情報を補えます。"><div class="kicker"><span class="line"></span>PART 03 · 指示と壁打ち</div><h2 class="title">AIへの指示に必要な5つの要素</h2><p class="subtitle">完璧な指示文を一度で書く必要はありません。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">要素</th><th scope="col">伝えること</th><th scope="col">例</th></tr></thead><tbody><tr><td>目的</td><td>何を実現したい？</td><td>作業の進捗を簡単に管理したい</td></tr><tr><td>背景</td><td>なぜ必要？ 誰が使う？</td><td>現在はExcelで管理。自分一人で利用</td></tr><tr><td>要件</td><td>何ができればよい？</td><td>登録・完了・削除</td></tr><tr><td>制約</td><td>何を守る？</td><td>ブラウザだけで動作、外部ライブラリなし</td></tr><tr><td>成果物</td><td>まず何を出してほしい？</td><td>仕様案。まだ実装しない</td></tr></tbody></table><div class="w-note">足りない情報は、AIに質問してもらってもよい。</div></div><div class="slide-index">11 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+左は使いやすいアプリを作って、という指示。右は一人用で、技術や機能を絞り、まず仕様案を出してと伝えています。同じ題材でも、AIに任せる判断の範囲が違います。次の実回答で何が変わったか見てみましょう。
+
+【補足・振り返り】
+
+この例では条件だけでなく、成果物もアプリ生成と仕様案で異なります。具体性のみを検証する実験ではなく、指示で作業範囲・成果物を制御するデモです。比較時は同じモデル・同等の設定の新規チャットを使います。"><div class="kicker"><span class="line"></span>PART 03 · 指示と壁打ち</div><h2 class="title">同じ依頼でも、結果は変わる</h2><p class="subtitle">曖昧な指示と、目的・制約が明確な指示を比較する。</p><div class="w-body"><div class="w-split"><div class="w-prompt neutral"><div class="w-prompt-head"><b>A｜曖昧な指示</b><button class="copy-button" type="button">コピー</button></div><pre>使いやすいタスク管理アプリを作ってください。</pre><span class="copy-status" aria-live="polite"></span></div><div class="w-prompt "><div class="w-prompt-head"><b>B｜条件を明確にした指示</b><button class="copy-button" type="button">コピー</button></div><pre>自分一人で使うタスク管理アプリを考えています。
+HTML・CSS・JavaScriptのみで動作し、サーバーや外部ライブラリは使いません。
+機能は登録・完了・削除のみ。
+まず仕様案を提示してください。まだ実装しないでください。</pre><span class="copy-status" aria-live="polite"></span></div></div><div class="w-note">想定される違い：Aは追加機能や構成の幅が広い。Bは目的に沿って絞り込みやすい。</div></div><div class="slide-index">12 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+実際の回答では、Aは期限や優先度、検索などの機能を含むアプリを生成しました。Bは登録、完了、削除に絞った仕様案を提示しました。Bの文章が長くても、実装内容は絞られています。文字数だけではなく、目的に合う成果物かどうかを見てください。
+
+【補足・振り返り】
+
+資料に記載された実回答の要約です。一度の回答で一般化しないようにします。キャプチャは別途配置し、開催時に元の出力と一致しているか確認します。">
+  <div class="kicker"><span class="line"></span>PART 03 · 指示と壁打ち</div>
+  <h2 class="title">指示を変えたときの回答を見比べる</h2>
+  <p class="subtitle">前のスライドの A・B に対する実回答の抜粋。出てきた機能と成果物を見比べる。</p>
+  <div class="w-body">
+    <div class="w-split">
+      <figure class="screenshot" data-image="images/02-prompt-a.png"><figcaption class="shot-title">A｜曖昧な指示への回答</figcaption><div class="shot-fallback"><svg class="svg-icon" aria-hidden="true"><use href="#ico-camera"/></svg><strong>A の実回答は未収録</strong><span class="file-hint">images/02-prompt-a.png</span></div></figure>
+      <figure class="screenshot" data-image="images/02-prompt-b.png"><figcaption class="shot-title">B｜条件を明確にした指示への回答</figcaption><div class="shot-fallback"><svg class="svg-icon" aria-hidden="true"><use href="#ico-camera"/></svg><strong>B の実回答は未収録</strong><span class="file-hint">images/02-prompt-b.png</span></div></figure>
+    </div>
+    <div class="w-note">A：期限・優先度・検索なども備えたアプリを生成。<br>B：機能を絞った仕様案を提示。具体性だけでなく、依頼した成果物も異なる。</div>
+  </div>
+  <div class="slide-index">13 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+
+
+<section class="slide light" data-note="【トークスクリプト】
+
+私がよく行うのは、最初から実装を頼むのではなく、AIと相談して改善案を比べる方法です。最初の回答に納得できなければ、もっと簡単にできないか、見落としはないかと聞きます。逆に、AIからこちらに質問してもらうのも有効です。
+
+【補足・振り返り】
+
+追加指示例：「曖昧な要件や未決定事項があれば質問してください。判断が必要な場合は選択肢と推奨案、その理由を示してください。まだ実装しないでください。」次回はこうした手順を再利用するSkills（grill-meなど）につなげられます。"><div class="kicker"><span class="line"></span>PART 03 · 指示と壁打ち</div><h2 class="title">AIと壁打ちして、方針を決める</h2><p class="subtitle">最初の回答を完成形と考えず、対話の中で条件を整理する。</p><div class="w-body"><div class="w-split"><div class="w-stack"><div class="w-card card "><h3>1. 相談する</h3><p>目的と現状を伝え、改善案を出してもらう。</p></div><div class="w-card card "><h3>2. 比較する</h3><p>案を比較し、曖昧な点はAIから質問してもらう。</p></div><div class="w-card card "><h3>3. 判断する</h3><p>採用案を選び、変更範囲・完了条件を決める。</p></div></div><div class="screenshot" data-image="images/02-brainstorm.png"><span class="shot-title">壁打ちの実際の会話</span><div class="shot-fallback"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-camera"/></svg><strong>壁打ちの実際の会話</strong><small>改善案 → 比較 → 方針決定のキャプチャ</small><span class="file-hint">images/02-brainstorm.png</span></div></div></div><div class="w-note">「曖昧な点があれば質問して。まだ実装しないで」と伝えてみよう。</div></div><div class="slide-index">14 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+AIの提案が難しそうだと感じたときは、そのまま作業を始めなくても構いません。そもそも必要なのか、既存の仕組みで代替できないか、別の方法はないかと聞いてみてください。ただし、簡単にするために必要なセキュリティまで省かないようにします。
+
+【補足・振り返り】
+
+AIに再検討させることは選択肢を広げる手段です。正しさを保証するものではないため、必要に応じて公式情報、既存コード、動作確認などで裏付けを取ります。"><div class="kicker"><span class="line"></span>PART 03 · 指示と壁打ち</div><h2 class="title">AIの提案をそのまま受け入れない</h2><p class="subtitle">提案に違和感があれば、こんな質問を返してみよう。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card "><h3>もっと簡単にできる？</h3><p>目的を満たす最小限の方法を比較する。</p></div><div class="w-card card "><h3>そもそも必要？</h3><p>追加機能・ライブラリ・手順の理由を確認する。</p></div><div class="w-card card "><h3>既存機能でできる？</h3><p>すでにあるコードや仕組みを確認する。</p></div><div class="w-card card "><h3>リスクはある？</h3><p>運用・セキュリティ・保守への影響を考える。</p></div></div><div class="w-note">AIにも自分の提案を再検討してもらう。ただし、最終判断や検証は人が行う。</div></div><div class="slide-index">15 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+私は方向性が決まってから、Issueに整理して実装を依頼することが多いです。相談の段階でまだ実装しないでと伝えるだけでも、意図しない変更を防ぎやすくなります。小さな変更なら短い確認で十分なこともあります。
+
+【補足・振り返り】
+
+相談・要件整理・実装を分けることと、別のツールを使うことは別の話です。同じエージェントでも相談してから実装できます。後ほど三つの開発スタイルを比べます。"><div class="kicker"><span class="line"></span>PART 03 · 指示と壁打ち</div><h2 class="title">いきなり実装させない</h2><p class="subtitle">相談と作業を分ければ、余計な変更を防ぎやすい。</p><div class="w-body"><div class="w-flow"><div class="w-node card focus"><b>壁打ち</b><p>目的と改善案</p></div><span class="w-arrow">→</span><div class="w-node card "><b>仕様整理</b><p>採用案・変更範囲</p></div><span class="w-arrow">→</span><div class="w-node card "><b>Issue</b><p>実装内容と完了条件</p></div><span class="w-arrow">→</span><div class="w-node card "><b>実装・テスト</b><p>AIに依頼</p></div><span class="w-arrow">→</span><div class="w-node card "><b>PRレビュー</b><p>人が確認</p></div></div><div class="w-note">相談中は「まだ実装・登録しない」。方針を決めてから作業を依頼する。</div></div><div class="slide-index">16 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+ここからは毎回同じ指示をしなくて済む方法です。私は、簡単な方法を優先してほしい、前提が間違っていれば指摘してほしい、といった方針をあらかじめ設定しています。個々の作業ではなく、普段の対応方針を伝えるイメージです。
+
+【補足・振り返り】
+
+カスタム指示はコンテキストエンジニアリングの身近な例です。この章は10分。比較の前後で同じモデル・同じ質問を使います。"><div class="kicker"><span class="line"></span>PART 04 · カスタム指示</div><h2 class="title">毎回同じ指示をしていませんか？</h2><p class="subtitle">【30–40分】よく使う方針は、あらかじめAIに伝えておく。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-check"/></svg></div><h3>シンプルに</h3><p>複雑な方法よりも実用的な方法を優先。</p></div><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-chat"/></svg></div><h3>説明して</h3><p>専門用語は初心者にも分かるように。</p></div><div class="w-card card "><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-shield"/></svg></div><h3>勝手に進めない</h3><p>重要な変更の前に方針を示す。</p></div></div><div class="w-note">個別の作業内容ではなく、普段の応答・作業方針を設定する。</div></div><div class="slide-index">17 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+ChatGPTのカスタム指示は、普段の回答の仕方や判断の基準を伝える機能です。例えば、専門用語を補足する、複数案を比較して推奨案を出す、といった希望を設定できます。実習では元の設定を控えてから変更してください。
+
+【補足・振り返り】
+
+設定画面は利用環境や製品更新により異なります。開催直前に確認してください。組織の機密情報やパスワードなどをカスタム指示に書かないことも重要です。"><div class="kicker"><span class="line"></span>PART 04 · カスタム指示</div><h2 class="title">カスタム指示とは？</h2><p class="subtitle">AIに普段の対応方針や好みを伝えておく仕組み。</p><div class="w-body"><div class="w-split"><div class="w-stack"><div class="w-card card "><h3>毎回の依頼</h3><p>今回やりたいことを伝える。</p></div><div class="w-card card "><h3>カスタム指示</h3><p>いつも守ってほしい基本方針を伝える。</p></div><div class="w-card card "><h3>組み合わせる</h3><p>今回の目的＋普段の方針で相談する。</p></div></div><div class="screenshot" data-image="images/02-custom-settings.png"><span class="shot-title">カスタム指示の設定画面</span><div class="shot-fallback"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-camera"/></svg><strong>カスタム指示の設定画面</strong><small>講師環境の実際の設定画面に差し替え</small><span class="file-hint">images/02-custom-settings.png</span></div></div></div><div class="w-note">ツールによって設定名称・適用範囲は異なります。機密情報は記載しない。</div></div><div class="slide-index">18 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+今回は一時チャットでパーソナライズのあり・なしを比較します。選択できる環境では、最初の質問を送る前に条件を選びます。ありの場合は設定に応じて普段の情報を利用でき、なしの場合は利用しないという違いがあります。
+
+【補足・振り返り】
+
+資料記載の仕様では、メモリ・カスタム指示・プラグインの利用可否も変化します。利用環境による差があるため、当日は公式ヘルプと実画面で確認します。一時チャットは機密情報の投入を無条件に許可するものではありません。参考：https://help.openai.com/ja-jp/articles/8914046-temporary-chat-in-chatgpt">
+  <div class="kicker"><span class="line"></span>PART 04 · カスタム指示</div>
+  <h2 class="title">一時チャットのパーソナライズ</h2>
+  <p class="subtitle">最初のメッセージを送る前に選ぶ。送信後は切り替えられない。</p>
+  <div class="w-body">
+    <div class="w-split">
+      <div class="w-stack">
+        <div class="w-card card"><h3>パーソナライズなし</h3><p>既存メモリ・カスタム指示・プラグインを使わない。</p></div>
+        <div class="w-card card focus"><h3>パーソナライズあり</h3><p>アカウントの設定に応じて、これらを使える。</p></div>
+        <div class="w-card card"><h3>どちらも一時チャット</h3><p>保存しなければ履歴に残らず、一時チャットのままならメモリを作成・更新しない。</p></div>
+      </div>
+      <figure class="screenshot" data-image="images/02-temporary-chat.png"><figcaption class="shot-title">一時チャットのパーソナライズ選択画面</figcaption><div class="shot-fallback"><svg class="svg-icon" aria-hidden="true"><use href="#ico-camera"/></svg><strong>選択画面は未収録</strong><span class="file-hint">images/02-temporary-chat.png</span></div></figure>
+    </div>
+    <div class="w-note"><a href="https://help.openai.com/ja-jp/articles/8914046-temporary-chat-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI ヘルプ：ChatGPT の一時チャット ↗</a> ／ 選択肢の表示は利用環境による。</div>
+  </div>
+  <div class="slide-index">19 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+こちらは今回配布するカスタム指示の例です。シンプルな方法を優先すること、前提に誤りがあれば指摘すること、重要な変更の前に方針を説明することなどをまとめています。比較実習では同じ文面を使い、普段の利用では自分に合う形に調整しましょう。
+
+【補足・振り返り】
+
+カスタム指示は必ず遵守される保証がある仕組みではありません。個別の依頼と矛盾したり、必要な対応まで抑制したりしないように、回答を見ながら調整します。"><div class="kicker"><span class="line"></span>PART 04 · カスタム指示</div><h2 class="title">カスタム指示の設定例</h2><p class="subtitle">自分の用途に合わせて、必要な項目を選びましょう。</p><div class="w-body"><div class="w-prompt "><div class="w-prompt-head"><b>配布用サンプル</b><button class="copy-button" type="button">コピー</button></div><pre>- 複雑な方法より、シンプルで実用的な方法を優先する。
+- 複数の方法があれば、違いと推奨案を示す。
+- 前提に誤りがあれば、具体的に指摘する。
+- 不要な機能や仕組みの追加を避ける。
+- 重要な変更は実行前に方針を説明する。
+- 専門用語は初心者にも分かるように補足する。
+- 確認できないことは明示する。
+- 結論と具体的な対応を優先する。</pre><span class="copy-status" aria-live="polite"></span></div><div class="w-note">指示は必ず守られるとは限らない。実際の回答を見て調整する。</div></div><div class="slide-index">20 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+それでは右側の質問をコピーしてください。まずパーソナライズなしの一時チャットで質問します。次に元の設定を控え、配布用のカスタム指示を設定して、新しくパーソナライズありの一時チャットを開きます。同じモデルで同じ質問を送り、違いを見ましょう。
+
+【補足・振り返り】
+
+選択肢が表示されない場合は、カスタム指示を無効・有効に切り替え、同じ種類の新規チャットで比較する方法を試します。メモリなど他の条件はなるべくそろえます。終了後は元の設定に戻します。時間不足時は講師の比較結果を使用します。">
+  <div class="kicker"><span class="line"></span>PART 04 · カスタム指示</div>
+  <h2 class="title">ミニ実習：設定を変えて同じ質問をする</h2>
+  <p class="subtitle">質問とモデルはそろえる。会話は条件ごとに新しく始める。</p>
+  <div class="w-body">
+    <div class="w-split">
+      <div class="w-card card w-steps-card">
+        <h3>実習手順</h3>
+        <ol class="w-steps">
+          <li>一時チャットを「パーソナライズなし」で開く。</li>
+          <li>右の質問を送る。</li>
+          <li>元の設定を控え、配布用のカスタム指示を設定する。</li>
+          <li>新しい一時チャットを「パーソナライズあり」で開く。</li>
+          <li>同じモデルで同じ質問を送る。</li>
+          <li>回答を見比べ、実習後は設定を戻す。</li>
+        </ol>
+      </div>
+      <div class="w-prompt"><div class="w-prompt-head"><b>比較用の質問</b><button class="copy-button" type="button">コピー</button></div><pre>職場で使う簡単なタスク管理アプリを作りたいです。
+どのような方法で作るのがよいでしょうか？</pre><span class="copy-status" aria-live="polite"></span></div>
+    </div>
+    <div class="w-note">選択肢がなければ、カスタム指示を無効・有効に切り替え、各条件で同じ種類の新規チャットを使う。</div>
+  </div>
+  <div class="slide-index">21 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+講師の既存設定で比較した例では、なしの場合はノーコード・ローコードで小さく始める提案、ありの場合は自治体の庁内利用を想定したWebアプリの提案になりました。必ず簡単な回答になるのではなく、背景を踏まえて提案自体が変わる点が面白いところです。皆さんの結果はどうでしょうか。
+
+【補足・振り返り】
+
+講師例は既存設定、参加者は配布用の指示を使用します。パーソナライズの変更はメモリやプラグインの条件も変えるため、カスタム指示だけの厳密な比較ではありません。回答のばらつきもあります。方法の複雑さ・機能の過不足・根拠・次の行動を比べます。">
+  <div class="kicker"><span class="line"></span>PART 04 · カスタム指示</div>
+  <h2 class="title">パーソナライズあり・なしを比較する</h2>
+  <p class="subtitle">同じ質問への実回答の抜粋。講師は既存設定のまま、参加者の実習では配布用の指示を使う。</p>
+  <div class="w-body">
+    <div class="w-split">
+      <figure class="screenshot" data-image="images/02-custom-off.png"><figcaption class="shot-title">なし｜ノーコード・ローコードで小さく始める</figcaption><div class="shot-fallback"><svg class="svg-icon" aria-hidden="true"><use href="#ico-camera"/></svg><strong>なしの実回答は未収録</strong><span class="file-hint">images/02-custom-off.png</span></div></figure>
+      <figure class="screenshot" data-image="images/02-custom-on.png"><figcaption class="shot-title">あり｜自治体の庁内利用を想定した Web アプリ</figcaption><div class="shot-fallback"><svg class="svg-icon" aria-hidden="true"><use href="#ico-camera"/></svg><strong>ありの実回答は未収録</strong><span class="file-hint">images/02-custom-on.png</span></div></figure>
+    </div>
+    <div class="w-note">利用できる背景情報も変わるため、必ずしも簡単になるとは限らない。カスタム指示だけの比較ではない。</div>
+  </div>
+  <div class="slide-index">22 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+ここからはAIの使い分けです。モデルは回答やコードを生成する部分、ツールはそのモデルを使って相談したりファイルを編集したりするための環境、と考えると分かりやすいです。製品名だけでなく、何を任せたいのかを先に考えましょう。
+
+【補足・振り返り】
+
+相談にはChatGPT、Claude、Geminiなど、コードを調べて実装する場面ではCodex、Claude Code、Antigravityなどが候補です。用途は重なります。モデルの選択は推論能力・速度・コストや利用枠、ツールの選択は操作性・実行環境・連携・権限などが判断軸です。製品の最新仕様は開催前に確認します。">
+  <div class="kicker"><span class="line"></span>PART 05 · AIツールと開発スタイルの使い分け</div>
+  <h2 class="title">モデルとツールは別に選ぶ</h2>
+  <p class="subtitle">【40–55分】製品名だけでなく、何を任せたいかで選ぶ。</p>
+  <div class="w-body">
+    <div class="w-grid cols-3">
+      <div class="w-card card"><span class="tag">モデル</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-bot"/></svg></div><h3>回答やコードを作る</h3><p>推論能力・応答速度・利用コストなどで選ぶ。1つの製品で複数モデルを使えることも。</p></div>
+      <div class="w-card card"><span class="tag">ツール</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-chat"/></svg></div><h3>できる操作が違う</h3><p>相談：ChatGPT・Claude・Gemini<br>実装：Codex・Claude Code・Antigravity など。用途は重なる。</p></div>
+      <div class="w-card card"><span class="tag">開発基盤</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-git"/></svg></div><h3>作業を共有する</h3><p>GitHub で Issue・変更履歴・PR を共有する。</p></div>
+    </div>
+    <div class="w-note">まずは使えるツール1つから。機能・利用枠・権限は使う環境で確認する。</div>
+  </div>
+  <div class="slide-index">23 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+開発スタイルにはいろいろあります。私はチャットで壁打ちしてIssueを作り、エージェントに実装を渡す方法をよく使います。一方、同じエージェントで相談から実装まで進めてもよいですし、プランモードで計画を確認してから実装する方法もあります。
+
+【補足・振り返り】
+
+A・Bは相談の場とコンテキストの渡し方、Cは実装前に計画を確認する方法です。排他的な三択ではなく、AのIssueをCに渡すことも、Bの途中でCを使うこともできます。">
+  <div class="kicker"><span class="line"></span>PART 05 · AIツールと開発スタイルの使い分け</div>
+  <h2 class="title">3つの開発スタイル</h2>
+  <p class="subtitle">相談する場所と、実装前に確認するものが違う。</p>
+  <div class="w-body">
+    <ol class="w-paths">
+      <li class="w-path card"><h3>A｜Issue で渡す</h3><div class="w-flow"><div class="w-node card">チャットAIで壁打ち</div><span class="w-arrow">→</span><div class="w-node card focus">Issue に整理</div><span class="w-arrow">→</span><div class="w-node card">エージェントに実装依頼</div></div></li>
+      <li class="w-path card"><h3>B｜同じ会話で進める</h3><div class="w-flow"><div class="w-node card">エージェントで壁打ち</div><span class="w-arrow">→</span><div class="w-node card focus">既存コードを調査</div><span class="w-arrow">→</span><div class="w-node card">同じ会話で実装</div></div></li>
+      <li class="w-path card"><h3>C｜先に計画を確認</h3><div class="w-flow"><div class="w-node card">プランモードで調査</div><span class="w-arrow">→</span><div class="w-node card focus">人が実装計画を確認</div><span class="w-arrow">→</span><div class="w-node card">合意後に実装</div></div></li>
+    </ol>
+    <div class="w-note">組み合わせてもよい。例：A で Issue を作り、C でコードを調べて実装計画を確認する。</div>
+  </div>
+  <div class="slide-index">24 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+どの方法がよいかは、開発の規模や共同作業の有無で変わります。一人で小さな修正をするなら同じ会話で進める方が手軽かもしれません。複数人で継続して開発するなら、Issueに残した方が引き継ぎやすくなります。影響が大きければ計画も確認します。
+
+【補足・振り返り】
+
+選択基準は変更規模、影響範囲、必要な記録、引き継ぎの有無、利用枠、確認にかける工数です。小さな変更でも確認は必要ですが、すべての工程を常に実施する必要はありません。">
+  <div class="kicker"><span class="line"></span>PART 05 · AIツールと開発スタイルの使い分け</div>
+  <h2 class="title">作業に合わせて進め方を選ぶ</h2>
+  <p class="subtitle">共同作業か、変更はどれほど複雑か、自分で何を確認できるか。</p>
+  <div class="w-body">
+    <table class="w-table">
+      <thead><tr><th scope="col">進め方</th><th scope="col">利点</th><th scope="col">注意点</th><th scope="col">向く場面</th></tr></thead>
+      <tbody>
+        <tr><td>A｜Issue で渡す</td><td>別の担当・AIにも渡せる</td><td>書き漏らした意図は伝わらない</td><td>共同開発・担当交代</td></tr>
+        <tr><td>B｜同じ会話</td><td>相談から着手までが速い</td><td>誤った前提も持ち越す</td><td>一人で進める小さな変更</td></tr>
+        <tr><td>C｜計画を確認</td><td>編集前に影響や検証方法を確認できる</td><td>計画を確認する手間がかかる</td><td>複数箇所にまたがる変更</td></tr>
+      </tbody>
+    </table>
+    <div class="w-note">すべて使う必要はない。小さな変更なら、変更範囲と確認方法を押さえて着手できる。</div>
+  </div>
+  <div class="slide-index">25 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+壁打ちは主に何を作るか、プランモードは主に既存のコードでどう作るかを考えるものです。例えば時刻を表示するという仕様が決まったら、どのファイルを変更し、何をテストするかを計画します。もちろんプランモードでも要件の確認や相談はできます。
+
+【補足・振り返り】
+
+壁打ちは対話の進め方、プランモードはツール側の作業モードなので、同じ軸の概念ではありません。資料はCodexの操作例として /plan と Shift+Tab を記載しています。利用するUIでの切替方法、計画承認後の実装手順を事前に確認します。参考：https://learn.chatgpt.com/guides/best-practices#plan-first-for-difficult-tasks">
+  <div class="kicker"><span class="line"></span>PART 05 · AIツールと開発スタイルの使い分け</div>
+  <h2 class="title">壁打ちとプランモードの違い</h2>
+  <p class="subtitle">「何を実現するか」と「既存コードでどう実現するか」。</p>
+  <div class="w-body">
+    <div class="w-split">
+      <div class="w-stack">
+        <div class="w-card card"><h3>壁打ち｜何を実現するか</h3><p>誰の困りごとか、何を作るか、何を作らないかを相談する。</p></div>
+        <div class="w-card card focus"><h3>プランモード｜どう実現するか</h3><p>既存コードや制約を調べ、変更箇所・手順・テスト方法を合意する。</p></div>
+        <div class="w-card card"><h3>重なる部分もある</h3><p>どちらでも質問して前提を確かめ、案を見直せる。</p></div>
+      </div>
+      <figure class="screenshot" data-image="images/02-codex-plan.png"><figcaption class="shot-title">Codex のプランモードと実装計画</figcaption><div class="shot-fallback"><svg class="svg-icon" aria-hidden="true"><use href="#ico-camera"/></svg><strong>実装計画の画面は未収録</strong><span class="file-hint">images/02-codex-plan.png</span></div></figure>
+    </div>
+    <div class="w-note"><a href="https://learn.chatgpt.com/guides/best-practices#plan-first-for-difficult-tasks" target="_blank" rel="noopener noreferrer">Codex 公式ガイド：Plan mode ↗</a> ／ 公式の切り替え例：<code>/plan</code> または <code>Shift+Tab</code></div>
+  </div>
+  <div class="slide-index">26 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+同じ会話で進めると、細かい経緯を再説明しなくて済みます。一方、最初に考えたものの採用しなかった案や古い仮定も残ります。そこで、必要な情報をIssueに整理し、新しい会話で実装する方法があります。重要なのは情報の量ではなく、今の作業に必要かどうかです。
+
+【補足・振り返り】
+
+長い会話では情報が圧縮・要約される場合があります。新規セッションでもカスタム指示、メモリ、AGENTS.md等が適用される場合があり、完全に白紙とは限りません。独立レビューではIssue・仕様・差分・検証結果などを渡し、実装時の思い込みを持ち込みにくくします。ただし独立したセッションでも正しさは保証されません。">
+  <div class="kicker"><span class="line"></span>PART 05 · AIツールと開発スタイルの使い分け</div>
+  <h2 class="title">会話を続けるか、必要な情報だけ渡すか</h2>
+  <p class="subtitle">今の作業に必要な情報を選ぶ。会話を引き継ぐこと自体が目的ではない。</p>
+  <div class="w-body">
+    <div class="w-split">
+      <div class="w-card card">
+        <h3>同じセッション</h3>
+        <p class="pill">相談・試行錯誤 → 同じ会話で実装</p>
+        <p>検討経緯や、まだ文章にしていない意図を保ちやすい。</p>
+        <p>会話が長くなると、不要な情報や誤った前提も持ち越す。</p>
+      </div>
+      <div class="w-card card focus">
+        <h3>新しいセッション・別の AI</h3>
+        <p class="pill">検討経緯 → Issue に要点を残す → 実装・レビュー</p>
+        <p>目的・決定・制約・完了条件を選んで渡す。書かなかったことは伝わらない。</p>
+        <p>元の会話に引きずられず、別の視点で差分を検討できる。</p>
+      </div>
+    </div>
+    <div class="w-note">コンテキストエンジニアリングの実践：AI に渡す情報を、作業に合わせて選び直す。</div>
+  </div>
+  <div class="slide-index">27 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+Issueは、ただAIに仕事を頼むための文章ではありません。何を作るか、何を変えないか、どうなれば完成かを書けば、人間にも別のAIにも渡せます。PRを見る際も、依頼した条件を満たしているかを確認する基準になります。
+
+【補足・振り返り】
+
+Issueには目的・要件・対象範囲・非対象・制約・完了条件・必要な決定理由や参照先を記録します。例えば抽選時刻表示なら、抽選前は非表示、再抽選で更新、履歴は保存しない、と整理します。実装計画は必要に応じて別途残します。">
+  <div class="kicker"><span class="line"></span>PART 05 · AIツールと開発スタイルの使い分け</div>
+  <h2 class="title">Issue は引き継ぎとレビューの基準</h2>
+  <p class="subtitle">会話の全文ではなく、決めたことと確認することを残す。</p>
+  <div class="w-body">
+    <div class="w-grid cols-2">
+      <div class="w-card card"><h3>要件を明文化する</h3><p>目的、変更する範囲、変更しない範囲、制約、完了条件を書く。</p></div>
+      <div class="w-card card"><h3>判断を記録する</h3><p>採用理由や見送った案を残し、共同開発者と認識をそろえる。</p></div>
+      <div class="w-card card"><h3>次の担当に渡す</h3><p>別の人・AIが作業できるよう、関連ファイルなど必要な参照先を添える。</p></div>
+      <div class="w-card card focus"><h3>実装結果を確かめる</h3><p>PR の差分と動作を完了条件に照らし、依頼にない変更も確認する。</p></div>
+    </div>
+    <div class="w-note">例：「結果に時刻を表示する。抽選前には表示せず、引き直すたびに更新する。」</div>
+  </div>
+  <div class="slide-index">28 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+実際の開発では、チャットで仕様を整理してIssueに残し、Codexなどに実装を頼み、PRで確認するという流れを使っています。必要に応じてモデルやセッションを切り替えます。実は、今見ているこの資料も同じです。ChatGPTで勉強会の内容を壁打ちし、第1回のHTMLを渡して初稿を作りました。Codexでブラッシュアップした資料を、元のチャットに戻して、当初の意図に沿っているか確認し、内容とノートを修正しました。最後はCodexで技術的な検証とリポジトリへの反映を行う予定です。
+
+【補足・振り返り】
+
+資料記載では編集にOMP上のCodexを使用しています。今回の事例では、元の会話は企画の意図・採用理由を再確認するために使い、別のAIにはHTML・要件・修正指示など必要な情報を渡しました。同じAIでも新しいセッションは選べますし、別のAIでも必要な情報は引き継げます。分担は人が仲介しており、自動化されたグラフではありません。公開可能な範囲で実際の会話を紹介すると、プロンプト・コンテキスト・検証の反復を具体的に学べます。共有リンクを掲載する場合は、公開前に共有プレビュー全体と添付ファイルを確認し、参加者の氏名・個人情報・機密情報を除いた内容に限定します。講師の日常環境で使うモデル・利用枠・選択理由は実際の画面で紹介します。難しい設計は推論能力、定型作業は速度・コストを重視するなど、用途に応じた選択が考えられます。複数ツールをそろえる必要はありません。">
+  <div class="kicker"><span class="line"></span>PART 05 · AIツールと開発スタイルの使い分け</div>
+  <h2 class="title">実際の開発での使い分け</h2>
+  <p class="subtitle">日常の開発も、今回の勉強会資料も、作業に応じて使い分ける。</p>
+  <div class="w-body">
+    <div class="w-split">
+      <div class="w-stack">
+        <div class="w-card card"><h3>相談・仕様整理</h3><p>ChatGPT で壁打ちし、決めたことを GitHub の Issue に起こす。</p></div>
+        <div class="w-card card"><h3>実装・テスト</h3><p>Codex に Issue を渡す。必要なら先に計画を確認する。</p></div>
+        <div class="w-card card"><h3>レビュー</h3><p>GitHub の PR で差分と完了条件を確認し、人が取り込みを判断する。</p></div>
+      </div>
+      <figure class="screenshot" data-image="images/02-dev-workflow.png"><figcaption class="shot-title">講師の開発環境・使い分け</figcaption><div class="shot-fallback"><svg class="svg-icon" aria-hidden="true"><use href="#ico-camera"/></svg><strong>講師環境の画面は未収録</strong><span class="file-hint">images/02-dev-workflow.png</span></div></figure>
+    </div>
+    <div class="w-note">今回の資料：ChatGPTで壁打ち・初稿 → Codexで編集 → 元のチャットで内容確認 → 最終検証・公開へ。</div>
+  </div>
+  <div class="slide-index">29 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+個別の仕事はプロンプトやIssueで、普段の応答方針はカスタム指示で、リポジトリの共通ルールはAGENTS.mdで、特定の仕事の手順はSkillsで、という整理ができます。毎回の指示を適切な場所に置いて、再利用する考え方です。
+
+【補足・振り返り】
+
+適用範囲や優先順位は製品によって異なります。ルールを書くことと遵守を保証することは別です。テスト、CI、レビュー、権限などの仕組みも必要になります。"><div class="kicker"><span class="line"></span>PART 06 · 指示を仕組み化する</div><h2 class="title">AIへの指示を仕組み化する</h2><p class="subtitle">【55–60分】繰り返し使う指示は、適切な場所に置く。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card "><span class="tag">個別作業</span><h3>プロンプト・Issue</h3><p>今回の作業内容と完了条件。</p></div><div class="w-card card "><span class="tag">個人・環境</span><h3>カスタム指示</h3><p>普段の応答・対応方針。</p></div><div class="w-card card "><span class="tag">プロジェクト</span><h3>AGENTS.md</h3><p>リポジトリの開発ルールやテスト手順。</p></div><div class="w-card card "><span class="tag">特定の作業</span><h3>Skills</h3><p>必要なときに再利用する作業手順・知識。</p></div></div><div class="w-note">適用範囲・読み込み方法・指示の優先順位はツールによって異なる。</div></div><div class="slide-index">30 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+こちらは公開されているファイルの例です。AGENTS.mdは、編集前に読む文書など、プロジェクトの開発ルールを伝えます。SKILL.mdは、特定の作業に使う知識や手順をまとめる例です。先ほどのAIから質問してもらう壁打ちも、grill-meのようなSkillsで再利用する考え方があります。
+
+【補足・振り返り】
+
+スライドはNext.jsのAGENTS.mdとMatt Pocockのgrill-meを例示しています。grill-meはAIが計画や仕様について質問し、未決定事項を掘り下げるためのスキルです。現行版では共通の質問手順であるgrillingを利用します。導入・実践は次回の候補です。公開元：https://github.com/mattpocock/skills 。今回のHTML資料も専用手順や検証方法をSkillsにまとめれば再利用しやすくなります。具体的な対応環境・導入方法は各ツールの公式資料で確認します。">
+  <div class="kicker"><span class="line"></span>PART 06 · 指示を仕組み化する</div>
+  <h2 class="title">AGENTS.md と Skills の例</h2>
+  <p class="subtitle">共通の開発ルールと、特定の作業で使う手順を分ける。</p>
+  <div class="w-body">
+    <div class="w-split">
+      <div class="w-card card">
+        <span class="tag">プロジェクト共通のルール</span>
+        <h3>AGENTS.md</h3>
+        <p>サブディレクトリを編集する前に、ルートから対象のディレクトリまでの README を読む。</p>
+        <p lang="en"><q>read all <code>README.md</code> files in the directory path from the repo root up to and including the target file's directory</q></p>
+        <p><a href="https://github.com/vercel/next.js/blob/7356b0bcb5f22371c15dcb413afe5fb28412f52d/AGENTS.md#readme-files" target="_blank" rel="noopener noreferrer">出典：Next.js 開発ガイド「README files」↗</a>（抜粋）</p>
+      </div>
+      <div class="w-card card">
+        <span class="tag">特定の作業の手順</span>
+        <h3>SKILL.md</h3>
+        <p>例：<code>grill-me</code>。AIが計画や仕様について質問し、曖昧な点・未決定事項を掘り下げる。</p>
+        <p>先ほどの壁打ちの指示を、再利用可能な作業手順として活用する例。</p>
+        <p><a href="https://github.com/mattpocock/skills" target="_blank" rel="noopener noreferrer">参考：Matt Pocock / skills ↗</a></p>
+      </div>
+    </div>
+    <div class="w-note">ファイルの配置・読み込み方は利用するツールの公式資料で確認する。</div>
+  </div>
+  <div class="slide-index">31 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+指示や手順を整えたら、次は品質を支える仕組みに発展させられます。実装後にコード品質、セキュリティ、UIなどの観点で確認し、問題があれば修正に戻します。Netariumの公開ワークフローには、PRでPHPの構文などを確認する例があります。
+
+【補足・振り返り】
+
+図は品質確認の概念図であり、Netariumがこの分岐構成を実装しているという説明ではありません。ループとグラフは次回以降のテーマです。参考：https://github.com/LGUG-jp/netarium/blob/main/.github/workflows/php-syntax-check.yml">
+  <div class="kicker"><span class="line"></span>PART 06 · 指示を仕組み化する</div>
+  <h2 class="title">指示から、品質を支える仕組みへ</h2>
+  <p class="subtitle">概念図：変更に応じた確認を組み合わせ、人が判断する。</p>
+  <div class="w-body">
+    <div class="w-graph"><div class="w-graph-node">実装・テスト</div><div class="w-down">↓</div><div class="w-graph-branches"><div>コード品質</div><div>セキュリティ</div><div>UIレビュー</div></div><div class="w-down">↓</div><div class="w-graph-node focus">人が確認・判断</div><div class="w-graph-return">不合格なら修正へ戻る ↺</div></div>
+    <div class="w-note">実例：<a href="https://github.com/LGUG-jp/netarium/blob/main/.github/workflows/php-syntax-check.yml" target="_blank" rel="noopener noreferrer">Netarium の公開ワークフロー ↗</a>は PR で PHP の構文などをチェックする。上図は実装構成ではない。</div>
+  </div>
+  <div class="slide-index">32 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+ここから25分の実習です。前回のおみくじアプリを見て、小さな改善を一つ選んでください。例えば、いつ引いた結果なのかを表示する改善です。今日の最低目標は、AIと相談してIssue案まで作ることです。時間と環境があれば実装にも進みます。
+
+【補足・振り返り】
+
+教材：https://github.com/LGUG-jp/github-ai-workshop-demo ／ https://lgug-jp.github.io/github-ai-workshop-demo/ 。時刻表示が未実装かは開催時点のmainを確認します。各自のFork・作業ブランチを使い、共有mainは変更しません。Issue登録権限がなければ手元の文書で構いません。">
+  <div class="kicker"><span class="line"></span>PART 07 · ハンズオン（25分）</div>
+  <h2 class="title">実習：AIと相談してアプリを改善しよう</h2>
+  <p class="subtitle">【60–85分】第1回のおみくじアプリに、小さな改善を1つ加える案を考える。</p>
+  <div class="w-body">
+    <div class="w-split">
+      <div class="w-stack">
+        <div class="w-card card"><h3>使用する教材</h3><p><a href="https://github.com/LGUG-jp/github-ai-workshop-demo" target="_blank" rel="noopener noreferrer">デモ用リポジトリ ↗</a> ／ <a href="https://lgug-jp.github.io/github-ai-workshop-demo/" target="_blank" rel="noopener noreferrer">おみくじアプリ ↗</a></p></div>
+        <div class="w-card card"><h3>課題例：引いた時刻を表示</h3><p>結果が出たときだけ時刻を表示し、再抽選で更新する。履歴は保存しない。</p></div>
+        <div class="w-card card"><h3>最低目標：Issue 案</h3><p>実装する場合は自分の Fork の作業ブランチで。共有リポジトリの main に直接反映しない。</p></div>
+      </div>
+      <figure class="screenshot" data-image="images/02-demo-before.png"><figcaption class="shot-title">改善前のおみくじアプリ</figcaption><div class="shot-fallback"><svg class="svg-icon" aria-hidden="true"><use href="#ico-camera"/></svg><strong>改善前の画面は未収録</strong><span class="file-hint">images/02-demo-before.png</span></div></figure>
+    </div>
+    <div class="w-note">事前確認：Fork・Issue 作成権限・AI 環境。権限がなければ Issue 案を手元にまとめる。</div>
+  </div>
+  <div class="slide-index">33 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+まずアプリを見て改善案を考えます。次にこのプロンプトを使ってAIと相談しましょう。AIが提案した機能を全部採用する必要はありません。時刻表示だけで困りごとが解決するのなら、履歴保存は不要かもしれません。曖昧な点があればAIに質問してもらいましょう。
+
+【補足・振り返り】
+
+課題選択3分、壁打ち7分を目安とします。実習用プロンプトには、曖昧な要件や未決定事項を質問し、選択肢と推奨案を示してもらう指示を含めています。AIがリポジトリを参照できない場合は公開URLや必要なコードを渡し、アクセスできたかを確認します。"><div class="kicker"><span class="line"></span>PART 07 · ハンズオン（25分）</div><h2 class="title">まずはAIと壁打ちする</h2><p class="subtitle">改善案を比較し、自分で採用案を決めよう。</p><div class="w-body"><div class="w-prompt "><div class="w-prompt-head"><b>実習用プロンプト</b><button class="copy-button" type="button">コピー</button></div><pre>既存のおみくじアプリを改善したいです。
+現在の構成・機能を確認し、改善案を一緒に考えてください。
+- 既存機能を維持し、小さな改善を優先する。
+- 不要な機能や外部ライブラリは追加しない。
+- 複数案の効果と難易度を比較する。
+- 曖昧な点や見落としは質問し、推奨案と理由を示す。
+まだ実装やGitHubへの登録は行わないでください。
+方針が決まったらIssueにできる形に整理してください。</pre><span class="copy-status" aria-live="polite"></span></div><div class="w-note">リポジトリを参照できない場合は、URL・該当コード・画面など必要な情報を安全に渡す。</div></div><div class="slide-index">34 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+方針が決まったらIssue案にまとめます。時刻表示の例では抽選前は非表示、結果が出たら表示、引き直したら更新、履歴は残さないことを記載します。実装する人はIssueを渡し、既存機能が変わっていないかも含めて確認してください。
+
+【補足・振り返り】
+
+Issue案5分、実装5分、確認5分が目安です。最低目標はIssue案の作成まで。テストは抽選前・初回抽選・再抽選を確認します。時間や権限が足りない場合は実演や事前準備のキャプチャで補います。未確認の結果を成功と扱わず、共有mainにはマージしません。">
+  <div class="kicker"><span class="line"></span>PART 07 · ハンズオン（25分）</div>
+  <h2 class="title">Issueから実装・確認へ</h2>
+  <p class="subtitle">実習例：おみくじの結果欄に「引いた時刻」を表示する。</p>
+  <div class="w-body">
+    <ol class="w-paths" role="list">
+      <li class="w-path card"><h3>1. 相談する · 3分</h3><p>「いつ引いた結果か分からない。小さな変更で改善する案を出して」</p></li>
+      <li class="w-path card"><h3>2. 案を比べる · 7分</h3><p>時刻表示と履歴保存を比較。履歴を残さず困りごとを解消できる時刻表示を選ぶ。</p></li>
+      <li class="w-path card"><h3>3. Issue 案 · 5分</h3><p>「結果欄に時刻を表示。抽選前は非表示、再抽選で更新。履歴は保存しない」</p></li>
+      <li class="w-path card"><h3>4. 実装を頼む · 5分</h3><p>「この Issue を読み、既存の抽選演出を変えずに実装し、確認結果を報告して」</p></li>
+      <li class="w-path card"><h3>5. 動作を確認 · 5分</h3><p>抽選前 → 結果表示 → 再抽選の順に確認。PR があれば差分も Issue と照らす。</p></li>
+    </ol>
+    <div class="w-note">最低目標は 3 の Issue 案まで。実装は時間と権限があれば自分の Fork の作業ブランチで。</div>
+  </div>
+  <div class="slide-index">35 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
+</section>
+<section class="slide light" data-note="【トークスクリプト】
+
+今日のポイントは四つです。目的や条件を伝えること、AIと相談して判断すること、必要な情報を整えること、用途に合うAIや進め方を選ぶことです。最初の回答をそのまま受け入れるのではなく、自分で質問や比較ができるようになれば十分な成果です。
+
+【補足・振り返り】
+
+参加者に、回答の違いや壁打ちで気づいた点を聞きます。実装できたかだけではなく、要件を明確にできたか、不要な機能を選別できたかを振り返ります。"><div class="kicker"><span class="line"></span>TAKEAWAY · まとめ</div><h2 class="title">今日学んだこと</h2><p class="subtitle">【85–90分】AIを主体的に使うための4つのポイント。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card "><span class="tag">01</span><h3>伝える</h3><p>目的・背景・要件・制約・成果物を整理する。</p></div><div class="w-card card "><span class="tag">02</span><h3>相談する</h3><p>提案を比較し、自分で採用方針を決める。</p></div><div class="w-card card "><span class="tag">03</span><h3>整える</h3><p>カスタム指示などで、必要な前提を用意する。</p></div><div class="w-card card "><span class="tag">04</span><h3>使い分ける</h3><p>用途に応じて、AI・ツール・人の役割を選ぶ。</p></div></div><div class="w-note">開発の主導権を持つのは人間。実装の結果も必ず確認する。</div></div><div class="slide-index">36 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+
+次回は、今回手動で行った指示や手順を、AGENTS.mdやSkillsで仕組み化することを考えています。さらにテストやレビュー、共同開発へと発展させることもできます。皆さんが次に知りたいことや困っていることをぜひ教えてください。
+
+【補足・振り返り】
+
+第3回以降は開催確定ではありません。grill-meなどの壁打ちSkills、開発ルール、実行環境を次回の実践候補とします。"><div class="kicker"><span class="line"></span>TAKEAWAY · まとめ</div><h2 class="title">次回以降のテーマ（案）</h2><p class="subtitle">毎回の指示から、継続的に使える開発環境へ。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card "><span class="tag">開発環境</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-notes"/></svg></div><h3>第3回</h3><p>AGENTS.md・Skills・ハーネス。開発ルールと作業環境を整える。</p></div><div class="w-card card "><span class="tag">品質</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-shield"/></svg></div><h3>第4回</h3><p>テスト・レビュー・セキュリティ・ループ。品質を高める。</p></div><div class="w-card card "><span class="tag">共同開発</span><div class="icon-box"><svg class="svg-icon icon-lg" aria-hidden="true"><use href="#ico-git"/></svg></div><h3>第5回</h3><p>グラフ・共同開発・役割分担。チームで開発する。</p></div></div><div class="w-note">今後の内容は参加者の希望に応じて調整します。</div></div><div class="slide-index">37 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+<section class="slide dark" data-note="【トークスクリプト】
+
+AIを使いこなすとは、AIにすべてを任せることではありません。AIと相談し、必要な情報やルールを与え、結果を確認することです。どのような開発方法を選んでも、最終的に何を作り、採用するかを判断するのは人間です。まずは小さな改善を一つ試してみてください。
+
+【補足・振り返り】
+
+質疑応答を行います。今後も使える手順として、目的を伝える、案を比較する、仕様を残す、実装結果を確認する、という流れを振り返ってください。"><div class="grain"></div><div class="intro-ring" style="right:-400px;top:180px"></div><div class="kicker"><span class="line"></span>TAKEAWAY · 質疑応答</div><h2 class="outro-title">開発の主導権は<br><span class="intro-highlight">人間が持つ。</span></h2><div class="outro-flow"><span>伝える</span><i>→</i><span>相談する</span><i>→</i><span>判断する</span><i>→</i><span>確認する</span></div><div class="takeaway">AIにすべてを任せるのではなく、AIと一緒に考える。<br>まずは小さな改善を、自分で決めて進めてみよう。</div><div class="refs"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo" target="_blank" rel="noopener noreferrer">デモ用リポジトリ ↗</a></div><div class="slide-index">38 / 38</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div></section>
+  </main>
+  </div>
+
+  <div id="click-next" title="次のスライドへ" aria-hidden="true"></div>
+  <div id="progress"></div>
+  <div id="notesPanel" role="region" aria-label="講師用ノート"><h3>講師用ノート · Nキーで表示／非表示</h3><div id="notesText"></div></div>
+  <dialog id="overview" aria-labelledby="overviewTitle">
+    <div style="max-width:1100px;margin:auto">
+      <div class="overlay-heading">
+        <span id="overviewTitle">スライド一覧</span>
+        <form method="dialog"><button class="tool-button" type="submit">閉じる</button></form>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </dialog>
+  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
+  <nav id="toolbar" aria-label="スライド操作">
+    <div class="toolbar-group"><span class="toolbar-title">GitHub × AI 勉強会 #2</span></div>
+    <div class="toolbar-group">
+      <button class="tool-button" id="overviewButton" title="スライド一覧（O）"><svg class="svg-icon"><use href="#ico-grid"/></svg><span class="label-short">一覧</span></button>
+      <button class="tool-button" id="notesButton" title="講師用ノート（N）"><svg class="svg-icon"><use href="#ico-notes"/></svg><span class="label-short">ノート</span></button>
+      <button class="tool-button" id="fullButton" title="全画面表示（F）"><svg class="svg-icon"><use href="#ico-fs"/></svg><span class="label-short">全画面</span></button>
+      <button class="tool-button" id="printButton" title="印刷・PDF保存（P）"><svg class="svg-icon"><use href="#ico-print"/></svg><span class="label-short">印刷</span></button>
+      <button class="tool-button" id="helpButton" title="操作方法（?）"><svg class="svg-icon"><use href="#ico-help"/></svg></button>
+    </div>
+    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 38</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
+  </nav>
+
+  <script>
+    (() => {
+      'use strict';
+      const slides=[...document.querySelectorAll('.slide')];
+      const deck=document.getElementById('deck');
+      const progress=document.getElementById('progress');
+      const overview=document.getElementById('overview');
+      const helpPanel=document.getElementById('helpPanel');
+      const notesPanel=document.getElementById('notesPanel');
+      const pageCount=document.getElementById('page-count');
+      const prevButton=document.getElementById('prevButton');
+      const nextButton=document.getElementById('nextButton');
+      let current=0;
+      slides.forEach((s,i)=>{s.querySelector(".slide-index").textContent=String(i+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0")});
+      const slideTitles=slides.map(s=>s.querySelector("h1,h2").innerText.replace(/\s+/g," "));
+      function loadShot(frame,src){
+        const old=frame.querySelector('img'); if(old)old.remove();frame.classList.remove('has-image');
+        const img=document.createElement('img');img.alt=frame.querySelector('.shot-title').textContent;
+        img.onload=()=>{if(img.isConnected)frame.classList.add('has-image')};
+        img.onerror=()=>{if(img.isConnected){frame.classList.remove('has-image');img.remove()}};
+        frame.appendChild(img);img.src=src;
+      }
+      function display(i){
+        current=Math.max(0,Math.min(slides.length-1,i));
+        slides.forEach((s,j)=>{const active=j===current;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active))});
+        pageCount.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+        progress.style.width=((current+1)/slides.length*100)+'%';
+        document.getElementById('notesText').textContent=slides[current].dataset.note||'';notesPanel.scrollTop=0;
+        prevButton.disabled=current===0;nextButton.disabled=current===slides.length-1;
+        document.querySelectorAll('.overview-item').forEach((el,j)=>el.classList.toggle('selected',j===current));
+        try{history.replaceState(null,'','#slide-'+(current+1))}catch(e){}
+      }
+      function showOverview(){
+        helpPanel.classList.remove('open');
+        notesPanel.classList.remove('open');
+        overview.showModal();
+        overviewGrid.children[current].focus();
+      }
+      function showHelp(){notesPanel.classList.remove('open');helpPanel.classList.toggle('open')}
+      function toggleNotes(){helpPanel.classList.remove('open');notesPanel.classList.toggle('open')}
+      function fullscreen(){if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen?.()}}
+      function resize(){const h=window.innerHeight-76;const scale=Math.min((window.innerWidth-28)/1280,(h-24)/720);document.documentElement.style.setProperty('--scale',String(Math.max(.05,scale)))}
+      document.getElementById('prevButton').onclick=()=>display(current-1);
+      document.getElementById('nextButton').onclick=()=>display(current+1);
+      const overviewButton=document.getElementById('overviewButton');
+      overviewButton.onclick=showOverview;
+      overview.addEventListener('close',()=>{if(document.activeElement===document.body)overviewButton.focus()});
+      document.getElementById('notesButton').onclick=toggleNotes;
+      document.getElementById('fullButton').onclick=fullscreen;
+      document.getElementById('printButton').onclick=()=>window.print();
+      document.getElementById('helpButton').onclick=showHelp;
+      document.getElementById('click-next').onclick=()=>display(current+1);
+      const overviewGrid=document.getElementById('overviewGrid');
+      slideTitles.forEach((title,i)=>{const b=document.createElement('button');b.type='button';b.className='overview-item';b.innerHTML='<small>SLIDE '+String(i+1).padStart(2,'0')+'</small><strong></strong>';b.querySelector('strong').textContent=title;b.onclick=()=>{overview.close();display(i);overviewButton.focus()};overviewGrid.appendChild(b)});
+      document.querySelectorAll('.screenshot[data-image]').forEach(f=>loadShot(f,f.dataset.image));
+      document.querySelectorAll('.copy-button').forEach(btn=>btn.addEventListener('click',async()=>{
+        const p=btn.closest('.w-prompt'),txt=p.querySelector('pre').textContent,status=p.querySelector('.copy-status');
+        let copied=false;
+        if(navigator.clipboard&&window.isSecureContext){
+          try{await navigator.clipboard.writeText(txt);copied=true}catch{}
+        }
+        if(!copied){
+          const ta=document.createElement('textarea');
+          ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+          try{copied=document.execCommand('copy')}catch{}finally{ta.remove();btn.focus()}
+        }
+        status.textContent=copied?'コピーしました':'コピーできませんでした。本文を選択してコピーしてください。';
+      }));
+      document.addEventListener('keydown',e=>{
+        if(overview.open)return;
+        const t=e.target; if(t instanceof HTMLElement&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable||((t.tagName==='BUTTON'||t.tagName==='A')&&e.key===' ')))return;
+        if(e.key==='Escape'){helpPanel.classList.remove('open');notesPanel.classList.remove('open');return}
+        if(helpPanel.classList.contains('open'))return;
+        if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();display(current+1)}
+        else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();display(current-1)}
+        else if(e.key==='Home')display(0);
+        else if(e.key==='End')display(slides.length-1);
+        else if(e.key.toLowerCase()==='o')showOverview();
+        else if(e.key.toLowerCase()==='n')toggleNotes();
+        else if(e.key.toLowerCase()==='f')fullscreen();
+        else if(e.key.toLowerCase()==='p'){e.preventDefault();window.print()}
+        else if(e.key==='?')showHelp();
+      });
+      window.addEventListener('resize',resize);
+      window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m)display(Number(m[1])-1)});
+      const initial=location.hash.match(/^#slide-(\d+)$/);
+      display(initial?Number(initial[1])-1:0);resize();
+    })();
+  </script>
+</body>
+</html>
