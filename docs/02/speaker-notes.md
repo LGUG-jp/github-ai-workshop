@@ -378,7 +378,7 @@ Issueには目的・要件・対象範囲・非対象・制約・完了条件・
 
 ### 補足・振り返り
 
-教材：https://github.com/LGUG-jp/github-ai-workshop-demo ／ https://lgug-jp.github.io/github-ai-workshop-demo/ 。時刻表示が未実装かは開催時点のmainを確認します。各自のFork・作業ブランチを使い、共有mainは変更しません。Issue登録権限がなければ手元の文書で構いません。
+教材：https://github.com/LGUG-jp/github-ai-workshop-demo ／ https://lgug-jp.github.io/github-ai-workshop-demo/ 。時刻表示が未実装かは開催時点のmainを確認します。各自のFork・作業ブランチを使い、共有mainは変更しません。Issue登録権限がなければ手元の文書で構いません。 [実習カード](../acceptance-card.md) の前半で条件を合意し、Issue案へ。第2.5回に持参すると実装と確認に使えます。講師は時刻だけの記入例を使い、日付を含むデモリポジトリのIssue #8とは区別します。
 
 ## 34 まずはAIと壁打ちする
 
