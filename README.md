@@ -10,6 +10,16 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 各回のスライドや実習教材をブラウザから閲覧できます。勉強会に参加していない方もご利用いただけます。
 
+### 職場研修・イベント向け（単独開催）
+
+**[「あったらいいな」を自分でつくる — 自治体職員のためのAIアプリ開発体験](https://lgug-jp.github.io/github-ai-workshop/workshops/ai-app-intro/)**（たたき台）
+
+プログラミング・GitHubの事前知識を必要としない、90〜120分の体験ワークショップです。身近な業務課題を考え、AIと対話して小さな試作品を作り、成果を共有します。単独開催でき、第1回の受講前提ではありません。
+
+[開催方法・講師用資料](docs/workshops/ai-app-intro/README.md) ｜ [実習プロンプト](docs/workshops/ai-app-intro/prompts.md) ｜ [ワークシート](https://lgug-jp.github.io/github-ai-workshop/workshops/ai-app-intro/worksheet.html)
+
+### 継続学習：GitHub × AI 勉強会シリーズ
+
 | 回 | テーマ | 教材 |
 |---|---|---|
 | 第1回 | GitHub × AIではじめるアプリ開発 | [スライド](https://lgug-jp.github.io/github-ai-workshop/01/01-index.html) |
@@ -44,7 +54,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 - [github-ai-workshop-demo](https://github.com/LGUG-jp/github-ai-workshop-demo)：開発実習用のおみくじアプリ
 - [教材用アプリ](https://lgug-jp.github.io/github-ai-workshop-demo/)：動作を確認するための公開ページ
 
-本リポジトリは教材の管理・公開用です。開発実習では実習用リポジトリを自分のアカウントにForkして使用し、共有リポジトリを無断で変更しないでください。
+本リポジトリは教材の管理・公開用です。シリーズでGitHubを使う開発実習では実習用リポジトリを自分のアカウントにForkして使用し、共有リポジトリを無断で変更しないでください。職場研修・体験ワークショップではGitHubの操作を必須としません。
 
 ## ディレクトリ構成
 
@@ -57,12 +67,15 @@ github-ai-workshop/
 ├── .github/             # セキュリティポリシー等
 ├── docs/                # GitHub Pagesの公開対象
 │   ├── index.html       # 教材ポータル
+│   ├── workshops/       # 単独開催型の職場研修・体験教材
+│   │   └── ai-app-intro/
 │   ├── 01/              # 第1回スライド・画像
 │   ├── 02/              # 第2回スライド・画像・配布資料・ノート
 │   ├── 02-5/            # 第2.5回スライド
 │   └── 03/              # 第3回スライド・AI Workspace・ノート
 └── planning/
-    └── workshop-roadmap.md
+    ├── workshop-roadmap.md
+    └── ai-app-intro-plan.md
 ```
 
 今後、必要に応じて第4・5回の教材、共通アセットやテンプレートを追加します。
