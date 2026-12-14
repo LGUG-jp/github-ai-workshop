@@ -18,34 +18,40 @@
       <h1>GitHub × AI <span>勉強会</span></h1>
       <p class="subtitle">便利なアプリをつくろう！</p>
       <p>自治体職員・開発初心者のためのAI開発入門</p>
-      <a class="button" href="#roadmap-heading">各回の資料を見る <span aria-hidden="true">↓</span></a>
+      <ul class="links-list">
+        <li><a class="button" href="#workshop-heading">まずはアプリ開発を体験</a></li>
+        <li><a class="hero-link" href="#roadmap-heading">第1回から順に学ぶ</a></li>
+      </ul>
     </div>
     <img class="hero-art" src="assets/shiromame-workshop.webp" alt="ノートパソコンでアプリをつくる白まめちゃん">
   </header>
 
   <main class="wrap" id="main">
+    <p class="practice-note"><strong>実習の前に：</strong>所属先で利用が認められた環境で、架空のデータだけを使いましょう。個人情報や実際の業務データは入力しないでください。</p>
     <section aria-labelledby="workshop-heading">
       <h2 id="workshop-heading">職場研修・イベント向け</h2>
       <article class="card">
         <p class="session-label">単独開催・事前知識不要</p>
         <h3 class="session-title">「あったらいいな」を自分でつくる — 自治体職員のためのAIアプリ開発体験</h3>
         <p>身近な業務課題を発見し、AIと一緒に試作品をつくり、成果を共有するワークショップです。90〜120分の開催を想定したたたき台です。GitHubやプログラミングの経験は必要ありません。</p>
-        <ul class="links-list" style="margin-top:1rem">
-          <li><a class="btn-link" href="workshops/ai-app-intro/index.html">スライドを開く</a></li>
+        <ul class="links-list">
+          <li><a class="btn-link" href="workshops/ai-app-intro/index.html">体験研修のスライドを開く</a></li>
           <li><a class="btn-link" href="workshops/ai-app-intro/worksheet.html">ワークシート</a></li>
-          <li><a class="btn-link" href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/workshops/ai-app-intro/README.md">開催方法・講師用資料</a></li>
+          <li><a class="btn-link" href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/workshops/ai-app-intro/prompts.md">体験研修の実習プロンプト集</a></li>
+          <li><a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/workshops/ai-app-intro/README.md">開催方法・講師用資料</a></li>
         </ul>
       </article>
     </section>
     <section aria-labelledby="roadmap-heading">
       <h2 id="roadmap-heading">継続学習：GitHub × AI 勉強会シリーズ</h2>
+      <p>開発の流れを知りたい方は第1回から。自分のパソコンで開発環境を整えたい方には、補足の第2.5回があります。</p>
       <div class="roadmap-grid">
         <article class="session-card">
           <div>
             <div class="session-label">第1回</div>
             <h3 class="session-title">GitHub × AIではじめるアプリ開発</h3>
           </div>
-          <a class="btn-link" href="01/01-index.html">スライドを開く</a>
+          <a class="btn-link" href="01/01-index.html">第1回のスライドを開く</a>
         </article>
 
         <article class="session-card">
@@ -53,7 +59,8 @@
             <div class="session-label">第2回</div>
             <h3 class="session-title">AIを使いこなす</h3>
           </div>
-          <a class="btn-link" href="02/02-index.html">スライドを開く</a>
+          <a class="btn-link" href="02/02-index.html">第2回のスライドを開く</a>
+          <a class="related-link" href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/02/prompts.md">第2回の配布用プロンプト集</a>
         </article>
 
         <article class="session-card">
@@ -61,7 +68,7 @@
             <div class="session-label">第2.5回</div>
             <h3 class="session-title">AI開発の第一歩</h3>
           </div>
-          <a class="btn-link" href="02-5/02-5-index-ai-first.html">スライドを開く</a>
+          <a class="btn-link" href="02-5/02-5-index-ai-first.html">第2.5回のスライドを開く</a>
         </article>
 
         <article class="session-card">
@@ -69,7 +76,7 @@
             <div class="session-label">第3回</div>
             <h3 class="session-title">AIの開発環境を育てる</h3>
           </div>
-          <a class="btn-link" href="03/03-index.html">スライドを開く</a>
+          <a class="btn-link" href="03/03-index.html">第3回のスライドを開く</a>
           <a href="03/ai-workspace.html" class="related-link">AI Workspace（動く図解）</a>
         </article>
 
@@ -89,6 +96,7 @@
           <span class="badge-pending">準備中</span>
         </article>
       </div>
+      <p class="practice-links"><a href="https://lgug-jp.github.io/github-ai-workshop-demo/">実習用のおみくじアプリを試す</a> · <a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/planning/workshop-roadmap.md">各回の学習目標を見る</a></p>
     </section>
 
     <section aria-labelledby="lt-heading">
@@ -99,16 +107,16 @@
           <h3>スマホで無料ChatGPTを使ってGitHubやってみた</h3>
           <ul class="links-list">
             <li><a class="button" href="01/lt/smartphone-chatgpt-github.pdf">PDFを開く</a></li>
-            <li><a href="01/lt/smartphone-chatgpt-github.pdf" download>PDFをダウンロード</a></li>
+            <li><a href="01/lt/smartphone-chatgpt-github.pdf" download>第1回LTのPDFをダウンロード</a></li>
           </ul>
         </article>
         <article class="card lt-card">
           <p class="session-label">第2回 LT</p>
           <h3>Museも使って 自動で動くAI駆動開発</h3>
           <ul class="links-list">
-            <li><a class="button" href="02/lt/Muse-Codex-PR-Review-LT.html">スライドを開く</a></li>
+            <li><a class="button" href="02/lt/Muse-Codex-PR-Review-LT.html">第2回LTのスライドを開く</a></li>
             <li><a href="02/lt/Muse-Codex-PR-Review-LT.html" download>HTMLをダウンロード</a></li>
-            <li><a href="02/lt/Muse-Codex-PR-Review-LT.pdf" download>PDFをダウンロード</a></li>
+            <li><a href="02/lt/Muse-Codex-PR-Review-LT.pdf" download>第2回LTのPDFをダウンロード</a></li>
           </ul>
         </article>
       </div>
