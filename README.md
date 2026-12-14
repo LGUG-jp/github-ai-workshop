@@ -21,6 +21,13 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 全体の学習目標や今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
 
+## ライトニングトーク（LT）
+
+| 回 | 資料 | 公開形式 |
+|---|---|---|
+| 第1回 | スマホで無料ChatGPTを使ってGitHubやってみた | [公開用PDF](https://lgug-jp.github.io/github-ai-workshop/01/lt/smartphone-chatgpt-github.pdf) |
+| 第2回 | Museも使って 自動で動くAI駆動開発 | [ブラウザで閲覧](https://lgug-jp.github.io/github-ai-workshop/02/lt/Muse-Codex-PR-Review-LT.html)・[PDF](https://lgug-jp.github.io/github-ai-workshop/02/lt/Muse-Codex-PR-Review-LT.pdf) |
+
 ## この勉強会で大切にしていること
 
 - プログラミングやGitの操作をすべて覚えることを目的としない。
