@@ -3,170 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GitHub × AI 勉強会資料 | LGUG-jp</title>
-  <style>
-    :root {
-      --navy-900: #0f172a;
-      --navy-800: #1e293b;
-      --teal-700: #0f766e;
-      --teal-600: #0d9488;
-      --teal-50: #f0fdfa;
-      --slate-600: #475569;
-      --slate-200: #e2e8f0;
-      --slate-50: #f8fafc;
-      --white: #ffffff;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-      line-height: 1.7;
-      color: var(--navy-900);
-      background-color: var(--slate-50);
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--teal-700) 100%);
-      color: var(--white);
-      padding: 3.5rem 1.5rem;
-      text-align: center;
-    }
-
-    header h1 {
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.02em;
-    }
-
-    header p {
-      max-width: 680px;
-      margin: 0 auto;
-      color: var(--teal-50);
-      font-size: 1.05rem;
-    }
-
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
-    }
-
-    section {
-      margin-bottom: 3rem;
-    }
-
-    h2 {
-      font-size: 1.4rem;
-      color: var(--navy-900);
-      border-left: 4px solid var(--teal-600);
-      padding-left: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      padding: 1.5rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
-
-    .roadmap-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .session-card {
-      background: var(--white);
-      border: 1px solid var(--slate-200);
-      border-radius: 8px;
-      padding: 1.25rem 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    }
-
-    .session-label {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--teal-700);
-      margin-bottom: 0.25rem;
-    }
-
-    .session-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 1rem;
-    }
-
-    .badge-pending {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--slate-600);
-      background-color: var(--slate-200);
-      padding: 0.25rem 0.75rem;
-      border-radius: 9999px;
-      align-self: flex-start;
-    }
-
-    .links-list {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .btn-link {
-      display: inline-block;
-      background-color: var(--navy-800);
-      color: var(--white);
-      text-decoration: none;
-      padding: 0.65rem 1.25rem;
-      border-radius: 6px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-link:hover {
-      background-color: var(--teal-700);
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1.5rem;
-      color: var(--slate-600);
-      font-size: 0.875rem;
-      border-top: 1px solid var(--slate-200);
-    }
-  </style>
+  <title>GitHub × AI 勉強会 | LGUG-jp</title>
+  <link rel="stylesheet" href="assets/portal.css">
+  <script src="assets/portal.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>GitHub × AI 勉強会資料</h1>
-    <p>自治体職員・開発初心者のためのAI開発入門<br>プログラミング未経験から、AIと一緒にアプリをつくる。（LGUG-jp）</p>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <nav class="top wrap" aria-label="サイト情報">
+    <a class="brand" href="https://github.com/LGUG-jp">LGUG-jp</a>
+    <button id="serious-mode" type="button" aria-pressed="false" hidden>真面目モード</button>
+  </nav>
+  <header class="hero wrap">
+    <div class="hero-copy">
+      <h1>GitHub × AI <span>勉強会</span></h1>
+      <p class="subtitle">便利なアプリをつくろう！</p>
+      <p>自治体職員・開発初心者のためのAI開発入門</p>
+      <a class="button" href="#roadmap-heading">各回の資料を見る <span aria-hidden="true">↓</span></a>
+    </div>
+    <img class="hero-art" src="assets/shiromame-workshop.webp" alt="ノートパソコンでアプリをつくる白まめちゃん">
   </header>
 
-  <main>
-    <section aria-labelledby="overview-heading">
-      <h2 id="overview-heading">勉強会の概要</h2>
-      <div class="card">
-        <p>
-          本勉強会は、プログラミングやGitHubの利用経験がない自治体職員等を主な対象として、身近な業務課題を解決するアプリの開発から、品質管理・共同開発までを段階的に学ぶシリーズです。
-          AIに任せられる作業はAIに任せ、人は目的や要件、成果物の確認と最終判断に集中します。勉強会に参加していない方も教材をご覧いただけます。
-        </p>
-      </div>
-    </section>
-
+  <main class="wrap" id="main">
     <section aria-labelledby="roadmap-heading">
       <h2 id="roadmap-heading">ロードマップ・各回資料</h2>
       <div class="roadmap-grid">
@@ -200,7 +57,7 @@
             <h3 class="session-title">AIの開発環境を育てる</h3>
           </div>
           <a class="btn-link" href="03/03-index.html">スライドを開く</a>
-          <a href="03/ai-workspace.html" style="margin-top:0.75rem;color:var(--teal-700)">関連教材：AI Workspace（動く図解）</a>
+          <a href="03/ai-workspace.html" class="related-link">AI Workspace（動く図解）</a>
         </article>
 
         <article class="session-card">
@@ -221,16 +78,58 @@
       </div>
     </section>
 
+    <section aria-labelledby="lt-heading">
+      <h2 id="lt-heading">ライトニングトーク（LT）</h2>
+      <div class="lt-grid">
+        <article class="card lt-card">
+          <p class="session-label">第1回 LT</p>
+          <h3>スマホで無料ChatGPTを使ってGitHubやってみた</h3>
+          <ul class="links-list">
+            <li><a class="button" href="01/lt/smartphone-chatgpt-github.pdf">PDFを開く</a></li>
+            <li><a href="01/lt/smartphone-chatgpt-github.pdf" download>PDFをダウンロード</a></li>
+          </ul>
+        </article>
+        <article class="card lt-card">
+          <p class="session-label">第2回 LT</p>
+          <h3>Museも使って 自動で動くAI駆動開発</h3>
+          <ul class="links-list">
+            <li><a class="button" href="02/lt/Muse-Codex-PR-Review-LT.html">スライドを開く</a></li>
+            <li><a href="02/lt/Muse-Codex-PR-Review-LT.html" download>HTMLをダウンロード</a></li>
+            <li><a href="02/lt/Muse-Codex-PR-Review-LT.pdf" download>PDFをダウンロード</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="overview-heading">
+      <h2 id="overview-heading">勉強会の概要</h2>
+      <div class="card overview">
+        <img class="mascot-original" src="assets/shiromame-original.webp" alt="マンホールの蓋をかぶった白まめちゃん" width="440" height="440" loading="lazy">
+        <p>
+          本勉強会は、プログラミングやGitHubの利用経験がない自治体職員等を主な対象として、身近な業務課題を解決するアプリの開発から、品質管理・共同開発までを段階的に学ぶシリーズです。
+          AIに任せられる作業はAIに任せ、人は目的や要件、成果物の確認と最終判断に集中します。勉強会に参加していない方も教材をご覧いただけます。
+        </p>
+      </div>
+    </section>
+
     <section aria-labelledby="contribute-heading">
       <h2 id="contribute-heading">一緒に教材を育てませんか？</h2>
       <div class="card">
         <p>AIや関連技術は日々進化しています。内容の誤り、古くなった情報、誤字脱字、分かりにくい説明など、改善提案を歓迎します。小さな修正でもお気軽にIssueやPull Requestをお寄せください。PRの経験がない方はIssueでの提案だけでも歓迎します。</p>
-        <ul class="links-list" style="margin-top:1rem">
+        <ul class="links-list">
           <li><a class="btn-link" href="https://github.com/LGUG-jp/github-ai-workshop/issues">Issueで提案する</a></li>
           <li><a class="btn-link" href="https://github.com/LGUG-jp/github-ai-workshop/pulls">Pull Request</a></li>
           <li><a class="btn-link" href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/CONTRIBUTING.md">参加方法</a></li>
         </ul>
-        <p style="margin-top:1rem;font-size:0.9rem;color:var(--slate-600)">機密情報や脆弱性は<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/.github/SECURITY.md">非公開の報告経路</a>をご利用ください。教材の利用条件は<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/LICENSE">ライセンス</a>をご確認ください。</p>
+        <p class="policy">機密情報や脆弱性は<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/.github/SECURITY.md">非公開の報告経路</a>をご利用ください。教材の利用条件は<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/LICENSE">ライセンス</a>をご確認ください。</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="lgug-heading">
+      <h2 id="lgug-heading">LGUGに参加する</h2>
+      <div class="card">
+        <p>LGUGでは、自治体の業務に役立つアプリや開発の知見を共有しています。活動や公開プロジェクトはGitHubでご覧いただけます。</p>
+        <a class="button" href="https://github.com/LGUG-jp">LGUG-jpのGitHubを見る</a>
       </div>
     </section>
 
