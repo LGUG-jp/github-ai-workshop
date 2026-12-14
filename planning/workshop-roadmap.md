@@ -10,12 +10,12 @@
 
 シリーズとは別に、[職場研修・イベント向けAIアプリ開発体験](../docs/workshops/ai-app-intro/README.md) を単独開催型の教材（たたき台）として整備する。第0回やシリーズの必須前提とはしない。制作方針は [AIアプリ開発体験の計画](ai-app-intro-plan.md) を参照。
 
-関連資料：
+関連資料（スライドと図解は公開版、講師用ノートと配布資料はGitHubで開きます）：
 
-- [第1回スライド](../docs/01/01-index.html)：第1回の既存HTMLスライド（9枚・60分）。
-- [第2回スライド](../docs/02/02-index.html)：第2回の既存HTMLスライド（38枚・90分）。特にスライド6〜9、30〜32、37が今後の構成と直接関係する。
-- [第2.5回スライド](../docs/02-5/02-5-index-ai-first.html)：第2.5回の改訂版HTMLスライド（49枚・120分、付録含む）。AIへの作業依頼を主、手動コマンドを参考とした版。旧版 `02-5-index.html` よりこちらを優先する。
-- [第3回スライド](../docs/03/03-index.html)：46枚（付録4枚含む）・90分。[講師用ノート](../docs/03/03-instructor-notes.md)・[AI Workspace](../docs/03/ai-workspace.html)。
+- [第1回スライド](https://lgug-jp.github.io/github-ai-workshop/01/01-index.html)：第1回の既存HTMLスライド（9枚・60分）。
+- [第2回スライド](https://lgug-jp.github.io/github-ai-workshop/02/02-index.html)：第2回の既存HTMLスライド（38枚・90分）。特にスライド6〜9、30〜32、37が今後の構成と直接関係する。[実習プロンプト](../docs/02/prompts.md)・[講師用ノート](../docs/02/speaker-notes.md)。
+- [第2.5回スライド](https://lgug-jp.github.io/github-ai-workshop/02-5/02-5-index-ai-first.html)：第2.5回の改訂版HTMLスライド（49枚・120分、付録含む）。AIへの作業依頼を主、手動コマンドを参考とした版。配布ファイル名は `02-5-index-ai-first.html`。
+- [第3回スライド](https://lgug-jp.github.io/github-ai-workshop/03/03-index.html)：46枚（付録4枚含む）・90分。[講師用ノート](../docs/03/03-instructor-notes.md)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/03/ai-workspace.html)。
 - 共通開発標準・個人環境改善の事例は公開可能な範囲を教材に整理する。内部の原記録・講師用事例集は本リポジトリに登録しない。
 - 教材用リポジトリ：https://github.com/LGUG-jp/github-ai-workshop-demo
 - 教材用アプリ：https://lgug-jp.github.io/github-ai-workshop-demo/
@@ -149,7 +149,7 @@ AGENTS.md等とSkillsの適用範囲、読み込み方、優先関係はツー�
 | スキルの取捨選択と環境改善事例 | 15分 |
 | まとめ・次回予告 | 5分 |
 
-連携教材の [AI Workspace](../docs/03/ai-workspace.html) では、講師の環境の全体図、工程別のスキル選択理由、13本の共有スキル、環境整理の事例を説明する。アニメーションは模式表示であり、実測ログではない。比較実演の結果は開催前に取得・確認する。
+連携教材の [AI Workspace](https://lgug-jp.github.io/github-ai-workshop/03/ai-workspace.html) では、講師の環境の全体図、工程別のスキル選択理由、13本の共有スキル、環境整理の事例を説明する。アニメーションは模式表示であり、実測ログではない。比較実演の結果は開催前に取得・確認する。
 
 ### 実習候補
 
