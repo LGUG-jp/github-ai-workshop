@@ -8,7 +8,13 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 **[GitHub × AI 勉強会 教材ポータル](https://lgug-jp.github.io/github-ai-workshop/)**
 
-各回のスライドや実習教材をブラウザから閲覧できます。勉強会に参加していない方もご利用いただけます。
+スライドはブラウザで開けます。勉強会に参加していない方も、目的に合わせて選んでください。
+
+- **まずAIで試作してみたい** → 下の単独研修へ。GitHubの操作は不要です。
+- **開発の流れを知りたい** → 第1回から。AIへの頼み方を練習したい方は第2回へ。
+- **自分の環境で実習したい** → 第2.5回へ。AIへの指示や手順を再利用したい方は第3回へ。
+
+実習には架空のデータを使い、所属組織で許可されたAI・端末・実行環境を利用してください。
 
 ### 職場研修・イベント向け（単独開催）
 
@@ -23,13 +29,17 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 | 回 | テーマ | 教材 |
 |---|---|---|
 | 第1回 | GitHub × AIではじめるアプリ開発 | [スライド](https://lgug-jp.github.io/github-ai-workshop/01/01-index.html) |
-| 第2回 | AIを使いこなす | [スライド](https://lgug-jp.github.io/github-ai-workshop/02/02-index.html) |
+| 第2回 | AIを使いこなす | [スライド](https://lgug-jp.github.io/github-ai-workshop/02/02-index.html)・[実習プロンプト](docs/02/prompts.md) |
 | 第2.5回（補足） | AI開発の第一歩 | [スライド](https://lgug-jp.github.io/github-ai-workshop/02-5/02-5-index-ai-first.html) |
 | 第3回 | AIの開発環境を育てる | [スライド](https://lgug-jp.github.io/github-ai-workshop/03/03-index.html)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/03/ai-workspace.html) |
 | 第4回 | AI開発の品質を高める | 準備中 |
 | 第5回 | AIと一緒につくる共同開発基盤 | 準備中 |
 
-全体の学習目標や今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
+### 講師・教材を配布する方へ
+
+- [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/speaker-notes.md)・[第3回の講師用ノート](docs/03/03-instructor-notes.md)
+- 端末に保存して使う場合は、各回のフォルダ構成を保ってください。第1・2回は画像用の `images/`、第3回は連携図解の `ai-workspace.html` も必要です。開催前に投影用の端末で画像と図解が開くことを確認してください。
+- 各回の学習目標・時間配分と今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
 
 ## ライトニングトーク（LT）
 
@@ -74,6 +84,7 @@ github-ai-workshop/
 ├── .github/             # セキュリティポリシー等
 ├── docs/                # GitHub Pagesの公開対象
 │   ├── index.html       # 教材ポータル
+│   ├── assets/          # ポータルの画像・スタイル・スクリプト
 │   ├── workshops/       # 単独開催型の職場研修・体験教材
 │   │   └── ai-app-intro/
 │   ├── 01/              # 第1回スライド・画像
@@ -85,7 +96,7 @@ github-ai-workshop/
     └── ai-app-intro-plan.md
 ```
 
-今後、必要に応じて第4・5回の教材、共通アセットやテンプレートを追加します。
+今後、必要に応じて第4・5回の教材やテンプレートを追加します。
 
 ## ライセンス
 
