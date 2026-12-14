@@ -82,9 +82,13 @@ h1 {
 h1 span { display: block; color: var(--accent); }
 .subtitle { font-size: clamp(1.1rem, 2.6vw, 1.65rem); font-weight: 850; margin: .85rem 0 .35rem; }
 .hero-copy p:last-of-type { margin: 0 0 1.2rem; }
+.hero-link { color: var(--ink); font-weight: 750; }
 .hero-art { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; border-radius: calc(var(--radius) - 4px); }
 
 main { padding-block: 1rem 3rem; }
+.practice-note { margin: 1rem 0 0; padding-inline-start: 1rem; border-inline-start: .3rem solid var(--accent); }
+.practice-links { margin-top: 1.5rem; }
+.practice-links a { display: inline-block; }
 section { margin-top: 2.5rem; }
 h2 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); margin: 0 0 1rem; }
 h2::before { content: ""; display: inline-block; width: .65em; height: .65em; margin-inline-end: .55em; background: var(--chip); border: 1px solid var(--border); border-radius: .15em; transform: rotate(-12deg); }
