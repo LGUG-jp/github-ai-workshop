@@ -116,6 +116,7 @@ h3 { font-size: 1.06rem; line-height: 1.5; margin: 0; }
 .session-card:nth-child(6) { --chip: #ffc69b; }
 
 .session-card > div { flex: 1; }
+.supplement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .supplement-grid .card { display: flex; flex-direction: column; align-items: flex-start; }
 .supplement-grid .links-list { margin-top: auto; padding-top: .5rem; }
 .session-label, .badge-pending {
@@ -158,10 +159,12 @@ footer { padding: 1rem 1.25rem; text-align: center; border-top: 1px solid var(--
 .serious h2::before { transform: none; }
 
 @media (max-width: 800px) {
+  .supplement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 600px) {
+  .supplement-grid { grid-template-columns: 1fr; }
   .hero, .roadmap-grid, .lt-grid { grid-template-columns: 1fr; }
   .hero { gap: 1rem; }
   .overview { align-items: flex-start; gap: .75rem; }

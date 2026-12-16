@@ -304,7 +304,9 @@ PowerShellで `.\start-preview.ps1` または `.\start-preview.ps1 -Port 8001` �
 - [GitHub Docs：GitHub Pagesサイトの作成](https://docs.github.com/ja/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 - [Git：git worktree](https://git-scm.com/docs/git-worktree)
 
-具体的な版・導入可否・端末制約は開催時に確認すること。説明用のパス・ブランチ名・画面は例であり、実際の環境での成功を保証しない。
-
 - [Git：git fetch](https://git-scm.com/docs/git-fetch)・[git pull](https://git-scm.com/docs/git-pull)・[git merge](https://git-scm.com/docs/git-merge)
 - [GitHub CLI：gh pr checkout](https://cli.github.com/manual/gh_pr_checkout)・[gh pr view](https://cli.github.com/manual/gh_pr_view)
+
+- [Microsoft Learn：PowerShellの実行ポリシー](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powershell.core/about/about_execution_policies)
+
+具体的な版・導入可否・端末制約は開催時に確認すること。説明用のパス・ブランチ名・画面は例であり、実際の環境での成功を保証しない。
