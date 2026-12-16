@@ -65,7 +65,7 @@ th,td{padding:12px 16px}table{font-size:23px}
 .slide.with-point .slidebody > *{flex-shrink:0}
 .slide.with-point .slidebody > .callout:last-child{margin-top:auto}
 #overviewDialog{position:fixed;inset:0 0 76px;background:#13233eeb;display:none;z-index:30;padding:55px 8vw;color:#fff;overflow-y:auto}
-    #overviewDialog[open].open{display:block}
+    #overviewDialog[open]{display:block}
     #overviewDialog{width:auto;height:auto;margin:0;border:0;max-width:none;max-height:none;overscroll-behavior:contain;scroll-padding-top:70px}
     #overviewDialog::backdrop{background:transparent;overflow:hidden;overscroll-behavior:contain}
     #overviewDialog .overlay-heading{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;background:var(--navy)}
@@ -185,8 +185,8 @@ function hidePanel(){const was=lastPanelTrigger;$("panel").hidden=true;panelKind
 function setNotes(open,restoreFocus=false){$("notesPanel").classList.toggle("open",open);$("notes").setAttribute("aria-expanded",String(open));if(!open&&restoreFocus)$("notes").focus()}
 function showOverview(){if($("overviewDialog").open)return;if(panelKind)hidePanel();setNotes(false);$("overviewDialog").showModal();$("overviewGrid").children[page]?.focus()}
 function renderPanel(){const body=$("panel-body");body.replaceChildren();$("panel-title").textContent=panelKind==="help"?"操作方法":"依頼文をコピー";if(panelKind==="help"){const p=document.createElement("p");p.textContent="← / →：前後のページ　Home / End：先頭・最後　O：一覧　N：ノート　F：全画面　P：印刷　Esc：閉じる";body.append(p)}else{const p=document.createElement("p");p.textContent="自動コピーできない場合は、下の文章を選択してコピーしてください。";const area=document.createElement("textarea");area.value=copyText;area.readOnly=true;area.rows=12;area.setAttribute("aria-label","AIへの依頼文");body.append(p,area)}}
-function openPanel(kind,trigger){if(kind==="overview"){showOverview();return}if(kind==="notes"){if(panelKind)hidePanel();setNotes(!$("notesPanel").classList.contains("open"));return}if(panelKind===kind){hidePanel();return}setNotes(false);lastPanelTrigger=trigger;panelKind=kind;$("panel").hidden=false;renderPanel();$("panel-close").focus()}
-slides.forEach((s,i)=>{const b=document.createElement("button"),small=document.createElement("small"),strong=document.createElement("strong");b.type="button";b.className="overview-item";small.textContent="SLIDE "+String(i+1).padStart(2,"0");strong.textContent=q("h1,h2",s).innerText.replace(/\s+/g," ").trim();b.append(small,strong);b.addEventListener("click",()=>{$("overviewDialog").close();show(i);$("overview").focus()});$("overviewGrid").append(b)});
+function openPanel(kind,trigger){if(kind==="overview"){showOverview();return}if(kind==="notes"){if(panelKind)hidePanel();setNotes(!$("notesPanel").classList.contains("open"));return}if(panelKind===kind&&kind!=="copy"){hidePanel();return}setNotes(false);lastPanelTrigger=trigger;panelKind=kind;$("panel").hidden=false;renderPanel();$("panel-close").focus()}
+slides.forEach((s,i)=>{const b=document.createElement("button"),small=document.createElement("small"),strong=document.createElement("strong");b.type="button";b.className="overview-item";small.textContent="SLIDE "+String(i+1).padStart(2,"0");strong.textContent=i===0?"Webアプリはどうやって動くの？":q("h1,h2",s).textContent.replace(/\s+/g," ").trim();b.append(small,strong);b.addEventListener("click",()=>{$("overviewDialog").close();show(i);$("overview").focus()});$("overviewGrid").append(b)});
 $("overviewDialog").addEventListener("close",()=>$("overview").focus());
 $("notesClose").onclick=()=>setNotes(false,true);
 async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else $("announcement").textContent="このブラウザは全画面APIに対応していません"}catch{$("announcement").textContent="全画面表示に切り替えられませんでした"}}
