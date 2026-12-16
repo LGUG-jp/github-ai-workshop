@@ -205,7 +205,94 @@ AIに相談する場合は、症状、実行コマンド、環境、URL、該当
 
 localhostは接続する側の環境を指すため、そのURLを他人に送っても同じアプリは通常見られない。公開・配布は組織の規程、権限、品質・セキュリティ確認に従って別途行う。GitHub Pagesは静的サイト向けでPHPのサーバ側処理を実行しない。マージ・デプロイ・実際の公開状態は区別する。
 
-## 参考資料（2026年12月16日確認）
+
+## 8. 便利なGit・GitHub CLIコマンド
+
+以下は自分の練習用リポジトリで実行する例。GitとGitHub CLI（gh）は導入済みとする。共有リポジトリへの書き込みやマージは別途許可を得る。まず `git status --short`、`git branch --show-current`、`git remote -v`、`git worktree list` で作業状態と対象を確認する。未コミット・未追跡の変更があれば保存方法を相談し、無断で捨てない。リモートURLを共有する場合は秘密情報を除く。
+
+| コマンド | 意味 |
+|---|---|
+| `git status --short` | 未コミット変更を確認 |
+| `git branch --show-current` | 現在のブランチを確認 |
+| `git remote -v` | リモートの名前と接続先を確認 |
+| `git log -1 --oneline` | 現在のコミットを確認 |
+| `git fetch origin` | リモート追跡ブランチ等を更新。作業ファイルは原則変更しない |
+| `git switch main` | mainへ切り替え |
+| `git pull --ff-only origin main` | mainにいる状態でリモートmainを早送り可能な場合のみ取り込み |
+| `git merge origin/main` | 現在の作業ブランチへ取得済みのリモートmainを取り込み |
+| `gh auth status` | ghの認証状態を確認 |
+| `gh pr list` / `gh pr view 12` | PR一覧・指定PRを確認 |
+| `gh pr diff 12` | PRの差分を確認 |
+| `gh pr checkout 12` / `gh pr co 12` | PRのブランチを手元で確認できるよう切り替える |
+
+PR番号・リモート名・ブランチ名は例。必要に応じ `gh pr view 12 --repo OWNER/REPO` のように対象を明示する。PRのcheckoutはmergeではない。取得したコードは実行前に内容・依存関係・外部通信を確認する。
+
+### mainを最新にする
+
+mainが別Worktreeで使われていないこと、作業ツリーがクリーンであること、originが意図するリモートであることを確認する。次のコマンドは1つずつ実行し、失敗したら次へ進まない。
+
+```powershell
+git status --short
+git switch main
+git fetch origin
+git pull --ff-only origin main
+git log -1 --oneline
+```
+
+fetchはリモートの情報を取得、pullは取得して現在のブランチへ統合する。pullはfetchも行うため、上のfetchは学習用の明示的な確認手順（通常は省略可能）。--ff-onlyで失敗した場合、分岐を調べて相談し、resetや強制pushで解決しない。originが自分のForkの場合は本家の最新とは限らない。本家を取り込む場合はupstream等の実際の接続先・対象ブランチを確認する。
+
+### 作業ブランチに最新のmainを取り込む
+
+作業ツリーがクリーンである場合の例。リポジトリのmerge/rebase方針を優先する。
+
+```powershell
+git switch feature/omikuji
+git fetch origin
+git merge origin/main
+git status --short
+git log -1 --oneline
+```
+
+競合したら内容を確認して解消し、動作確認する。取り込みを中止する場合、merge進行中であれば `git merge --abort` を検討する。既存の変更を破棄しない。特定のコミットだけ必要な場合は `git cherry-pick COMMIT_SHA` が選択肢だが、依存コミットや重複・競合の影響を確認してから行う。最新版を取り込むための通常手順としてはmerge等を優先する。
+
+## 9. 起動コマンドをスクリプトにまとめる
+
+同じ操作を毎回入力する代わりに、プロジェクトに起動用ファイルを用意する。以下はルート直下の public フォルダに安全な静的ファイルだけがある例。配置と内容を確認し、既存ファイルは無断で上書きしない。
+
+### start-preview.bat
+
+```bat
+@echo off
+cd /d "%~dp0" || exit /b 1
+if not exist "public\index.html" (
+  echo public/index.html not found.
+  pause
+  exit /b 1
+)
+python -m http.server 8000 --bind 127.0.0.1 --directory public
+pause
+```
+
+ファイルを保存し、許可された環境でダブルクリックまたはコマンドプロンプトから実行。ブラウザで http://127.0.0.1:8000/ を開く。停止は起動した端末でCtrl+C。終了時にバッチの終了確認が表示される場合がある。
+
+### start-preview.ps1
+
+```powershell
+param([ValidateRange(1,65535)][int]$Port = 8000)
+$root = Join-Path $PSScriptRoot 'public'
+if (-not (Test-Path (Join-Path $root 'index.html') -PathType Leaf)) {
+    throw 'public/index.html not found'
+}
+python -m http.server $Port --bind 127.0.0.1 --directory $root
+exit $LASTEXITCODE
+```
+
+PowerShellで `.\start-preview.ps1` または `.\start-preview.ps1 -Port 8001` と実行する。実行ポリシーで拒否されたら所属先のルールに従い、無断で変更・回避しない。Pythonが使えない場合は導入状況を確認し、pyを使う等の適切な方法に変更する。PHPアプリの場合は公開対象・必要な設定を確認し、起動コマンドを `php -S 127.0.0.1:8000 -t public` 等へ置き換える。起動前に配信対象・外部通信・ポートの空きを確認する。別Worktreeで起動する場合はポートと保存先を分離する。
+
+スクリプトはコマンドを再利用するだけであり、自動的に安全な環境を保証しない。サーバ起動失敗時に既存プロセスを勝手に停止しない。マージ・強制更新・権限変更を起動スクリプトへ混ぜない。
+
+
+## 参考資料
 
 - [MDN：ウェブのしくみ](https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works)
 - [MDN：ローカルテストサーバー](https://developer.mozilla.org/ja/docs/Learn_web_development/Howto/Tools_and_setup/set_up_a_local_testing_server)
@@ -218,3 +305,6 @@ localhostは接続する側の環境を指すため、そのURLを他人に送�
 - [Git：git worktree](https://git-scm.com/docs/git-worktree)
 
 具体的な版・導入可否・端末制約は開催時に確認すること。説明用のパス・ブランチ名・画面は例であり、実際の環境での成功を保証しない。
+
+- [Git：git fetch](https://git-scm.com/docs/git-fetch)・[git pull](https://git-scm.com/docs/git-pull)・[git merge](https://git-scm.com/docs/git-merge)
+- [GitHub CLI：gh pr checkout](https://cli.github.com/manual/gh_pr_checkout)・[gh pr view](https://cli.github.com/manual/gh_pr_view)
