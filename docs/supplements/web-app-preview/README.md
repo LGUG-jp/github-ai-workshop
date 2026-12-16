@@ -4,7 +4,7 @@
 
 - [スライド（公開版）](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)：36枚。SVGと操作できる模式図を収録。
 - [実践ガイド](guide.md)：Windowsでの導入、PATH、起動・停止、ブランチ・Worktree比較、Git・ghの便利コマンド、bat/ps1の起動スクリプトの手順。
-- [AIへの依頼文集](prompts.md)：セットアップ、Python、PHP、ブランチ、Worktree、トラブル対応。
+- [AIへの依頼文集](prompts.md)：セットアップ、Python、PHP、ブランチ、Worktree、トラブル対応、最新mainの確認・取り込み、PR確認、起動スクリプト作成。
 - [講師用ノート](instructor-notes.md)：各ページの説明・開催前確認。
 
 index.htmlをブラウザで開く。←/→で移動、Nでノート、Oで一覧、Fで全画面、Pで印刷。ボタンでも操作可能。スマートフォンでは縦スクロールで読み、下の操作ボタンでページを切り替える。端末に保存する場合は関連Markdownファイルも同じフォルダに置く。

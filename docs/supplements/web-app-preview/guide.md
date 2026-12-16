@@ -24,7 +24,7 @@ where.exe python
 where.exe php
 ```
 
-PATHはコマンドの検索先フォルダの一覧。PowerShellのエイリアス・関数やWindowsのアプリ実行エイリアスも影響する。Get-Commandの結果を確認し、where.exeが見つからない場合でもインストール済みの可能性がある。
+PATHはコマンドの検索先フォルダの一覧。PowerShellのエイリアス・関数やWindowsのアプリ実行エイリアスも影響する。Get-Commandの結果を確認し、where.exeでコマンドが見つからない場合でもインストール済みの可能性がある。
 
 ### PATHをGUIで追加する（必要な場合）
 
@@ -309,4 +309,4 @@ PowerShellで `.\start-preview.ps1` または `.\start-preview.ps1 -Port 8001` �
 
 - [Microsoft Learn：PowerShellの実行ポリシー](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powershell.core/about/about_execution_policies)
 
-具体的な版・導入可否・端末制約は開催時に確認すること。説明用のパス・ブランチ名・画面は例であり、実際の環境での成功を保証しない。
+参照確認日：2026年12月16日。具体的な版・導入可否・端末制約は開催時に確認すること。説明用のパス・ブランチ名・画面は例であり、実際の環境での成功を保証しない。
