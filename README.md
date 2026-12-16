@@ -37,6 +37,11 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 [実習カード：何ができたら完了か](docs/acceptance-card.md) を使うと、第2回のIssue案を第2.5回の実装と第4回の受入判断に引き継げます。
 
+### 補足教材・技術図解
+
+- [Webアプリはどうやって動くの？](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)：ブラウザ・localhost・Python/PHPの導入と起動、ブランチ・Worktreeでの画面比較（第2.5回の補足）。[実践ガイド](docs/supplements/web-app-preview/guide.md)・[AIへの依頼文集](docs/supplements/web-app-preview/prompts.md)・[講師用ノート](docs/supplements/web-app-preview/instructor-notes.md)。
+- [AI Workspace](https://lgug-jp.github.io/github-ai-workshop/03/ai-workspace.html)：AI開発環境と作業工程の動く図解。
+
 ### 講師・教材を配布する方へ
 
 - [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/speaker-notes.md)・[第3回の講師用ノート](docs/03/03-instructor-notes.md)
@@ -87,6 +92,7 @@ github-ai-workshop/
 ├── docs/                # GitHub Pagesの公開対象
 │   ├── index.html       # 教材ポータル
 │   ├── assets/          # ポータルの画像・スタイル・スクリプト
+│   ├── supplements/     # 補足教材・技術図解
 │   ├── workshops/       # 単独開催型の職場研修・体験教材
 │   │   └── ai-app-intro/
 │   ├── 01/              # 第1回スライド・画像
