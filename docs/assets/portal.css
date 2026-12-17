@@ -120,6 +120,8 @@ h3 { font-size: 1.06rem; line-height: 1.5; margin: 0; }
 .supplement-grid .card { display: flex; flex-direction: column; align-items: flex-start; }
 .supplement-grid .card > .links-list:last-child { margin-top: auto; padding-top: .75rem; }
 .supplement-grid .supplement-related { margin-top: 0; margin-bottom: .5rem; }
+.lt-card { display: flex; flex-direction: column; align-items: flex-start; }
+.lt-card > .links-list { margin-top: auto; padding-top: 1rem; flex-direction: column; align-items: flex-start; gap: .6rem; }
 .session-label, .badge-pending {
   display: inline-block;
   border-radius: 999px;
