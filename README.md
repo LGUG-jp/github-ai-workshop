@@ -32,8 +32,8 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 | 第2回 | AIを使いこなす | [スライド](https://lgug-jp.github.io/github-ai-workshop/02/02-index.html)・[実習プロンプト](docs/02/prompts.md) |
 | 第2.5回（補足） | AI開発の第一歩 | [スライド](https://lgug-jp.github.io/github-ai-workshop/02-5/02-5-index-ai-first.html) |
 | 第3回 | AIの開発環境を育てる | [スライド](https://lgug-jp.github.io/github-ai-workshop/03/03-index.html)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/03/ai-workspace.html) |
-| 第4回 | AI開発の品質を高める | 準備中 |
-| 第5回 | AIと一緒につくる共同開発基盤 | 準備中 |
+| 第4回 | AI開発の品質を高める | [スライド案](https://lgug-jp.github.io/github-ai-workshop/04/04-index.html)・[講師ノート](docs/04/04-instructor-notes.md) |
+| 第5回 | AIと一緒につくる共同開発基盤 | [スライド案](https://lgug-jp.github.io/github-ai-workshop/05/05-index.html)・[講師ノート](docs/05/05-instructor-notes.md) |
 
 [実習カード：何ができたら完了か](docs/acceptance-card.md) を使うと、第2回のIssue案を第2.5回の実装と第4回の受入判断に引き継げます。
 
@@ -98,13 +98,15 @@ github-ai-workshop/
 │   ├── 01/              # 第1回スライド・画像
 │   ├── 02/              # 第2回スライド・画像・配布資料・ノート
 │   ├── 02-5/            # 第2.5回スライド
-│   └── 03/              # 第3回スライド・AI Workspace・ノート
+│   ├── 03/              # 第3回スライド・AI Workspace・ノート
+│   ├── 04/              # 品質の実習・ノート
+│   └── 05/              # 共同開発演習・ノート
 └── planning/
     ├── workshop-roadmap.md
     └── ai-app-intro-plan.md
 ```
 
-今後、必要に応じて第4・5回の教材やテンプレートを追加します。
+第4・5回はブラウザで開き、左右キーで移動します。Nキーで講師メモが表示されます。
 
 ## ライセンス
 

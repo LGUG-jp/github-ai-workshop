@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GitHub × AI 勉強会 #4｜AI開発の品質を高める</title>
+  <style>
+    :root { --navy:#14213b; --ink:#202e44; --muted:#61718a; --teal:#008f83; --mint:#bdf5e5; --blue:#4169d5; --paper:#f6f8fc; --line:#dbe3ed; --yellow:#ffdb8a; --scale:1; }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;background:#e9edf3;color:var(--ink)}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible,a:focus-visible{outline:4px solid #26b5a6;outline-offset:4px}
+    #stage{position:fixed;inset:0 0 76px;background:radial-gradient(circle at 60% 30%,#f7f9fc,#dce3ed);overflow:hidden}
+    #deck{position:absolute;width:1280px;height:720px;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;background:white;box-shadow:0 30px 100px #17243f33;border-radius:12px;overflow:hidden}
+    .slide{position:absolute;inset:0;padding:55px 70px 44px;display:none;overflow:hidden;background:#fff}
+    .slide.active{display:block}
+    .slide.light{background:#f7f9fc}
+    .slide.dark{background:var(--navy);color:#fff}
+    .grain{position:absolute;inset:0;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+    .kicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:900;letter-spacing:.13em;color:var(--teal);text-transform:uppercase}
+    .dark .kicker{color:#83ead3}
+    .kicker .line{width:36px;height:3px;background:currentColor;border-radius:4px}
+    .title{font-size:45px;line-height:1.28;letter-spacing:-.03em;margin:17px 0 10px;font-weight:850}
+    .subtitle{font-size:20px;color:var(--muted);margin:0;line-height:1.58}
+    .dark .subtitle{color:#bdcee3}
+    .slide-index{position:absolute;left:70px;bottom:26px;font-size:12px;color:#8899ac;font-weight:800;letter-spacing:.08em}
+    .dark .slide-index{color:#8ea1be}
+    .brand{position:absolute;right:70px;bottom:25px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#7e8fa5}
+    .dark .brand{color:#91a7c6}
+    .brand .brand-mark{width:9px;height:9px;border-radius:3px;background:#07a993;transform:rotate(45deg)}
+    .slide:not(.dark):before{content:"";position:absolute;height:10px;width:100%;left:0;top:0;background:linear-gradient(90deg,var(--teal),#4b8ccc 65%,#dce5f4)}
+    .row{display:flex;gap:20px}.col{display:flex;flex-direction:column;gap:16px}.grow{flex:1}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 7px 22px #1a3a6010}
+    .surface{background:#eef2f8;border:1px solid #e0e6ef;border-radius:16px}
+    .tag{display:inline-flex;align-items:center;border-radius:999px;gap:8px;padding:9px 15px;font-size:14px;font-weight:800;background:#e3f7f2;color:#06786e}
+    .tag.blue{background:#e8edfe;color:#3657b8}.tag.orange{background:#fff3d8;color:#91610c}.tag.white{background:#ffffff18;color:#fff;border:1px solid #ffffff45}
+    .pill{display:inline-block;padding:10px 15px;border-radius:10px;background:#e6f8f3;font-weight:800;color:#05776c;font-size:15px}
+    .small-label{font-size:14px;font-weight:900;letter-spacing:.04em;color:var(--teal)}
+    .svg-icon{width:28px;height:28px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+    .icon-lg{width:40px;height:40px}.icon-xl{width:54px;height:54px}
+    .icon-box{width:70px;height:70px;display:grid;place-items:center;border-radius:18px;background:#e4f8f3;color:#007f75}
+    .icon-box.blue{background:#e6ecff;color:#4164bc}.icon-box.purple{background:#efe8ff;color:#7759b6}
+    .round-number{width:37px;height:37px;border-radius:13px;background:#e0f6f0;color:#007e75;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
+    .strong{font-weight:900;color:var(--navy)}
+    /* slide 1 */
+    .intro-ring{position:absolute;width:710px;height:710px;border:1px solid #f8ffff26;border-radius:50%;right:-158px;top:-168px;box-shadow:0 0 0 105px #f8ffff08,0 0 0 230px #f8ffff05}
+    .intro-highlight{display:inline-block;color:#83e9d2}
+    .hero-title{font-size:71px;line-height:1.26;letter-spacing:-.04em;margin:47px 0 24px;position:relative;z-index:1}
+    .hero-lead{font-size:25px;line-height:1.75;color:#c1d3e7;max-width:700px;position:relative;z-index:1}
+    .hero-footer{position:absolute;left:70px;bottom:82px;display:flex;align-items:center;gap:14px;z-index:1}
+    .hero-metric{border:1px solid #ffffff40;padding:14px 20px;border-radius:15px;color:#fff;font-size:18px;font-weight:800}
+    .hero-side{position:absolute;right:84px;top:170px;width:315px;z-index:1;transform:rotate(5deg)}
+    .hero-side .mini-panel{background:#f9fbff;color:var(--navy);padding:24px;border-radius:20px;box-shadow:0 17px 47px #0004;margin-bottom:14px}
+    .hero-side .mini-panel:nth-child(2){transform:translateX(22px);background:#d5faf0}
+    .hero-side .mini-panel:nth-child(3){transform:translateX(43px);background:#fef4df}
+    .hero-side b{font-size:23px}.hero-side p{font-size:15px;color:#526175;margin:7px 0 0;font-weight:650}
+    /* slide 2 */
+    .s2-layout{display:grid;grid-template-columns:430px 1fr;grid-template-rows:minmax(0,1fr);gap:26px;margin-top:24px;height:376px}
+    .concept-card{padding:13px 16px;display:flex;gap:19px;align-items:center}
+    .concept-card h3{margin:0 0 4px;font-size:23px}.concept-card p{margin:0;font-size:16px;color:#66778b;line-height:1.45}
+    .concept-card + .concept-card{margin-top:13px}
+    .screenshot{min-width:0;min-height:0;border:2px dashed #b6c6d7;border-radius:16px;background:linear-gradient(140deg,#f9fbff,#e9eff7);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;color:#63758b}
+    .screenshot .shot-fallback{padding:25px 16px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .screenshot .shot-fallback svg{width:56px;height:56px;opacity:.48}
+    .screenshot .shot-fallback strong{font-size:23px;color:#465a73}
+    .screenshot .shot-fallback small{font-size:14px;line-height:1.5}
+    .screenshot img{position:static;width:100%;height:0;flex:1 1 0%;min-height:0;object-fit:contain;display:none;background:#fff}
+    .screenshot.has-image{border:1px solid #d7e1ec;background:#fff;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+    .screenshot.has-image .shot-title{position:static;border-radius:0;background:#f4f7fb;border-bottom:1px solid #e4ebf2;padding:6px 12px;text-align:left;flex:none;color:#475a72;font-size:12px}
+    .screenshot.has-image .shot-fallback{display:none}
+    .screenshot.has-image img{display:block;padding:4px}
+    .file-hint{font-size:12px;padding:5px 9px;background:#fff;border:1px solid #d8e2ec;border-radius:7px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#687b8f}
+    .concept-note{background:#e4f7f1;border-radius:14px;padding:15px 20px;color:#146f66;font-weight:850;font-size:18px;margin-top:15px}
+    /* slide 3 */
+    .glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+    .term-card{height:178px;padding:24px;position:relative;display:flex;flex-direction:column;gap:10px}
+    .term-card .term{font-size:26px;font-weight:900;color:#192843}
+    .term-card .term-en{font-size:14px;color:#8090a4;font-weight:850;letter-spacing:.01em;margin-left:5px}
+    .term-card .desc{font-size:18px;color:#5e6e83;line-height:1.5;margin-top:auto}
+    .term-num{position:absolute;right:19px;top:18px;font-size:14px;font-weight:900;color:#a1afc0}
+    .term-card:nth-child(4),.term-card:nth-child(5),.term-card:nth-child(6){border-top:4px solid #3a8fd0}
+    .term-card:nth-child(-n+3){border-top:4px solid #0aa993}
+    /* slide 4 */
+    .workflow{display:flex;align-items:center;gap:9px;margin-top:78px}
+    .flow-card{width:211px;height:247px;padding:23px 19px;background:#fff;border:1px solid #d9e3ed;border-radius:20px;box-shadow:0 8px 24px #1d365512;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+    .flow-card.highlight{background:#e7f9f3;border-color:#70dbc8}
+    .flow-card.accent{background:#edf1ff;border-color:#b7c7f8}
+    .flow-card .step{font-size:13px;color:#5f7389;font-weight:900;letter-spacing:.09em}
+    .flow-card .svg-icon{width:40px;height:40px;color:#007d74}
+    .flow-card.accent .svg-icon{color:#4c6ec8}
+    .flow-card h3{font-size:24px;line-height:1.3;margin:0;color:#162940}
+    .flow-card p{font-size:15px;line-height:1.55;margin:0;color:#66778b}
+    .flow-arrow{font-size:30px;color:#8aa0b9;flex-shrink:0}
+    .legend{display:flex;align-items:center;gap:26px;font-size:17px;margin-top:31px;color:#546a80}
+    .legend b{color:#162c43}
+    .legend-dot{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:#0eaf9a}
+    .legend-dot.blue{background:#577ae0}
+    /* slide 5 */
+    .roles{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;gap:10px;align-items:center;margin-top:51px}
+    .role-card{height:331px;border-radius:23px;padding:30px 25px;display:flex;flex-direction:column;gap:16px;background:white;border:1px solid #dce5ef;box-shadow:0 13px 33px #24426c0e}
+    .role-card h3{font-size:32px;margin:2px 0 0;color:#172842}
+    .role-card .role-name{font-size:16px;font-weight:900;color:#007b75}
+    .role-card .role-copy{font-size:18px;color:#647388;line-height:1.6;margin-top:6px}
+    .role-card .svg-icon{width:47px;height:47px;color:#008f82}
+    .roles .role-arrow{font-size:41px;color:#a5b5c5;text-align:center}
+    .roles-note{margin-top:24px;background:#e6f7f2;border-radius:14px;padding:18px 23px;font-size:20px;color:#176d65;font-weight:850}
+    /* slide 6 */
+    .setup-grid{display:grid;grid-template-columns:465px 1fr;grid-template-rows:minmax(0,1fr);gap:24px;margin-top:26px;height:448px}
+    .setup-steps{display:flex;flex-direction:column;gap:12px}
+    .setup-step{display:flex;align-items:center;gap:16px;background:#fff;padding:15px 16px;border:1px solid #e0e7ee;border-radius:14px;font-size:19px;font-weight:790}
+    .setup-step .round-number{width:36px;height:36px;font-size:16px}
+    .setup-note{font-size:16px;line-height:1.6;padding:16px 18px;border-radius:14px;background:#fff4dc;color:#7c5916;font-weight:700}
+    .setup-shots{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:100%;min-height:0}
+    .shot-title{position:absolute;left:13px;top:11px;font-size:13px;font-weight:850;color:#65778d;background:#ffffffd9;border-radius:8px;padding:5px 9px;z-index:2}
+    /* slide 8 */
+    .safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+    .safety-card{height:330px;padding:28px 26px;border-radius:20px;background:#fff;border:1px solid #dfe7f0;display:flex;flex-direction:column;gap:18px}
+    .safety-card .svg-icon{height:49px;width:49px;color:#0b9989}
+    .safety-card:nth-child(3) .svg-icon{color:#ba7b29}
+    .safety-card h3{font-size:25px;line-height:1.42;margin:0;color:#1b2e46}
+    .safety-card p{font-size:18px;line-height:1.65;margin:0;color:#65778d}
+    .safety-bottom{margin-top:24px;background:#fef4df;border-radius:14px;padding:16px 24px;font-size:19px;color:#76581c;font-weight:800}
+    /* slide 9 */
+    .outro-title{font-size:66px;line-height:1.28;margin:55px 0 13px;letter-spacing:-.035em}
+    .outro-flow{display:flex;align-items:center;gap:11px;margin:40px 0 35px}
+    .outro-flow span{padding:17px 19px;border-radius:12px;background:#ffffff15;border:1px solid #ffffff36;color:#fff;font-size:23px;font-weight:850}
+    .outro-flow i{color:#79dcca;font-size:25px;font-style:normal}
+    .takeaway{font-size:23px;color:#bdd0e7;line-height:1.8;max-width:870px}
+    .refs{position:absolute;right:70px;bottom:78px;display:flex;gap:14px}
+    .refs a{font-size:15px;color:#e0f4f1;text-decoration:none;border:1px solid #4d6c80;padding:12px 16px;border-radius:10px}
+    /* controls */
+    #toolbar{position:fixed;inset:auto 0 0;height:76px;background:#111d32;color:#e8f2ff;display:flex;align-items:center;justify-content:space-between;padding:10px 30px;gap:18px;z-index:50}
+    .toolbar-group{display:flex;align-items:center;gap:9px}
+    .toolbar-title{font-size:15px;color:#bac9dd;font-weight:800;letter-spacing:.02em}
+    .tool-button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:40px;height:40px;border-radius:10px;background:#ffffff10;color:#f4f8ff;border:1px solid #ffffff20;font-size:14px;font-weight:750;padding:0 12px}
+    .tool-button:hover{background:#ffffff20}
+    .tool-button .svg-icon{width:19px;height:19px}
+    .tool-button:disabled{opacity:.25;cursor:default}
+    #page-count{min-width:76px;text-align:center;font-weight:850;font-variant-numeric:tabular-nums}
+    #progress{position:fixed;left:0;bottom:76px;height:4px;background:#0eb49d;width:0;z-index:60;transition:width .25s}
+    #overview,#helpPanel{position:fixed;inset:0 0 76px;background:#13233eeb;display:none;z-index:30;padding:55px 8vw;color:#fff;overflow-y:auto}
+    #overview[open],#helpPanel.open{display:block}
+    #overview{width:auto;height:auto;margin:0;border:0;max-width:none;max-height:none;overscroll-behavior:contain;scroll-padding-top:70px}
+    #overview::backdrop{background:transparent;overflow:hidden;overscroll-behavior:contain}
+    #overview .overlay-heading{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;background:var(--navy)}
+    .overlay-heading{font-size:34px;font-weight:850;margin:0 0 20px}
+    .overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:1100px;margin:auto}
+    .overview-item{display:flex;flex-direction:column;gap:9px;text-align:left;background:#ffffff12;border:1px solid #ffffff33;border-radius:15px;color:#fff;padding:23px;min-height:140px}
+    .overview-item:hover,.overview-item.selected{background:#0f9a8833;border-color:#6ce4cb}
+    .overview-item small{color:#92e6cf;font-weight:900;letter-spacing:.07em}
+    .overview-item strong{font-size:19px;line-height:1.45}
+    #notesPanel{position:fixed;right:38px;bottom:100px;z-index:40;width:min(570px,calc(100vw - 70px));background:#12223e;color:#fff;border:1px solid #637a9d;border-radius:16px;box-shadow:0 18px 50px #0005;display:none;padding:23px 25px}
+    #notesPanel.open{display:block} #notesPanel{max-height:calc(100vh - 130px);overflow-y:auto;overscroll-behavior:contain}
+    #notesPanel h3{color:#81e6cd;font-size:14px;letter-spacing:.07em;margin:0 0 10px}
+    #notesText{font-size:17px;line-height:1.85;white-space:pre-line}
+    .help-keys{max-width:850px;margin:30px auto;display:grid;grid-template-columns:210px 1fr;gap:14px 25px;align-items:center;font-size:21px;line-height:1.6}
+    kbd{font-family:ui-monospace,monospace;background:#ffffff24;padding:8px 13px;border-radius:9px;display:inline-block;color:#fff}
+    #click-next{position:fixed;top:0;right:0;width:4vw;height:calc(100vh - 80px);z-index:5;cursor:e-resize;opacity:0}
+    @media(max-width:770px){#toolbar{padding:8px 6px;gap:6px}#toolbar>.toolbar-group:first-child{display:none}.toolbar-group{gap:4px}.tool-button{padding:0 5px;min-width:32px;height:44px}.tool-button .label-short{display:none}#page-count{min-width:52px}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.help-keys{grid-template-columns:120px minmax(0,1fr);gap:12px;font-size:17px}.help-keys kbd{font-size:15px;padding:5px 7px}}
+    @media print{
+      @page{size:13.333in 7.5in;margin:0}
+      html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+      #stage{position:static!important;overflow:visible!important;background:#fff!important;height:auto!important}
+      #deck{position:static!important;transform:none!important;width:1280px!important;height:auto!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+      .slide,.slide.active{display:block!important;position:relative!important;inset:auto!important;width:1280px!important;height:720px!important;page-break-after:always;break-after:page;overflow:hidden!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .slide:last-child{page-break-after:auto;break-after:auto}
+      #toolbar,#progress,#overview,#helpPanel,#notesPanel,#click-next{display:none!important}
+      .screenshot .shot-fallback{print-color-adjust:exact}
+    }
+
+    /* Workshop #2: extension of the original design system */
+    .w-body{margin-top:24px;height:442px;display:flex;flex-direction:column;gap:16px;min-height:0}
+    .w-grid{display:grid;gap:18px;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+    .w-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.w-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .w-card{padding:22px 24px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+    .w-card h3{font-size:27px;line-height:1.3;letter-spacing:-.02em;margin:0;color:var(--navy);overflow-wrap:anywhere}
+    .w-card p{font-size:19px;line-height:1.55;margin:0;color:var(--muted)}
+    .w-card .tag{padding:6px 12px;font-size:13px}.w-card .icon-box{width:62px;height:62px}
+    .w-card.focus,.w-node.focus,.w-graph-node.focus{background:#e4f8f3;border-color:#7bd9c9}
+    .w-grid:has(>.w-card:nth-child(5)) .w-card{padding:16px 20px;gap:8px}.w-grid:has(>.w-card:nth-child(5)) h3{font-size:23px}.w-grid:has(>.w-card:nth-child(5)) p{font-size:17px}
+    .w-note{flex:none;background:#e4f7f1;border-radius:14px;padding:14px 20px;color:#146f66;font-weight:850;font-size:18px;line-height:1.5}
+    .w-flow{flex:1;display:flex;align-items:center;gap:9px;min-height:0}.w-node{flex:1;min-width:0;min-height:192px;padding:24px 16px;display:flex;flex-direction:column;justify-content:center;gap:12px}.w-node b{font-size:24px;line-height:1.4;color:var(--navy)}.w-node p{font-size:17px;line-height:1.5;color:var(--muted);margin:0}.w-arrow{font-size:25px;color:#8aa0b9;flex:none}
+    .w-split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.w-stack{min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:12px}.w-stack .w-card{padding:13px 19px;gap:5px}.w-stack .w-card h3{font-size:22px}.w-stack .w-card p{font-size:17px;line-height:1.45}
+    .w-prompt{flex:1;min-height:0;border:1px solid #b2d9d1;border-radius:16px;background:#f0fbf8;display:flex;flex-direction:column;padding:18px 24px;gap:10px;overflow:hidden}.w-prompt.neutral{background:#eef2f8;border-color:#dbe3ed}.w-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--navy);font-size:19px}.copy-button{background:white;border:1px solid #b9d4cd;color:#087c6f;font-weight:800;font-size:14px;padding:7px 13px;border-radius:8px;flex:none}.copy-button:hover{background:#dff5ee}.w-prompt pre{font:inherit;font-size:20px;line-height:1.53;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--ink);user-select:text}.w-split .w-prompt pre{font-size:19px}.copy-status{color:#087c6f;font-size:13px;min-height:16px;margin-top:auto}
+    .w-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:white;font-size:19px;line-height:1.4;flex:1}.w-table th{text-align:left;background:#e6f7f2;color:#176d65;font-size:17px}.w-table th,.w-table td{padding:13px 19px;border-bottom:1px solid var(--line)}.w-table td:first-child{font-weight:850;color:var(--navy);white-space:nowrap}.w-table tr:last-child td{border-bottom:0}.w-table tbody tr:nth-child(even){background:#f8fafc}
+    .w-graph{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}.w-graph-node,.w-graph-branches>div{border:1px solid var(--line);background:white;border-radius:14px;padding:15px 30px;font-size:22px;font-weight:850;text-align:center;color:var(--navy)}.w-graph-branches{display:flex;gap:20px}.w-down{font-size:26px;line-height:1;color:#8aa0b9}.w-graph-return{font-size:16px;color:var(--teal);font-weight:800}
+    .slide .w-body .screenshot{min-height:0}.hero-title{font-size:70px}.hero-lead{max-width:735px}.outro-title{font-size:62px;margin-top:40px}.outro-flow{margin:28px 0 22px}
+    figure.screenshot{margin:0}
+    .w-note a,.w-card a{color:inherit}
+    .w-paths{flex:1;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    .w-path{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:18px;padding:12px 20px}
+    .w-path h3{font-size:22px;margin:0;color:var(--navy)}
+    .w-path>p{margin:0;color:var(--muted);font-size:19px;line-height:1.4}
+    .w-path .w-node{min-height:0;padding:12px;font-size:18px;font-weight:800;text-align:center}
+    .w-steps{margin:0;padding-left:1.5em;color:var(--navy);font-size:21px;line-height:1.55}
+    .w-steps li+li{margin-top:9px}
+    .w-steps-card{justify-content:flex-start}
+    @media print{.copy-button,.copy-status{display:none!important}}
+
+
+    /* #2.5: 実習用の模式図・判断クイズ */
+    .hero-title{line-height:1.31}.w-table td,.w-table th{padding:9px 16px}.diagram{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 18px}.diagram svg{width:100%;height:100%}.bt{font-size:23px;font-weight:850;fill:var(--navy)}.bs{font-size:19px;font-weight:750;fill:var(--muted)}
+    .w-prompt pre{font-family:ui-monospace,"BIZ UDGothic","Yu Gothic",Meiryo,monospace;font-size:18px;line-height:1.53}.w-split .w-prompt pre{font-size:17px;line-height:1.5}
+    .w-paths .w-path{min-height:0}.w-card p{overflow-wrap:anywhere}.w-card a,.w-path a{color:#087c6f;text-underline-offset:3px}.w-table td{white-space:normal}.w-table td:first-child{white-space:normal}
+    .quiz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0}.quiz{padding:23px;display:flex;flex-direction:column;gap:15px}.quiz h3{font-size:25px;margin:0;color:var(--navy)}.quiz p{font-size:19px;line-height:1.5;color:var(--muted);margin:0}.quiz .quiz-answer{font-size:17px;color:var(--navy);background:#e7f7f3;padding:12px;border-radius:10px}.reveal-button{background:#e9f6f2;border:1px solid #a7dace;color:#087c6f;padding:10px;border-radius:9px;font-weight:800;margin-top:auto}
+    .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}.check-item{display:flex;align-items:center;gap:18px;padding:24px;font-size:22px;font-weight:750;cursor:pointer}.check-item input{width:27px;height:27px;accent-color:var(--teal);flex:none}.check-item:has(input:checked){background:#e6f7f2;border-color:#7bd9c9}
+    @media print{.quiz-answer[hidden]{display:block!important}.reveal-button{display:none!important}}
+
+
+    /* AI-first: 主役は依頼文、手動操作は参照枠 */
+    .w-split.ai-split{grid-template-columns:1.16fr .84fr;gap:18px}
+    .ai-main{border:2px solid #79d3bf;background:#effaf6;padding:23px 25px}
+    .ai-main pre{font-family:inherit!important;font-size:21px!important;line-height:1.65!important}
+    .ai-side{grid-template-rows:minmax(0,1fr) minmax(0,1.45fr);gap:12px}
+    .ai-side .w-prompt{padding:13px 16px;gap:6px;background:#f2f5f9;border-color:#dbe3ed}
+    .ai-side .w-prompt pre{font-size:15px;line-height:1.45}
+    .ai-side .w-prompt-head b{font-size:17px}
+    .ai-side .copy-status{font-size:12px;min-height:14px}
+    .merge-steps{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+    .merge-steps .ai-main{padding:13px 17px;gap:5px}
+    .merge-steps .ai-main pre{font-size:18px!important;line-height:1.45!important}
+    .merge-steps .w-prompt-head b{font-size:17px}
+    .hero-lead{white-space:pre-line}
+
+.s3-flow{display:flex;align-items:stretch;gap:12px;flex:1;min-height:0;padding:26px 0}.s3-node{flex:1;min-width:0;background:white;border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:18px;padding:26px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:0 7px 22px #1a3a6010}.s3-node small{color:var(--teal);font-size:18px;font-weight:900}.s3-node h3{margin:0;font-size:26px;color:var(--navy)}.s3-node p{font-size:19px;line-height:1.5;color:var(--muted);margin:0}.s3-arrow{align-self:center;color:#93a6ba;font-size:30px}.slide.active .s3-node{animation:s3in .45s ease both}.slide.active .s3-node:nth-child(3){animation-delay:.12s}.slide.active .s3-node:nth-child(5){animation-delay:.24s}.slide.active .s3-node:nth-child(7){animation-delay:.36s}@keyframes s3in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.s3-quiz{background:white;border:1px solid var(--line);border-radius:18px;padding:30px;flex:1}.s3-quiz h3{font-size:28px;line-height:1.5;margin:0 0 25px}.s3-quiz .quiz-answer{font-size:24px;line-height:1.7;margin-top:24px}.s3-check{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}.s3-check label{display:flex;align-items:center;gap:18px;padding:22px;border:1px solid var(--line);background:white;border-radius:14px;font-size:21px;font-weight:700}.s3-check input{width:25px;height:25px;accent-color:var(--teal);flex:none}.s3-metrics{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}.s3-metric{border:1px solid var(--line);background:white;border-radius:16px;padding:18px 22px}.s3-metric b{display:block;font-size:20px;margin-bottom:15px}.s3-metric div{display:grid;grid-template-columns:26px 1fr 62px;align-items:center;gap:10px;margin:12px 0}.s3-metric i{height:24px;border-radius:4px}.s3-metric strong{text-align:right;font-size:19px}.s3-router{display:flex;flex-direction:column;flex:1;gap:8px;min-height:0}.s3-router-top,.s3-router-bottom{border-radius:12px;text-align:center;padding:13px;color:white;background:var(--navy);font-size:21px;font-weight:800}.s3-router-bottom{background:#e3f7f2;color:#087c6f}.s3-down{text-align:center;color:var(--teal);font-size:16px;font-weight:800}.s3-router .w-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.s3-router .w-card{padding:14px}.s3-router .w-card h3{font-size:23px}.s3-router .w-card p{font-size:17px}.w-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere}.w-table td a{color:#087c6f}.slide .w-body{height:420px}.hero-side{right:92px;top:185px;width:290px}.outro-title{font-size:54px}.slide .w-note{font-size:17px}.w-card p{overflow-wrap:anywhere}.w-card h3{font-size:25px}.w-table td{font-size:19px}.w-table th{font-size:18px}@media(prefers-reduced-motion:reduce){.slide.active .s3-node{animation:none}}@media print{.s3-node{animation:none!important}.s3-check input{print-color-adjust:exact}.s3-metric i{print-color-adjust:exact}.s3-quiz .quiz-answer[hidden]{display:block!important}}
+
+.workspace-link{display:inline-block;color:#087c6f!important;text-decoration:underline;text-underline-offset:3px;font-weight:850;white-space:normal}.workspace-link:hover{color:#14213b!important}
+
+    /* 第4・5回の操作実演（既存の配色・ボタン・カードを使用） */
+    .lab-panel{display:flex;flex:1;flex-direction:column;gap:16px;padding:24px;min-height:0}
+    .lab-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .lab-actions .lab-button{background:#e9f6f2;border:1px solid #a7dace;color:#087c6f;font-weight:800;border-radius:9px;font-size:19px;padding:12px 19px}
+    .lab-actions button:disabled{opacity:.45;cursor:default}
+    .lab-result{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 22px;border-radius:14px;background:#eef2f8;color:var(--navy);font-variant-numeric:tabular-nums;font-size:22px;line-height:1.45}
+    .lab-result output{display:block;white-space:pre-line;overflow-wrap:anywhere;font-weight:750}
+    .lab-result strong{font-size:32px;color:var(--teal)}
+    .lab-result[data-status="hold"]{background:#fff3d8}.lab-result[data-status="pass"]{background:#e4f8f3}
+    .s3-quiz .quiz-answer{background:#e4f8f3;border-radius:12px;padding:16px 20px;color:#146f66;font-weight:750}
+    .workshop-graph{align-items:stretch;padding:0 36px}.workshop-graph .w-graph-node{align-self:center;min-width:300px}.workshop-graph .w-graph-branches{justify-content:center}.workshop-graph .w-down{text-align:center;font-weight:800}
+    .lab-caption{font-size:17px;color:var(--muted)}
+    @media print{.lab-actions{display:none}.lab-caption{font-size:18px}}
+</style>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="ico-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol>
+    <symbol id="ico-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="ico-git" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="6" cy="20" r="2"/><path d="M6 6v12M6 12a6 6 0 0 0 6-6h4"/></symbol>
+    <symbol id="ico-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M9 3h6M8 12h.01M16 12h.01M8 16h8M1 11v5M23 11v5"/></symbol>
+    <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.3 9.3 0 0 1-4-.9L3 21l1.8-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8M8 15h5"/></symbol>
+    <symbol id="ico-pr" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m12 0V9a5 5 0 0 0-5-5H10m3-3-3 3 3 3"/></symbol>
+    <symbol id="ico-merge" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m0-10a12 12 0 0 0 12 12"/></symbol>
+    <symbol id="ico-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M1 12h7m8 0h7"/></symbol>
+    <symbol id="ico-upload" viewBox="0 0 24 24"><path d="M12 16V2m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="ico-ticket" viewBox="0 0 24 24"><circle cx="5" cy="7" r="2"/><path d="M8 7h12M4 12h16M4 17h16"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ico-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+    <symbol id="ico-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="m7 6 1-3h8l1 3"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="ico-spark" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></symbol>
+    <symbol id="ico-fs" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="ico-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="ico-notes" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="ico-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="15" width="12" height="6"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
+  </svg>
+  <div id="stage">
+  <main id="deck" aria-label="GitHub × AI 勉強会 第4回スライド">
+
+<section class="slide dark active" data-note="90分。架空のおみくじを使う。ブラウザだけで参加可能。最後に受入判断を一文で提出してもらう。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>GITHUB × AI WORKSHOP #04</div><h1 class="hero-title">AI開発の品質を<br><span class="intro-highlight">高める。</span></h1><p class="hero-lead">テスト・レビュー・CIで、<br>AIの成果を確かめる</p><div class="hero-side"><div class="mini-panel"><b>受入条件</b><p>何ができれば完了か</p></div><div class="mini-panel"><b>テスト</b><p>同じ条件で修正前後を確認</p></div><div class="mini-panel"><b>レビュー</b><p>根拠を確かめて判断</p></div></div><div class="hero-footer"><span class="hero-metric">90分</span><span class="tag white">解説 × 実演 × 実習</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="先に挙手。終了コードはプログラムが返す終了の目印。0が何を保証するかは検査内容による。"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">AI「テストは成功しました」</h2><p class="subtitle">候補版A。初回の抽選で 09:00:00 と表示。検査の終了コードは 0。</p><div class="w-body"><div class="s3-quiz card"><h3>このまま配布できる？</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>保留。何件のテストが動いた？ 引き直したときも正しい？</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="自分が引き継ぐなら何がほしいか聞く。作業環境をハーネス、結果を受けてやり直す流れをループと呼ぶ。"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">第3回で整えた手順を試す</h2><p class="subtitle">スキルには「変更後に必ず確認」と書いてある。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card"><h3>指示</h3><p>何を確認するか伝える。</p></div><div class="w-card card"><h3>実行</h3><p>対象の版で操作する。</p></div><div class="w-card card"><h3>記録</h3><p>期待と実際の差を残す。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="二人で利用者と開発者を交代。意図が曖昧なら試作を見て確認。現状の挙動をそのまま正解にしない。"><div class="kicker"><span class="line"></span>02 · 受入条件（15分）</div><h2 class="title">時計を置けば解決する？</h2><p class="subtitle">利用者「おみくじを引いた時刻がわかるようにしたい」</p><div class="w-body"><div class="s3-quiz card"><h3>時計が毎秒進む試作品を見せたら？</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>「あとから見ても、引いた瞬間のままがいい」。この一言でテストが変わる。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="BDD（振る舞い駆動開発）の会話例。再抽選したらどうなるかも質問する。この教材は時刻のみ。日付付きのデモIssueとは別。"><div class="kicker"><span class="line"></span>02 · 受入条件（15分）</div><h2 class="title">一つの例で、期待を合わせる</h2><p class="subtitle">前提・操作・期待を利用者の言葉で書く。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card"><h3>前提</h3><p>09:00:00 に結果が出た。</p></div><div class="w-card card"><h3>操作</h3><p>5秒待って画面を見る。</p></div><div class="w-card card"><h3>期待</h3><p>09:00:00 のまま。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="待機中の固定と合わせて4項目。保存なしは画面だけで断定できない。既存の抽選と演出も残す。"><div class="kicker"><span class="line"></span>02 · 受入条件（15分）</div><h2 class="title">実習　あと三つ、何を試す？</h2><p class="subtitle">初めて開いたとき、引き直したとき、開き直したとき。</p><div class="w-body"><div class="s3-quiz card"><h3>3分で「操作 → 期待」を書く</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>初期は空欄。再抽選で新しい時刻だけに置換。再読み込みで空欄に戻る。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="TDD（テスト駆動開発）の小さな反復。テストが環境エラーで落ちても再現とは言えない。自動化が重ければ操作手順から始める。"><div class="kicker"><span class="line"></span>02 · 受入条件（15分）</div><h2 class="title">先にテストを一つ書く</h2><p class="subtitle">合意した例を、実装前に判定できる形へ。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card"><h3>失敗</h3><p>待つと時刻が変わることを再現。</p></div><div class="w-card card"><h3>成功</h3><p>時刻を結果確定時に記録して再確認。</p></div><div class="w-card card"><h3>整理</h3><p>コードを読みやすくして再実行。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="教材内の疑似時計。Aは現在時刻、Bは確定時刻を表示。版を切り替えると初期化。実アプリには接続しない。"><div class="kicker"><span class="line"></span>03 · 実演（20分）</div><h2 class="title">実演　5秒後を見てみよう</h2><p class="subtitle">抽選 → 5秒進める → もう一度抽選。AとBの両方で試そう。</p><div class="w-body"><div id="demo-panel" class="lab-panel card"><div class="lab-caption">版Aは現在の時刻、版Bは抽選時刻。時計はボタンで進みます。</div><div class="lab-actions"><button type="button" class="lab-button" data-action="switch">版A ⇄ 版B</button><button type="button" class="lab-button" data-action="draw">抽選</button><button type="button" class="lab-button" data-action="advance">5秒進める</button><button type="button" class="lab-button" data-action="reload">再読込を模擬</button></div><div class="lab-result" aria-live="polite"><strong>表示時刻　空欄</strong><output>版 A　経過 0 秒</output></div><div class="lab-caption">架空の動作模型です。実アプリや実際の時計には接続していません。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="まず0件。単純な失敗数だけの判定と必須項目を照合した判定を比較する。Aは待機時のみ失敗、Bは4件成功。画面の再起動は状態の初期化で模擬。"><div class="kicker"><span class="line"></span>03 · 実演（20分）</div><h2 class="title">成功の中身を開く</h2><p class="subtitle">検出なし・修正前・修正後の順で、必須4項目を照合。</p><div class="w-body"><div id="test-panel" class="lab-panel card"><div class="lab-caption">同じ期待値で検査して、何が成功したのか確かめます。</div><div class="lab-actions"><button type="button" class="lab-button" data-action="none">検出なし（0件）</button><button type="button" class="lab-button" data-action="A">修正前Aを検査</button><button type="button" class="lab-button" data-action="B">修正後Bを検査</button></div><div class="lab-result" aria-live="polite"><strong>未実行</strong><output>実行する条件を選んでください。</output></div><div class="lab-caption">教材内の簡易テストです。実アプリのCI結果を示すものではありません。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="CIは変更をきっかけに自動で検査する仕組み。端末での見え方や運用環境の確認は別途必要。ネットワークの観察も組み合わせる。"><div class="kicker"><span class="line"></span>03 · 実演（20分）</div><h2 class="title">4件通った。何が残った？</h2><p class="subtitle">自動テストが見ているのは、時刻を表す文字だけ。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card"><h3>手元</h3><p>狭い画面で結果とボタンを確認。</p></div><div class="w-card card"><h3>差分</h3><p>新しい保存処理や外部送信を確認。</p></div><div class="w-card card"><h3>CI</h3><p>共有環境で対象版と実行内訳を確認。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="意図が変わったときは旧条件を残す影響も考える。単なる成功目的の条件緩和やスキップに注意。"><div class="kicker"><span class="line"></span>03 · 実演（20分）</div><h2 class="title">テストの期待を変えていい？</h2><p class="subtitle">AI「5秒後の期待を 09:00:05 に直せば成功します」</p><div class="w-body"><div class="s3-quiz card"><h3>この提案をどう扱う？</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>今の合意では却下。仕様変更なら利用者に確認し、変更理由とテスト差分を一緒に残す。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="5分。実演に戻り、5秒進めて再抽選。番号ごとに採用、却下、範囲外、要判断のいずれかと理由を書く。"><div class="kicker"><span class="line"></span>04 · レビュー実習（25分）</div><h2 class="title">実習　レビューが3件届いた</h2><p class="subtitle">候補版Aを使う。二人で指摘の根拠を探そう。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card"><h3>①</h3><p>待っている間に時刻が進む。</p></div><div class="w-card card"><h3>②</h3><p>再抽選のたびに時刻が二つ並ぶ。</p></div><div class="w-card card"><h3>③</h3><p>過去10回の結果を保存したい。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="5分。④「日付も必要では？」は要否が割れたら要判断。重大度と対応方針は別。実際には投稿せず下書きにする。"><div class="kicker"><span class="line"></span>04 · レビュー実習（25分）</div><h2 class="title">指摘への返事をつくる</h2><p class="subtitle">何を見て、どう判断したかを一文で返す。</p><div class="w-body"><div class="s3-quiz card"><h3>①〜③の返信例を表示</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>① 採用。5秒後に表示が変化。② 却下。再抽選後は1件のみ。③ 今回は範囲外。履歴を残さない条件がある。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="5分。自分の文を作ってから例と比較。AIへの入力は架空データだけ。別の人が条件を読み上げる。"><div class="kicker"><span class="line"></span>04 · レビュー実習（25分）</div><h2 class="title">修正依頼を書いてみよう</h2><p class="subtitle">「まだ変です」だけで、別の人が再現できる？</p><div class="w-body"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>候補版Aで09:00:00に抽選し、5秒進めると09:00:05になりました。期待は09:00:00です。履歴保存は加えず、待機と再抽選を同じ手順で再確認してください。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="5分。直すたびに別の項目が壊れる場合も中断する。上限や停滞では完了にしない。全案件に固定の回数を課さない。"><div class="kicker"><span class="line"></span>04 · レビュー実習（25分）</div><h2 class="title">どこでやり直しを止める？</h2><p class="subtitle">修正 → 検証 → 差を伝える。次の一手を選ぶ。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card"><h3>合格</h3><p>必須項目がそろったら判断へ。</p></div><div class="w-card card"><h3>上限</h3><p>持ち時間が尽きたら残件を渡す。</p></div><div class="w-card card"><h3>停滞</h3><p>同じ失敗が続いたら前提を見直す。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="5分。自己レビューと独立した再確認の違いを聞く。別製品の利用は不要。指摘の数を競わない。"><div class="kicker"><span class="line"></span>04 · レビュー実習（25分）</div><h2 class="title">候補版Bを別の目で見る</h2><p class="subtitle">ペアを交代。前の結論を伏せ、条件と実行結果を渡す。</p><div class="w-body"><div class="s3-quiz card"><h3>4件成功、スマホ未確認。結論は？</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>保留。必須の狭い画面での確認を担当者に依頼する。端末、版、確認結果を残す。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="実画像は使わない。秘密情報の検査に通っても画像や業務文脈までは保証できない。組織の公開手順を優先する。"><div class="kicker"><span class="line"></span>05 · 公開前（10分）</div><h2 class="title">その画像、公開していい？</h2><p class="subtitle">架空のPRに、庁内画面を撮った画像が添付されている。</p><div class="w-body"><div class="s3-quiz card"><h3>画面の端に職員名と内部URLが見える</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>公開を止める。架空データで撮り直し、画像、添付、ログ、差分を見直す。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="認証情報の露出なら公開箇所の削除だけで済ませず管理者へ速やかに連絡。実データを外部AIへ渡さない。"><div class="kicker"><span class="line"></span>05 · 公開前（10分）</div><h2 class="title">不具合の伝え先を選ぶ</h2><p class="subtitle">公開すると第三者が悪用できそうな問題に気づいた。</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card"><h3>公開欄への詳細な投稿を止める。</h3><p></p></div><div class="w-card card"><h3>組織やプロジェクトの非公開窓口を確認。</h3><p></p></div><div class="w-card card"><h3>必要な情報だけを担当者に引き継ぐ。</h3><p></p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="4件という数だけでは同じテストの重複を見逃す。必須項目名とも照合する。実演の判定処理を振り返る。"><div class="kicker"><span class="line"></span>06 · まとめ（10分）</div><h2 class="title">毎回の確認を仕組みにする</h2><p class="subtitle">同じ見落としが続いたら、どこに手を入れる？</p><div class="w-body"><div class="w-grid cols-3"><div class="w-card card"><h3>人が決める</h3><p>何を合格とするか。</p></div><div class="w-card card"><h3>機械で照合</h3><p>必須4項目の実行と結果。</p></div><div class="w-card card"><h3>人が見る</h3><p>業務で使えるか、残る影響。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="一人ずつ発表。次回は担当者が変わり、別のPRも届く。判断を再現するには何を渡すか聞いて終える。"><div class="kicker"><span class="line"></span>06 · まとめ（10分）</div><h2 class="title">受入判断を一文で渡す</h2><p class="subtitle">候補版・根拠・残件・次の担当を入れて提出しよう。</p><div class="w-body"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>候補版Bは時刻4項目が成功。狭い画面の操作、抽選演出、保存・送信の有無が未確認のため保留。担当者は同じ版で確認し、結果をPRに追記してください。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+</main>
+  </div>
+
+  <div id="click-next" title="次のスライドへ" aria-hidden="true"></div>
+  <div id="progress"></div>
+  <div id="notesPanel" role="region" aria-label="講師用ノート"><h3>講師用ノート · Nキーで表示／非表示</h3><div id="notesText"></div></div>
+  <dialog id="overview" aria-labelledby="overviewTitle">
+    <div style="max-width:1100px;margin:auto">
+      <div class="overlay-heading">
+        <span id="overviewTitle">スライド一覧</span>
+        <form method="dialog"><button class="tool-button" type="submit">閉じる</button></form>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </dialog>
+  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
+  <nav id="toolbar" aria-label="スライド操作">
+    <div class="toolbar-group"><span class="toolbar-title">GitHub × AI 勉強会 #4</span></div>
+    <div class="toolbar-group">
+      <button class="tool-button" id="overviewButton" title="スライド一覧（O）"><svg class="svg-icon"><use href="#ico-grid"/></svg><span class="label-short">一覧</span></button>
+      <button class="tool-button" id="notesButton" title="講師用ノート（N）"><svg class="svg-icon"><use href="#ico-notes"/></svg><span class="label-short">ノート</span></button>
+      <button class="tool-button" id="fullButton" title="全画面表示（F）"><svg class="svg-icon"><use href="#ico-fs"/></svg><span class="label-short">全画面</span></button>
+      <button class="tool-button" id="printButton" title="印刷・PDF保存（P）"><svg class="svg-icon"><use href="#ico-print"/></svg><span class="label-short">印刷</span></button>
+      <button class="tool-button" id="helpButton" title="操作方法（?）"><svg class="svg-icon"><use href="#ico-help"/></svg></button>
+    </div>
+    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 20</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
+  </nav>
+
+  <script>
+    (() => {
+      'use strict';
+      const slides=[...document.querySelectorAll('.slide')];
+      const deck=document.getElementById('deck');
+      const progress=document.getElementById('progress');
+      const overview=document.getElementById('overview');
+      const helpPanel=document.getElementById('helpPanel');
+      const notesPanel=document.getElementById('notesPanel');
+      const pageCount=document.getElementById('page-count');
+      const prevButton=document.getElementById('prevButton');
+      const nextButton=document.getElementById('nextButton');
+      let current=0;
+      slides.forEach((s,i)=>{s.querySelector(".slide-index").textContent=String(i+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0")});
+      const slideTitles=slides.map(s=>s.querySelector("h1,h2").textContent.replace(/\s+/g," "));
+      function loadShot(frame,src){
+        const old=frame.querySelector('img'); if(old)old.remove();frame.classList.remove('has-image');
+        const img=document.createElement('img');img.alt=frame.querySelector('.shot-title').textContent;
+        img.onload=()=>{if(img.isConnected)frame.classList.add('has-image')};
+        img.onerror=()=>{if(img.isConnected){frame.classList.remove('has-image');img.remove()}};
+        frame.appendChild(img);img.src=src;
+      }
+      function display(i){
+        current=Math.max(0,Math.min(slides.length-1,i));
+        slides.forEach((s,j)=>{const active=j===current;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active))});
+        pageCount.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+        progress.style.width=((current+1)/slides.length*100)+'%';
+        document.getElementById('notesText').textContent=slides[current].dataset.note||'';notesPanel.scrollTop=0;
+        prevButton.disabled=current===0;nextButton.disabled=current===slides.length-1;
+        document.querySelectorAll('.overview-item').forEach((el,j)=>el.classList.toggle('selected',j===current));
+        try{history.replaceState(null,'','#slide-'+(current+1))}catch(e){}
+      }
+      function showOverview(){
+        helpPanel.classList.remove('open');
+        notesPanel.classList.remove('open');
+        overview.showModal();
+        overviewGrid.children[current].focus();
+      }
+      function showHelp(){notesPanel.classList.remove('open');helpPanel.classList.toggle('open')}
+      function toggleNotes(){helpPanel.classList.remove('open');notesPanel.classList.toggle('open')}
+      function fullscreen(){if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen?.()}}
+      function resize(){const h=window.innerHeight-76;const scale=Math.min((window.innerWidth-28)/1280,(h-24)/720);document.documentElement.style.setProperty('--scale',String(Math.max(.05,scale)))}
+      document.getElementById('prevButton').onclick=()=>display(current-1);
+      document.getElementById('nextButton').onclick=()=>display(current+1);
+      const overviewButton=document.getElementById('overviewButton');
+      overviewButton.onclick=showOverview;
+      overview.addEventListener('close',()=>{if(document.activeElement===document.body)overviewButton.focus()});
+      document.getElementById('notesButton').onclick=toggleNotes;
+      document.getElementById('fullButton').onclick=fullscreen;
+      document.getElementById('printButton').onclick=()=>window.print();
+      document.getElementById('helpButton').onclick=showHelp;
+      document.getElementById('click-next').onclick=()=>display(current+1);
+      const overviewGrid=document.getElementById('overviewGrid');
+      slideTitles.forEach((title,i)=>{const b=document.createElement('button');b.type='button';b.className='overview-item';b.innerHTML='<small>SLIDE '+String(i+1).padStart(2,'0')+'</small><strong></strong>';b.querySelector('strong').textContent=title;b.onclick=()=>{overview.close();display(i);overviewButton.focus()};overviewGrid.appendChild(b)});
+      document.querySelectorAll('.screenshot[data-image]').forEach(f=>loadShot(f,f.dataset.image));
+      document.querySelectorAll('.copy-button').forEach(btn=>btn.addEventListener('click',async()=>{
+        const p=btn.closest('.w-prompt'),txt=p.querySelector('pre').textContent,status=p.querySelector('.copy-status');
+        let copied=false;
+        if(navigator.clipboard&&window.isSecureContext){
+          try{await navigator.clipboard.writeText(txt);copied=true}catch{}
+        }
+        if(!copied){
+          const ta=document.createElement('textarea');
+          ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+          try{copied=document.execCommand('copy')}catch{}finally{ta.remove();btn.focus()}
+        }
+        status.textContent=copied?'コピーしました':'コピーできませんでした。本文を選択してコピーしてください。';
+      }));
+      document.querySelectorAll('.reveal-button').forEach(btn=>btn.addEventListener('click',()=>{const a=btn.nextElementSibling;a.hidden=!a.hidden;btn.setAttribute('aria-expanded',String(!a.hidden));btn.textContent=a.hidden?'判断例を表示':'判断例を隠す'}));
+      document.addEventListener('keydown',e=>{
+        if(overview.open)return;
+        const t=e.target; if(t instanceof HTMLElement&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable||((t.tagName==='BUTTON'||t.tagName==='A')&&e.key===' ')))return;
+        if(e.key==='Escape'){helpPanel.classList.remove('open');notesPanel.classList.remove('open');return}
+        if(helpPanel.classList.contains('open'))return;
+        if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();display(current+1)}
+        else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();display(current-1)}
+        else if(e.key==='Home')display(0);
+        else if(e.key==='End')display(slides.length-1);
+        else if(e.key.toLowerCase()==='o')showOverview();
+        else if(e.key.toLowerCase()==='n')toggleNotes();
+        else if(e.key.toLowerCase()==='f')fullscreen();
+        else if(e.key.toLowerCase()==='p'){e.preventDefault();window.print()}
+        else if(e.key==='?')showHelp();
+      });
+      window.addEventListener('resize',resize);
+      window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m)display(Number(m[1])-1)});
+      const initial=location.hash.match(/^#slide-(\d+)$/);
+      display(initial?Number(initial[1])-1:0);resize();
+    })();
+  </script>
+<script>
+  (() => {
+    const panel = document.getElementById('demo-panel');
+    const testPanel = document.getElementById('test-panel');
+    function state(version) { return {version, seconds:0, drawnAt:null}; }
+    function act(s, action) {
+      if (action==='draw') s.drawnAt=s.seconds;
+      if (action==='advance') s.seconds+=5;
+      if (action==='reload') Object.assign(s,state(s.version));
+    }
+    function displayTime(s) {
+      if(s.drawnAt===null) return '空欄';
+      const seconds=s.version==='A'?s.seconds:s.drawnAt;
+      return new Date(32400000+seconds*1000).toISOString().slice(11,19);
+    }
+    let s=state('A');
+    function renderDemo() {
+      panel.querySelector('strong').textContent='表示時刻　'+displayTime(s);
+      panel.querySelector('output').textContent='版 '+s.version+'　経過 '+s.seconds+' 秒';
+    }
+    panel.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      if(b.dataset.action==='switch') s=state(s.version==='A'?'B':'A');
+      else act(s,b.dataset.action);
+      renderDemo();
+    }));
+    renderDemo();
+    function runTests(version) {
+      const expected=['空欄','09:00:00','09:00:05','空欄'];
+      const names=['初期','待機','再抽選','再読込'];
+      const samples=[];
+      if(version!=='none') {
+        const candidate=state(version);
+        samples.push(displayTime(candidate));
+        act(candidate,'draw');act(candidate,'advance');samples.push(displayTime(candidate));
+        act(candidate,'draw');samples.push(displayTime(candidate));
+        act(candidate,'reload');samples.push(displayTime(candidate));
+      }
+      const rows=samples.map((value,i)=>({name:names[i],value,pass:value===expected[i]}));
+      const failed=rows.filter(row=>!row.pass).length;
+      const ok=names.every(name=>rows.some(row=>row.name===name&&row.pass))&&failed===0;
+      testPanel.querySelector('.lab-result').dataset.status=ok?'pass':'hold';
+      testPanel.querySelector('strong').textContent='実行 '+rows.length+' 件　失敗 '+failed+' 件';
+      testPanel.querySelector('output').textContent='失敗数だけで判定 → '+(failed?'失敗':'成功')+'　／　必須項目で判定 → '+(ok?'合格':'保留')+'\n'+(rows.map(row=>row.name+' '+row.value+(row.pass?' ✓':' ×')).join('　')||'実行された項目なし');
+    }
+    testPanel.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>runTests(b.dataset.action)));
+  })();
+</script>
+</body>
+</html>
