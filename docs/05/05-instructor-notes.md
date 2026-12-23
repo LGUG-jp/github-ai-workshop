@@ -1,6 +1,6 @@
 # 第5回　AIと一緒につくる共同開発基盤（120分）
 
-[投影資料](05-index.html) ・ [共通開発標準 v1.0](https://github.com/LGUG-jp/.github/blob/development-standard-v1.0/DEVELOPMENT_STANDARD.md)。左右キーで移動、一覧でジャンプ、Nで講師メモを投影画面に表示。解答を見せたくない場合はこの文書を別端末で開く。演習は架空の事例。実データやアカウントは不要。
+[投影資料](https://lgug-jp.github.io/github-ai-workshop/05/05-index.html) ・ [共通開発標準 v1.0](https://github.com/LGUG-jp/.github/blob/development-standard-v1.0/DEVELOPMENT_STANDARD.md)。左右キーで移動、一覧でジャンプ、Nで講師メモを投影画面に表示。解答を見せたくない場合はこの文書を別端末で開く。演習は架空の事例。実データやアカウントは不要。
 
 左右キーで順に読む。図は上から下へ。ワークは任意で、判断例を開くだけでも進められる。コピーした例の版名や条件は自分の案件に合わせる。
 
@@ -33,12 +33,19 @@ PRは変更を取り込んでほしいという提案。第4回の候補版Bの�
 srcは実装、testsはテスト。Skillの置き場はツールに合わせる。LICENSEは利用・再配布の条件を確認して選ぶ。
 
 ```text
-README.md    AGENTS.md    CONTRIBUTING.md    SECURITY.md    LICENSE
-docs/   requirements.md   architecture.md   coding-standards.md
-        design-system.md  security-requirements.md  testing.md
-.agents/skills/   code-quality-review/   security-review/   ui-review/
-.github/   ISSUE_TEMPLATE/   pull_request_template.md   workflows/
-src/    tests/
+omikuji-app/
+├── README.md / AGENTS.md
+├── CONTRIBUTING.md / SECURITY.md / LICENSE
+├── docs/
+│   ├── requirements.md        # 要件・制約
+│   ├── architecture.md        # 構成と理由
+│   ├── coding-standards.md    # 実装規約
+│   ├── design-system.md       # 画面の基準
+│   ├── security-requirements.md # 安全要件
+│   └── testing.md             # 検証手順
+├── .agents/skills/            # レビュー用Skill
+├── .github/                   # テンプレ・CI
+└── src/ , tests/              # 本体・自動テスト
 ```
 
 ## 03 · 文書の役割と書き方（20分）
@@ -133,7 +140,7 @@ Aは結果表示、Bは説明文ファイル、CはAが作る表示部分に依�
 
 ### 23　二つのブランチを試す
 
-上がA、下がB、右端は両方を含む統合候補。線の合流だけで承認にならない。作業中の変更がある場合は勝手に捨てない。
+左がA、右がB、下端は両方を含む統合候補。線の合流だけで承認にならない。作業中の変更がある場合は勝手に捨てない。
 
 ### 24　Cはどの版から始める？
 
@@ -149,7 +156,7 @@ Aの結果表示を変更しました。利用者役は引き直しを、レビ�
 
 ### 26　誰が、何を残す？
 
-講師の一例はチャットで相談、OMPで作業、別のAIでレビュー、人が判断。製品をそろえる必要はない。
+講師の一例はチャットで相談、開発ツール（例：OMP）で作業、別のAIでレビュー、人が判断。製品をそろえる必要はない。
 
 ### 27　進み方を四つに分ける
 
@@ -200,3 +207,7 @@ B1は単独で受入可。A2は公開前検査が時間切れのため保留。B
 ### 36　明日、何を残しますか？
 
 まとめ。どのリポジトリのどこに、何を残し、誰に見てもらうか例示する。実業務の情報は会場で共有しない。
+
+### 37　個人のAI活用を、チームで続けられる基盤へ。
+
+全5回の振り返り。個人のAI活用をチームの品質・連携・継続につなげるのは、立派な仕組みより「正本・根拠・判断者」を残す習慣。まずは次のPRで残件と担当を一行添えることから始める。質疑応答。

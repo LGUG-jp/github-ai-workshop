@@ -45,4 +45,5 @@
 
 - 第2回：[スライド](https://lgug-jp.github.io/github-ai-workshop/02/02-index.html)・[実習プロンプト](02/prompts.md)
 - 第2.5回：[スライド](https://lgug-jp.github.io/github-ai-workshop/02-5/02-5-index-ai-first.html)
-- [第4回の検証実習](04/04-index.html)・[第5回の引き継ぎ演習](05/05-index.html)
+- 第4回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/04/04-index.html)・[講師ノート](04/04-instructor-notes.md)
+- 第5回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/05/05-index.html)・[講師ノート](05/05-instructor-notes.md)
