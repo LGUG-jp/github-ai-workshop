@@ -1,6 +1,6 @@
 # 実習カード：何ができたら完了か
 
-第2回で相談したことを、第2.5回の実装・確認、第4回のレビュー判断に引き継ぐカードです。ファイルにコピーして記入してください。第2回は「変更前に決める」までで完了です。第4回は構成案で、カードは先に使えます。
+第2回で相談したことを、第2.5回の実装・確認、第4回のレビュー判断に引き継ぐカードです。ファイルにコピーして記入してください。第2回は「変更前に決める」までで完了です。第4回では検証結果を記入し、第5回では別の担当者が判断を再現できるか確認します。
 
 ## 変更前に決める（第2回）
 
@@ -45,4 +45,5 @@
 
 - 第2回：[スライド](https://lgug-jp.github.io/github-ai-workshop/02/02-index.html)・[実習プロンプト](02/prompts.md)
 - 第2.5回：[スライド](https://lgug-jp.github.io/github-ai-workshop/02-5/02-5-index-ai-first.html)
-- 第4回（準備中）：[ロードマップの構成案](../planning/workshop-roadmap.md#5-第4回ai開発の品質を高める応用編)
+- 第4回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/04/04-index.html)・[講師ノート](04/04-instructor-notes.md)
+- 第5回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/05/05-index.html)・[講師ノート](05/05-instructor-notes.md)
