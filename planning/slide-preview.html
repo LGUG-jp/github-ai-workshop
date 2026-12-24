@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>教材の変更前後を比較｜GitHub × AI 勉強会</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10243b;color:white;font:16px system-ui;display:flex;flex-direction:column;height:100dvh}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 2vw}
+select,button{font:inherit;padding:8px 12px;border:1px solid #8097ab;border-radius:5px;cursor:pointer;min-height:44px}
+select{background:white;color:#10243b;max-width:100%}
+#topic{width:min(36vw,460px)}
+[hidden]{display:none!important}
+button{background:#203d59;color:inherit}
+button[aria-pressed=true]{background:#98ecd8;color:#0c3040}
+:focus-visible{outline:3px solid #ffdc71;outline-offset:2px}
+iframe{width:100%;flex:1;min-height:0;border:0}
+strong{margin-right:auto}a{color:#a2f4de}p{margin:1em 2vw}
+@media(max-width:980px){header{font-size:14px}strong{display:none}button,select{padding:6px}}
+@media(max-width:650px){header{font-size:13px;gap:5px}select{flex:1}#topic{flex:1 0 100%;max-width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <strong>教材の比較</strong>
+  <select id="deck" aria-label="教材"></select>
+  <select id="topic" aria-label="対象スライド"></select>
+  <button id="before">変更前</button><button id="after">変更後</button>
+  <button id="printSlide">この1枚を印刷</button><a id="source" target="_blank" rel="noopener">本編を開く</a>
+</header>
+<p id="message" role="status" hidden></p>
+<iframe title="教材の比較" allowfullscreen></iframe>
+<script>
+'use strict';
+const decks = [
+  ['第1回','01/01-index.html',[[2,6]]],
+  ['第2回','02/02-index.html',[[3,19],[21,37]]],
+  ['第2.5回','02-5/02-5-index-ai-first.html',[[3,22],[24,27],[30,36],[38,42]]],
+  ['第3回','03/03-index.html',[[2,7],[9,12],[15,23],[25,30],[32,41]]],
+  ['単独研修','workshops/ai-app-intro/index.html',[[4,8],[10,12],[14,15],[17,24],[31,31]],n=>'s'+String(n).padStart(2,'0')],
+  ['Web補足','supplements/web-app-preview/index.html',[[7,9],[16,19],[27,29],[33,35]],String],
+  ['第4回（案）','04/04-index.html',[[1,31]]],
+  ['第5回（案）','05/05-index.html',[[1,37]]]
+];
+const byId = id => document.getElementById(id);
+const frame = document.querySelector('iframe');
+const deck = byId('deck'), topic = byId('topic'), message = byId('message');
+const before = byId('before'), after = byId('after'), printSlide = byId('printSlide');
+const params = new URLSearchParams(location.search);
+// 最初に共有した8枚の比較リンクも同じページを開く。
+const samples = [[2,30],[2,24],[1,6],[1,12],[3,12],[0,3],[0,4],[0,5]];
+const [initialDeck,initialSlide] = params.has('page') && samples[Number(params.get('page'))] || [Number(params.get('deck')),Number(params.get('slide'))];
+let current = params.get('mode') !== 'before';
+let navigation = 0;
+function topics(index, slide) {
+  deck.value = String(index);
+  topic.replaceChildren();
+  for (const [from,to] of decks[index][2]) {
+    for (let n=from;n<=to;n++) topic.add(new Option(`${n}枚目`, n, false, n===slide));
+  }
+}
+function warn(text) {
+  message.textContent=text;
+  message.hidden=false;
+  frame.hidden=true;
+}
+async function show(changed) {
+  const request=++navigation;
+  current=changed;
+  const [,path,,anchor=n=>'slide-'+n] = decks[deck.selectedIndex];
+  const target = path+'#'+anchor(topic.value);
+  byId('source').href='../docs/'+target;
+  before.setAttribute('aria-pressed', !changed);
+  after.setAttribute('aria-pressed', changed);
+  history.replaceState(null,'',`?deck=${deck.value}&slide=${topic.value}&mode=${changed?'after':'before'}`);
+  printSlide.disabled=true;
+  const resource = new URL((changed?'../docs/':'../tmp/slide21-base/docs/')+target,location.href);
+  if (!changed) {
+    const response=await fetch(resource,{method:'HEAD'});
+    if(request!==navigation)return;
+    if(!response.ok){warn('比較用の変更前データがありません。教材デザインガイドの「変更前との比較」を参照してください。');return;}
+  }
+  message.hidden=true;
+  frame.hidden=false;
+  // 同じ教材内の選択でも、実演を初期状態に戻して比較する。
+  resource.searchParams.set('compare',topic.value);
+  frame.contentWindow.location.replace(resource.href);
+}
+frame.onload=()=>{
+  const doc=frame.contentDocument;
+  if (!doc || !doc.querySelector('section.slide.active')) return;
+  const slides=[...doc.querySelectorAll('section.slide')];
+  function describe(option) {
+    const slide=slides[Number(option.value)-1];
+    const heading=slide.querySelector('h1,h2')?.textContent.trim().replace(/\s+/g,' ');
+    option.textContent=option.value+'枚目'+(heading?'｜'+heading:'');
+  }
+  for (const option of topic.options) describe(option);
+  // 本編の矢印キーで比較対象外に進んでも、切り替える版のページを揃える。
+  const sync = () => {
+    const n=slides.findIndex(slide=>slide.classList.contains('active'))+1;
+    if(!n || n===Number(topic.value))return;
+    topic.querySelector('[data-extra]')?.remove();
+    if(!topic.querySelector(`option[value="${n}"]`)){
+      const extra=new Option('',n);
+      extra.dataset.extra='';
+      describe(extra);
+      topic.add(extra);
+    }
+    topic.value=String(n);
+    const [,path,,anchor=value=>'slide-'+value]=decks[deck.selectedIndex];
+    byId('source').href='../docs/'+path+'#'+anchor(n);
+    history.replaceState(null,'',`?deck=${deck.value}&slide=${n}&mode=${current?'after':'before'}`);
+  };
+  const observer=new MutationObserver(sync);
+  for (const slide of slides) observer.observe(slide,{attributes:true,attributeFilter:['class']});
+  frame.contentWindow.addEventListener('pagehide',()=>observer.disconnect());
+  const style=doc.createElement('style');
+  style.textContent='@media print{.single-print section.slide:not(.active){display:none!important}.single-print section.slide.active{break-after:auto!important;page-break-after:auto!important}}';
+  doc.head.append(style);
+  frame.contentWindow.addEventListener('afterprint',()=>doc.body.classList.remove('single-print'));
+  printSlide.disabled=false;
+  frame.focus();
+};
+printSlide.onclick=()=>{
+  frame.contentDocument.body.classList.add('single-print');
+  frame.contentWindow.print();
+};
+decks.forEach(([name],index)=>deck.add(new Option(name,index)));
+topics(decks[initialDeck]?initialDeck:0,initialSlide);
+if(location.protocol==='file:') {
+  document.querySelector('header').hidden=true;
+  warn('リポジトリ直下で python -m http.server 8765 --bind 127.0.0.1 を実行し、http://127.0.0.1:8765/planning/slide-preview.html を開いてください。');
+} else {
+  deck.onchange=()=>{topics(deck.selectedIndex);show(current);};
+  topic.onchange=()=>show(current);
+  before.onclick=()=>show(false);
+  after.onclick=()=>show(true);
+  show(current);
+}
+</script>
+</body>
+</html>
