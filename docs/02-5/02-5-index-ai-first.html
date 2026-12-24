@@ -523,7 +523,7 @@ AIは作業を支援しますが、権限や環境によってIssueが読めな�
 
 <section class="slide light" data-note="【トークスクリプト】
 
-git diffだけでは未追跡ファイルの内容は確認できません。AIにgit statusと差分を確認させ、新規ファイルも対象に含めます。AIの説明と人の受入確認を合わせて判断。ステージ後の最終差分も確認する。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">AIに差分と検証結果を説明させる</h2><p class="subtitle">Commit・Pushの前に、今回の変更を人が確認する。</p><div class="w-body"><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>今回のIssueに対する変更差分を確認してください。
+git diffだけでは未追跡ファイルの内容は確認できません。AIにgit statusと差分を確認させ、新規ファイルも対象に含めます。AIの説明と人の受入確認を合わせて判断。ステージ後の最終差分も確認する。差分や動作の記録も成果物（アーティファクト）です。AIには変更箇所と確認条件を伝え、人は実画面で抽選時刻を見比べます。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">AIに差分と検証結果を説明させる</h2><p class="subtitle">Commit・Pushの前に、成果物（アーティファクト）の差分と動作記録を見比べる。</p><div class="w-body"><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>今回のIssueに対する変更差分を確認してください。
 変更したファイルと理由、意図しない変更や秘密情報の混入、確認した動作・未確認事項を説明してください。
 新規ファイルも含めて確認し、まだcommit・pushは行わないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>目的どおりの変更か。新規ファイル・差分・動作確認結果を自分でも確認する。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b><button class="copy-button" type="button">コピー</button></div><pre>git status
 git diff
