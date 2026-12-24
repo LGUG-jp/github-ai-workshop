@@ -373,6 +373,81 @@ h2 {
 .conn-mix { background: linear-gradient(90deg, var(--orange), var(--cyan-bright)); }
 .conn-c { background: linear-gradient(90deg, var(--cyan-bright), var(--cyan)); }
 
+#s15 .mod-box p { font-size: 30px; min-height: 2lh; text-wrap: balance; }
+#s15 .mod-tag { font-size: 26px; }
+#s15 .module-chain { align-items: stretch; }
+#s15 .mod-conn { align-self: center; }
+.step-return {
+  position: relative;
+  margin: -16px calc((100% - 3 * 44px) / 8);
+  border: 6px solid #b45309;
+  border-top: none;
+  border-radius: 0 0 32px 32px;
+  text-align: center;
+  color: #92400e;
+  font-size: 32px;
+  font-weight: 800;
+  padding: 0 0 12px;
+}
+.step-return::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: -19px;
+  border: 16px solid transparent;
+  border-top: 0;
+  border-bottom: 24px solid #b45309;
+}
+
+/* 架空の画面例・対話・確認手順 */
+.scene {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  align-items: center;
+  gap: 70px;
+  font-size: 36px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+.story { display: flex; flex-direction: column; gap: 28px; }
+.story h3 { font-size: 46px; line-height: 1.35; color: var(--navy); }
+.dark .story h3 { color: white; }
+.scene .bm-bar span { font-weight: 700; font-family: inherit; font-size: 30px; color: white; }
+.scene .bm-body { padding: 28px 42px; color: var(--ink); }
+.scene strong, .examples dt { color: #155e75; }
+.scene strong { font-size: 48px; }
+.examples { margin: 0; font-size: 36px; font-weight: 700; line-height: 1.45; }
+.examples > div {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 3px solid var(--line);
+}
+.examples dt { font-weight: 900; }
+.examples dd { margin: 0; }
+.scene .examples { font-size: 33px; }
+.scene .examples > div { grid-template-columns: 32% 1fr; }
+.compare { display: flex; gap: 22px; }
+.compare button {
+  font: inherit;
+  border: 3px solid #155e75;
+  border-radius: 12px;
+  color: #155e75;
+  background: white;
+  cursor: pointer;
+  padding: 12px 24px;
+}
+.compare button[aria-pressed="true"] { background: #155e75; color: white; }
+.scene button:focus-visible { outline: 6px solid var(--orange-deep); outline-offset: 5px; }
+.version { min-height: 170px; }
+.version b { display: block; color: var(--orange-deep); }
+@media print {
+  .compare { display: none; }
+  .version[hidden] { display: block; }
+  .version { min-height: 0; font-size: 31px; }
+}
+
 /* ===========================================
    COMPARISON MATRIX (Slide 04) — 元PPTX image5 オマージュ
    =========================================== */
@@ -503,7 +578,7 @@ h2 {
   justify-content: center;
 }
 .sc-item h3 { font-size: 38px; font-weight: 900; color: var(--navy); }
-.sc-item p { font-size: 28px; line-height: 1.4; color: #475569; font-weight: 600; }
+.sc-item p { font-size: 32px; line-height: 1.4; color: #475569; font-weight: 600; }
 
 .ribbon-grid {
   display: grid;
@@ -1759,6 +1834,7 @@ dialog::backdrop { background: rgba(7, 13, 25, 0.76); }
       <div class="mod-conn conn-mix reveal d4" aria-hidden="true"></div>
       <div class="mod-box mod-o reveal d4"><div class="mod-tag">04 IMPROVE</div><svg class="v-ico" width="82" height="82" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#FFEDD5"/><path d="M52 27A21 21 0 0 0 14 16l-4 6m0-10v10h10M12 37a21 21 0 0 0 38 11l4-6m0 10V42H44" stroke="#EA580C" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>改善する</h3><p>変更を依頼</p></div>
     </div>
+      <div class="step-return reveal d5">改善点をもとに、もう一度相談する</div>
       <div class="take reveal d5">自作を実行してよいか判断できなければ、確認済みの見本へ。</div>
     </div>
     <footer class="footer"><span>AIアプリ開発体験 / LGUG-jp</span><span>15 / 33</span></footer>
@@ -1809,20 +1885,11 @@ dialog::backdrop { background: rgba(7, 13, 25, 0.76); }
       <p class="sub reveal d1">WORK 02 / アプリ作成</p>
     </header>
     <div class="content">
-      
-    <div class="prompt-layout">
-      <div class="chat-stage reveal d1">
-        <div class="bubble human reveal d2">こんな困りごとを解決したい。</div>
-        <div class="bubble ai reveal d3">誰が使う？ 必要な機能は？<br>どこまで作る？</div>
+      <div class="scene reveal d2">
+        <div class="story"><p class="bubble human">会議の準備漏れが心配です。</p>
+          <p class="bubble ai">誰が使いますか？ 何ができると便利ですか？ どこまで作りますか？</p><p class="bubble human">担当者が会議前に、何件準備できたか確かめたいです。</p></div>
+        <div class="story"><h3>PLAN　まずは相談</h3><p>課題・利用者・どうなれば便利かを伝える。</p><p>今は計画だけ。<br>まだコードは書かない。</p><button type="button" class="copybtn" data-copy="plan"><svg class="v-ico" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="20" y="17" width="33" height="39" rx="5" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="M43 17V8H11v39h9M28 29h17M28 38h17M28 47h10" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round"/></svg><span>プロンプトをコピー</span></button></div>
       </div>
-      <div class="prompt-focus reveal d2">
-        <div class="pf-tag">まずは PLAN から</div>
-        <h3>伝えるのは、この3つ。</h3>
-        <p>課題・利用者・どうなれば便利か</p>
-        <p class="pf-note">まずは計画。まだコードは書かない。</p>
-        <button type="button" class="copybtn" data-copy="plan"><svg class="v-ico" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="20" y="17" width="33" height="39" rx="5" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="M43 17V8H11v39h9M28 29h17M28 38h17M28 47h10" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round"/></svg><span>プロンプトをコピー</span></button>
-      </div>
-    </div>
       <div class="take reveal d5">最初から完璧なプロンプトでなくて大丈夫。</div>
     </div>
     <footer class="footer"><span>AIアプリ開発体験 / LGUG-jp</span><span>17 / 33</span></footer>
@@ -1837,13 +1904,14 @@ dialog::backdrop { background: rgba(7, 13, 25, 0.76); }
       
     </header>
     <div class="content">
-      
-    <div class="ribbon-grid">
-      <div class="ribbon rb-o reveal d1"><div class="rb-ico"><svg class="v-ico" width="76" height="76" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M13 58V8" stroke="#EA580C" stroke-width="3.6" stroke-linecap="round"/><path d="M13 11c16-9 25 9 41 0v26c-16 9-25-9-41 0z" fill="#FFEDD5" stroke="#EA580C" stroke-width="3.2" stroke-linejoin="round"/></svg></div><div><h3>目的</h3><p>何を解決できればOK？</p></div></div>
-      <div class="ribbon rb-c reveal d2"><div class="rb-ico"><svg class="v-ico" width="76" height="76" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="18" r="11" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="M11 56v-7c0-12 9-19 21-19s21 7 21 19v7z" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/></svg></div><div><h3>利用者</h3><p>誰が、どんな場面で？</p></div></div>
-      <div class="ribbon rb-n reveal d3"><div class="rb-ico"><svg class="v-ico" width="76" height="76" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="9" y="8" width="46" height="48" rx="8" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="3.2"/><path d="m18 23 4 4 7-8m-11 19 4 4 7-8M34 24h13M34 39h13" stroke="#1E3A8A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>必要な機能</h3><p>最初は1〜3個</p></div></div>
-      <div class="ribbon rb-o reveal d4"><div class="rb-ico"><svg class="v-ico" width="76" height="76" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M4 32s10-17 28-17 28 17 28 17-10 17-28 17S4 32 4 32z" fill="#FFEDD5" stroke="#EA580C" stroke-width="3.2"/><circle cx="32" cy="32" r="9" fill="#fff" stroke="#EA580C" stroke-width="3.2"/><circle cx="32" cy="32" r="3.5" fill="#EA580C"/></svg></div><div><h3>確認方法</h3><p>どんな結果なら成功？</p></div></div>
-    </div>
+      <div class="scene reveal d2">
+        <div class="story"><p class="bubble human">準備漏れを防ぎたい。会議前に担当者が使います。</p>
+          <p class="bubble ai">準備の一覧と件数の表示、リセットの3つに絞りませんか？</p><p>必要な機能は最初は1〜3個。<br>目的・利用者・確認方法も決める。</p></div>
+        <div class="browser-mock">
+          <div class="bm-bar"><i></i><i></i><i></i><span>画面案 / 会議準備チェック</span></div>
+          <div class="bm-body"><strong>0 / 3 件完了</strong><p>□ 資料　□ 会場　□ 案内</p><p>確認方法：1件選ぶと1 / 3。<br>リセットで0 / 3に戻る。</p></div>
+        </div>
+      </div>
       <div class="take reveal d5">AIの提案をそのまま採用せず、グループで確認する。</div>
     </div>
     <footer class="footer"><span>AIアプリ開発体験 / LGUG-jp</span><span>18 / 33</span></footer>
@@ -1858,20 +1926,14 @@ dialog::backdrop { background: rgba(7, 13, 25, 0.76); }
       
     </header>
     <div class="content">
-      
-    <div class="prompt-layout">
-      <div class="chat-stage light reveal d1">
-        <div class="bubble human reveal d2">この計画で進めよう。<br>1つのHTMLで作って。</div>
-        <div class="bubble ai codebubble reveal d3"><svg class="v-ico" width="60" height="60" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="6" y="10" width="52" height="44" rx="8" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="m24 23-9 9 9 9m16-18 9 9-9 9M35 20l-6 24" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>index.html</strong><span>画面・見た目・動き</span></div></div>
+      <div class="scene reveal d2">
+        <div class="story"><h3>BUILD　確認した計画で依頼</h3><p class="bubble human">1つのHTMLで作ってください。余計な機能は足さず、外部通信・保存は使わないでください。</p>
+          <p class="bubble ai">index.html に画面・見た目・動きをまとめます。</p><button type="button" class="copybtn" data-copy="build"><svg class="v-ico" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="20" y="17" width="33" height="39" rx="5" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="M43 17V8H11v39h9M28 29h17M28 38h17M28 47h10" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round"/></svg><span>プロンプトをコピー</span></button></div>
+        <div class="browser-mock">
+          <div class="bm-bar"><i></i><i></i><i></i><span>試作品の画面例 / まだ実行しない</span></div>
+          <div class="bm-body"><strong>会議準備チェック</strong><p>0 / 3 件完了</p><p>□ 資料　□ 会場　□ 案内</p><p>［リセット］</p></div>
+        </div>
       </div>
-      <div class="prompt-focus light reveal d2">
-        <div class="pf-tag">BUILD 依頼</div>
-        <h3>確認した計画をもとに依頼</h3>
-        <p>余計な機能は追加しない。</p>
-        <p>外部通信・保存は使わない。</p>
-        <button type="button" class="copybtn" data-copy="build"><svg class="v-ico" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="20" y="17" width="33" height="39" rx="5" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="M43 17V8H11v39h9M28 29h17M28 38h17M28 47h10" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round"/></svg><span>プロンプトをコピー</span></button>
-      </div>
-    </div>
       <div class="take reveal d5">コードと実行前の確認事項も、AIに説明してもらう。</div>
     </div>
     <footer class="footer"><span>AIアプリ開発体験 / LGUG-jp</span><span>19 / 33</span></footer>
@@ -1975,19 +2037,21 @@ dialog::backdrop { background: rgba(7, 13, 25, 0.76); }
       
     </header>
     <div class="content">
-      
-    <div class="prompt-layout">
-      <div class="chat-stage light reveal d1">
-        <div class="bubble human reveal d2">入力欄が分かりにくかった。<br>説明を短くして。</div>
-        <div class="bubble ai reveal d3">必要な部分だけ直すね。<br>他の動きも再確認しよう。</div>
+      <div class="scene reveal d2">
+        <div class="story"><h3>起きたことと希望を伝える</h3><p class="bubble human">入力欄が分かりにくかった。説明を短くして。</p>
+          <p class="bubble ai">必要な部分だけ直します。他の動きも再確認しましょう。</p><p>変更後も、実行前に安全を確認する。</p><button type="button" class="copybtn" data-copy="improve"><svg class="v-ico" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="20" y="17" width="33" height="39" rx="5" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="M43 17V8H11v39h9M28 29h17M28 38h17M28 47h10" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round"/></svg><span>プロンプトをコピー</span></button></div>
+        <div class="browser-mock">
+          <div class="bm-bar"><i></i><i></i><i></i><span>操作模型 / 改善前と改善後を選んで比較</span></div>
+          <div class="bm-body"><div class="compare">
+            <button type="button" aria-pressed="true">改善前</button>
+            <button type="button" aria-pressed="false">改善後</button>
+          </div>
+          <div aria-live="polite">
+            <div class="version"><b>改善前</b>会議を行うために必要となる時間を分単位で入力してください。<br>［ 30 ］</div>
+            <div class="version" hidden><b>改善後</b>会議時間（分）<br>［ 30 ］</div>
+          </div></div>
+        </div>
       </div>
-      <div class="prompt-focus light reveal d2">
-        <div class="pf-tag">対話でブラッシュアップ</div>
-        <h3>実際に起きたことを伝える</h3>
-        <p>何が起きた？<br>どうなればよい？</p>
-        <button type="button" class="copybtn" data-copy="improve"><svg class="v-ico" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="20" y="17" width="33" height="39" rx="5" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="M43 17V8H11v39h9M28 29h17M28 38h17M28 47h10" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round"/></svg><span>プロンプトをコピー</span></button>
-      </div>
-    </div>
       <div class="take reveal d5">変更後は、直した部分と元の機能の両方を確かめる。</div>
     </div>
     <footer class="footer"><span>AIアプリ開発体験 / LGUG-jp</span><span>23 / 33</span></footer>
@@ -2002,12 +2066,24 @@ dialog::backdrop { background: rgba(7, 13, 25, 0.76); }
       
     </header>
     <div class="content">
-      
-    <div class="pillar-3">
-      <div class="pillar p-o reveal d1"><div class="p-badge">01</div><svg class="v-ico" width="88" height="88" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 10h48v34H30L17 55V44H8z" fill="#FFEDD5" stroke="#EA580C" stroke-width="3.2" stroke-linejoin="round"/><path d="M18 22h28M18 32h18" stroke="#EA580C" stroke-width="3.4" stroke-linecap="round"/></svg><h3>状況を伝える</h3><p>何をしたら、どうなった？</p></div>
-      <div class="pillar p-c reveal d2"><div class="p-badge">02</div><svg class="v-ico" width="88" height="88" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="27" cy="27" r="17" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="m40 40 16 16" stroke="#0891B2" stroke-width="4.2" stroke-linecap="round"/></svg><h3>原因を調べる</h3><p>エラーや条件を確認</p></div>
-      <div class="pillar p-n reveal d3"><div class="p-badge">03</div><svg class="v-ico" width="88" height="88" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="7" y="7" width="21" height="21" rx="5" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="3.2"/><rect x="36" y="7" width="21" height="21" rx="5" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="3.2"/><rect x="7" y="36" width="21" height="21" rx="5" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="3.2"/><rect x="36" y="36" width="21" height="21" rx="5" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="3.2"/></svg><h3>小さくする</h3><p>中心の機能1つに絞る</p></div>
-    </div>
+      <div class="scene reveal d2">
+        <div class="story"><dl class="examples reveal d2">
+        <div><dt>状況を伝える</dt><dd>何をしたら、どうなった？</dd></div>
+        <div><dt>原因を調べる</dt><dd>エラーや入力条件を確認。</dd></div>
+        <div><dt>小さくする</dt><dd>中心の機能1つに絞る。</dd></div>
+      </dl><p>相談前に、個人情報や内部パスが含まれていないか確認する。</p></div>
+        <div class="browser-mock">
+          <div class="bm-bar"><i></i><i></i><i></i><span>操作模型 / 改善前と改善後を選んで比較</span></div>
+          <div class="bm-body"><div class="compare">
+            <button type="button" aria-pressed="true">改善前</button>
+            <button type="button" aria-pressed="false">改善後</button>
+          </div>
+          <div aria-live="polite">
+            <div class="version"><b>改善前</b>時間を空欄のまま計算<br>結果：0分と表示された。</div>
+            <div class="version" hidden><b>改善後</b>時間を空欄のまま計算<br>「時間を入力してください」と表示。</div>
+          </div></div>
+        </div>
+      </div>
       <div class="take reveal d5">完成しなくても、課題と次の一手が見つかれば成果。 <button type="button" class="copybtn" data-copy="debug"><svg class="v-ico" width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="20" y="17" width="33" height="39" rx="5" fill="#CFFAFE" stroke="#0891B2" stroke-width="3.2"/><path d="M43 17V8H11v39h9M28 29h17M28 38h17M28 47h10" stroke="#0891B2" stroke-width="3.2" stroke-linecap="round"/></svg><span>相談文をコピー</span></button></div>
     </div>
     <footer class="footer"><span>AIアプリ開発体験 / LGUG-jp</span><span>24 / 33</span></footer>
@@ -2631,6 +2707,17 @@ $('minutes').addEventListener('change', () => {
 fit();
 const initHash = location.hash.match(/^#s(\d+)$/);
 show(initHash ? Number(initHash[1]) - 1 : 0, {hash: false});
+// 改善前後は同じ位置で比較し、印刷時には両方を表示する。
+document.querySelectorAll('.compare').forEach(group => {
+  const versions = group.parentElement.querySelectorAll('.version');
+  const buttons = group.querySelectorAll('button');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach((choice, index) => {
+      choice.setAttribute('aria-pressed', String(choice === button));
+      versions[index].hidden = choice !== button;
+    });
+  }));
+});
 </script>
 </body>
 </html>

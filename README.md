@@ -45,7 +45,8 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 ### 講師・教材を配布する方へ
 
 - [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/speaker-notes.md)・[第3回の講師用ノート](docs/03/03-instructor-notes.md)
-- 端末に保存して使う場合は、各回のフォルダ構成を保ってください。第1・2回は画像用の `images/`、第3回は連携図解の `ai-workspace.html` も必要です。開催前に投影用の端末で画像と図解が開くことを確認してください。
+- 端末に保存して使う場合は、`docs/` 以下のフォルダ構成を保ってください。第1・2・2.5・3回の図解には、各回のフォルダと同じ階層の `assets/` にある `slide-lessons.css` と `slide-lessons.js` が必要です。第1・2回は画像用の `images/`、第3回は連携図解の `ai-workspace.html` も一緒に保存してください。開催前に投影用の端末で画像と図解が開くことを確認してください。
+- スライドを作成・修正する方は、[教材デザインガイド](planning/slide-design.md)を参照してください。
 - 各回の学習目標・時間配分と今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
 
 ## ライトニングトーク（LT）
@@ -91,7 +92,7 @@ github-ai-workshop/
 ├── .github/             # セキュリティポリシー等
 ├── docs/                # GitHub Pagesの公開対象
 │   ├── index.html       # 教材ポータル
-│   ├── assets/          # ポータルの画像・スタイル・スクリプト
+│   ├── assets/          # ポータルの画像とスタイル、教材の共通図解
 │   ├── supplements/     # 補足教材・技術図解
 │   ├── workshops/       # 単独開催型の職場研修・体験教材
 │   │   └── ai-app-intro/
@@ -99,10 +100,11 @@ github-ai-workshop/
 │   ├── 02/              # 第2回スライド・画像・配布資料・ノート
 │   ├── 02-5/            # 第2.5回スライド
 │   ├── 03/              # 第3回スライド・AI Workspace・ノート
-│   ├── 04/              # 品質の実習・ノート
-│   └── 05/              # 共同開発演習・ノート
+│   ├── 04/              # 品質とレビューのスライド案・ノート
+│   └── 05/              # 共同開発のスライド案・ノート
 └── planning/
     ├── workshop-roadmap.md
+    ├── slide-design.md
     └── ai-app-intro-plan.md
 ```
 
