@@ -39,9 +39,9 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 ### 補足教材・技術図解
 
-- [第5.5回 並行開発と合流](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/index.html)：ブランチの起点、Worktree、合流後の再確認（35分）。
 - [Webアプリはどうやって動くの？](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)：ブラウザ・localhost・Python/PHPの導入と起動、ブランチ・Worktreeでの画面比較（第2.5回の補足）。[実践ガイド](docs/supplements/web-app-preview/guide.md)・[AIへの依頼文集](docs/supplements/web-app-preview/prompts.md)・[講師用ノート](docs/supplements/web-app-preview/instructor-notes.md)。
 - [AI Workspace](https://lgug-jp.github.io/github-ai-workshop/03/ai-workspace.html)：AI開発環境と作業工程の動く図解。
+- [並行開発と合流（第5回の補足）](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/index.html)：ブランチの起点、Worktree、合流後の再確認（35分）。
 
 ### 講師・教材を配布する方へ
 
@@ -109,7 +109,7 @@ github-ai-workshop/
     └── ai-app-intro-plan.md
 ```
 
-第4・5・5.5回はブラウザで開き、左右キーで移動します。Nキーで講師メモが表示されます。
+第4・5回と第5回の補足はブラウザで開き、左右キーで移動します。Nキーで講師メモが表示されます。
 
 ## ライセンス
 

@@ -116,10 +116,11 @@ h3 { font-size: 1.06rem; line-height: 1.5; margin: 0; }
 .session-card:nth-child(6) { --chip: #ffc69b; }
 
 .session-card > div { flex: 1; }
-.supplement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.supplement-grid .card { display: flex; flex-direction: column; align-items: flex-start; }
-.supplement-grid .card > .links-list:last-child { margin-top: auto; padding-top: .75rem; }
-.supplement-grid .supplement-related { margin-top: 0; margin-bottom: .5rem; }
+.supplement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.supplement-grid .card { display: flex; flex-direction: column; align-items: flex-start; padding: 1rem 1.15rem; }
+.supplement-grid .card p { margin-bottom: .35rem; }
+.supplement-grid .card > .links-list:last-child { margin-top: auto; padding-top: .65rem; }
+.supplement-grid .supplement-related { margin-top: .15rem; margin-bottom: .35rem; }
 .lt-card { display: flex; flex-direction: column; align-items: flex-start; }
 .lt-card > .links-list { margin-top: auto; padding-top: 1rem; flex-direction: column; align-items: flex-start; gap: .6rem; }
 .session-label, .badge-pending {
