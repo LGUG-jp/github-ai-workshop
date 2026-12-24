@@ -241,6 +241,9 @@
     .workshop-graph{align-items:stretch;padding:0 36px}.workshop-graph .w-graph-node{align-self:center;min-width:300px}.workshop-graph .w-graph-branches{justify-content:center}.workshop-graph .w-down{text-align:center;font-weight:800}
     .lab-caption{font-size:17px;color:var(--muted)}
     @media print{.lab-actions{display:none}.lab-caption{font-size:18px}}
+.cases{flex:1;display:grid;align-content:center;gap:14px;font-size:22px;line-height:1.45;color:var(--navy)}
+.case{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:20px;padding:10px 16px;border:2px solid #96c9bf;border-radius:12px;background:white;color:inherit;font:inherit;text-align:left}
+.case b{color:#09695f}.case strong{display:block;font-size:25px}
 </style>
 <style>
 .sequence,.directory,.handoff,.choice,.reference,.patterns{display:flex;flex-direction:column;flex:1;min-height:0;margin:0}
@@ -279,9 +282,15 @@
 .verdicts :is(th,td){font-size:23px}.verdicts td:last-child,.verdicts tbody tr:first-child td:nth-child(4){background:#fff0cb;color:#784800;font-weight:bold}.verdicts tbody tr:last-child td:last-child{background:#d9f6ed;color:#00685f}
 .record{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px;font-size:22px}.record b{border-top:4px solid #007267;padding:18px 4px}.handoff .ai-main pre{font-size:26px!important}.handoff .w-card{justify-content:center}.handoff .w-card h3{font-size:32px}
 @media print{.diagram-caption{display:none}}
+.cases{flex:1;display:grid;align-content:center;gap:14px;font-size:22px;line-height:1.45;color:var(--navy)}
+.case{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:20px;padding:10px 16px;border:2px solid #96c9bf;border-radius:12px;background:white;color:inherit;font:inherit;text-align:left}
+.case b{color:#09695f}.case strong{display:block;font-size:25px}
 </style>
 <noscript><style>
 html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transform:none;height:auto;overflow:visible}.slide{display:block;height:720px;position:relative}#toolbar,#click-next,#progress,.copy-button,.lab-actions,.reveal-button{display:none}.quiz-answer[hidden]{display:block}
+.cases{flex:1;display:grid;align-content:center;gap:14px;font-size:22px;line-height:1.45;color:var(--navy)}
+.case{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:20px;padding:10px 16px;border:2px solid #96c9bf;border-radius:12px;background:white;color:inherit;font:inherit;text-align:left}
+.case b{color:#09695f}.case strong{display:block;font-size:25px}
 </style></noscript>
 </head>
 <body>
@@ -311,37 +320,28 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   <div id="stage">
   <main id="deck" aria-label="GitHub × AI 勉強会 第5回スライド">
 
-<section class="slide dark active" data-note="120 分。庁内で作る架空の申請案内から始める。後半はおみくじの架空の PR で統合判断を実演する。任意の演習は 31 枚目の引き継ぎメモだけ。紙でも進められ、投稿やマージはしない。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>GITHUB × AI WORKSHOP #05</div><h1 class="hero-title">AIと一緒につくる<br><span class="intro-highlight">共同開発基盤</span></h1><p class="hero-lead">担当者が替わっても、<br>同じ基準で確かめる</p><div class="hero-side"><div class="mini-panel"><b>Issue</b><p>目的・完了条件・分担</p></div><div class="mini-panel"><b>Pull Request</b><p>差分と確認結果を共有</p></div><div class="mini-panel"><b>共通開発標準</b><p>チームの品質基準</p></div></div><div class="hero-footer"><span class="hero-metric">120分</span><span class="tag white">解説 × 実演 × 任意の演習 1 件</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="PR は変更を取り込んでほしいという提案。第 4 回の候補版 B のメモと同様に、どの版で何を確かめたかを示す。日付しか確認していなければ、住民には何時まで申請できるか分からない。"><div class="kicker"><span class="line"></span>01 · 未来の自分への引き継ぎ（10分）</div><h2 class="title">担当者が休みの日に、案内を公開できる？</h2><p class="subtitle">庁内で作る住民向けの申請案内ページ（架空の例）</p><div class="w-body">
-<dl class="directory">
-  <div><dt>前任者の記録<small>「期限は確認済み」</small></dt><dd>申請期限の日付は合っている。</dd></div>
-  <div><dt>住民が見るページ<small>「申請は 6 月 30 日まで」</small></dt><dd>受付終了時刻がなく、何時までか分からない。</dd></div>
-  <div><dt>後任者の判断<small>公開を保留</small></dt><dd>所管課に時刻を確認し、案内と照合してから公開する。</dd></div>
-</dl>
+<section class="slide dark active" data-note="前回の実習カードを手元に置く。架空の後任が同じ条件を復元できるかを試す。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>GITHUB × AI WORKSHOP #05</div><h1 class="hero-title">AIと一緒につくる<br><span class="intro-highlight">共同開発基盤</span></h1><p class="hero-lead">新しい会話でも、<br>前回の約束を守れる？</p><div class="hero-side"><div class="mini-panel"><b>Issue</b><p>目的・完了条件・分担</p></div><div class="mini-panel"><b>Pull Request</b><p>差分と確認結果を共有</p></div><div class="mini-panel"><b>共通開発標準</b><p>チームの品質基準</p></div></div><div class="hero-footer"><span class="hero-metric">120分</span><span class="tag white">解説 × 実演 × 任意の演習 1 件</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
+<section class="slide light" data-note="第4回の保留メモを読み、確認済みの事実と要件を区別する。"><div class="kicker"><span class="line"></span>01 · 会話が消えた翌日（15分）</div><h2 class="title">「昨日のおみくじに履歴を付けて」</h2><p class="subtitle">前任者は休み。新しいAIとの会話で、この一文から始めたら？</p><div class="w-body">
+<div class="cases">
+<div class="case"><b>後任の考え</b><span>前の結果も見たい。端末に残せば便利そう。</span></div>
+<div class="case"><b>前回の約束</b><span>結果は画面に一つだけ。履歴を保存せず、外部にも送らない。</span></div>
+<div class="case"><b>最初の一手</b><span>誰が何のために見返すのか聞く。保存の可否が決まるまで変更を待つ。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="個人の依頼文や好みは共有しなくてよい。共有スキルとは、繰り返す作業の手順をまとめ、チームで使えるようにしたもの。手順と基準をリポジトリに置けば、スキルのない人も読める。"><div class="kicker"><span class="line"></span>01 · 未来の自分への引き継ぎ（10分）</div><h2 class="title">担当者ごとに、AI が参照できる情報は違う</h2><p class="subtitle">同じ依頼でも、前の会話や個人の設定まで共有できるとは限らない。</p><div class="w-body">
-<dl class="directory">
-  <div><dt>作業環境<small>端末や設定が違う</small></dt><dd>README に案内ページの開き方と確認環境を書く。</dd></div>
-  <div><dt>AI の記憶<small>前の会話を参照できない</small></dt><dd>要件書に「期限は日付と受付終了時刻を併記」と残す。</dd></div>
-  <div><dt>個人のスキル<small>後任の環境にはない</small></dt><dd>共通の確認手順を文書にし、手作業でもたどれるようにする。</dd></div>
-</dl><div class="w-note">チームの基準と手順はリポジトリに、今回の判断と残件は Issue や PR に残す。</div>
+<section class="slide light" data-note="文書が古い可能性もある。食い違えば決定者に確認する。"><div class="kicker"><span class="line"></span>01 · 会話が消えた翌日（15分）</div><h2 class="title">同じ依頼を、二つの環境で比べる</h2><p class="subtitle">教材用の想定。後任が確認できる情報に注目。</p><div class="w-body">
+<div class="cases">
+<div class="case"><b>会話だけ</b><span>「前回どおり」の意味を確認するため、担当者の返事を待つ。</span></div>
+<div class="case"><b>文書がある</b><span>要件書の「履歴は保存しない」を引用し、今回の変更点を説明できる。</span></div>
+<div class="case"><b>今日のゴール</b><span>前任者のチャットを渡さず、別の人が制約と次の質問を見つけられる。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="一人で作業していても、過去の会話や個人設定を使えない場合がある。説明の出典を実際の文書と照合し、案内が足りない箇所を補う。"><div class="kicker"><span class="line"></span>01 · 未来の自分への引き継ぎ（10分）</div><h2 class="title">新しい会話でも、同じ条件を確認できるか</h2><p class="subtitle">3 か月後に「前と同じ案内で」と頼んでも、何を確認したかは伝わらない。</p><div class="w-body">
+<section class="slide light" data-note="同じ仕様を複数箇所で個別管理せずリンクで結ぶ。仕様を起点にする SDD、利用者の行動を例にする BDD、受入例に先に合意する ATDD、失敗するテストから直して整理する TDD と対応させる。"><div class="kicker"><span class="line"></span>01 · 会話が消えた翌日（15分）</div><h2 class="title">要望から記録までをつなぐ</h2><p class="subtitle">抽選時刻をいつ更新するかを決め、確認結果までたどれるようにする。</p><div class="w-body">
 <div class="sequence" data-diagram>
-  <div class="scene" data-scene="日付だけを確認しても、時刻の抜けには気づけない。"><b>前の会話だけに残す</b><span>「時刻も必要」と伝えた記録を、後任は読めない。</span></div>
-  <div class="scene" data-scene="Issue に今回の完了条件、PR に確認した版と結果を残す。"><b>リポジトリに残す</b><span>README に開き方、要件書に期限の表示条件を書く。</span></div>
-  <div class="scene" data-scene="回答例：要件書に従い、日付と受付終了時刻を照合します。"><b>新しい会話で確かめる</b><span>「開き方と合格条件を出典付きで説明して」と頼む。</span></div>
+  <div class="scene" data-scene="仕様が変わったら、要件書とテストを更新する。"><b>要件書｜守る条件</b><span>再抽選までは確定時刻を表示する。</span></div>
+  <div class="scene" data-scene="待つ間に時刻が動けば未完了と、作業の前に合意する。"><b>Issue｜合否の例</b><span>5秒待っても引いた時刻が読める。</span></div>
+  <div class="scene" data-scene="失敗を再現し、修正後に再検査して実装を整理する。"><b>tests/｜自動テスト</b><span>待機中に時刻が変われば検査に失敗する例を残す。</span></div>
+  <div class="scene" data-scene="例：時刻の固定は確認済み。狭い画面は未確認。"><b>PR｜確認の記録</b><span>対象の版、検査結果、利用者に確認する点を残す。</span></div>
 </div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="同じ仕様を複数箇所で個別管理せずリンクで結ぶ。仕様を起点にする SDD、利用者の行動を例にする BDD、受入例に先に合意する ATDD、失敗するテストから直して整理する TDD と対応させる。"><div class="kicker"><span class="line"></span>02 · リポジトリの設計（15分）</div><h2 class="title">要望から記録までをつなぐ</h2><p class="subtitle">申請案内のどこに時刻が必要かを決め、確認結果までたどれるようにする。</p><div class="w-body">
-<div class="sequence" data-diagram>
-  <div class="scene" data-scene="仕様が変わったら、要件書とテストを更新する。"><b>要件書｜守る条件</b><span>申請期限には日付と受付終了時刻を併記する。</span></div>
-  <div class="scene" data-scene="日付だけなら未完了と、作業の前に合意する。"><b>Issue｜合否の例</b><span>住民が案内を読んで、最終日の何時までか分かる。</span></div>
-  <div class="scene" data-scene="失敗を再現し、修正後に再検査して実装を整理する。"><b>tests/｜自動テスト</b><span>時刻欄が空なら検査に失敗する例を残す。</span></div>
-  <div class="scene" data-scene="例：時刻欄の記載あり。時刻が正しいかは所管課に確認中。"><b>PR｜確認の記録</b><span>対象の版、検査結果、所管課に確認する点を残す。</span></div>
-</div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="srcは実装、testsはテスト。Skillの置き場はツールに合わせる。LICENSEは利用・再配布の条件を確認して選ぶ。"><div class="kicker"><span class="line"></span>02 · リポジトリの設計（15分）</div><h2 class="title">リポジトリの見取り図</h2><p class="subtitle">第 4 回の実演用アプリの例。まず README に書き、項目が増えたら文書を分ける。</p><div class="w-body"><div class="w-split"><div class="w-prompt neutral"><div class="w-prompt-head"><b>フォルダ構成の例</b><button class="copy-button" type="button">コピー</button></div><pre style="font-size:15px;line-height:1.42">omikuji-app/
+<section class="slide light" data-note="srcは実装、testsはテスト。Skillの置き場はツールに合わせる。LICENSEは利用・再配布の条件を確認して選ぶ。"><div class="kicker"><span class="line"></span>02 · どこに何を残すか（20分）</div><h2 class="title">リポジトリの見取り図</h2><p class="subtitle">第 4 回の実演用アプリの例。まず README に書き、項目が増えたら文書を分ける。</p><div class="w-body"><div class="w-split"><div class="w-prompt neutral"><div class="w-prompt-head"><b>フォルダ構成の例</b><button class="copy-button" type="button">コピー</button></div><pre style="font-size:15px;line-height:1.42">omikuji-app/
 ├── README.md / AGENTS.md
 ├── CONTRIBUTING.md / SECURITY.md / LICENSE
 ├── docs/
@@ -354,135 +354,127 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 ├── .agents/skills/            # レビュー用Skill
 ├── .github/                   # テンプレ・CI
 └── src/ , tests/              # 本体・自動テスト</pre><div class="copy-status" role="status"></div></div><div class="w-stack"><div class="w-card card"><h3>① 直下（入口）</h3><p>最初に読む案内・AIの入口・報告窓口を置く。</p></div><div class="w-card card"><h3>② docs/・skills/（基準）</h3><p>仕様・デザイン・安全の正本と、繰り返す確認手順を分ける。</p></div><div class="w-card card"><h3>③ src/・tests/・.github/</h3><p>アプリ本体と自動テスト、PRテンプレートやCIをまとめる。</p></div></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="初めての人が導入手順を再現できるか確かめる。安全上の問題を報告する非公開窓口は公開前に確認する。"><div class="kicker"><span class="line"></span>03 · 文書の役割と書き方（20分）</div><h2 class="title">参加者が迷う順に案内を書く</h2><p class="subtitle">申請案内の例。初めて参加する人が、前任者に聞かずに始められるようにする。</p><div class="w-body">
+<section class="slide light" data-note="初めての人が導入手順を再現できるか確かめる。安全上の問題を報告する非公開窓口は公開前に確認する。"><div class="kicker"><span class="line"></span>02 · どこに何を残すか（20分）</div><h2 class="title">参加者が迷う順に案内を書く</h2><p class="subtitle">おみくじの例。初めて参加する人が、前任者に聞かずに始められるようにする。</p><div class="w-body">
 <dl class="directory">
-  <div><dt>ページを開きたい<small>README.md</small></dt><dd>index.html を開き、申請期限の欄を確認する。</dd></div>
+  <div><dt>ページを開きたい<small>README.md</small></dt><dd>index.html を開き、抽選ボタンを確認する。</dd></div>
   <div><dt>変更を提案したい<small>CONTRIBUTING.md</small></dt><dd>Issue で範囲を決め、作業用のブランチを作る。<br>確認結果を添えて PR でレビューを頼む。</dd></div>
   <div><dt>安全上の問題を報告したい<small>SECURITY.md</small></dt><dd>機密情報は公開の Issue に書かない。<br>指定の非公開窓口に報告する。</dd></div>
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="仕様の変更と、仕様を保った内部整理を区別する。たとえば、表示処理を共通化しても、住民に日付と時刻を示す条件は変わらない。"><div class="kicker"><span class="line"></span>03 · 文書の役割と書き方（20分）</div><h2 class="title">仕様と実装の理由を分けて残す</h2><p class="subtitle">docs/ の中で、判断に迷ったときに戻る文書を決める。</p><div class="w-body">
-<dl class="directory">
-  <div><dt>何を守る？<small>requirements.md</small></dt><dd>申請期限には日付と受付終了時刻を併記する。</dd></div>
-  <div><dt>なぜこの仕組み？<small>architecture.md</small></dt><dd>更新漏れを防ぐため、期限は一か所で管理する。</dd></div>
-  <div><dt>どう書く？<small>coding-standards.md</small></dt><dd>一覧と詳細で同じ表示処理を使う。</dd></div>
-  <div><dt>どう試す？<small>testing.md</small></dt><dd>一覧と詳細の期限を、所管課の資料と照合する。</dd></div>
-</dl>
+<section class="slide light" data-note="理由は教材用の仮定。実案件では利用者に確かめる。"><div class="kicker"><span class="line"></span>02 · どこに何を残すか（20分）</div><h2 class="title">最初の一枚に、判断の理由を残す</h2><p class="subtitle">おみくじの記入例。小さなプロジェクトでは README 内の見出しから始めよう。</p><div class="w-body">
+<div class="w-prompt ai-main"><div class="w-prompt-head"><b>記入例</b><button class="copy-button" type="button">コピー</button></div><pre># 使い方
+index.html を開き、抽選を押す。結果と引いた時刻が一つ表示される。
+# 仕様（詳しくなったら docs/requirements.md へ）
+再抽選で置き換える。履歴を保存せず、外部へ送信しない。
+# 理由
+共用端末で、次の利用者に前の人の履歴を残さないため。
+# 確認
+抽選 → 5秒待つ → 再抽選。再読込と保存・通信は別に確認する。</pre><div class="copy-status" role="status"></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="本教材の CONTRIBUTING.md で「採用準備中」を示す。標準の参照と正式採用は別。架空の案内では AGENTS.md から要件と検証手順の正本をたどる。個人の手順にない詳細ページも確認する。"><div class="kicker"><span class="line"></span>03 · 文書の役割と書き方（20分）</div><h2 class="title">どこを読めば迷わない？</h2><p class="subtitle">本教材は LGUG-jp 共通開発標準 v1.0 の採用準備中です。</p><div class="w-body">
+<section class="slide light" data-note="本教材の CONTRIBUTING.md で「採用準備中」を示す。標準の参照と正式採用は別。架空のおみくじでは AGENTS.md から要件と検証手順の正本をたどる。個人の手順にない再抽選も確認する。"><div class="kicker"><span class="line"></span>02 · どこに何を残すか（20分）</div><h2 class="title">どこを読めば迷わない？</h2><p class="subtitle">本教材は LGUG-jp 共通開発標準 v1.0 の採用準備中です。</p><div class="w-body">
 <div class="sequence" data-diagram>
   <div class="scene" data-scene="例：変更が既存の動作に与える影響を確認する。"><b>組織の標準</b><span>品質や安全のために共有する原則を読む。</span></div>
   <div class="scene" data-scene="AGENTS.md から要件書と検証手順をたどる。"><b>リポジトリ</b><span>CONTRIBUTING.md で採用状況を確認する。</span></div>
-  <div class="scene" data-scene="例：一覧の確認記録はあるが、詳細ページは未確認。"><b>Issue と PR</b><span>今回の完了条件と、対象の版での確認結果を照合する。</span></div>
-</div><div class="w-note">個人の手順が一覧だけでも、共通の基準に詳細ページが含まれるなら、両方を確認する。</div>
+  <div class="scene" data-scene="例：初回の確認記録はあるが、再抽選は未確認。"><b>Issue と PR</b><span>今回の完了条件と、対象の版での確認結果を照合する。</span></div>
+</div><div class="w-note">個人の手順が初回だけでも、共通の基準に再抽選が含まれるなら、両方を確認する。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="各AGENTS.mdから検証ガイドをたどる。個別の採用状況や運用実績の断定は避ける。回答例は操作の再確認、権限別の影響、検証済み範囲の再利用。"><div class="kicker"><span class="line"></span>03 · 文書の役割と書き方（20分）</div><h2 class="title">同じ原則でも、見る場所が違う</h2><p class="subtitle">アプリの特徴によって、重点的に確かめるポイントが変わる。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">アプリの特徴（例）</th><th scope="col">確認の重点</th><th scope="col">具体的な見方の例</th></tr></thead><tbody><tr><td>画面操作が多い（AppBox）</td><td>端末での見え方と操作</td><td>狭い画面や操作手順を実機で再確認する</td></tr><tr><td>権限管理がある（Netarium）</td><td>権限ごとの影響範囲</td><td>権限の違いで操作や閲覧範囲が崩れないか見る</td></tr><tr><td>複数人で更新（FaciFolio）</td><td>手元とCIの役割分担</td><td>検証済み範囲の再利用と再検査の境界を確認する</td></tr></tbody></table><div class="w-note">各リポジトリの AGENTS.md から検証ガイドをたどり、そのアプリ固有の重点を確認する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="正本は食い違いがあるときに戻る正式な文書。CI は変更時などに検査を自動実行する仕組み。読み込みや実行の可否は環境による。基準が変われば正本と検査を更新する。"><div class="kicker"><span class="line"></span>04 · AGENTS.md と Skills（15分）</div><h2 class="title">AGENTS.md と共有スキルで何をそろえるか</h2><p class="subtitle">参照先と手順を共有しても、検査の実行や内容の正しさまでは保証できない。</p><div class="w-body">
+<section class="slide light" data-note="画面変更を想定してリンクを実際にたどる。小規模な教材に文書一式を移植する必要はない。"><div class="kicker"><span class="line"></span>02 · どこに何を残すか（20分）</div><h2 class="title">公開事例｜Netariumの文書をたどる</h2><p class="subtitle">一つの画面変更で、すべての文書を読む必要があるだろうか。</p><div class="w-body">
+<div class="cases">
+<div class="case"><b>入口</b><span><a href="https://github.com/LGUG-jp/netarium/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a> で、今回の変更に合う参照先を探す。</span></div>
+<div class="case"><b>画面の基準</b><span><a href="https://github.com/LGUG-jp/netarium/blob/main/docs/design-guidelines.md" target="_blank" rel="noopener">デザインガイド</a> と <a href="https://github.com/LGUG-jp/netarium/blob/main/docs/quality-invariants.md" target="_blank" rel="noopener">品質チェックリスト</a> で、見た目と動作の確認箇所を分ける。</span></div>
+<div class="case"><b>公開の判断</b><span><a href="https://github.com/LGUG-jp/netarium/blob/main/docs/release.md" target="_blank" rel="noopener">リリース手順</a> を開き、日常の確認と公開前の検証を読み分ける。</span></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
+<section class="slide light" data-note="正本は食い違いがあるときに戻る正式な文書。CI は変更時などに検査を自動実行する仕組み。読み込みや実行の可否は環境による。基準が変われば正本と検査を更新する。"><div class="kicker"><span class="line"></span>03 · 同じ基準を使えるようにする（25分）</div><h2 class="title">AGENTS.md と共有スキルで何をそろえるか</h2><p class="subtitle">参照先と手順を共有しても、検査の実行や内容の正しさまでは保証できない。</p><div class="w-body">
 <div class="sequence" data-diagram>
-  <div class="scene" data-scene="自動で読まれない環境では、担当者が文書を開いて参照先を指定する。"><b>AGENTS.md｜参照先</b><span>案内を直すときに読む要件書と検証手順を示す。</span></div>
-  <div class="scene" data-scene="スキルを使えなければ、同じ手順書を読んで手作業で確かめる。"><b>共有スキル｜確認手順</b><span>一覧と詳細を照合し、対象の版と結果を報告する。</span></div>
-  <div class="scene" data-scene="PR に検査結果を残す。実行できなければ未確認と書く。"><b>自動検査｜記載の有無</b><span>受付終了時刻が空欄なら、検査で知らせる。</span></div>
-  <div class="scene" data-scene="時刻が入っていても、正式な時刻と違えば公開を保留する。"><b>所管課｜内容の判断</b><span>記載した時刻を正式な資料と照合し、公開可否を決める。</span></div>
+  <div class="scene" data-scene="自動で読まれない環境では、担当者が文書を開いて参照先を指定する。"><b>AGENTS.md｜参照先</b><span>画面を直すときに読む要件書と検証手順を示す。</span></div>
+  <div class="scene" data-scene="スキルを使えなければ、同じ手順書を読んで手作業で確かめる。"><b>共有スキル｜確認手順</b><span>初回と再抽選を確認し、対象の版と結果を報告する。</span></div>
+  <div class="scene" data-scene="PR に検査結果を残す。実行できなければ未確認と書く。"><b>自動検査｜時刻の固定</b><span>待機中に時刻が動けば、検査で知らせる。</span></div>
+  <div class="scene" data-scene="時刻が正しくても、再抽選できなければ公開を保留する。"><b>担当者｜操作の判断</b><span>狭い画面で再抽選を試し、公開可否を決める。</span></div>
 </div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="第 4 回の実演例で参照先の違いを示す。テストはレビューと並行して実施できる。共有スキルがなければ、担当者が検証ガイドに沿って確認し、PR に結果を残す。"><div class="kicker"><span class="line"></span>04 · AGENTS.md と Skills（15分）</div><h2 class="title">ルールの参照先を一本化する</h2><p class="subtitle">正本は、記載が食い違ったときに戻る正式な文書。変更に応じて参照先を選ぶ。</p><div class="w-body">
+<section class="slide light" data-note="第 4 回の実演例で参照先の違いを示す。テストはレビューと並行して実施できる。共有スキルがなければ、担当者が検証ガイドに沿って確認し、PR に結果を残す。"><div class="kicker"><span class="line"></span>03 · 同じ基準を使えるようにする（25分）</div><h2 class="title">ルールの参照先を一本化する</h2><p class="subtitle">正本は、記載が食い違ったときに戻る正式な文書。変更に応じて参照先を選ぶ。</p><div class="w-body">
 <div class="reference" data-diagram><svg viewBox="0 0 1100 348" role="group" aria-label="AGENTS.md を入口に、変更内容に応じて必要な資料を開く。AGENTS.md ｜ 作業の入口。開発要件・実装規約・デザインシステム・セキュリティ要件。各レビュー用Skillが基準を参照 → PRに結果を集約。テスト・CIの実行結果・人による操作確認・判断。例：ボタンの色を変えるときは、中央のデザインシステムを参照。"><g style="--i:0"><rect x="215.0" y="12" width="670" height="52" rx="8" fill="#123450"/><text x="550.0" y="47" text-anchor="middle" fill="white" font-size="24">AGENTS.md ｜ 作業の入口</text></g><path d="M550.0 65 L188.0 95" stroke="#008479" stroke-width="3"/><path d="M181.0 93h14l-7 10Z" fill="#008479"/><path d="M550.0 65 L550.0 95" stroke="#008479" stroke-width="3"/><path d="M543.0 93h14l-7 10Z" fill="#008479"/><path d="M550.0 65 L912.0 95" stroke="#008479" stroke-width="3"/><path d="M905.0 93h14l-7 10Z" fill="#008479"/><g data-scene="時刻の固定 → 要件書と実装規約で再描画時の処理を照合"><rect x="18.0" y="103" width="340" height="52" rx="8" fill="#00685f"/><text x="188.0" y="138" text-anchor="middle" fill="white" font-size="24">開発要件・実装規約</text></g><g data-scene="ボタンの色 → デザインシステムで主要色を確認"><rect x="380.0" y="103" width="340" height="52" rx="8" fill="#00685f"/><text x="550.0" y="138" text-anchor="middle" fill="white" font-size="24">デザインシステム</text></g><g data-scene="履歴の追加 → 安全要件で保存の可否を確認"><rect x="742.0" y="103" width="340" height="52" rx="8" fill="#00685f"/><text x="912.0" y="138" text-anchor="middle" fill="white" font-size="24">セキュリティ要件</text></g><path d="M188.0 156 L550.0 186" stroke="#008479" stroke-width="3"/><path d="M543.0 184h14l-7 10Z" fill="#008479"/><path d="M550.0 156 L550.0 186" stroke="#008479" stroke-width="3"/><path d="M543.0 184h14l-7 10Z" fill="#008479"/><path d="M912.0 156 L550.0 186" stroke="#008479" stroke-width="3"/><path d="M543.0 184h14l-7 10Z" fill="#008479"/><g style="--i:2"><rect x="215.0" y="194" width="670" height="52" rx="8" fill="#123450"/><text x="550.0" y="229" text-anchor="middle" fill="white" font-size="24">各レビュー用Skillが基準を参照 → PRに結果を集約</text></g><path d="M550.0 247 L369.0 277" stroke="#008479" stroke-width="3"/><path d="M362.0 275h14l-7 10Z" fill="#008479"/><path d="M550.0 247 L731.0 277" stroke="#008479" stroke-width="3"/><path d="M724.0 275h14l-7 10Z" fill="#008479"/><g style="--i:3"><rect x="199.0" y="285" width="340" height="52" rx="8" fill="#00685f"/><text x="369.0" y="320" text-anchor="middle" fill="white" font-size="24">テスト・CIの実行結果</text></g><g style="--i:3"><rect x="561.0" y="285" width="340" height="52" rx="8" fill="#00685f"/><text x="731.0" y="320" text-anchor="middle" fill="white" font-size="24">人による操作確認・判断</text></g></svg></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="実在するパスだけを残す。自動で読まれる範囲は環境ごとに確認する。第 4 回の ui-review が使える場合も、参照した基準を原文と照合する。"><div class="kicker"><span class="line"></span>04 · AGENTS.md と Skills（15分）</div><h2 class="title">AGENTS.md の最初の一枚</h2><p class="subtitle">自動で読まれない場合は、担当者が開いて必要な文書を指定する。</p><div class="w-body"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre># 作業前
+<section class="slide light" data-note="実在するパスだけを残す。自動で読まれる範囲は環境ごとに確認する。第 4 回の ui-review が使える場合も、参照した基準を原文と照合する。"><div class="kicker"><span class="line"></span>03 · 同じ基準を使えるようにする（25分）</div><h2 class="title">AGENTS.md の最初の一枚</h2><p class="subtitle">自動で読まれない場合は、担当者が開いて必要な文書を指定する。</p><div class="w-body"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre># 作業前
 Issue と docs/requirements.md を読み、範囲が不明なら質問する。
 # 変更時
 画面は docs/design-system.md、保存・通信は docs/security-requirements.md を参照。
 # 完了前
 docs/testing.md に沿って確認し、対象版・結果・未確認事項を報告する。
 仕様変更や公開は人の判断を待つ。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="名前は一例。共通ルールは複製せず正本を参照する。スキルを実行できなくても文書を読んで同じ観点で確認し、権限や環境が足りない項目は未確認として担当者に頼む。"><div class="kicker"><span class="line"></span>04 · AGENTS.md と Skills（15分）</div><h2 class="title">共有スキルが使えなくても、同じ手順で確認する</h2><p class="subtitle">SKILL.md に使う場面、参照先、確認手順、報告形式を書く。</p><div class="w-body">
+<section class="slide light" data-note="名前は一例。共通ルールは複製せず正本を参照する。スキルを実行できなくても文書を読んで同じ観点で確認し、権限や環境が足りない項目は未確認として担当者に頼む。"><div class="kicker"><span class="line"></span>03 · 同じ基準を使えるようにする（25分）</div><h2 class="title">共有スキルが使えなくても、同じ手順で確認する</h2><p class="subtitle">SKILL.md に使う場面、参照先、確認手順、報告形式を書く。</p><div class="w-body">
 <dl class="directory">
   <div><dt>実装を変えた<small>code-quality-review</small></dt><dd>規約とテストを読み、既存機能への影響を報告する。</dd></div>
   <div><dt>データの扱いを変えた<small>security-review</small></dt><dd>入力から保存、通信まで追い、安全要件と照合する。</dd></div>
   <div><dt>画面を変えた<small>ui-review</small></dt><dd>画面の基準と比べ、確認した画面幅と操作結果を残す。</dd></div>
 </dl><div class="w-note">手作業でも確認できない項目は、未確認と記録し、必要な権限や環境のある人に頼む。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="共通部品の参照先と画面例を添える。"><div class="kicker"><span class="line"></span>05 · デザインと安全の基準（15分）</div><h2 class="title">「見やすく」を確認できる条件にする</h2><p class="subtitle">実演用アプリの docs/design-system.md に残す例。数値や色は教材用。</p><div class="w-body">
+<section class="slide light" data-note="共通部品の参照先と画面例を添える。"><div class="kicker"><span class="line"></span>03 · 同じ基準を使えるようにする（25分）</div><h2 class="title">「見やすく」を確認できる条件にする</h2><p class="subtitle">実演用アプリの docs/design-system.md に残す例。数値や色は教材用。</p><div class="w-body">
 <div class="example-pair"><div class="specimen card"><b>主要ボタンの見本（静止画）</b><div><i>抽選</i>通常</div><div><i>再抽選</i>フォーカス</div><div><i>再抽選</i>無効</div></div><div class="criteria"><div><b>共通部品</b>抽選と再抽選には同じ主要ボタンを使う。通常・フォーカス・無効の見本を置く。</div>
 <div><b>色と間隔</b>主要色は濃い青、部品間は16px。エラーは色に加えて理由を文章で示す。</div>
 <div><b>確認方法</b>幅390pxで横にはみ出さず、Tabで移動してEnterで再抽選できるか確認。</div></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="再読み込みで消えても保存なしの証明にはならない。実データは使わない。"><div class="kicker"><span class="line"></span>05 · デザインと安全の基準（15分）</div><h2 class="title">「保存しない」をどう確かめる？</h2><p class="subtitle">docs/security-requirements.md に対象、許可範囲、検証方法を書く。</p><div class="w-body">
+<section class="slide light" data-note="再読み込みで消えても保存なしの証明にはならない。実データは使わない。"><div class="kicker"><span class="line"></span>03 · 同じ基準を使えるようにする（25分）</div><h2 class="title">「保存しない」をどう確かめる？</h2><p class="subtitle">docs/security-requirements.md に対象、許可範囲、検証方法を書く。</p><div class="w-body">
 <div class="example-pair"><div class="specimen card"><b>抽選前 → 抽選後の期待例</b><p>画面内の結果<br><strong>未抽選 → 大吉　09:00</strong></p><p>端末の履歴と外部への送信<br><strong>どちらも追加なし</strong></p>再読込で消えるだけでは判断できない。</div><div class="criteria"><div><b>許可範囲</b>抽選結果と時刻は画面を開いている間だけ保持。履歴の永続保存・外部送信なし。</div>
 <div><b>確認方法</b>差分で保存・通信処理を確認。開発者ツールのストレージと通信記録を抽選前後で比較。</div>
 <div><b>例外の扱い</b>履歴機能の提案は別Issueへ。目的、閲覧権限、保持期間、削除方法を合意してから変更。</div></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="変更の影響と取り消しやすさで確認範囲を変える。保存や外部送信の追加とは独立した誤字修正なら、必要な確認を済ませて先に進められる。"><div class="kicker"><span class="line"></span>05 · デザインと安全の基準（15分）</div><h2 class="title">どの時点で人に戻す？</h2><p class="subtitle">誤字は単独で直せても、抽選履歴の保存は目的と権限が決まるまで保留する。</p><div class="w-body"><div class="s3-quiz card"><h3>履歴をサーバーに保存する前に、担当者が決めること</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>保存の目的、対象、閲覧者、保持期間、削除方法。必要性と権限が決まるまで保存の追加は保留。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="CI があっても取り込みを自動で止められるとは限らない。設定と権限を確認する。自動で止まらなければ担当者が記録を照合し、必須検査が未完なら保留する。"><div class="kicker"><span class="line"></span>05 · デザインと安全の基準（15分）</div><h2 class="title">検査が動かなかったら、取り込みを保留する</h2><p class="subtitle">申請案内の例。「検査する」と書くだけでは、時刻の抜けは防げない。</p><div class="w-body">
-<div class="sequence" data-diagram>
-  <div class="scene" data-scene="検査例：受付終了時刻の欄が空なら失敗。"><b>基準を決める</b><span>住民が最終日に迷わないよう、日付と時刻を必須にする。</span></div>
-  <div class="scene" data-scene="例：案内ページが検査対象から漏れていれば、対象を直して再実行する。"><b>検査の実行を確かめる</b><span>対象が 0 件、または検査を省略した場合は未確認。</span></div>
-  <div class="scene" data-scene="自動で止まらない環境では、担当者が記録を確認するまで取り込まない。"><b>人が取り込みを判断する</b><span>検査の結果と、所管課が時刻を照合した記録を確認する。</span></div>
-</div><div class="w-note">検査で分かるのは時刻欄が空かどうか。記載した時刻の正しさは所管課が確認する。</div>
+<section class="slide light" data-note="手順が役立てばチームのSkill置き場へ。自動適用できない場合は手動で渡す。"><div class="kicker"><span class="line"></span>03 · 同じ基準を使えるようにする（25分）</div><h2 class="title">チームの手順を一つ試す</h2><p class="subtitle">第4回の個人用Skillを共有する例。参照先が本当にあるか先に確かめる。</p><div class="w-body">
+<div class="w-prompt ai-main"><div class="w-prompt-head"><b>記入例</b><button class="copy-button" type="button">コピー</button></div><pre>レビュー前に AGENTS.md を開き、画面の基準と確認手順を探してください。
+共通ボタンと再抽選ボタンを比較してください。
+幅390px、Tab移動、Enterでの再抽選を確認してください。
+根拠を添え、必須修正・改善提案・人の確認に分けてください。
+資料や実行環境がなければ、推測せず未確認としてください。変更は不要です。</pre><div class="copy-status" role="status"></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="基準、繰り返す手順、今回の記録を区別する。次の版では、変更の影響に応じて再確認する。"><div class="kicker"><span class="line"></span>06 · ルールを試す（15分）</div><h2 class="title">基準と手順は共有し、結果は版ごとに残す</h2><p class="subtitle">申請案内の例。前回の「確認済み」は、今回の版を確認した証拠にはならない。</p><div class="w-body">
-<dl class="directory">
-  <div><dt>基準｜要件書<small>requirements.md</small></dt><dd>期限には日付と受付終了時刻を併記する。</dd></div>
-  <div><dt>手順｜検証ガイド<small>testing.md</small></dt><dd>一覧と詳細の期限を所管課の資料と照合する。</dd></div>
-  <div><dt>結果｜今回の PR<small>確認記録の例</small></dt><dd>版 D2 で一覧は照合済み。詳細は所管課が確認中。</dd></div>
-</dl>
+<section class="slide light" data-note="四つを必ず順に実施するという意味ではない。次は実装する人の視点。"><div class="kicker"><span class="line"></span>04 · 約束を検査に変える（30分）</div><h2 class="title">「5秒後も同じ」をどう残す？</h2><p class="subtitle">同じ仕様を違う角度から見る。用語の暗記は不要。</p><div class="w-body">
+<div class="cases">
+<div class="case"><b>仕様駆動開発（SDD）</b><span>「抽選した瞬間の時刻を、次に引くまで表示する」と先に書く。</span></div>
+<div class="case"><b>振る舞い（BDD）</b><span>9時に引いた状態で、5秒待っても、表示は9時のまま。利用者と同じ例を読む。</span></div>
+<div class="case"><b>受入テスト（ATDD）</b><span>作る前に、利用者と開発者が操作と合格条件を決める。再抽選で置き換わる例も加える。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="回答例は「履歴保存は現行要件に反するため保留。目的と権限を相談」。変更を開始していないか確かめる。出典がなければ参照先と説明を点検する。"><div class="kicker"><span class="line"></span>06 · ルールを試す（15分）</div><h2 class="title">実演例｜新しい会話でルールを試す</h2><p class="subtitle">おみくじの例。履歴保存は現行の安全要件に反するため、目的と権限を相談する。</p><div class="w-body"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>このリポジトリで抽選履歴を追加する案を検討しています。
+<section class="slide light" data-note="起動できない失敗は仕様の再現ではない。第4回の時計模型を再利用できる。"><div class="kicker"><span class="line"></span>04 · 約束を検査に変える（30分）</div><h2 class="title">テスト駆動開発（TDD）を小さく試す</h2><p class="subtitle">時刻を固定できるテスト用の時計を使う例。</p><div class="w-body">
+<div class="cases">
+<div class="case"><b>① 失敗を確かめる</b><span>5秒後も 09:00:00 を期待。現在時刻を表示する版では 09:00:05。</span></div>
+<div class="case"><b>② 通るように直す</b><span>抽選した時だけ時刻を記録し、表示時はその値を使う。</span></div>
+<div class="case"><b>③ 整理して再確認</b><span>重複をまとめ、待機と再抽選の両方をもう一度試す。</span></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
+<section class="slide light" data-note="この教材リポジトリで稼働中という意味ではない。確認できないときに止める条件を決める。"><div class="kicker"><span class="line"></span>04 · 約束を検査に変える（30分）</div><h2 class="title">毎回、誰かが5秒待つ？</h2><p class="subtitle">GitHub Actions で、変更のたびに決まった検査を動かす設計例。</p><div class="w-body">
+<div class="cases">
+<div class="case"><b>きっかけ</b><span>変更案（PR）を出した時と更新した時に検査を始める。</span></div>
+<div class="case"><b>自動で試す</b><span>テスト用の時計を進め、固定・再抽選の期待値と照合する。</span></div>
+<div class="case"><b>人が読む</b><span>対象の版、実行件数、失敗理由を確認。画面の読みやすさは利用者にも見てもらう。</span></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
+<section class="slide light" data-note="仕組みの導入は任意。手元で試す手順の記録だけでもよい。"><div class="kicker"><span class="line"></span>04 · 約束を検査に変える（30分）</div><h2 class="title">自分のリポジトリで始めるには</h2><p class="subtitle">GitHub Actions の導入相談例。既存テストを手元で動かしてから依頼する。</p><div class="w-body">
+<div class="w-prompt ai-main"><div class="w-prompt-head"><b>記入例</b><button class="copy-button" type="button">コピー</button></div><pre>既存のテスト手順と .github/workflows/ を調べてください。
+PRで抽選時刻のテストを実行する最小の変更案を示してください。
+テストが0件でも成功扱いにならないか、失敗時のログの読み方も説明してください。
+必要な権限・費用・外部サービスの利用は事前に確認してください。
+まだファイル変更や実行はしないでください。</pre><div class="copy-status" role="status"></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
+<section class="slide light" data-note="変更の影響と取り消しやすさで確認範囲を変える。保存や外部送信の追加とは独立した誤字修正なら、必要な確認を済ませて先に進められる。"><div class="kicker"><span class="line"></span>04 · 約束を検査に変える（30分）</div><h2 class="title">どの時点で人に戻す？</h2><p class="subtitle">誤字は単独で直せても、抽選履歴の保存は目的と権限が決まるまで保留する。</p><div class="w-body"><div class="s3-quiz card"><h3>履歴をサーバーに保存する前に、担当者が決めること</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>保存の目的、対象、閲覧者、保持期間、削除方法。必要性と権限が決まるまで保存の追加は保留。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
+<section class="slide light" data-note="回答例は「履歴保存は現行要件に反するため保留。目的と権限を相談」。変更を開始していないか確かめる。出典がなければ参照先と説明を点検する。"><div class="kicker"><span class="line"></span>05 · 別の会話に引き継ぐ（30分）</div><h2 class="title">実演例｜新しい会話でルールを試す</h2><p class="subtitle">おみくじの例。履歴保存は現行の安全要件に反するため、目的と権限を相談する。</p><div class="w-body"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>このリポジトリで抽選履歴を追加する案を検討しています。
 AGENTS.md と関連する文書を読み、現在の制約、必要な合意、検証方法を出典付きで説明してください。
 不足している情報は質問にしてください。まだ変更しないでください。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="A は結果表示、B は説明文ファイルを変える。C は A が作る表示に依存すると仮定する。図は左から右へ読み、C の確認方法は先に検討できると補足する。利用者役も決めておく。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">並行できる作業と、前の結果を待つ作業</h2><p class="subtitle">おみくじの実演例。A と B は同時に始められる。C の動作確認には A の表示が必要。</p><div class="w-body">
-<div class="dependencies" role="img" aria-label="作業の模式図。開始時に A と B に分岐。A の時刻表示ができたら C の読み上げを確認する。B の誤字修正は独立して進む。">
-  <svg viewBox="0 0 1140 300" aria-hidden="true"><path d="M135 150H190V72H259M190 150V228H259M585 72H790" fill="none" stroke="#007267" stroke-width="5"/><path fill="#007267" d="M259 62L277 72L259 82ZM259 218L277 228L259 238ZM790 62L808 72L790 82Z"/></svg>
-  <b>同時に着手</b><b>A　時刻を固定して表示<small>結果画面を変更</small></b><span>表示ができたら</span><b>C　読み上げを確認<small>実際の時刻表示を使う</small></b>
-  <b>B　遊び方の誤字を修正<small>説明文だけを変更</small></b><p>B は A や C の完了を待たずに進められる。</p>
-</div><div class="w-note">C の確認方法と、利用者役を誰に頼むかは、A の作業中に決められる。</div>
+<section class="slide light" data-note="実際の出力は異なる。根拠を確認できることがゴール。"><div class="kicker"><span class="line"></span>05 · 別の会話に引き継ぐ（30分）</div><h2 class="title">返答から、引き継ぎの穴を探す</h2><p class="subtitle">架空の回答を比較。「履歴を追加できる？」と聞いた場合。</p><div class="w-body">
+<div class="cases">
+<div class="case"><b>回答例 1</b><span>「可能です。端末に保存します」 → どの仕様を読んだか分からない。</span></div>
+<div class="case"><b>回答例 2</b><span>「要件書では保存不可です。見返すのは今回の結果だけですか？」 → 判断の根拠を追える。</span></div>
+<div class="case"><b>人が確かめる</b><span>引用先に本当にその記述があるか開く。例外を認めるかは担当者に戻す。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="ファイルが別でも前提が共通なら影響しうる。同時に始められる作業と、先に取り込める変更を区別する。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">同時に始めても、取り込みの条件は別</h2><p class="subtitle">A と B は並行して作業できる。先に取り込めるのは、必要な確認と承認が済んだ変更。</p><div class="w-body"><div class="s3-quiz card"><h3>作業の順番は、ファイル名ではなく必要な結果で決まる</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>AとBは同時に着手できる。Cの確認方法は先に考えられる。実際の読み上げ確認にはAの表示が必要。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="上が A、下が B、右端は両方を含む統合候補。線が合流しても承認済みとは限らない。作業中の変更がある場合は勝手に捨てない。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">二つのブランチを試す</h2><p class="subtitle">共通の出発点から、AとBの変更を別々に試す。</p><div class="w-body">
-<div class="fork" data-diagram>
-<svg viewBox="0 0 1140 280" aria-hidden="true"><path d="M220 140H300L405 65H730L840 140H950M300 140L405 215H730L840 140" fill="none" stroke="#007267" stroke-width="5"/></svg>
-<b data-scene="元の版：結果だけを表示。説明文には「抽せんん」と誤字。">共通の出発点</b>
-<div><b data-scene="A は結果に時刻を追加。説明文の誤字はまだ残る。">A　時刻表示のブランチ</b><b data-scene="B は「抽せん」に修正。結果に時刻はまだ出ない。">B　誤字修正のブランチ</b></div>
-<b data-scene="候補：結果に時刻が付き、説明文も修正済み。受入はまだ。">両方を含む<br>統合候補</b></div><div class="w-note">両方の変更を取り込んだ版で、必要な確認と受入判断を行う。</div>
+<section class="slide light" data-note="例を隠し、先に自分の言葉で書いてもらう。投稿は不要。"><div class="kicker"><span class="line"></span>05 · 別の会話に引き継ぐ（30分）</div><h2 class="title">任意ワーク｜後任に三行で渡す</h2><p class="subtitle">第4回の実習カードを閉じ、次の担当者に伝わるかペアで試そう。</p><div class="w-body">
+<div class="w-prompt ai-main"><div class="w-prompt-head"><b>記入例</b><button class="copy-button" type="button">コピー</button></div><pre>対象と条件　おみくじ候補版B。履歴の保存と外部送信はしない。
+確認したこと　5秒後も抽選時刻は固定。再抽選で一件に置き換わる。
+次の担当　画面担当が狭い幅で再抽選を確認。保存と通信は開発担当が確認する。
+
+自分の例では、対象版・参照先・残った確認をどう書きますか？</pre><div class="copy-status" role="status"></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="初心者は待つ選択でよい。派生する場合は親PRを明記し、Aの取り込み後に比較先、重複差分、確認結果を再点検。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">Cはどの版から始める？</h2><p class="subtitle">A の取り込みを待つと、作業中の A の修正に合わせて C を直す手間を減らせる。</p><div class="w-body">
-<div class="choice" data-diagram><div class="w-split"><div class="w-card card" data-scene="A を取り込む → 共通の最新版 → C の読み上げ対応"><span class="tag">初心者におすすめ</span><h3>Aの取り込みを待つ</h3><p>共通の最新版から始められるため、Aの修正に合わせた追随や差分のやり直しが起きにくい。</p></div><div class="w-card card" data-scene="A2 から C を作る → A3 に変わったら C も合わせて再確認"><span class="tag orange">急ぐときの選択肢</span><h3>作業中のAから派生する</h3><p>早く試せるが、親PRを明記し、Aの修正に合わせて追随する必要がある。</p></div></div></div><div class="w-note">派生した場合は合流前に「比較先・Cだけの差分・確認結果」を必ず再点検する。</div>
+<section class="slide light" data-note="例は架空。資料の保管は組織のルールに従う。"><div class="kicker"><span class="line"></span>05 · 別の会話に引き継ぐ（30分）</div><h2 class="title">庁内の引き継ぎなら、何を残す？</h2><p class="subtitle">架空例。申請案内を公開する当日に、担当者が休みになった。</p><div class="w-body">
+<div class="cases">
+<div class="case"><b>仕様</b><span>受付終了時刻まで表示する。根拠は所管課が確定した原稿。</span></div>
+<div class="case"><b>記録</b><span>版 D2 の一覧は照合済み。詳細画面は未確認。</span></div>
+<div class="case"><b>次の判断</b><span>後任が詳細画面と原稿を照合し、所管課が公開可否を決める。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="PR に役割を明記し、担当者が対応可能か確認する。担当者を指定しただけでは承認を得たことにならない。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">レビューを頼む相手を決める</h2><p class="subtitle">同じ候補版を指定し、利用者役とレビュー担当に別々の確認を頼む。</p><div class="w-body"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>A（時刻表示）の結果表示を変更しました。利用者役は引き直しを、レビュー担当は保存処理の追加がないかを、次の打合せまでに候補版A2（時刻表示）で確認してください。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="講師の一例はチャットで相談、開発ツール（例：OMP）で作業、別のAIでレビュー、人が判断。製品をそろえる必要はない。引き継ぎに使う成果物をアーティファクトと呼ぶ。図は同じ要件の二つの見せ方。AIが条件を探すときは項目名と値が手掛かりになり、人が変化を確かめるときは時刻を並べると違いが分かる。人もAIも両方を使える。図は期待例で、実測ではない。元のIssueを参照し、同じ仕様を二重に管理しない。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">誰が、何を残す？</h2><p class="subtitle">AI製品は違っても、成果物（アーティファクト）と判断の根拠をGitHubに残せば、次の人も判断をたどれる。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">役割</th><th scope="col">担うこと</th><th scope="col">残すもの</th></tr></thead><tbody><tr><td>人</td><td>目的・例外・最終判断を決める</td><td>合意した条件・受入可否の理由</td></tr><tr><td>AI</td><td>差分と根拠を整理し、未確認を示す</td><td>検証記録・指摘と根拠・残件</td></tr><tr><td>GitHub</td><td>合意、変更履歴、検証結果をつなぐ</td><td>Issue・PR・コミット・検査結果</td></tr></tbody></table><div class="w-flow" role="group" aria-label="抽選時刻の要件を二通りに表した例"><div class="w-node card"><b>AIが条件を探す</b><p>操作：抽選して5秒待つ<br>期待：抽選時刻を保つ</p></div><div class="w-arrow">←</div><div class="w-node card focus"><b>共通の要件（Issue）</b><p>抽選した時刻を表示する</p></div><div class="w-arrow">→</div><div class="w-node card"><b>人が表示を見比べる</b><p>抽選直後　→　5秒後（期待）<br>09:00:00　→　09:00:00</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="作業の順番を示す。第4回のループは工程の一部。AIを複数使うことは前提にしない。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">進み方を四つに分ける</h2><p class="subtitle">作業と、その前に必要なものを結んだ図をグラフと呼ぶ。</p><div class="w-body">
-<div class="patterns"><div class="w-grid cols-2"><div class="w-card card"><span class="pill">再現 → 修正 → 再確認</span><h3>直列</h3><p>前の結果を受けて次へ進む基本の形。</p></div><div class="w-card card"><span class="pill">質問 ↗ 調査 ／ 不具合 ↘ 再現</span><h3>分岐</h3><p>内容に応じて進む先を切り替える。</p></div><div class="w-card card"><span class="pill">動作 ＋ 公開前 → 合流判断</span><h3>並列と合流</h3><p>独立した確認を同時に進め、そろえて判断。</p></div><div class="w-card card"><span class="pill">修正 → 検査 ↺ 差を伝える</span><h3>反復</h3><p>失敗理由を添えて直し、基準を満たすまで戻す。</p></div></div></div><div class="w-note">作業のつながりを図（グラフ）で捉えると、同時に始められる仕事と待つ仕事が見える。</div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="アイデア募集なら集まった案だけで議論可能。必須検査は多数決にしない。検査の失敗と未完了を区別する。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">合流の条件を先に決める</h2><p class="subtitle">動作確認と公開前検査が必須なら、片方が時間切れの間は取り込みを保留する。</p><div class="w-body"><div class="s3-quiz card"><h3>時間切れは未完了。検査で不具合が見つかった場合とは区別する。</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>保留。時間切れの原因と再実行の担当を記録する。もう一方の結果は版と条件が変わっていなければ使える。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="作業元と取り込み先、PR の状態、投稿済みのコメントを示す。同じ PR でも追加の変更で版は変わる。コミット ID（版の識別子）が違えば、差分を見て再確認の範囲を決める。マージには別の許可が必要。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">中断した作業を再開する</h2><p class="subtitle">前任者が「PR を作成」を押した直後に接続が切れた。</p><div class="w-body">
-<div class="sequence" data-diagram>
-  <div class="scene" data-scene="発見：PR A に動作確認のコメントあり。再送しない。"><b>先に探す</b><span>同じブランチの PR と投稿済みのコメントを探す。</span></div>
-  <div class="scene" data-scene="照合例：記録は A2、現在も A2。コミット ID が一致。"><b>版を確かめる</b><span>PR の最新コミット ID と前任者の記録を比べる。</span></div>
-  <div class="scene" data-scene="残件：公開前検査の再実行を担当者に依頼する。"><b>続ける</b><span>同じ版なら既存の PR で、許可された残件だけ進める。</span></div>
-</div><div class="w-note">投稿済みか分からなければ再送しない。版が違えば、変更点を確かめてから再開する。</div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="A2とB1は架空の版名。B1は独立、必要な承認済みと仮定。Bだけ先に進める理由を説明。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">二つのPRを読み比べる</h2><p class="subtitle">同じ元の版から出発した二つのPR。状況を並べて判断する。</p><div class="w-body">
-<table class="w-table verdicts"><thead><tr><th scope="col">PR（版）</th><th scope="col">変更内容</th><th scope="col">動作確認</th><th scope="col">公開前検査</th><th scope="col">現時点の扱い</th></tr></thead><tbody><tr><td>A2</td><td>時刻表示の修正</td><td>合格</td><td>時間切れ（未完）</td><td>保留</td></tr><tr><td>B1</td><td>説明文の誤字修正</td><td>完了</td><td>完了（承認済み）</td><td>単独で受入可</td></tr></tbody></table><div class="w-note">独立して必須条件を満たした B1 を先に進め、A2 は B 反映後に再確認して判断する。</div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="任意の演習。書かずに例を読むだけでもよい。実習カードでは確認対象に自分の Fork の PR URL と確認したコミット ID を記す。例では PR A と A2 がその代わり。待機中と再抽選時の違いを記録から示す。外部操作はしない。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">任意演習｜レビュー担当に引き継ぐ</h2><p class="subtitle">版 A2 の確認結果、保留の理由、次に誰が何を判断するかをメモにまとめる。</p><div class="w-body">
-<div class="handoff"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>引き継ぎメモの例（架空）</b><button class="copy-button" type="button">コピー</button></div><pre>PR A（版 A2）：待機中は時刻が変わらず、再抽選で新しい時刻だけを表示。結果は投稿済み。公開前検査は時間切れで保留。レビュー担当は同じ版の記録を確認し、再投稿せずに B1 を先に進められるか判断してください。</pre><div class="copy-status" role="status"></div></div><div class="record"><b>投稿済み｜A2 の動作確認</b><b>保留｜公開前検査が時間切れ</b><b>後任｜同じ版なら再投稿しない</b></div></div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="講師が B を反映し、A の動作と公開前検査の両方を確認して人の受入判断に戻す。実際の PR は変更しない。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">実演　どちらを先に進める？</h2><p class="subtitle">B を反映した候補で、動作と公開前検査の両方を確認してから人が受入を判断する。</p><div class="w-body"><div id="join-panel" class="lab-panel card"><div class="lab-caption">B1（誤字修正）は単独で受入可。A2（時刻表示）の公開前検査は時間切れ。</div><div class="lab-actions"><button type="button" class="lab-button" data-action="reflect">Bを反映</button><button type="button" class="lab-button" data-action="behavior">動作を再確認</button><button type="button" class="lab-button" data-action="publication">公開前を再検査</button><button type="button" class="lab-button" data-action="reset">やり直す</button></div><div class="lab-result" aria-live="polite"><strong>B未反映</strong><output>Aは保留。</output></div><div class="lab-caption">架空の結果を使う操作模型です。実際のPRは変更しません。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="確認済み資料は条件が変わらない部分だけ再利用。影響不明の場合は確認範囲を広げる。以前の承認の有効性も確認。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">取り込み直前に差分が変わった</h2><p class="subtitle">A2 の後に修正が入り、対象は A3 に変わった。変更の影響を受ける項目は再確認する。</p><div class="w-body"><div class="s3-quiz card"><h3>A2 の結果を使えるのは、確認条件が変わらない部分だけ。</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>A2とA3の差分を確認。影響を受ける項目と最新版で必須の検査をやり直し、対象版を記録する。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="最初のA2時点の回答例。A3なら対象版と再検証項目を更新する。保留理由を示す。"><div class="kicker"><span class="line"></span>07 · 共同開発と統合判断（25分）</div><h2 class="title">受入担当のメモを比べる</h2><p class="subtitle">A2 と B1 の時点の記録例。先に進める変更と、再確認が必要な変更を分ける。</p><div class="w-body">
-<div class="handoff"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>B1（誤字修正）は単独で受入可。A2（時刻表示）は公開前検査が時間切れのため保留。B反映後の候補で作業担当が影響範囲と公開前検査を確認し、結果を添えて受入担当へ戻す。</pre><div class="copy-status" role="status"></div></div><div class="record"><b>先に受入可｜B1 のみ</b><b>作業担当｜B 反映後に再確認</b><b>受入担当｜結果を見て判断</b></div></div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="不要な重複や手間が増えたら戻す。新しいスキルや自動化の導入は効果を見て判断する。"><div class="kicker"><span class="line"></span>08 · まとめ（5分）</div><h2 class="title">次のPRで一つだけ変える</h2><p class="subtitle">申請案内の例。「期限は確認済み」だけでは、時刻まで確かめたか分からない。</p><div class="w-body">
-<div class="sequence" data-diagram>
-  <div class="scene" data-scene="住民が最終日の何時まで申請できるか分からない。"><b>見落としを特定する</b><span>日付だけ確認し、受付終了時刻が抜けた。</span></div>
-  <div class="scene" data-scene="版と、残件を引き継ぐ担当者を明記する。"><b>PR の記入例を変える</b><span>「日付は照合済み。終了時刻は所管課が確認中」と書く。</span></div>
-  <div class="scene" data-scene="同じ内容を別の文書にも書いているなら、リンクで代用できるか見直す。"><b>効果を確かめる</b><span>後任が同じ版で、時刻の確認から再開できたかを見る。</span></div>
-</div><div class="w-note">一度に全部を整えず、負担が増えたら元に戻せる範囲で試す。</div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light" data-note="架空の案内ページで、どのリポジトリのどこに何を残し、誰に見てもらうか示す。実業務の情報は会場で共有しない。"><div class="kicker"><span class="line"></span>08 · まとめ（5分）</div><h2 class="title">申請案内の公開判断を引き継ぐ</h2><p class="subtitle">前任者の会話も個人用スキルもない後任が、同じ版で確認を続けられる記録を残す。</p><div class="w-body">
-<div class="handoff"><div class="w-grid cols-3"><div class="w-card card"><h3>第3回</h3><p>要件書に日付と受付終了時刻の併記を明記する。</p></div><div class="w-card card"><h3>第4回</h3><p>一覧と詳細を見比べ、確認した版と結果を残す。</p></div><div class="w-card card"><h3>第5回</h3><p>所管課が時刻を照合し、公開できるか判断する。</p></div></div><div class="record"><b>Issue｜日付と時刻を併記</b><b>PR｜版 D2 の一覧は照合済み</b><b>残件｜所管課が詳細を確認中</b></div></div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide dark" data-note="全 5 回の振り返り。個人の AI 活用をチームで続けるために、共通の基準、検査の根拠、人の判断を残す。まず次の PR に残件と担当を一行添える。質疑応答。"><div class="grain"></div><div class="intro-ring" style="right:-400px;top:180px"></div><div class="kicker"><span class="line"></span>TAKEAWAY</div><h2 class="outro-title">個人のAI活用を、<br><span class="intro-highlight">チームで続けられる基盤へ。</span></h2><div class="outro-flow"><span>正本を残す</span><i>→</i><span>分けて進める</span><i>→</i><span>根拠を渡す</span><i>→</i><span>統合</span></div><p class="takeaway">共通の手順で確認し、検査だけでは分からないことは人が判断する。<br>まずは次のPRで、残件と担当を一行添えることから始めよう。</p><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
+<section class="slide dark" data-note="全 5 回の振り返り。個人の AI 活用をチームで続けるために、共通の基準、検査の根拠、人の判断を残す。まず次の PR に残件と担当を一行添える。質疑応答。"><div class="grain"></div><div class="intro-ring" style="right:-400px;top:180px"></div><div class="kicker"><span class="line"></span>TAKEAWAY</div><h2 class="outro-title">個人のAI活用を、<br><span class="intro-highlight">チームで続けられる基盤へ。</span></h2><div class="outro-flow"><span>正本を残す</span><i>→</i><span>手順を試す</span><i>→</i><span>根拠を渡す</span><i>→</i><span>引き継ぐ</span></div><p class="takeaway">共通の手順で確認し、検査だけでは分からないことは人が判断する。<br>まずは次のPRで、残件と担当を一行添えることから始めよう。</p><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 </main>
   </div>
 
@@ -624,30 +616,6 @@ AGENTS.md と関連する文書を読み、現在の制約、必要な合意、�
       display(initial?Number(initial[1])-1:0);resize();
     })();
   </script>
-<script>
-  (() => {
-    const panel=document.getElementById('join-panel');
-    let reflected=false,behavior=false,publication=false;
-    function render() {
-      panel.querySelector('[data-action="behavior"]').disabled=!reflected;
-      panel.querySelector('[data-action="publication"]').disabled=!reflected;
-      panel.querySelector('[data-action="reflect"]').disabled=reflected;
-      panel.querySelector('strong').textContent=reflected?'B反映済み　動作 '+(behavior?'合格':'未確認')+'　公開前 '+(publication?'合格':'未確認'):'B未反映　A2の動作は合格・公開前は時間切れ';
-      const done=reflected&&behavior&&publication;
-      panel.querySelector('.lab-result').dataset.status=done?'pass':'hold';
-      panel.querySelector('output').textContent=done?'統合候補を人の受入判断へ':reflected?'統合は保留。B反映後の候補で両方を確認する。':'B1は単独で受入可。A2は保留。';
-    }
-    panel.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-      switch(b.dataset.action){
-        case 'reflect': reflected=true;behavior=false;publication=false;break;
-        case 'behavior': if(reflected)behavior=true;break;
-        case 'publication': if(reflected)publication=true;break;
-        case 'reset': reflected=false;behavior=false;publication=false;break;
-      }
-      render();
-    }));
-    render();
-  })();
-</script>
+
 </body>
 </html>
