@@ -1,8 +1,8 @@
 # Webアプリはどうやって動くの？
 
-第2.5回の補足教材。ブラウザ・Webサーバ・localhost・PATH・Python/PHP・Git Worktreeを初心者向けに学ぶ。第4回の品質確認、第5回の並行開発にもつながる。
+第3回の補足教材。ブラウザ・Webサーバ・localhost・PATH・Python/PHP・Git Worktreeを初心者向けに学ぶ。第5回の品質確認や、第6回から案内する「補足教材　並行開発」にもつながる。
 
-- [スライド（公開版）](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)：36枚。SVGと操作できる模式図を収録。
+- [スライド（公開版）](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)：35枚。SVGと操作できる模式図を収録。
 - [実践ガイド](guide.md)：Windowsでの導入、PATH、起動・停止、ブランチ・Worktree比較、Git・ghの便利コマンド、bat/ps1の起動スクリプトの手順。
 - [AIへの依頼文集](prompts.md)：セットアップ、Python、PHP、ブランチ、Worktree、トラブル対応、最新mainの確認・取り込み、PR確認、起動スクリプト作成。
 - [講師用ノート](instructor-notes.md)：各ページの説明・開催前確認。

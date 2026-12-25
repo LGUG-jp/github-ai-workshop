@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>GitHub × AIではじめるアプリ開発｜初心者向け勉強会</title>
+  <title>GitHub × AIではじめるアプリ開発｜基礎編 第1回</title>
   <style>
     :root { --navy:#14213b; --ink:#202e44; --muted:#61718a; --teal:#008f83; --mint:#bdf5e5; --blue:#4169d5; --paper:#f6f8fc; --line:#dbe3ed; --yellow:#ffdb8a; --scale:1; }
     *{box-sizing:border-box}
@@ -188,6 +188,7 @@
     .help-keys{max-width:850px;margin:30px auto;display:grid;grid-template-columns:210px 1fr;gap:14px 25px;align-items:center;font-size:21px;line-height:1.6}
     kbd{font-family:ui-monospace,monospace;background:#ffffff24;padding:8px 13px;border-radius:9px;display:inline-block;color:#fff}
     #click-next{position:fixed;top:0;right:0;width:4vw;height:calc(100vh - 80px);z-index:5;cursor:e-resize;opacity:0}
+    @media(max-width:1050px){#toolbar>.toolbar-group:first-child{display:none}}
     @media(max-width:770px){#toolbar{padding:8px 10px;gap:6px}.toolbar-title{display:none}.tool-button{padding:0 8px;min-width:34px}.tool-button .label-short{display:none}#page-count{min-width:54px}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media print{
       @page{size:13.333in 7.5in;margin:0}
@@ -202,6 +203,7 @@
   </style>
   <link rel="stylesheet" href="../assets/slide-lessons.css">
   <script defer src="../assets/slide-lessons.js"></script>
+  <link rel="stylesheet" href="../assets/course-map.css">
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -231,19 +233,19 @@
   <!-- 1: cover -->
   <section class="slide dark active" data-note="この勉強会は、プログラミングやGitのコマンドを覚えることが目的ではありません。GitHubでやることを管理し、AIに開発を手伝ってもらい、人が確認して反映する流れを体験します。完成形を最初に示して安心してもらいましょう。">
     <div class="grain"></div><div class="intro-ring"></div>
-    <div class="kicker"><span class="line"></span>BEGINNER WORKSHOP · 60 MINUTES</div>
+    <div class="kicker"><span class="line"></span>基礎編 第1回 · 60 MINUTES</div>
     <h1 class="hero-title">GitHub <span class="intro-highlight">× AI</span>で<br>はじめるアプリ開発</h1>
     <p class="hero-lead">コードを書けなくても大丈夫。<br>「やりたいこと」を伝えて、AIと一緒に改善する。</p>
-    <div class="hero-footer"><span class="hero-metric">初心者向け</span><span class="hero-metric">全9枚</span><span class="hero-metric">実演つき</span></div>
+    <div class="hero-footer"><span class="hero-metric">初心者向け</span><span class="hero-metric">全10枚</span><span class="hero-metric">実演つき</span></div>
     <div class="hero-side">
       <div class="mini-panel"><b>01　伝える</b><p>Issueにやりたいことを書く</p></div>
       <div class="mini-panel"><b>02　作ってもらう</b><p>AIがコードを修正する</p></div>
       <div class="mini-panel"><b>03　確認して採用</b><p>PRをレビューしてマージ</p></div>
     </div>
-    <div class="slide-index">01 / 09</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
   </section>
 
-  <!-- 2: what GitHub is -->
+  <!-- 3: what GitHub is -->
   <section class="slide light" data-note="Gitは変更の履歴を管理する仕組み。GitHubはその仕組みを使って、複数人で課題やコードを共有できるサービスです。リポジトリはプロジェクトの箱に相当します。補足として、GitHubに保存しただけでアプリが自動的に公開・配信されるわけではありません。右側は実際のリポジトリ画面のキャプチャに差し替えます。">
     <div class="kicker"><span class="line"></span>PART 01 · 基本を知る</div>
     <h2 class="title">GitHubって、そもそも何？</h2>
@@ -267,10 +269,10 @@
       </div>
     </div>
     <div class="concept-note">ファイルの変更履歴を管理する仕組みが Git。GitHub では、変更した理由や確認結果も共有できます。</div>
-    <div class="slide-index">02 / 09</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
   </section>
 
-  <!-- 3: vocabulary -->
+  <!-- 4: vocabulary -->
   <section data-lesson="terms" class="slide" data-note="ここは暗記テストではありません。『誰かがやってほしいことを書くのがIssue』『別の場所で直すのがブランチ』『変更の記録がコミット』『GitHubに送るのがPush』『取り込んでよいか相談するのがPR』『取り込むのがマージ』と、目的だけを説明します。Codex CloudなどではコミットやPushをAI側が行うこともあります。">
     <div class="kicker"><span class="line"></span>PART 01 · 基本を知る</div>
     <h2 class="title">GitHubの基本用語は、この6つ</h2>
@@ -283,10 +285,10 @@
       <div class="term-card card"><span class="term-num">05</span><span class="tag blue" style="width:max-content">確認する</span><div class="term">Pull Request</div><div class="desc">変更を見てもらい、取り込みを提案する</div></div>
       <div class="term-card card"><span class="term-num">06</span><span class="tag blue" style="width:max-content">統合する</span><div class="term">Merge</div><div class="desc">確認した変更を本流に取り込む</div></div>
     </div>
-    <div class="slide-index">03 / 09</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
   </section>
 
-  <!-- 4: workflow -->
+  <!-- 5: workflow -->
   <section data-lesson="workflow" class="slide light" data-note="この一枚が勉強会の軸です。Issueでやることを決め、ブランチを分けて修正し、変更を記録してGitHubに送り、Pull Requestで確認して、問題なければマージします。緑の実装部分はAIが大きく支援できます。一方で、最終的に要望通りか、取り込んでよいかを決めるのは人です。">
     <div class="kicker"><span class="line"></span>PART 01 · 基本を知る</div>
     <h2 class="title">アプリ開発の流れを見てみよう</h2>
@@ -303,10 +305,10 @@
       <div class="flow-card"><span class="step">STEP 05</span><svg class="svg-icon"><use href="#ico-merge"/></svg><h3>Merge</h3><p>確認した変更を統合</p></div>
     </div>
     <div class="legend"><span><i class="legend-dot"></i><b>AIが支援：</b> コードの修正やテスト</span><span><i class="legend-dot blue"></i><b>人が確認：</b> 要望どおりか・採用してよいか</span></div>
-    <div class="slide-index">04 / 09</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
   </section>
 
-  <!-- 5 roles -->
+  <!-- 6 roles -->
   <section data-lesson="handoff" class="slide light" data-note="大まかな役割分担です。ChatGPTで作りたいものや条件を整理し、Codexに実装・修正・テストを依頼し、GitHubに課題や履歴、レビューを残します。ChatGPTのGitHub接続は標準的には読み取り・分析が中心で、書き込みはCodexが担当する、と区別してください。製品の機能や画面は更新されるため、講師の環境に合わせて表現を確認してください。">
     <div class="kicker"><span class="line"></span>PART 02 · AIと連携する</div>
     <h2 class="title">ChatGPT・Codex・GitHubの役割</h2>
@@ -319,14 +321,14 @@
       <div class="role-card"><svg class="svg-icon"><use href="#ico-git"/></svg><h3>GitHub</h3><span class="role-name">課題・変更の管理</span><div class="role-copy">Issueを記録する<br>変更履歴を残す<br>PRで確認・共同作業する</div></div>
     </div>
     <div class="roles-note">人の役割はなくならない：「何を作るか」「これでよいか」を決めるのは人</div>
-    <div class="slide-index">05 / 09</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
   </section>
 
-  <!-- 6 setup -->
+  <!-- 7 setup -->
   <section class="slide" data-note="実際の講師環境で接続状況を見せるページです。GitHubアカウントと対象リポジトリを用意し、Codexで作業環境とリポジトリを設定します。ChatGPTへのGitHub接続は任意で、プラン・権限・ワークスペースによって表示や利用条件が異なります。接続時の権限は必要なリポジトリだけに絞ることを伝えます。画面名称や手順は勉強会直前に確認してください。">
     <div class="kicker"><span class="line"></span>PART 02 · AIと連携する</div>
-    <h2 class="title">AIとGitHubをつなげよう</h2>
-    <p class="subtitle">今日のデモでは「Codex Cloud × GitHub」を使う想定</p>
+    <h2 class="title">講師の実演環境を見てみよう</h2>
+    <p class="subtitle">今日は講師が操作します。自分の端末の準備と開発実習は第3回です。</p>
     <div class="setup-grid">
       <div class="setup-steps">
         <h3>GitHub で準備する</h3>
@@ -342,10 +344,10 @@
         <div class="screenshot" data-image="images/chatgpt-connect.png"><span class="shot-title">ChatGPT：GitHub接続画面（任意）</span><div class="shot-fallback"><svg class="svg-icon"><use href="#ico-camera"/></svg><strong>ChatGPT 接続画面</strong><span class="file-hint">images/chatgpt-connect.png</span></div></div>
       </div>
     </div>
-    <div class="slide-index">06 / 09</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
   </section>
 
-  <!-- 7 demo -->
+  <!-- 8 demo -->
   <section class="slide light" data-note="ここから約20分の実演です。作業の途中や最後に残す成果物を、ここではアーティファクトと呼びます。色の指定を残すIssueも、変更後に操作できる画面もその例です。簡単なおみくじアプリを事前にGitHubへ用意し、『結果ごとに色を変えたい』というIssueから実装まで進めます。左側の5つの項目をクリックするとキャプチャ枠と説明が切り替わります。デモが時間内に完了しない場合に備え、事前に完成済みのPRと動作画面を用意してください。">
     <div class="kicker"><span class="line"></span>PART 03 · ライブデモ（20分）</div>
     <div class="demo-head"><div><h2 class="title" style="margin-bottom:5px">実演！ AIでアプリを改善する</h2><p class="subtitle">おみくじの色分けで残す成果物（アーティファクト）：依頼文と動く画面</p></div><span class="tag orange" style="margin-top:19px">画面を見ながら体験</span></div>
@@ -363,11 +365,11 @@
       </div>
     </div>
     <div class="demo-pill"><span>変更前：結果が同じ見た目</span><span>変更後：結果ごとに色が変わる</span><span>抽選処理は変更しない</span></div>
-    <div class="slide-index">07 / 09</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
   </section>
 
-  <!-- 8 safety -->
-  <section class="slide" data-note="AIは自信を持って間違った修正をすることもあります。PRの差分とアプリの動作を確認してください。小さなIssueに分けると、間違いに気づきやすくなります。パスワードやAPIキー、個人情報、組織内の機密情報は、ルールを確かめずに公開リポジトリや外部サービスに登録しません。なお、マージはソースコードの統合であり、Webアプリの公開とは別の場合があります。 ">
+  <!-- 9 safety -->
+  <section class="slide" data-note="AIは自信を持って間違った修正をすることもあります。PRの差分とアプリの動作を確認してください。小さなIssueに分けると、間違いに気づきやすくなります。パスワードやAPIキー、個人情報、組織内の機密情報は、ルールを確かめずに公開リポジトリや外部サービスに登録しません。「課内に配ってよいか」と問い、開発の許可だけでは配布も業務利用も決められないと伝えます。なお、マージはソースコードの統合であり、Webアプリの公開とは別の場合があります。 ">
     <div class="kicker"><span class="line"></span>PART 04 · 注意点とまとめ</div>
     <h2 class="title">AI開発で気をつけたい3つのこと</h2>
     <p class="subtitle">便利だからこそ、「最後に人が確認する」ことが大切</p>
@@ -376,21 +378,22 @@
       <div class="safety-card"><svg class="svg-icon"><use href="#ico-git"/></svg><h3>小さな変更から<br>始める</h3><p>一度に大きく直さず、Issueを分けて少しずつ改善する。</p></div>
       <div class="safety-card"><svg class="svg-icon"><use href="#ico-alert"/></svg><h3>公開してはいけない<br>情報を入れない</h3><p>パスワード、APIキー、個人情報、組織の機密情報に注意する。</p></div>
     </div>
-    <div class="safety-bottom">補足：GitHubでMergeしても、アプリが自動でインターネットに公開されるとは限りません。</div>
-    <div class="slide-index">08 / 09</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+    <div class="safety-bottom">試作が動いても、公開や業務利用は別の判断です。所属先の規程と相談先を確認します。</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
   </section>
 
-  <!-- 9 closing -->
-  <section class="slide dark" data-note="最後に一連の流れをもう一度確認します。やりたいことをIssueに書く、AIに実装を手伝ってもらう、Pull Requestで人が確認する、マージして統合する。まずは小さな改善を1件試してもらうのが次の一歩です。GitHub公式Hello WorldとOpenAI公式Codex Cloudのリンクを参考資料として案内します。">
+  <!-- 10 closing -->
+  <section class="slide dark" data-note="最後に一連の流れをもう一度確認します。やりたいことをIssueに書く、AIに実装を手伝ってもらう、Pull Requestで人が確認する、マージして統合する。次回はおみくじを引いた時刻を知りたいという要望から、AIとIssue案を作ります。GitHub公式Hello WorldとOpenAI公式Codex Cloudのリンクを参考資料として案内します。">
     <div class="grain"></div><div class="intro-ring" style="right:-400px;top:180px"></div>
     <div class="kicker"><span class="line"></span>TAKEAWAY · まとめ</div>
     <h2 class="outro-title">まずは<span class="intro-highlight">小さな改善</span>から。</h2>
     <div class="outro-flow"><span>Issue</span><i>→</i><span>AIで実装</span><i>→</i><span>Pull Request</span><i>→</i><span>Merge</span></div>
-    <div class="takeaway">GitHubで課題と変更を管理し、AIに作業を手伝ってもらう。<br>「これでよいか」を決めるのは、いつでも人間です。</div>
-    <div class="refs"><a href="https://docs.github.com/ja/get-started/using-github/hello-world" target="_blank" rel="noopener">GitHub公式：Hello World ↗</a><a href="https://help.openai.com/ja-jp/articles/20001545-using-codex-cloud" target="_blank" rel="noopener">OpenAI公式：Codex Cloud ↗</a></div>
-    <div class="slide-index">09 / 09</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+    <div class="takeaway">GitHubで課題と変更を管理し、AIに作業を手伝ってもらう。<br>第2回では、AIと相談して「いつ引いたか分かる」ための条件を決めます。</div>
+    <div class="refs"><a href="../02/index.html">第2回へ →</a><a href="https://docs.github.com/ja/get-started/using-github/hello-world" target="_blank" rel="noopener">GitHub公式：Hello World ↗</a><a href="https://help.openai.com/ja-jp/articles/20001545-using-codex-cloud" target="_blank" rel="noopener">OpenAI公式：Codex Cloud ↗</a></div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
   </section>
   </main>
+  <script src="../assets/course-map.js" data-session="1"></script>
   </div>
 
   <div id="click-next" title="次のスライドへ" aria-hidden="true"></div>
@@ -407,7 +410,7 @@
       <button class="tool-button" id="printButton" title="印刷・PDF保存（P）"><svg class="svg-icon"><use href="#ico-print"/></svg><span class="label-short">印刷</span></button>
       <button class="tool-button" id="helpButton" title="操作方法（?）"><svg class="svg-icon"><use href="#ico-help"/></svg></button>
     </div>
-    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 09</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
+    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 10</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
   </nav>
 
   <script>
@@ -423,7 +426,10 @@
       const prevButton=document.getElementById('prevButton');
       const nextButton=document.getElementById('nextButton');
       let current=0;
-      const slideTitles=['GitHub × AIではじめるアプリ開発','GitHubって、そもそも何？','GitHubの基本用語は、この6つ','アプリ開発の流れを見てみよう','ChatGPT・Codex・GitHubの役割','AIとGitHubをつなげよう','実演！ AIでアプリを改善する','AI開発で気をつけたい3つのこと','まずは小さな改善から。'];
+      const slideTitles=slides.map((slide,i)=>{
+        slide.querySelector('.slide-index').textContent=String(i+1).padStart(2,'0')+' / '+slides.length;
+        return slide.querySelector('h1,h2').textContent;
+      });
       const demoData=[
         {image:'images/demo-issue.png',shot:'GitHub：Issue作成',title:'やりたいことをIssueに書く',desc:'「大吉は緑、中吉は青、小吉はオレンジ」など、自然な日本語で書けばOK。'},
         {image:'images/demo-chatgpt.png',shot:'ChatGPT：Issueの内容を整理',title:'ChatGPTに実装条件を整理してもらう',desc:'変更する内容と変更しない内容を分けて、AIに伝わる依頼文にする。'},

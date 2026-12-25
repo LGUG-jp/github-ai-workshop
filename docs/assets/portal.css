@@ -112,8 +112,13 @@ h3 { font-size: 1.06rem; line-height: 1.5; margin: 0; }
 .session-card:nth-child(1) { --chip: #a9ebcf; }
 .session-card:nth-child(2) { --chip: #ffb5d2; }
 .session-card:nth-child(3) { --chip: #ffda6a; }
-.session-card:nth-child(4) { --chip: #b8d9ff; }
-.session-card:nth-child(6) { --chip: #ffc69b; }
+:where(.advanced) .session-card:nth-child(1) { --chip: #b8d9ff; }
+:where(.advanced) .session-card:nth-child(2) { --chip: #e3d1ff; }
+:where(.advanced) .session-card:nth-child(3) { --chip: #ffc69b; }
+.course-stage { margin: 1.6rem 0 .8rem; }
+#roadmap-heading ~ details summary { cursor: pointer; }
+#roadmap-heading ~ details table { margin-top: .7rem; text-align: left; border-collapse: collapse; }
+#roadmap-heading ~ details :is(th,td) { border-bottom: 1px solid var(--border); padding: .4rem .65rem; }
 
 .session-card > div { flex: 1; }
 .supplement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -156,7 +161,7 @@ footer { padding: 1rem 1.25rem; text-align: center; border-top: 1px solid var(--
   --radius: 10px;
 }
 
-.serious .session-card { --chip: #e6f0f7; }
+.serious .session-card { --chip: inherit; }
 .serious .hero { grid-template-columns: 1fr; }
 .serious .hero-art, .serious .mascot-original { display: none; }
 .serious h1 span { display: inline; }

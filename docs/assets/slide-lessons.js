@@ -17,34 +17,50 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
     }
     buttons.forEach((b, i) => b.onclick = () => select(i));
     select(0);
-    return select;
   }
 
   function draw() {
     title.textContent = '「できました」を、自分の目で確かめる';
-    subtitle.textContent = '変更後の index.html を開き直し、抽選前と抽選後の表示を比べます。';
-    const checks = all('.w-card').map(c => c.querySelector('p').textContent);
-    body.innerHTML = `<div class="experiment"><div class="lottery"><div class="bar">おみくじ　 /　操作模型</div>
-      <div class="result" aria-live="polite"><strong></strong><div></div></div>
-      <div class="tools">${button('抽選する')}${button('最初に戻す')}</div></div>
-      <div class="checks"><b>実際のアプリで確認すること</b><ol>${checks.map(c=>`<li>${c}</li>`).join('')}</ol></div></div>
-      <div class="paper">表示例：抽選前は空欄 → 初回 09:00:00 → 5秒後に再抽選 09:00:05</div>`;
+    const checks = find('.checks');
+    body.innerHTML = `<div class="experiment"><div class="lottery">
+      <label class="bar">操作模型　<select><option value="pass">正常例</option><option value="fail">失敗例</option></select></label>
+      <div class="result" aria-live="polite"><strong></strong><div></div><small></small></div>
+      <div class="tools">${button('抽選する')}${button('最初に戻す')}</div></div></div>
+      <div class="paper">再抽選の例：09:00:00 から 09:00:05 に変われば成功。09:00:00 のままなら失敗。</div>`;
+    find('.experiment').append(checks);
     const [action, reset] = all('button');
-    function update(step) {
-      find('.result strong').textContent = ['今日の運勢は？','大吉','吉'][step];
-      find('.result div').textContent = ['', '抽選時刻　09:00:00', '抽選時刻　09:00:05'][step];
-      action.textContent = ['抽選する','5秒後に再抽選','もう一度試す'][step];
-      all('li').forEach((li,i) => li.classList.toggle('current', i === step));
-      action.onclick = () => update((step+1)%3);
+    const mode = find('select');
+    const rows = all('tbody tr');
+    function record(row, observation, status) {
+      row.cells[1].textContent = observation;
+      row.cells[2].className = status;
+      row.cells[2].textContent = {pass:'成功', fail:'失敗', unknown:'未確認'}[status];
     }
-    reset.onclick = () => update(0);
+    function update(step) {
+      const finished = step === 2;
+      const failed = finished && mode.value === 'fail';
+      const time = finished && !failed ? '09:00:05' : '09:00:00';
+      find('.result strong').textContent = ['今日の運勢は？','大吉','吉'][step];
+      find('.result div').textContent = step ? '抽選時刻　' + time : '';
+      find('.result small').textContent = finished ? (failed ? '失敗：時刻が変わらない' : '成功：時刻が更新された') : '';
+      record(rows[1], step ? '端末と同じ 09:00:00' : '抽選前', step ? 'pass' : 'unknown');
+      record(rows[2], finished ? '09:00:00 → ' + time : '再抽選前', finished ? mode.value : 'unknown');
+      rows.forEach((row,i) => row.classList.toggle('current', i === step));
+      action.hidden = finished;
+      action.textContent = step ? '5秒後に再抽選' : '抽選する';
+      action.onclick = () => update(step + 1);
+      if (finished) reset.focus();
+    }
+    mode.onchange = reset.onclick = () => update(0);
     update(0);
   }
 
   function branch() {
     title.textContent = '元のアプリを守りながら、改善する';
     const phases = ['分ける','変更を記録','PRで確認','取り込む'];
-    body.innerHTML = `<div class="branch"><svg viewBox="0 0 1100 225" role="img" aria-label="mainから作業ブランチを分け、変更を記録してPRで確認し、承認後にmainに取り込む模式図">
+    body.innerHTML = `<div class="branch">
+      <div class="tools">${phases.map((label,i)=>button(`${i+1} ${label}`)).join('')}</div>
+      <svg viewBox="0 0 1100 225" role="img" aria-label="mainから作業ブランチを分け、変更を記録してPRで確認し、承認後にmainに取り込む模式図">
       <text x="18" y="44">main</text><path d="M125 38H1060" stroke="#244b75" stroke-width="6"/>
       <path id="track" pathLength="100" d="M184 38C260 38 224 160 314 160H796C886 160 864 38 938 38" fill="none" stroke-width="7" stroke-linecap="round"/>
       <use id="route" href="#track"/>
@@ -52,41 +68,14 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
       <text x="18" y="169">作業ブランチ</text><text x="18" y="202" font-size="20">feature/issue-1</text>
       ${[[184,38],[454,160],[745,160],[938,38]].map(([x,y],i)=>`<g><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+48}" text-anchor="middle">${i+1} ${phases[i]}</text></g>`).join('')}</svg>
       <div class="states" aria-live="polite"><span></span><span></span></div>
-      <div class="tools">${button('再生')}<div>${phases.map(button).join('')}</div>${button('最初に戻す')}</div></div>`;
-    playback('.tools div button', i => {
+    </div>`;
+    choose('.tools button', i => {
       find('#route').style.strokeDashoffset = [78,59,27,0][i];
       all('g').forEach((g,j)=>g.classList.toggle('done',j<=i));
       const [main,work] = all('.states span');
       main.textContent='main　'+(i===3?'抽選時刻あり':'抽選時刻なし');
       work.textContent=['作業側　抽選時刻なし','作業側　抽選時刻あり','PR　時刻表示を確認','Merge　確認した変更を反映'][i];
     });
-  }
-
-  function playback(selector, render) {
-    let timer, index;
-    const [play, reset] = all('.tools > button');
-    const steps = all(selector);
-    const last = steps.length - 1;
-    function stop() {
-      clearInterval(timer);
-      timer = null;
-      play.textContent = index === last ? '再実行' : '再生';
-    }
-    const select = choose(selector, i => {
-      index = i;
-      render(i);
-      if (i === last || !timer) stop();
-    });
-    play.onclick = () => {
-      if (timer) return stop();
-      if (index === last) select(0);
-      play.textContent = '一時停止';
-      timer = setInterval(() => select(index + 1), 2200);
-    };
-    steps.forEach(step => step.addEventListener('click', stop, true));
-    reset.onclick = () => { stop(); select(0); };
-    new MutationObserver(()=>{if(!slide.classList.contains('active'))stop();}).observe(slide,{attributes:true,attributeFilter:['class']});
-    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   }
 
   function map() {
@@ -105,9 +94,8 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
       const span=document.createElement('span');span.textContent=line;span.dataset.label=labels[i];
       if(i)pre.append('\n');pre.append(span);
     });
-    body.innerHTML=`<div class="tools">${['全体',...labels].map(button).join('')}</div><div class="writing"></div>`;
+    body.innerHTML='<div class="writing"></div>';
     find('.writing').append(...prompts);
-    choose('.tools button', index=>all('pre span').forEach((s,i)=>s.classList.toggle('current',i+1===index)));
   }
 
   function skills() {
@@ -149,13 +137,13 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
       '確認した変更が、元の版にも入る'
     ];
     body.innerHTML = `<div class="journey"><div class="steps">${stages.join('')}</div>
-      <div class="versions"><div class="tools">おみくじの表示例 ${button('再生')}${button('最初に戻す')}</div>
+      <div class="versions"><b>おみくじの表示例</b>
       <div aria-live="polite"><h3></h3>
         <div class="version"><b>元の版</b><span></span></div>
         <div class="version"><b>作業用の版</b><span></span></div>
       </div><p>取り込みと、利用者への公開は別の操作です。</p></div></div>
       <div class="paper">実装で作業用の版に時刻を追加。人が確認し、Merge で元の版に反映します。</div>`;
-    playback('.steps button', i => {
+    choose('.steps button', i => {
       const [main,work] = all('.version span');
       const result = timed => timed ? '大吉　抽選時刻 09:00:00' : '大吉　時刻なし';
       find('h3').textContent = messages[i];
