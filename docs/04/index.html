@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GitHub × AI 勉強会 発展編 第4回｜AIの開発環境を育てる</title>
+  <style>
+    :root { --navy:#14213b; --ink:#202e44; --muted:#61718a; --teal:#008f83; --mint:#bdf5e5; --blue:#4169d5; --paper:#f6f8fc; --line:#dbe3ed; --yellow:#ffdb8a; --scale:1; }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;background:#e9edf3;color:var(--ink)}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible,a:focus-visible{outline:4px solid #26b5a6;outline-offset:4px}
+    #stage{position:fixed;inset:0 0 76px;background:radial-gradient(circle at 60% 30%,#f7f9fc,#dce3ed);overflow:hidden}
+    #deck{position:absolute;width:1280px;height:720px;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;background:white;box-shadow:0 30px 100px #17243f33;border-radius:12px;overflow:hidden}
+    .slide{position:absolute;inset:0;padding:55px 70px 44px;display:none;overflow:hidden;background:#fff}
+    .slide.active{display:block}
+    .slide.light{background:#f7f9fc}
+    .slide.dark{background:var(--navy);color:#fff}
+    .grain{position:absolute;inset:0;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+    .kicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:900;letter-spacing:.13em;color:var(--teal);text-transform:uppercase}
+    .dark .kicker{color:#83ead3}
+    .kicker .line{width:36px;height:3px;background:currentColor;border-radius:4px}
+    .title{font-size:45px;line-height:1.28;letter-spacing:-.03em;margin:17px 0 10px;font-weight:850}
+    .subtitle{font-size:20px;color:var(--muted);margin:0;line-height:1.58}
+    .dark .subtitle{color:#bdcee3}
+    .slide-index{position:absolute;left:70px;bottom:26px;font-size:12px;color:#8899ac;font-weight:800;letter-spacing:.08em}
+    .dark .slide-index{color:#8ea1be}
+    .brand{position:absolute;right:70px;bottom:25px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#7e8fa5}
+    .dark .brand{color:#91a7c6}
+    .brand .brand-mark{width:9px;height:9px;border-radius:3px;background:#07a993;transform:rotate(45deg)}
+    .slide:not(.dark):before{content:"";position:absolute;height:10px;width:100%;left:0;top:0;background:linear-gradient(90deg,var(--teal),#4b8ccc 65%,#dce5f4)}
+    .row{display:flex;gap:20px}.col{display:flex;flex-direction:column;gap:16px}.grow{flex:1}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 7px 22px #1a3a6010}
+    .surface{background:#eef2f8;border:1px solid #e0e6ef;border-radius:16px}
+    .tag{display:inline-flex;align-items:center;border-radius:999px;gap:8px;padding:9px 15px;font-size:14px;font-weight:800;background:#e3f7f2;color:#06786e}
+    .tag.blue{background:#e8edfe;color:#3657b8}.tag.orange{background:#fff3d8;color:#91610c}.tag.white{background:#ffffff18;color:#fff;border:1px solid #ffffff45}
+    .pill{display:inline-block;padding:10px 15px;border-radius:10px;background:#e6f8f3;font-weight:800;color:#05776c;font-size:15px}
+    .small-label{font-size:14px;font-weight:900;letter-spacing:.04em;color:var(--teal)}
+    .svg-icon{width:28px;height:28px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+    .icon-lg{width:40px;height:40px}.icon-xl{width:54px;height:54px}
+    .icon-box{width:70px;height:70px;display:grid;place-items:center;border-radius:18px;background:#e4f8f3;color:#007f75}
+    .icon-box.blue{background:#e6ecff;color:#4164bc}.icon-box.purple{background:#efe8ff;color:#7759b6}
+    .round-number{width:37px;height:37px;border-radius:13px;background:#e0f6f0;color:#007e75;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
+    .strong{font-weight:900;color:var(--navy)}
+    /* slide 1 */
+    .intro-ring{position:absolute;width:710px;height:710px;border:1px solid #f8ffff26;border-radius:50%;right:-158px;top:-168px;box-shadow:0 0 0 105px #f8ffff08,0 0 0 230px #f8ffff05}
+    .intro-highlight{display:inline-block;color:#83e9d2}
+    .hero-title{font-size:71px;line-height:1.26;letter-spacing:-.04em;margin:47px 0 24px;position:relative;z-index:1}
+    .hero-lead{font-size:25px;line-height:1.75;color:#c1d3e7;max-width:700px;position:relative;z-index:1}
+    .hero-footer{position:absolute;left:70px;bottom:82px;display:flex;align-items:center;gap:14px;z-index:1}
+    .hero-metric{border:1px solid #ffffff40;padding:14px 20px;border-radius:15px;color:#fff;font-size:18px;font-weight:800}
+    .hero-side{position:absolute;right:84px;top:170px;width:315px;z-index:1;transform:rotate(5deg)}
+    .hero-side .mini-panel{background:#f9fbff;color:var(--navy);padding:24px;border-radius:20px;box-shadow:0 17px 47px #0004;margin-bottom:14px}
+    .hero-side .mini-panel:nth-child(2){transform:translateX(22px);background:#d5faf0}
+    .hero-side .mini-panel:nth-child(3){transform:translateX(43px);background:#fef4df}
+    .hero-side b{font-size:23px}.hero-side p{font-size:15px;color:#526175;margin:7px 0 0;font-weight:650}
+    /* slide 2 */
+    .s2-layout{display:grid;grid-template-columns:430px 1fr;grid-template-rows:minmax(0,1fr);gap:26px;margin-top:24px;height:376px}
+    .concept-card{padding:13px 16px;display:flex;gap:19px;align-items:center}
+    .concept-card h3{margin:0 0 4px;font-size:23px}.concept-card p{margin:0;font-size:16px;color:#66778b;line-height:1.45}
+    .concept-card + .concept-card{margin-top:13px}
+    .screenshot{min-width:0;min-height:0;border:2px dashed #b6c6d7;border-radius:16px;background:linear-gradient(140deg,#f9fbff,#e9eff7);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;color:#63758b}
+    .screenshot .shot-fallback{padding:25px 16px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .screenshot .shot-fallback svg{width:56px;height:56px;opacity:.48}
+    .screenshot .shot-fallback strong{font-size:23px;color:#465a73}
+    .screenshot .shot-fallback small{font-size:14px;line-height:1.5}
+    .screenshot img{position:static;width:100%;height:0;flex:1 1 0%;min-height:0;object-fit:contain;display:none;background:#fff}
+    .screenshot.has-image{border:1px solid #d7e1ec;background:#fff;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+    .screenshot.has-image .shot-title{position:static;border-radius:0;background:#f4f7fb;border-bottom:1px solid #e4ebf2;padding:6px 12px;text-align:left;flex:none;color:#475a72;font-size:12px}
+    .screenshot.has-image .shot-fallback{display:none}
+    .screenshot.has-image img{display:block;padding:4px}
+    .file-hint{font-size:12px;padding:5px 9px;background:#fff;border:1px solid #d8e2ec;border-radius:7px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#687b8f}
+    .concept-note{background:#e4f7f1;border-radius:14px;padding:15px 20px;color:#146f66;font-weight:850;font-size:18px;margin-top:15px}
+    /* slide 3 */
+    .glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+    .term-card{height:178px;padding:24px;position:relative;display:flex;flex-direction:column;gap:10px}
+    .term-card .term{font-size:26px;font-weight:900;color:#192843}
+    .term-card .term-en{font-size:14px;color:#8090a4;font-weight:850;letter-spacing:.01em;margin-left:5px}
+    .term-card .desc{font-size:18px;color:#5e6e83;line-height:1.5;margin-top:auto}
+    .term-num{position:absolute;right:19px;top:18px;font-size:14px;font-weight:900;color:#a1afc0}
+    .term-card:nth-child(4),.term-card:nth-child(5),.term-card:nth-child(6){border-top:4px solid #3a8fd0}
+    .term-card:nth-child(-n+3){border-top:4px solid #0aa993}
+    /* slide 4 */
+    .workflow{display:flex;align-items:center;gap:9px;margin-top:78px}
+    .flow-card{width:211px;height:247px;padding:23px 19px;background:#fff;border:1px solid #d9e3ed;border-radius:20px;box-shadow:0 8px 24px #1d365512;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+    .flow-card.highlight{background:#e7f9f3;border-color:#70dbc8}
+    .flow-card.accent{background:#edf1ff;border-color:#b7c7f8}
+    .flow-card .step{font-size:13px;color:#5f7389;font-weight:900;letter-spacing:.09em}
+    .flow-card .svg-icon{width:40px;height:40px;color:#007d74}
+    .flow-card.accent .svg-icon{color:#4c6ec8}
+    .flow-card h3{font-size:24px;line-height:1.3;margin:0;color:#162940}
+    .flow-card p{font-size:15px;line-height:1.55;margin:0;color:#66778b}
+    .flow-arrow{font-size:30px;color:#8aa0b9;flex-shrink:0}
+    .legend{display:flex;align-items:center;gap:26px;font-size:17px;margin-top:31px;color:#546a80}
+    .legend b{color:#162c43}
+    .legend-dot{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:#0eaf9a}
+    .legend-dot.blue{background:#577ae0}
+    /* slide 5 */
+    .roles{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;gap:10px;align-items:center;margin-top:51px}
+    .role-card{height:331px;border-radius:23px;padding:30px 25px;display:flex;flex-direction:column;gap:16px;background:white;border:1px solid #dce5ef;box-shadow:0 13px 33px #24426c0e}
+    .role-card h3{font-size:32px;margin:2px 0 0;color:#172842}
+    .role-card .role-name{font-size:16px;font-weight:900;color:#007b75}
+    .role-card .role-copy{font-size:18px;color:#647388;line-height:1.6;margin-top:6px}
+    .role-card .svg-icon{width:47px;height:47px;color:#008f82}
+    .roles .role-arrow{font-size:41px;color:#a5b5c5;text-align:center}
+    .roles-note{margin-top:24px;background:#e6f7f2;border-radius:14px;padding:18px 23px;font-size:20px;color:#176d65;font-weight:850}
+    /* slide 6 */
+    .setup-grid{display:grid;grid-template-columns:465px 1fr;grid-template-rows:minmax(0,1fr);gap:24px;margin-top:26px;height:448px}
+    .setup-steps{display:flex;flex-direction:column;gap:12px}
+    .setup-step{display:flex;align-items:center;gap:16px;background:#fff;padding:15px 16px;border:1px solid #e0e7ee;border-radius:14px;font-size:19px;font-weight:790}
+    .setup-step .round-number{width:36px;height:36px;font-size:16px}
+    .setup-note{font-size:16px;line-height:1.6;padding:16px 18px;border-radius:14px;background:#fff4dc;color:#7c5916;font-weight:700}
+    .setup-shots{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:100%;min-height:0}
+    .shot-title{position:absolute;left:13px;top:11px;font-size:13px;font-weight:850;color:#65778d;background:#ffffffd9;border-radius:8px;padding:5px 9px;z-index:2}
+    /* slide 8 */
+    .safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+    .safety-card{height:330px;padding:28px 26px;border-radius:20px;background:#fff;border:1px solid #dfe7f0;display:flex;flex-direction:column;gap:18px}
+    .safety-card .svg-icon{height:49px;width:49px;color:#0b9989}
+    .safety-card:nth-child(3) .svg-icon{color:#ba7b29}
+    .safety-card h3{font-size:25px;line-height:1.42;margin:0;color:#1b2e46}
+    .safety-card p{font-size:18px;line-height:1.65;margin:0;color:#65778d}
+    .safety-bottom{margin-top:24px;background:#fef4df;border-radius:14px;padding:16px 24px;font-size:19px;color:#76581c;font-weight:800}
+    /* slide 9 */
+    .outro-title{font-size:66px;line-height:1.28;margin:55px 0 13px;letter-spacing:-.035em}
+    .outro-flow{display:flex;align-items:center;gap:11px;margin:40px 0 35px}
+    .outro-flow span{padding:17px 19px;border-radius:12px;background:#ffffff15;border:1px solid #ffffff36;color:#fff;font-size:23px;font-weight:850}
+    .outro-flow i{color:#79dcca;font-size:25px;font-style:normal}
+    .takeaway{font-size:23px;color:#bdd0e7;line-height:1.8;max-width:870px}
+    .refs{position:absolute;right:70px;bottom:78px;display:flex;gap:14px}
+    .refs a{font-size:15px;color:#e0f4f1;text-decoration:none;border:1px solid #4d6c80;padding:12px 16px;border-radius:10px}
+    /* controls */
+    #toolbar{position:fixed;inset:auto 0 0;height:76px;background:#111d32;color:#e8f2ff;display:flex;align-items:center;justify-content:space-between;padding:10px 30px;gap:18px;z-index:50}
+    .toolbar-group{display:flex;align-items:center;gap:9px}
+    .toolbar-title{font-size:15px;color:#bac9dd;font-weight:800;letter-spacing:.02em}
+    .tool-button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:40px;height:40px;border-radius:10px;background:#ffffff10;color:#f4f8ff;border:1px solid #ffffff20;font-size:14px;font-weight:750;padding:0 12px}
+    .tool-button:hover{background:#ffffff20}
+    .tool-button .svg-icon{width:19px;height:19px}
+    .tool-button:disabled{opacity:.25;cursor:default}
+    #page-count{min-width:76px;text-align:center;font-weight:850;font-variant-numeric:tabular-nums}
+    #progress{position:fixed;left:0;bottom:76px;height:4px;background:#0eb49d;width:0;z-index:60;transition:width .25s}
+    #overview,#helpPanel{position:fixed;inset:0 0 76px;background:#13233eeb;display:none;z-index:30;padding:55px 8vw;color:#fff;overflow-y:auto}
+    #overview[open],#helpPanel.open{display:block}
+    #overview{width:auto;height:auto;margin:0;border:0;max-width:none;max-height:none;overscroll-behavior:contain;scroll-padding-top:70px}
+    #overview::backdrop{background:transparent;overflow:hidden;overscroll-behavior:contain}
+    #overview .overlay-heading{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;background:var(--navy)}
+    .overlay-heading{font-size:34px;font-weight:850;margin:0 0 20px}
+    .overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:1100px;margin:auto}
+    .overview-item{display:flex;flex-direction:column;gap:9px;text-align:left;background:#ffffff12;border:1px solid #ffffff33;border-radius:15px;color:#fff;padding:23px;min-height:140px}
+    .overview-item:hover,.overview-item.selected{background:#0f9a8833;border-color:#6ce4cb}
+    .overview-item small{color:#92e6cf;font-weight:900;letter-spacing:.07em}
+    .overview-item strong{font-size:19px;line-height:1.45}
+    #notesPanel{position:fixed;right:38px;bottom:100px;z-index:40;width:min(570px,calc(100vw - 70px));background:#12223e;color:#fff;border:1px solid #637a9d;border-radius:16px;box-shadow:0 18px 50px #0005;display:none;padding:23px 25px}
+    #notesPanel.open{display:block} #notesPanel{max-height:calc(100vh - 130px);overflow-y:auto;overscroll-behavior:contain}
+    #notesPanel h3{color:#81e6cd;font-size:14px;letter-spacing:.07em;margin:0 0 10px}
+    #notesText{font-size:17px;line-height:1.85;white-space:pre-line}
+    .help-keys{max-width:850px;margin:30px auto;display:grid;grid-template-columns:210px 1fr;gap:14px 25px;align-items:center;font-size:21px;line-height:1.6}
+    kbd{font-family:ui-monospace,monospace;background:#ffffff24;padding:8px 13px;border-radius:9px;display:inline-block;color:#fff}
+    #click-next{position:fixed;top:0;right:0;width:4vw;height:calc(100vh - 80px);z-index:5;cursor:e-resize;opacity:0}
+    @media(max-width:1050px){#toolbar>.toolbar-group:first-child{display:none}}
+    @media(max-width:770px){#toolbar{padding:8px 6px;gap:6px}.toolbar-group{gap:4px}.tool-button{padding:0 5px;min-width:32px;height:44px}.tool-button .label-short{display:none}#page-count{min-width:52px}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.help-keys{grid-template-columns:120px minmax(0,1fr);gap:12px;font-size:17px}.help-keys kbd{font-size:15px;padding:5px 7px}}
+    @media print{
+      @page{size:13.333in 7.5in;margin:0}
+      html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+      #stage{position:static!important;overflow:visible!important;background:#fff!important;height:auto!important}
+      #deck{position:static!important;transform:none!important;width:1280px!important;height:auto!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+      .slide,.slide.active{display:block!important;position:relative!important;inset:auto!important;width:1280px!important;height:720px!important;page-break-after:always;break-after:page;overflow:hidden!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .slide:last-child{page-break-after:auto;break-after:auto}
+      #toolbar,#progress,#overview,#helpPanel,#notesPanel,#click-next{display:none!important}
+      .screenshot .shot-fallback{print-color-adjust:exact}
+    }
+  
+    /* Workshop #2: extension of the original design system */
+    .w-body{margin-top:24px;height:442px;display:flex;flex-direction:column;gap:16px;min-height:0}
+    .w-grid{display:grid;gap:18px;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+    .w-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.w-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .w-card{padding:22px 24px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+    .w-card h3{font-size:27px;line-height:1.3;letter-spacing:-.02em;margin:0;color:var(--navy);overflow-wrap:anywhere}
+    .w-card p{font-size:19px;line-height:1.55;margin:0;color:var(--muted)}
+    .w-card .tag{padding:6px 12px;font-size:13px}.w-card .icon-box{width:62px;height:62px}
+    .w-card.focus,.w-node.focus,.w-graph-node.focus{background:#e4f8f3;border-color:#7bd9c9}
+    .w-grid:has(>.w-card:nth-child(5)) .w-card{padding:16px 20px;gap:8px}.w-grid:has(>.w-card:nth-child(5)) h3{font-size:23px}.w-grid:has(>.w-card:nth-child(5)) p{font-size:17px}
+    .w-note{flex:none;background:#e4f7f1;border-radius:14px;padding:14px 20px;color:#146f66;font-weight:850;font-size:18px;line-height:1.5}
+    .w-flow{flex:1;display:flex;align-items:center;gap:9px;min-height:0}.w-node{flex:1;min-width:0;min-height:192px;padding:24px 16px;display:flex;flex-direction:column;justify-content:center;gap:12px}.w-node b{font-size:24px;line-height:1.4;color:var(--navy)}.w-node p{font-size:17px;line-height:1.5;color:var(--muted);margin:0}.w-arrow{font-size:25px;color:#8aa0b9;flex:none}
+    .w-split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.w-stack{min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:12px}.w-stack .w-card{padding:13px 19px;gap:5px}.w-stack .w-card h3{font-size:22px}.w-stack .w-card p{font-size:17px;line-height:1.45}
+    .w-prompt{flex:1;min-height:0;border:1px solid #b2d9d1;border-radius:16px;background:#f0fbf8;display:flex;flex-direction:column;padding:18px 24px;gap:10px;overflow:hidden}.w-prompt.neutral{background:#eef2f8;border-color:#dbe3ed}.w-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--navy);font-size:19px}.copy-button{background:white;border:1px solid #b9d4cd;color:#087c6f;font-weight:800;font-size:14px;padding:7px 13px;border-radius:8px;flex:none}.copy-button:hover{background:#dff5ee}.w-prompt pre{font:inherit;font-size:20px;line-height:1.53;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--ink);user-select:text}.w-split .w-prompt pre{font-size:19px}.copy-status{color:#087c6f;font-size:13px;min-height:16px;margin-top:auto}
+    .w-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:white;font-size:19px;line-height:1.4;flex:1}.w-table th{text-align:left;background:#e6f7f2;color:#176d65;font-size:17px}.w-table th,.w-table td{padding:13px 19px;border-bottom:1px solid var(--line)}.w-table td:first-child{font-weight:850;color:var(--navy);white-space:nowrap}.w-table tr:last-child td{border-bottom:0}.w-table tbody tr:nth-child(even){background:#f8fafc}
+    .w-graph{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}.w-graph-node,.w-graph-branches>div{border:1px solid var(--line);background:white;border-radius:14px;padding:15px 30px;font-size:22px;font-weight:850;text-align:center;color:var(--navy)}.w-graph-branches{display:flex;gap:20px}.w-down{font-size:26px;line-height:1;color:#8aa0b9}.w-graph-return{font-size:16px;color:var(--teal);font-weight:800}
+    .slide .w-body .screenshot{min-height:0}.hero-title{font-size:70px}.hero-lead{max-width:735px}.outro-title{font-size:62px;margin-top:40px}.outro-flow{margin:28px 0 22px}
+    figure.screenshot{margin:0}
+    .w-note a,.w-card a{color:inherit}
+    .w-paths{flex:1;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    .w-path{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:18px;padding:12px 20px}
+    .w-path h3{font-size:22px;margin:0;color:var(--navy)}
+    .w-path>p{margin:0;color:var(--muted);font-size:19px;line-height:1.4}
+    .w-path .w-node{min-height:0;padding:12px;font-size:18px;font-weight:800;text-align:center}
+    .w-steps{margin:0;padding-left:1.5em;color:var(--navy);font-size:21px;line-height:1.55}
+    .w-steps li+li{margin-top:9px}
+    .w-steps-card{justify-content:flex-start}
+    @media print{.copy-button,.copy-status{display:none!important}}
+
+  
+    /* #2.5: 実習用の模式図・判断クイズ */
+    .hero-title{line-height:1.31}.w-table td,.w-table th{padding:9px 16px}.diagram{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 18px}.diagram svg{width:100%;height:100%}.bt{font-size:23px;font-weight:850;fill:var(--navy)}.bs{font-size:19px;font-weight:750;fill:var(--muted)}
+    .w-prompt pre{font-family:ui-monospace,"BIZ UDGothic","Yu Gothic",Meiryo,monospace;font-size:18px;line-height:1.53}.w-split .w-prompt pre{font-size:17px;line-height:1.5}
+    .w-paths .w-path{min-height:0}.w-card p{overflow-wrap:anywhere}.w-card a,.w-path a{color:#087c6f;text-underline-offset:3px}.w-table td{white-space:normal}.w-table td:first-child{white-space:normal}
+    .quiz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0}.quiz{padding:23px;display:flex;flex-direction:column;gap:15px}.quiz h3{font-size:25px;margin:0;color:var(--navy)}.quiz p{font-size:19px;line-height:1.5;color:var(--muted);margin:0}.quiz .quiz-answer{font-size:17px;color:var(--navy);background:#e7f7f3;padding:12px;border-radius:10px}.reveal-button{background:#e9f6f2;border:1px solid #a7dace;color:#087c6f;padding:10px;border-radius:9px;font-weight:800;margin-top:auto}
+    .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}.check-item{display:flex;align-items:center;gap:18px;padding:24px;font-size:22px;font-weight:750;cursor:pointer}.check-item input{width:27px;height:27px;accent-color:var(--teal);flex:none}.check-item:has(input:checked){background:#e6f7f2;border-color:#7bd9c9}
+    @media print{.quiz-answer[hidden]{display:block!important}.reveal-button{display:none!important}}
+
+  
+    /* AI-first: 主役は依頼文、手動操作は参照枠 */
+    .w-split.ai-split{grid-template-columns:1.16fr .84fr;gap:18px}
+    .ai-main{border:2px solid #79d3bf;background:#effaf6;padding:23px 25px}
+    .ai-main pre{font-family:inherit!important;font-size:21px!important;line-height:1.65!important}
+    .ai-side{grid-template-rows:minmax(0,1fr) minmax(0,1.45fr);gap:12px}
+    .ai-side .w-prompt{padding:13px 16px;gap:6px;background:#f2f5f9;border-color:#dbe3ed}
+    .ai-side .w-prompt pre{font-size:15px;line-height:1.45}
+    .ai-side .w-prompt-head b{font-size:17px}
+    .ai-side .copy-status{font-size:12px;min-height:14px}
+    .merge-steps{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+    .merge-steps .ai-main{padding:13px 17px;gap:5px}
+    .merge-steps .ai-main pre{font-size:18px!important;line-height:1.45!important}
+    .merge-steps .w-prompt-head b{font-size:17px}
+    .hero-lead{white-space:pre-line}
+  
+.s3-flow{display:flex;align-items:stretch;gap:12px;flex:1;min-height:0;padding:26px 0}.s3-node{flex:1;min-width:0;background:white;border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:18px;padding:26px 20px;display:flex;flex-direction:column;justify-content:center;gap:12px;box-shadow:0 7px 22px #1a3a6010}.s3-node small{color:var(--teal);font-size:18px;font-weight:900}.s3-node h3{margin:0;font-size:26px;color:var(--navy)}.s3-node p{font-size:19px;line-height:1.5;color:var(--muted);margin:0}.s3-arrow{align-self:center;color:#93a6ba;font-size:30px}.slide.active .s3-node{animation:s3in .45s ease both}.slide.active .s3-node:nth-child(3){animation-delay:.12s}.slide.active .s3-node:nth-child(5){animation-delay:.24s}.slide.active .s3-node:nth-child(7){animation-delay:.36s}@keyframes s3in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.s3-quiz{background:white;border:1px solid var(--line);border-radius:18px;padding:30px;flex:1}.s3-quiz h3{font-size:28px;line-height:1.5;margin:0 0 25px}.s3-quiz .quiz-answer{font-size:24px;line-height:1.7;margin-top:24px}.s3-check{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}.s3-check label{display:flex;align-items:center;gap:18px;padding:22px;border:1px solid var(--line);background:white;border-radius:14px;font-size:21px;font-weight:700}.s3-check input{width:25px;height:25px;accent-color:var(--teal);flex:none}.w-prompt pre{white-space:pre-wrap;overflow-wrap:anywhere}.w-table td a{color:#087c6f}.slide .w-body{height:420px}.hero-side{right:92px;top:185px;width:290px}.outro-title{font-size:54px}.slide .w-note{font-size:17px}.w-card p{overflow-wrap:anywhere}.w-card h3{font-size:25px}.w-table td{font-size:19px}.w-table th{font-size:18px}@media(prefers-reduced-motion:reduce){.slide.active .s3-node{animation:none}}@media print{.s3-node{animation:none!important}.s3-check input{print-color-adjust:exact}.s3-quiz .quiz-answer[hidden]{display:block!important}}
+    /* 学習地図、比較表、作業例 */
+    .s3-list{display:grid;flex:1;grid-auto-rows:1fr;margin:0;color:var(--navy);font-size:24px;line-height:1.4}
+    .s3-list>div{display:grid;grid-template-columns:34% 1fr;gap:16px;align-items:center;border-bottom:1px solid #c5d2df;padding:0 16px}
+    .s3-list dt,.s3-list b{font-weight:850;color:#09685e}.s3-list dd{margin:0}
+    .s3-track{border-left:4px solid #74b6af;margin-left:12px}
+    .s3-track>div{position:relative;padding-left:42px;grid-template-columns:28% 1fr}
+    .s3-track>div::before{content:'';position:absolute;left:-12px;width:14px;height:14px;border:3px solid #087c6f;background:white;border-radius:50%}
+    .s3-track>div.s3-focus,.s3-main{background:#def6ef}
+    .s3-track>div.s3-focus::before{background:#087c6f}
+    .s3-key{background:var(--navy);color:white;font-size:22px;font-weight:800;padding:12px 20px;line-height:1.35}
+    .s3-pair{display:grid;grid-template-columns:1fr 1.15fr;gap:30px;flex:1}
+    .s3-pair>div,.s3-guide{display:flex;flex-direction:column}
+    .s3-pair .s3-list>div{grid-template-columns:46% 1fr;font-size:22px}
+    .s3-main>div,.s3-guide .s3-list>div,.s3-draft .s3-list>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+    .s3-main dt{font-size:33px}.s3-main dd{font-size:25px}
+    .w-table.s3-compare :is(th,td){font-size:22px;line-height:1.35;padding:8px 16px}
+    .s3-compare thead th{background:var(--navy);color:white}.s3-compare tbody th{background:#e1f4ef;color:#105e57}
+    .s3-compare strong{color:#075e54}.s3-compare td a{display:inline-block;padding:1px 4px}
+    .s3-record{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;white-space:nowrap}
+    .s3-record input{width:24px;height:24px;accent-color:#085950}
+    .s3-record:has(:checked){color:#085950;font-weight:850}
+    .s3-routes+.s3-key{font-size:20px}
+    .s3-routes{background:linear-gradient(#7995ab,#7995ab) 180px center/30px 3px no-repeat}
+    .s3-sheet{grid-template-columns:1.12fr 1fr}.s3-sheet .w-prompt pre{font-size:21px;line-height:1.45}
+    .s3-guide .s3-list{font-size:22px}.s3-guide dt{font-size:24px}
+    .s3-progress{display:flex;list-style:none;margin:0;padding:0;color:var(--navy);font-weight:750;font-size:20px}
+    .s3-progress li{flex:1;text-align:center;padding:6px 0;border-bottom:4px solid #bbcbd6}
+    .s3-progress [aria-current]{color:#085950;background:#d4f5ee;border-color:#087c6f}
+    .s3-progress [aria-current]::before{content:'▶ ';font-size:16px}
+    .s3-progress~.s3-sheet .w-prompt pre{font-size:20px}
+    .s3-draft{display:grid;grid-template-columns:1fr 270px;gap:20px;flex:1;min-height:0}
+    .s3-draft .s3-list{font-size:22px}.s3-draft .w-prompt{padding:10px 18px;gap:4px}
+    .s3-draft pre{font-family:inherit;font-size:20px;line-height:1.48}
+    .s3-draft .w-prompt:has(b[data-example]) pre{font-size:18px;line-height:1.24}
+    .s3-ratio{display:grid;grid-template-columns:1fr 80px;align-items:center;gap:14px;font-weight:bold;font-variant-numeric:tabular-nums}
+    .s3-ratio::before,.s3-ratio i{content:'';grid-area:1/1;height:20px;background:#d0dbe6}.s3-ratio i{background:#087c6f}
+    .s3-routes{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:30px;flex:1;color:var(--navy);font-size:21px}
+    .s3-routes>div:first-child{text-align:center;font-size:24px;border-right:4px solid #087c6f;padding:18px 0}
+    .s3-routes>div+div{border-left:3px solid #7995ab;padding-left:21px}
+    .s3-branch{position:relative;display:grid;grid-template-columns:228px 112px 1fr 178px;align-items:center;gap:8px;margin-top:9px}
+    .s3-branch::before{content:'';position:absolute;right:100%;width:22px;border-top:3px solid #7995ab}
+    .s3-branch button{background:white;color:var(--navy);border:2px solid #7995ab;font-weight:800;padding:7px}
+    .s3-branch button[aria-pressed=true]{color:white;background:#085950;border-color:#085950}
+    .s3-branch:has([aria-pressed=true]){background:#d6f4eb}.s3-branch b::before,.s3-branch strong::before{content:'→ ';color:#087c6f}
+    .s3-branch strong{color:#085950}.s3-branch span{font-size:20px}
+    .s3-clock{display:flex;align-items:center;gap:32px;padding:24px;background:var(--navy);color:white;font-size:23px;justify-content:center}
+    .s3-clock strong{font-size:36px;font-variant-numeric:tabular-nums}.s3-clock span{border-bottom:3px solid var(--mint)}
+    @media print{.s3-branch button[aria-pressed]{background:white;color:var(--navy)}.s3-branch:has([aria-pressed=true]){background:none}}
+
+.workspace-link{display:inline-block;color:#087c6f!important;text-decoration:underline;text-underline-offset:3px;font-weight:850;white-space:normal}.workspace-link:hover{color:#14213b!important}
+</style>
+  <link rel="stylesheet" href="../assets/slide-lessons.css">
+  <script defer src="../assets/slide-lessons.js"></script>
+  <link rel="stylesheet" href="../assets/course-map.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="ico-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol>
+    <symbol id="ico-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="ico-git" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="6" cy="20" r="2"/><path d="M6 6v12M6 12a6 6 0 0 0 6-6h4"/></symbol>
+    <symbol id="ico-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M9 3h6M8 12h.01M16 12h.01M8 16h8M1 11v5M23 11v5"/></symbol>
+    <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.3 9.3 0 0 1-4-.9L3 21l1.8-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8M8 15h5"/></symbol>
+    <symbol id="ico-pr" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m12 0V9a5 5 0 0 0-5-5H10m3-3-3 3 3 3"/></symbol>
+    <symbol id="ico-merge" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m0-10a12 12 0 0 0 12 12"/></symbol>
+    <symbol id="ico-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M1 12h7m8 0h7"/></symbol>
+    <symbol id="ico-upload" viewBox="0 0 24 24"><path d="M12 16V2m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="ico-ticket" viewBox="0 0 24 24"><circle cx="5" cy="7" r="2"/><path d="M8 7h12M4 12h16M4 17h16"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ico-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+    <symbol id="ico-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="m7 6 1-3h8l1 3"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="ico-spark" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></symbol>
+    <symbol id="ico-fs" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="ico-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="ico-notes" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="ico-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="15" width="12" height="6"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
+  </svg>
+  <div id="stage">
+  <main id="deck" aria-label="GitHub × AI 勉強会 第4回スライド">
+<section class="slide dark active" data-note="今日は AI の能力不足を補う手段と、人の意図を伝える手段を分けて考えます。スキルを入れるだけの講座ではありません。第3回未参加の方には講師実演で補います。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>発展編 第4回｜GITHUB × AI WORKSHOP</div><h1 class="hero-title">AIの開発環境を<br><span class="intro-highlight">育てる。</span></h1><p class="hero-lead">ルール・スキルの活用と、<br>AIの進化に合わせた環境づくり</p><div class="hero-side"><div class="mini-panel"><b>AGENTS.md</b><p>プロジェクトで守ること</p></div><div class="mini-panel"><b>SKILL.md</b><p>必要なときに使う知識・手順</p></div><div class="mini-panel"><b>Issue</b><p>今回実現したいこと</p></div></div><div class="hero-footer"><span class="hero-metric">90分</span><span class="tag white">解説 × 実演 × 実習</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+第3回で結果の確定時刻を表示した際、AIに繰り返し伝えた条件を一つ聞く。未参加者は教材の参照か実演で補う。操作をもう一度全部説明しない。"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">ここまでの流れ</h2><p class="subtitle">個人で開発できるようになったら、繰り返す仕事を仕組みにする。</p><div class="w-body">
+<dl class="s3-list s3-track">
+  <div><dt>第1・2回</dt><dd>開発の流れ → Issue案と完了条件</dd></div>
+  <div><dt>第3回</dt><dd>自分の環境で時刻表示を実装・確認し、マージ</dd></div>
+  <div class="s3-focus"><dt>第4回｜今回</dt><dd>AIの開発環境を育てる</dd></div>
+  <div><dt>第5・6回</dt><dd>品質を高める → 共同開発に展開</dd></div>
+</dl>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+今日の最低到達点は自作スキルの案と内容確認。導入まで完走できない場合も、設計と比較を体験できればよい。"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">今日できるようになること</h2><p class="subtitle">繰り返し使う指示や手順を整え、AIに許す操作を決める。</p><div class="w-body">
+<dl class="s3-list s3-track">
+  <div><dt>使い分ける</dt><dd><b>指示の置き場所</b>　カスタム指示・AGENTS.md・Skills・Issue</dd></div>
+  <div><dt>探して試す</dt><dd><b>外部Skillの候補</b>　出所と動作を確認し、必要なら導入</dd></div>
+  <div class="s3-focus"><dt>自分でつくる</dt><dd><b>自分のSKILL.md案</b>　繰り返す作業を小さなSkillにする</dd></div>
+  <div><dt>取捨選択する</dt><dd><b>維持する根拠</b>　AIの進化に合わせて維持・統合・削除</dd></div>
+</dl><div class="s3-key">今日の到達点　自分のSKILL.md案を作り、内容を確認する</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+AIの能力進歩により補助指示の必要性が変わる。OpenAI Developers「Rethinking skills and prompts for GPT-6 Astra」（2026-09-11）も旧来の詳細な指示を再評価する考え方を示す。性能比較の実測ではない。https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">AIが進化すると、工夫も変わる</h2><p class="subtitle">以前必要だった細かな指示が、今は不要な場合もある。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">観点</th><th scope="col">以前は細かな補助が必要</th><th scope="col">今は任せられる場合が増えた</th></tr></thead>
+<tbody><tr><th scope="row">進め方</th><td>手順を一つずつ指定</td><td>自然な依頼で進める</td></tr>
+<tr><th scope="row">情報の集め方</th><td>長い定型プロンプト</td><td>AIが必要な情報を調べる</td></tr>
+<tr><th scope="row">人の役割</th><td>苦手な処理を補う</td><td>人は目的・判断に集中</td></tr></tbody></table><div class="w-note">モデル・ツール・タスクによって異なる。すべての工夫が不要になったわけではない。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+例：おみくじの時刻を更新するという要件はAIが勝手に決められない。どのファイルを読むかは状況によって任せられる。秘密情報の保護や必須検証はモデルの性能を理由に廃止しない。"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">減らせる指示と、残す指示</h2><p class="subtitle">AIの能力不足を補うための指示と、人の意図を伝える指示は別。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">観点</th><th scope="col">見直せるもの</th><th scope="col">残すもの</th></tr></thead>
+<tbody><tr><th scope="row">手順と目的</th><td>AIが自分で考えられる手順</td><td>目的・業務要件・制約</td></tr>
+<tr><th scope="row">定型文と条件</th><td>重複する定型文</td><td>受入条件・機密保護・権限</td></tr>
+<tr><th scope="row">参照と検証</th><td>不要な全資料読み込み</td><td>固有の知識・必須検証</td></tr></tbody></table><div class="w-note">指示を短くすることと、必要な情報をなくすことは違う。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+例を参加者に尋ねる。何度も同じ指示をすることが負担なら、置く場所を変える。頻繁でも必要性が薄い指示は削除候補。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">毎回同じことを伝えていない？</h2><p class="subtitle">同じ指示を繰り返すなら、置き場所を変えてみる。</p><div class="w-body">
+<div class="s3-key">作業A・B・Cで毎回指示　→　普段の指示は仕組みに</div><table class="w-table s3-compare"><thead><tr><th scope="col">繰り返す指示</th><th scope="col">置き場所の例</th><th scope="col">第2回の視点</th></tr></thead>
+<tbody><tr><th scope="row">日本語で説明して。</th><td>カスタム指示に置く</td><td>コンテキスト</td></tr>
+<tr><th scope="row">既存機能を壊さないで。</th><td>共通ルールに置く</td><td>コンテキスト</td></tr>
+<tr><th scope="row">テストして。</th><td>必要な作業手順だけ呼ぶ</td><td>スキル</td></tr>
+<tr><th scope="row">今回の目的を伝える。</th><td>その都度、Issueに書く</td><td>プロンプト</td></tr></tbody></table><div class="w-note">ただし、AIが元からできることまで全てルールにしない。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+標準化された階層ではなく重なりがある。今回はスキルが中心。空間・時間・経路は三つの視点を区別するための比喩（Moriの記事を参考）。ハーネスは設定・ツール・実行制御、ループは根拠と終了条件、グラフは役割と依存関係。第5・6回で深掘りする。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">AI駆動開発の6つの視点</h2><p class="subtitle">第2回で整理した、この勉強会独自の学習用分類。</p><div class="w-body">
+<div class="s3-pair"><div><div class="s3-key">今回の中心｜何を読ませる？</div><dl class="s3-list s3-main">
+  <div><dt>コンテキスト</dt><dd>必要な背景情報</dd></div>
+  <div><dt>スキル</dt><dd>手順・専門知識の再利用</dd></div>
+</dl></div><div><div class="s3-key">関連する視点</div><dl class="s3-list ">
+  <div><dt>プロンプト</dt><dd>今回の伝え方</dd></div>
+  <div><dt>ハーネス（空間）</dt><dd>実行環境・権限・検証</dd></div>
+  <div><dt>ループ（時間）</dt><dd>検証・修正・停止</dd></div>
+  <div><dt>グラフ（経路）</dt><dd>分担・依存・分岐</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+例示の場所は絶対ではない。繰り返しでも全員が守る条件ならリポジトリ側。人が何を許可したかとツールが実際にできる範囲も区別する。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">指示をどこに置く？</h2><p class="subtitle">用途と適用範囲で分ける。優先順位の図ではない。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">場所</th><th scope="col">役割</th><th scope="col">例</th></tr></thead><tbody><tr><td>カスタム指示</td><td>個人の普段の方針</td><td>日本語で説明</td></tr><tr><td>AGENTS.md 等</td><td>プロジェクトの継続ルール</td><td>既存仕様・必須検証</td></tr><tr><td>Skills</td><td>特定作業の知識・手順</td><td>Issue案の作成</td></tr><tr><td>プロンプト / Issue</td><td>今回の目的・完了条件</td><td>抽選時刻を表示</td></tr><tr><td>テスト / 権限制御</td><td>機械的な検証・制限</td><td>失敗時は取り込まない</td></tr></tbody></table><div class="w-note">読み込み方や優先関係は製品ごとに異なる。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+架空の教材用例。実際には既存のAGENTS.mdを調べ、上書きしない。Codex公式では起動時に範囲別のAGENTS.mdを読み込む。Antigravityもルールを扱うが探索と適用は製品別。https://learn.chatgpt.com/docs/agent-configuration/agents-md ／ https://antigravity.google/docs/rules/"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">AGENTS.md：リポジトリの案内板</h2><p class="subtitle">そのプロジェクトで守るルール・参照先を共有する。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>架空のおみくじ教材用 AGENTS.md</b><button type="button" class="copy-button">コピー</button></div><pre># 開発ルール
+
+- 既存のおみくじ抽選を維持する。
+- 実データ・認証情報を扱わない。
+- 変更範囲と確認結果を報告する。
+- UI変更時は既存の画面を確認する。
+- commit・pushは許可された範囲のみ。</pre><span class="copy-status" aria-live="polite"></span></div>
+<div class="s3-guide"><div class="s3-key">おみくじ教材 / AGENTS.md</div><dl class="s3-list ">
+  <div><dt>いつ使う？</dt><dd>このリポジトリで作業するとき</dd></div>
+  <div><dt>何を入れる？</dt><dd>固有の制約・品質基準・資料への案内</dd></div>
+  <div><dt>何を避ける？</dt><dd>毎回全資料を読む指示や重複手順</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+Skillはモデルを再学習させるものではない。名称・説明・本文・任意の関連資材を読み込むことで行動を支援する。すべての製品で同じ自動起動が保証されるわけではない。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">Skill：作業に応じて使うマニュアル</h2><p class="subtitle">特定の仕事を何度も行うとき、知識や手順をひとまとめにする。</p><div class="w-body">
+<div class="s3-key">仕事に合うSkillを選ぶ　例：issue-planner / SKILL.md</div><dl class="s3-list ">
+  <div><dt>繰り返す仕事</dt><dd>Issue案を整理する</dd></div>
+  <div><dt>専門的な知識</dt><dd>UI設計やWeb標準を確認する</dd></div>
+  <div><dt>定型処理</dt><dd>必要ならスクリプトやテンプレートを使う</dd></div>
+</dl><div class="s3-key">必要時に使う　｜　目的に合うときだけ参照する</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+Agent Skills仕様ではYAML frontmatterのnameとdescriptionが必須。本文はMarkdown。実習ではAIに書いてもらい、人は用途と境界を確認する。https://agentskills.io/specification"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">SKILL.mdの中身</h2><p class="subtitle">最小構成は1フォルダと1ファイル。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>issue-planner/SKILL.md</b><button type="button" class="copy-button">コピー</button></div><pre>---
+name: issue-planner
+description: アプリの改善要望をIssue案に
+  整理するときに使う。
+---
+
+# 作業手順
+目的と制約を確認し、完了条件を整理する。</pre><span class="copy-status" aria-live="polite"></span></div>
+<div class="s3-guide"><div class="s3-key">issue-planner / SKILL.md</div><dl class="s3-list ">
+  <div><dt>name：issue-planner</dt><dd>スキル名。フォルダ名と一致させる</dd></div>
+  <div><dt>description</dt><dd>何をするか・いつ使うか</dd></div>
+  <div><dt>本文</dt><dd>指示・判断基準・参照先</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section data-lesson="skills" class="slide light" data-note="【トークスクリプト】
+講師は矢印に沿って段階を説明。現行Codexは名前・説明を最初に提示し、選択時に本文を読む。Antigravityにも必要時読込の説明がある。実装や設定は製品別。https://learn.chatgpt.com/docs/build-skills ／ https://antigravity.google/docs/skills/"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">必要な情報を、必要なときに読む</h2><p class="subtitle">段階的な情報開示（progressive disclosure）の模式図。</p><div class="w-body"><div class="s3-flow"><div class="s3-node"><small>01</small><h3>候補を見る</h3><p>名前・説明</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>02</small><h3>選ぶ</h3><p>今回の仕事に合うか</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>03</small><h3>本文を読む</h3><p>SKILL.md</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>04</small><h3>必要時だけ</h3><p>資料・scripts</p></div></div><div class="w-note">全スキルの全文を毎回読む仕組みとは限らない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+MCPやExtensionは導入実習をしない。製品名称は例。スキル内の文言と実行権限の制御は別で、スクリプトが付属することもある。
+【連携教材】時間内なら別タブで全体図を30〜60秒紹介。OMPは役割別の設定例。他の環境は講師の申告に基づく。製品の指定や同じ設定の導入は求めない。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">Skillとツールは同じではない</h2><p class="subtitle">AIが何を知るか、何を実行できるかを分ける。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">種類</th><th scope="col">役割</th><th scope="col">例</th></tr></thead><tbody><tr><td>モデル</td><td>判断・推論</td><td>AIの頭脳</td></tr><tr><td>エージェント</td><td>モデルとツールの実行環境</td><td>Codex / Antigravity / OMP</td></tr><tr><td>Skill</td><td>再利用する知識・手順</td><td>SKILL.md</td></tr><tr><td>CLI</td><td>独立したプログラム</td><td>git / gh</td></tr><tr><td>MCP</td><td>外部情報・ツールとの接続</td><td>対応するサーバー</td></tr><tr><td>Extension / プラグイン</td><td>機能や実行方法を拡張</td><td>製品固有の拡張</td></tr></tbody></table><div class="w-note">ハーネスはAIが働く「空間」。実行環境・権限・承認・検証を整える。　<a class="workspace-link" href="ai-workspace.html#overview" rel="noopener noreferrer" target="_blank">講師の実際のAI開発環境を見る ↗</a></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+1分考えてもらい、判断例ボタンを押す。既存抽選機能を壊さないという条件は受入テストでも確認できる。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">ミニクイズ：どこに置く？</h2><p class="subtitle">答えを先に決めず、自分ならどこへ置くか考える。</p><div class="w-body"><div class="s3-quiz"><h3>「既存の抽選機能を壊さない」「Issue案の作り方」「今回は時刻を表示」</h3><button class="reveal-button" type="button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>既存機能維持 → リポジトリのルール・受入条件<br>Issue案の作り方 → Skill<br>今回の時刻表示 → Issue / プロンプト</div></div><div class="w-note">複数の置き場所にまたがることもある。重複して管理しない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+講師の共有スキル一覧から抜粋。名前を覚えることが目標ではない。利用用途は手元の一覧による。個別スキルの現行版、依存、ライセンス、動作は導入前に確認する。
+【連携教材】AI Workspaceのスキル一覧を必要に応じて開き、用途別の絞り込みを実演。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">どんなスキルがある？</h2><p class="subtitle">開発だけでなく、文章や資料づくりにも応用できる。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">やりたいこと</th><th scope="col">候補</th><th scope="col">出所</th></tr></thead>
+<tbody><tr><th scope="row">目的に合うSkillを探す</th><td>find-skills</td><td><a href="https://github.com/vercel-labs/skills" rel="noopener noreferrer" target="_blank" aria-label="find-skillsの配布元">配布元</a></td></tr>
+<tr><th scope="row">UI・UX設計</th><td>ui-ux-pro-max</td><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener noreferrer" target="_blank" aria-label="ui-ux-pro-maxの配布元">配布元</a></td></tr>
+<tr><th scope="row">担当と残件を確認</th><td>cockpit-sync</td><td>講師の例</td></tr>
+<tr><th scope="row">HTMLスライド</th><td>frontend-slides</td><td><a href="https://github.com/zarazhangrui/frontend-slides" rel="noopener noreferrer" target="_blank" aria-label="frontend-slidesの配布元">配布元</a></td></tr>
+<tr><th scope="row">技術文書</th><td>japanese-tech-writing</td><td><a href="https://github.com/hikimay/japanese-tech-writing" rel="noopener noreferrer" target="_blank" aria-label="japanese-tech-writingの配布元">配布元</a></td></tr>
+<tr><th scope="row">防御目的の監査</th><td>security-audit</td><td><a href="https://github.com/cloudflare/security-audit-skill" rel="noopener noreferrer" target="_blank" aria-label="security-auditの配布元">配布元</a></td></tr></tbody></table><div class="w-note"><a class="workspace-link" href="ai-workspace.html#skills" rel="noopener noreferrer" target="_blank">共有スキル全11本・配布元を見る ↗</a></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+find-skillsがあれば候補探索に利用できる。なければ公式配布元や検索を使う。星数や人気は参考にとどめる。公開リポジトリのREADMEと対象版の実ファイルを確認する。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">探すところからAIに頼む</h2><p class="subtitle">「まず調べる」と「インストールする」を分ける。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>探索を依頼する</b><button type="button" class="copy-button">コピー</button></div><pre>自治体職員向けのWebアプリを開発しています。
+UI/UXの改善に役立つスキルを探してください。
+
+導入元・用途・ライセンス・依存関係・
+実行処理・利用環境との互換性を確認し、
+候補を提案してください。
+まだインストールしないでください。</pre><span class="copy-status" aria-live="polite"></span></div>
+<div class="s3-guide"><div class="s3-key">候補を絞るまで。導入は別に判断</div><dl class="s3-list ">
+  <div><dt>必要性</dt><dd>何が困っているか</dd></div>
+  <div><dt>候補</dt><dd>既存機能で足りないか</dd></div>
+  <div><dt>確認</dt><dd>出所と実際の内容を読む</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+AIに確認を依頼しても、人が結果を確認する。READMEと実装が一致するとは限らない。書込み、シェル実行、ネットワーク、認証情報へのアクセスが必要かを確認。ライセンス未確認なら転用を決めない。所属団体が許可した環境と架空データを使う。「Issue案を作るだけなら、AIに投稿や書き込みを許しますか」と聞く。自団体の規程に沿って「提案のみ」と指示し、設定でも不要な権限を外す。権限や通信先を確認できなければ導入しない。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">外部スキルは、導入前に中身を見る</h2><p class="subtitle">Issue案を作るだけなら、AIに投稿まで許す？</p><div class="w-body">
+<dl class="s3-list s3-track">
+  <div><dt>出所と版</dt><dd>作者・配布元・対象コミット・ライセンス</dd></div>
+  <div><dt>実行すること</dt><dd>SKILL.md、scripts、外部通信、書込み</dd></div>
+  <div><dt>利用環境</dt><dd>OS・必要コマンド・依存・権限</dd></div>
+  <div><dt>業務上の安全</dt><dd>個人情報・機密情報・認証情報を渡さない</dd></div>
+</dl><div class="w-note">自団体の規程を指示と権限設定に反映する。例：提案のみ。投稿は許可しない。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+CodexとAntigravityではスキルの発見・配置先・再読込条件が異なる。公式資料を確認してから実行する。個人のグローバル設定や参加者の既存ファイルは上書きしない。導入しない選択も可。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">導入は必要な範囲だけ</h2><p class="subtitle">個人用とリポジトリ用を分け、既存設定を壊さない。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>導入する場合の依頼</b><button type="button" class="copy-button">コピー</button></div><pre>確認済みのスキルを、練習環境だけに
+導入する案を示してください。
+
+対象ツールの公式仕様に従い、配置先、
+必要な変更、追加依存、戻し方を説明。
+私が許可した範囲で実行してください。
+導入後に認識されるか確認してください。</pre><span class="copy-status" aria-live="polite"></span></div>
+<div class="s3-guide"><div class="s3-key">適用範囲を選び、許可してから導入</div><dl class="s3-list ">
+  <div><dt>個人用</dt><dd>自分の複数プロジェクトで使う</dd></div>
+  <div><dt>リポジトリ用</dt><dd>参加者と共有する作業手順</dd></div>
+  <div><dt>確認する</dt><dd>意図した範囲だけに適用されたか</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+導入確認ができない場合はファイル名・配置先・ツールの対応状況・descriptionを確認する。ツールによって新規セッションが必要な場合もある。実際の認識を確認する。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">導入したら、実際に使われたか確認</h2><p class="subtitle">「入った」ことと「役立つ」ことは別。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">段階</th><th scope="col">見るもの・すること</th><th scope="col">判断の例</th></tr></thead>
+<tbody><tr><th scope="row">発見</th><td>一覧や認識状況</td><td>見つからなければ配置先を確認</td></tr>
+<tr><th scope="row">適用</th><td>該当する仕事を依頼</td><td>目的に合う仕事で試す</td></tr>
+<tr><th scope="row">確認</th><td>参照した手順と結果</td><td>出力に手順が反映されたか</td></tr>
+<tr><th scope="row">見直し</th><td>不要なら無効化・削除</td><td>維持する根拠はあるか</td></tr></tbody></table><div class="w-note">AIの自己申告だけではなく、表示・ログ・出力・変更を可能な範囲で確かめる。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+主実演はui-ux-pro-max。事前に外部スキルの現行版・依存・実行内容を確認し、安全なコピーを使う。開始前のコード・モデル・設定・他スキルを揃える。未検証ならライブ実演または模式比較に切り替える。"><div class="kicker"><span class="line"></span>04 · 比較実演（10分）</div><h2 class="title">スキルがあると何が変わる？</h2><p class="subtitle">同じおみくじアプリ、同じ依頼で比較する。</p><div class="w-body">
+<div class="s3-key">共通　同一コード・同じモデル設定・同じ依頼・新規セッション</div><table class="w-table s3-compare"><thead><tr><th scope="col">変える条件</th><th scope="col">実行時の確認</th><th scope="col">比べる成果物</th></tr></thead>
+<tbody><tr><th scope="row">A｜スキルなし</th><td>対象Skillを使っていない</td><td>通常のAIによるUI改善案</td></tr>
+<tr><th scope="row">B｜スキルあり</th><td>対象Skillだけ追加し、参照を確認</td><td>ui-ux-pro-maxを使ったUI改善案</td></tr></tbody></table><div class="w-note">結果を先に決めない。比較は一例であり、モデル性能を証明する試験ではない。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+Bで自動選択されない場合は、同じ依頼のまま実行環境側の明示指定でSkillを利用する。指定の有無を記録する。提案だけでもスクリプトが動く場合がある。実行内容と権限を事前に確認し、練習用コピーを使う。"><div class="kicker"><span class="line"></span>04 · 比較実演（10分）</div><h2 class="title">比較実演A：UI改善の依頼</h2><p class="subtitle">UIの提案だけを依頼し、コードは変更しない。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>A/B共通プロンプト</b><button type="button" class="copy-button">コピー</button></div><pre>おみくじアプリの画面を確認し、
+初めて使う人にも分かりやすいUIに
+改善する案を提案してください。
+
+抽選機能は変えず、操作性・見やすさ・
+アクセシビリティも考慮してください。
+まだコードは変更しないでください。</pre><span class="copy-status" aria-live="polite"></span></div>
+<div class="s3-guide"><div class="s3-key">比べる成果物　｜　UI改善案</div><dl class="s3-list ">
+  <div><dt>A：通常のAI</dt><dd>対象Skillなしで実行</dd></div>
+  <div><dt>B：専門Skillあり</dt><dd>対象Skillを利用し、参照状況を確認</dd></div>
+  <div><dt>比較の観点</dt><dd>根拠・抜け漏れ・使いやすさ・手間</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+A/Bを見比べ、追加の専門知識が実際に役立ったかを判断する。差がなければ導入しない選択を肯定する。比較ができなかった場合はその理由を記録し、次の自作実習を優先。"><div class="kicker"><span class="line"></span>04 · 比較実演（10分）</div><h2 class="title">比較結果をどう見る？</h2><p class="subtitle">見た目だけで判断せず、成果と負担を確認する。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">評価項目</th><th scope="col">実演で確かめること</th><th scope="col">A：なし</th><th scope="col">B：あり</th></tr></thead>
+<tbody><tr><th scope="row">目的・既存機能との整合</th><td>抽選機能を保ち、初めての人も使えるか</td><td><label class="s3-record"><input type="checkbox" aria-label="Aの目的・既存機能との整合を確認">確認</label></td><td><label class="s3-record"><input type="checkbox" aria-label="Bの目的・既存機能との整合を確認">確認</label></td></tr>
+<tr><th scope="row">操作性・アクセシビリティ</th><td>操作や読みやすさをどう改善するか</td><td><label class="s3-record"><input type="checkbox" aria-label="Aの操作性・アクセシビリティを確認">確認</label></td><td><label class="s3-record"><input type="checkbox" aria-label="Bの操作性・アクセシビリティを確認">確認</label></td></tr>
+<tr><th scope="row">根拠・具体性・抜け漏れ</th><td>理由と手順は具体的か。条件に抜けはないか</td><td><label class="s3-record"><input type="checkbox" aria-label="Aの根拠・具体性・抜け漏れを確認">確認</label></td><td><label class="s3-record"><input type="checkbox" aria-label="Bの根拠・具体性・抜け漏れを確認">確認</label></td></tr>
+<tr><th scope="row">余分な提案・作業時間</th><td>不要な変更や追加の手間はあったか</td><td><label class="s3-record"><input type="checkbox" aria-label="Aの余分な提案・作業時間を確認">確認</label></td><td><label class="s3-record"><input type="checkbox" aria-label="Bの余分な提案・作業時間を確認">確認</label></td></tr>
+<tr><th scope="row">Skill参照の証拠</th><td>A：参照なしを確認　／　B：参照を確認</td><td><label class="s3-record"><input type="checkbox" aria-label="AのSkill参照の証拠を確認">確認</label></td><td><label class="s3-record"><input type="checkbox" aria-label="BのSkill参照の証拠を確認">確認</label></td></tr></tbody></table><div class="w-note">講師用記録欄。架空の生成結果や優劣は掲載しない。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+講師の例ではjapanese-tech-writingを使う。通常側で同じ手順を自動参照していないかも確認する。条件を分けられなければ比較せず、例文で意味や条件の抜けを探す。"><div class="kicker"><span class="line"></span>04 · 比較実演（10分）</div><h2 class="title">比較実演B：文章にも使える</h2><p class="subtitle">日本語の推敲は開発以外の身近な活用例。時間があれば実施。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>架空の案内文：A/B共通</b><button type="button" class="copy-button">コピー</button></div><pre>次の案内を職員向けに読みやすく
+推敲してください。意味・条件は維持。
+
+「システムの利用に際しては、利用前に
+マニュアルの確認を行っていただき、
+不明な点が生じた場合においては、
+担当までご連絡をお願いします。」</pre><span class="copy-status" aria-live="polite"></span></div>
+<div class="s3-guide"><div class="s3-key">推敲後も「利用前」「不明な場合」が残る？</div><dl class="s3-list ">
+  <div><dt>A｜通常のAI</dt><dd>同じ原稿・同じ指示</dd></div>
+  <div><dt>B｜japanese-tech-writingを指定</dt><dd>実際に参照したか確認</dd></div>
+  <div><dt>評価</dt><dd>意味・条件の維持、自然さ、冗長さ</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+25分の目安：題材整理3分、AI設計7分、人の確認5分、導入・比較8分、振り返り2分。第3回の自分のForkを利用。共有教材へ直接変更しない。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">自分の仕事をSkillにしてみよう</h2><p class="subtitle">おみくじ教材の改善要望をIssue案にまとめる。</p><div class="w-body"><div class="s3-flow"><div class="s3-node"><small>01</small><h3>考える</h3><p>何度も行う作業</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>02</small><h3>設計する</h3><p>AIに案を依頼</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>03</small><h3>確認する</h3><p>用途・制約・配置</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>04</small><h3>試す</h3><p>新しいセッション</p></div></div><div class="w-note">最低目標：SKILL.md案を作り、内容を確認。導入・実行は環境が整っている人向け。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+時刻表示は第3回の題材。今回は別の小さな改善要望を使う。AIが曖昧な点を質問し、勝手に決めないことを観察する。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">題材：Issue作成支援スキル</h2><p class="subtitle">第2回の指示の5要素を、繰り返し使える形に。</p><div class="w-body">
+<ol class="s3-progress" aria-label="実習の進み方"><li aria-current="step">題材</li><li>1　設計案</li><li>2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li>5　比較（任意）</li></ol><dl class="s3-list ">
+  <div><dt>目的・背景</dt><dd>何をなぜ変えるか</dd></div>
+  <div><dt>要件・制約</dt><dd>実現すること・変更しないこと</dd></div>
+  <div><dt>完了条件</dt><dd>何を確認すれば受け入れられるか</dd></div>
+  <div><dt>作業境界</dt><dd>Issue案だけ。登録・実装はしない。</dd></div>
+</dl><div class="w-note">例題：抽選結果の説明文を読みやすくしたい。仕様はまだ未確定。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+自分の環境で既存スキル・設定を読めない人は講師の例を利用。作成より設計を先に行う。既存の手順で十分なら新規Skillを追加しないという判断も可。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 1｜AIに設計を依頼</h2><p class="subtitle">最初はファイルを変更せず、案を確認する。</p><div class="w-body">
+<ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li aria-current="step">1　設計案</li><li>2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li>5　比較（任意）</li></ol><div class="s3-draft"><div class="w-prompt"><div class="w-prompt-head"><b>実習プロンプト①</b><button type="button" class="copy-button">コピー</button></div><pre>アプリの改善要望をGitHubのIssue案に整理する作業を繰り返しています。
+この作業を再利用できる小さなSkillにしたいです。
+目的・背景・要件・制約・完了条件を整理し、重要な不明点は質問する。
+Issue案の作成だけを行い、実装やGitHubへの登録は開始しない。
+
+既存ルールやSkillとの重複を調べ、私の開発環境に適した
+SKILL.mdの案、適用条件、配置先、戻し方を提案してください。
+現時点ではファイルを作成・変更しないでください。</pre><span class="copy-status" aria-live="polite"></span></div><dl class="s3-list ">
+  <div><dt>成果物</dt><dd>SKILL.md案</dd></div>
+  <div><dt>一緒に確認</dt><dd>適用条件・配置先・戻し方</dd></div>
+  <div><dt>ここでは</dt><dd>ファイル変更なし</dd></div>
+</dl></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+教材用の合成Skill。Agent Skillsの最小形式に沿う。nameとフォルダ名を一致させる。本文が権限を技術的に制限するわけではないため、練習環境で実行する。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 2｜小さく作る</h2><p class="subtitle">自作例。これをそのまま使う必要はない。</p><div class="w-body">
+<ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li aria-current="step">2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li>5　比較（任意）</li></ol><div class="s3-draft"><div class="w-prompt"><div class="w-prompt-head"><b data-example>issue-planner/SKILL.md（教材例）</b><button type="button" class="copy-button">コピー</button></div><pre>---
+name: issue-planner
+description: アプリの改善要望をGitHubのIssue案に整理するときに使う。
+---
+# Issue案を整理する
+1. 現状・目的・背景を確認する。
+2. 重要な不明点を質問し、未確定事項を区別する。
+3. 要件、変更範囲、変更しない機能、制約を整理する。
+4. 確認可能な完了条件を定め、Issue案として出力する。
+5. 決定事項と未確定事項を明記する。
+
+Issue登録、ファイル変更、実装、commit、pushは行わない。</pre><span class="copy-status" aria-live="polite"></span></div><dl class="s3-list ">
+  <div><dt>冒頭</dt><dd>名前と適用条件</dd></div>
+  <div><dt>本文</dt><dd>質問とIssue案の作り方</dd></div>
+  <div><dt>末尾</dt><dd>許可しない操作</dd></div>
+</dl></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+参加者の案をレビューする。SKILL.mdの細部をすべて理解できなくても、何をさせるか、何をさせないかを自分で説明できるように。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 3｜内容を確認する</h2><p class="subtitle">AIが作ったSkillをそのまま採用しない。</p><div class="w-body">
+<ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li>2　SKILL.md案</li><li aria-current="step">3　内容確認</li><li>4　導入（任意）</li><li>5　比較（任意）</li></ol><dl class="s3-list ">
+  <div><dt>用途が明確か</dt><dd>descriptionが広すぎないか</dd></div>
+  <div><dt>作業範囲が明確か</dt><dd>Issue案以外の操作をしないか</dd></div>
+  <div><dt>他と重複しないか</dt><dd>AGENTS.mdや既存Skillで足りないか</dd></div>
+  <div><dt>簡潔か</dt><dd>AI自身でできる手順を過剰に固定していないか</dd></div>
+</dl><div class="w-note">仕様・制約・受入条件は削りすぎない。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+実際に配置する前に参加者が内容・配置先を承認。Codex/Antigravityの公式仕様を開く。既存設定変更を強制しない。環境によっては新規セッションで確認。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 4｜試せる人は導入</h2><p class="subtitle">練習環境・許可範囲内で、小さな変更だけ。</p><div class="w-body">
+<ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li>2　SKILL.md案</li><li>3　内容確認</li><li aria-current="step">4　導入（任意）</li><li>5　比較（任意）</li></ol><div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>実習プロンプト②</b><button type="button" class="copy-button">コピー</button></div><pre>確認したSKILL.md案を、練習用の
+リポジトリで使えるようにしてください。
+
+既存ファイルを上書きせず、
+私が許可した配置先だけに作成。
+認識状況と作成したファイルを確認し、
+結果を報告してください。
+commitやpushは行わないでください。</pre><span class="copy-status" aria-live="polite"></span></div>
+<div class="s3-guide"><div class="s3-key">作成物　issue-planner / SKILL.md</div><dl class="s3-list ">
+  <div><dt>前提</dt><dd>自分のForkまたは練習コピー</dd></div>
+  <div><dt>確認</dt><dd>配置先・差分・認識状況</dd></div>
+  <div><dt>難しい場合</dt><dd>案を保存して講師実演を観察</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+同じ課題・モデル設定・教材版・他の指示を維持する。Aでは対象Skillが存在しないコピーを使うか利用を無効にする。制御できない場合は厳密な比較としない。Bは参照を確認。どちらがよいか人が判断。比較前に「利用者が結果を読める」「抽選の動作は変わらない」を例に、確かめ方まで書けるか評価する。文字サイズ等の未合意事項を勝手に確定していないかも見る。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 5｜同じ依頼で試す</h2><p class="subtitle">「どう確かめるか」まで書けたか、あり・なしで比べる。</p><div class="w-body">
+<ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li>2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li aria-current="step">5　比較（任意）</li></ol><div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>実習プロンプト③（共通）</b><button type="button" class="copy-button">コピー</button></div><pre>おみくじアプリの結果説明を、
+初めて使う人にも読みやすくしたいです。
+改善のIssue案を作ってください。
+
+既存の抽選機能は変更しないでください。
+まだ登録・実装・ファイル変更は
+開始しないでください。</pre><span class="copy-status" aria-live="polite"></span></div>
+<div class="s3-guide"><div class="s3-key">比較する成果物　｜　2つのIssue案</div><dl class="s3-list ">
+  <div><dt>A｜Skillなし</dt><dd>案を確認</dd></div>
+  <div><dt>B｜Skillあり</dt><dd>新規セッションで同じ依頼</dd></div>
+  <div><dt>比較</dt><dd>未確定の点・操作・期待する結果</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+挙手で進捗確認。実習結果を発表してもらう。失敗した場合は認識・条件・設定を切り分ける。時間内に設定が完了しなくても案と判断を残せばよい。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">実習の振り返り</h2><p class="subtitle">チェックできたところまででOK。</p><div class="w-body"><div class="s3-check"><label><input type="checkbox">繰り返す作業を一つ見つけた</label><label><input type="checkbox">AIにSkill案を提案させた</label><label><input type="checkbox">用途・制約・重複を確認した</label><label><input type="checkbox">配置先と戻し方を確認した</label><label><input type="checkbox">可能なら実行し、違いを確認した</label><label><input type="checkbox">維持・改善・導入しないの判断をした</label></div><div class="w-note">導入できた数ではなく、必要性を判断できたかが大事。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+多数導入するとすべての本文が毎回読まれる、とは説明しない。Codexでは候補説明の短縮や省略も起こりうる。AIのモデル変更時には再評価する。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">スキルは多いほどよい？</h2><p class="subtitle">メリットと負担を両方見る。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">比べる点</th><th scope="col">役立つ可能性</th><th scope="col">負担・リスク</th></tr></thead>
+<tbody><tr><th scope="row">知識</th><td>専門知識や手順の再利用</td><td>AIの標準能力との重複</td></tr>
+<tr><th scope="row">依頼文</th><td>指示の繰り返しを減らす</td><td>コンテキスト消費が増える場合</td></tr>
+<tr><th scope="row">ばらつき</th><td>作業のばらつきを抑える</td><td>似た指示の競合・不要な起動</td></tr>
+<tr><th scope="row">運用</th><td>自分の進め方を反映</td><td>更新・保守・依存管理</td></tr></tbody></table><div class="w-note">導入前後で結果を見て、維持する根拠を考える。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+このスライドは第4回の核心。流行のSkillを全部入れる必要はない。例えば質問で要件を掘るという考え方は、具体的なSkillを導入しなくても実践できる。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">有名スキルを使う、だけではない</h2><p class="subtitle">自分の環境に合う活用方法を選ぶ。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">自分の状況</th><th scope="col">取り入れ方</th></tr></thead>
+<tbody><tr><th scope="row">用途・環境・安全性が合う</th><td>① そのまま使う</td></tr>
+<tr><th scope="row">既存Skillに重複なく統合</th><td>② 必要な部分を取り入れる</td></tr>
+<tr><th scope="row">設計思想・判断原則を自分の手順へ</th><td>③ 考え方だけ取り入れる</td></tr>
+<tr><th scope="row">AI標準の能力や既存手順で十分</th><td>④ あえて導入しない</td></tr></tbody></table><div class="w-note">内容やコードの転用はライセンス・帰属表示等を確認する。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+2026年12月24日の講師のOMPでは共有11本のうち6本の名前と説明を最初に提示する。通常の修正はdev-flow、引き継ぎや進捗の確認はcockpit-sync。候補に出ること、手順を読むこと、成果が改善することは別。次のグラフは12月上旬の記録。
+【連携教材】AI Workspaceのスキル一覧は付属HTML。ここでは一覧の説明を短く済ませる。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">実際の共有スキル11本</h2><p class="subtitle">講師のOMPでは、11本のうち太字の6本を最初にAIへ提示する。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">用途</th><th scope="col">最初に提示する6本</th><th scope="col">ほかの5本</th></tr></thead>
+<tbody><tr><th scope="row">開発工程・品質（4）</th><td><strong>dev-flow</strong>　<strong>cockpit-sync</strong>　<strong>pr-contract-check</strong>　<strong>security-impact-review</strong></td><td>—</td></tr>
+<tr><th scope="row">設計・専門技術（4）</th><td><strong>ui-ux-pro-max</strong></td><td>modern-web-guidance　typesafe-ai　security-audit</td></tr>
+<tr><th scope="row">文章・資料（2）</th><td><strong>japanese-tech-writing</strong></td><td>frontend-slides</td></tr>
+<tr><th scope="row">探索（1）</th><td>—</td><td>find-skills</td></tr></tbody></table><div class="w-note">2026年12月24日の講師の設定。本文は必要なときに読む。　<a class="workspace-link" href="ai-workspace.html#skills" rel="noopener noreferrer" target="_blank">用途・提示方法で絞り込む ↗</a></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+ケーススタディ4.3の当時の観測値。トークン換算はo200k_base。長期の品質・時間・利用枠は未測定。文書の総量は増える場合もあり、常時読む量と必要時に参照する量を区別する。
+【連携教材】AI Workspaceの環境改善セクションを約2分で紹介。構成の観測値と実案件の成果を区別する。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">19本から13本へ整理した事例</h2><p class="subtitle">数を減らすのが目的ではなく、必要な情報に届くようにする。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">12月上旬の構成</th><th scope="col">整理前</th><th scope="col">整理後</th><th scope="col">各項目の整理前を100%とした比率</th></tr></thead>
+<tbody><tr><th scope="row">個人AGENTS.md（行）</th><td>50</td><td>22</td><td><div class="s3-ratio"><i style="width:44.0%"></i>44.0%</div></td></tr>
+<tr><th scope="row">共有スキル登録数</th><td>19</td><td>13</td><td><div class="s3-ratio"><i style="width:68.4%"></i>68.4%</div></td></tr>
+<tr><th scope="row">通常提示候補数</th><td>17</td><td>5</td><td><div class="s3-ratio"><i style="width:29.4%"></i>29.4%</div></td></tr>
+<tr><th scope="row">AGENTS.md トークン換算</th><td>2,860</td><td>1,101</td><td><div class="s3-ratio"><i style="width:38.5%"></i>38.5%</div></td></tr></tbody></table><div class="w-note">2026年12月上旬のOMP環境構成の観測値。実案件の総消費量・品質改善の実証ではない。　<a class="workspace-link" href="ai-workspace.html#evolution" rel="noopener noreferrer" target="_blank">環境の変遷・取捨選択の実例を見る ↗</a></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+ケーススタディの記録に基づく。pstackやPonytailをそのまま導入したことを意味しない。grill-meは依存未導入により退避。FreeHandは導入・効果測定未確認。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">参考にして、取り入れ方を変えた</h2><p class="subtitle">他の手法の優れた部分を自分の開発環境へ。</p><div class="w-body">
+<table class="w-table s3-compare"><thead><tr><th scope="col">対応</th><th scope="col">参考にしたもの</th><th scope="col">着眼点</th></tr></thead>
+<tbody><tr><th scope="row">dev-flowへ反映</th><td>pstack</td><td>工程別手順と判断原則</td></tr>
+<tr><th scope="row">重複部分を統合し無効化</th><td>Ponytail</td><td>過剰な設計・実装を避ける</td></tr>
+<tr><th scope="row">依存未導入で退避</th><td>grill-me</td><td>質問を重ねて仕様を整理</td></tr>
+<tr><th scope="row">研究・思想の参考段階</th><td>FreeHand</td><td>簡潔なハーネス・必要時参照</td></tr></tbody></table><div class="s3-key">手順に反映した例：pstackの判断原則をdev-flowへ。ツール自体の導入とは別。</div><div class="w-note">導入済みの事実と、検討・研究紹介を区別する。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+例えば「空欄の扱いを直して」と頼まれたら、まず仕様とテストを調べる。空欄と0円で請求額が変わり、どちらが正しいか決まっていなければ、その点だけ質問する。決まっている作業は進める。
+【連携教材】AI Workspaceの開発ストーリーを約2〜3分で実演。「設計・UI」でスキルに順にチェックが付く様子を見せる。配置の確認には画面案、操作の確認にはHTMLの試作を使う。こうした成果物をアーティファクトと呼ぶ。形式の選択はdev-flowの判断原則の一つで、独立したスキルではない。既存のIssueやPRで足りるなら、更新の手間が増える別資料は作らない。ログは説明用の模式表示であり実測ではない。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">dev-flow：必要な手順だけ読む</h2><p class="subtitle">成果物（アーティファクト）も目的に合わせる。配置の確認には画面案、操作の確認には試作品。</p><div class="w-body">
+<div class="s3-routes"><div><b>開発依頼</b><br>dev-flow<br>（Router）</div><div><b>依頼を選ぶ（模式図）</b><div class="s3-branch"><button type="button" data-result="配置は画面案で確認。操作感ならHTMLの試作を使う。" aria-pressed="true">配置を決めたい</button><b>設計</b><span>資料で解けない疑問を確認</span><strong>画面案</strong></div>
+<div class="s3-branch"><button type="button" data-result="期待どおり動いたか、変更と検証結果を照らす。" aria-pressed="false">動かしたい</button><b>実装</b><span>期待する動きを例にして検証</span><strong>変更と検証結果</strong></div>
+<div class="s3-branch"><button type="button" data-result="根拠を確認し、指摘を採用するか判断する。" aria-pressed="false">指摘を確かめたい</button><b>レビュー</b><span>指摘の根拠を調べて判断</span><strong>採否と根拠</strong></div>
+<div class="s3-branch"><button type="button" data-result="同じ問題を防ぐために、どの手順を変えるか決める。" aria-pressed="false">再発を防ぎたい</button><b>振り返り</b><span>原因・再発防止</span><strong>再発防止策</strong></div></div></div><div class="s3-key">判断原則 ＋ 必要な専門スキル　｜　<output id="s3-result">配置は画面案で確認。操作感ならHTMLの試作を使う。</output></div><div class="w-note">常時ルール、プロジェクトの仕様、必須検証・権限は維持する。　<a class="workspace-link" href="ai-workspace.html#workflow" rel="noopener noreferrer" target="_blank">開発工程のアニメーションを見る ↗</a></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+講師はdev-flowのレビュー手順にPR指摘への対応を組み込んだ。指摘を根拠に基づいて採用・却下・要判断・スコープ外に分ける。次回は判断と再検証を扱う。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">新しいSkillを増やす前に</h2><p class="subtitle">PRレビュー対応手順の改善を例に考える。</p><div class="w-body">
+<dl class="s3-list s3-track">
+  <div><dt>困りごと</dt><dd>レビュー指摘を盲目的に修正</dd></div>
+  <div><dt>調べる</dt><dd>既存のレビュー手順を確認</dd></div>
+  <div class="s3-focus"><dt>選ぶ</dt><dd>dev-flowに指摘対応を追加</dd></div>
+  <div><dt>評価</dt><dd>根拠・検証・終了条件</dd></div>
+</dl><div class="s3-key">指摘の扱い　｜　採用・却下・要判断・スコープ外を根拠で分ける</div><div class="w-note">手順は反映済み。品質や作業時間への効果は未測定。第5回でレビューの判断を詳しく扱う。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+モデル変更、スキル更新、作業の失敗や負担を契機に、同じ課題で比較する。異なるモデル・チームで使う場合は片方に最適化しすぎない。FreeHandの設計思想は発展資料。補助指示やSkillを練習用のコピーで外し、同じ課題で比較する（Decay check）。必須検証・権限制御・業務要件は削らない。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">AIの進化に合わせて育てる</h2><p class="subtitle">モデルを変えたら、前の工夫がまだ必要かを考える。</p><div class="w-body">
+<div class="s3-key">練習用コピーで補助指示を外す　→　同じ課題でもう一度試す</div><dl class="s3-list s3-track">
+  <div><dt>探す</dt><dd>困りごとを特定</dd></div>
+  <div><dt>試す</dt><dd>小さな課題で比較</dd></div>
+  <div><dt>評価</dt><dd>効果と負担を見る</dd></div>
+  <div><dt>取捨選択</dt><dd>維持・統合・削除</dd></div>
+</dl><div class="w-note">目的や制約は保ち、古い補助指示や重複した手順は見直す。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+参加者に自分の仕事で一つ試したいことを考えてもらう。スキルがないと開発できないと思わせない。モデルの能力は変わっても目的、制約、判断、検証は残る。"><div class="kicker"><span class="line"></span>07 · まとめ（5分）</div><h2 class="title">今日の判断基準</h2><p class="subtitle">必要な仕組みを選ぶための4つの質問。</p><div class="w-body">
+<dl class="s3-list ">
+  <div><dt>① 何に困っている？</dt><dd>目的が明確か</dd></div>
+  <div><dt>② 今のAIだけでできる？</dt><dd>標準能力で足りるなら追加しない</dd></div>
+  <div><dt>③ 何を置けばよい？</dt><dd>ルール・Skill・Issue・検証を使い分ける</dd></div>
+  <div><dt>④ 効果を確かめた？</dt><dd>同じ課題で効果と手間を比べる</dd></div>
+</dl><div class="s3-key">自分の仕事に当てはめて、次に試すことを一つ選ぶ</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+第3回の時刻表示へ戻る。09:00:00に結果が確定して5秒待ったら何時が表示されてほしいか、挙手で聞く。第5回はAIができたと言ったことの検証。テスト0件なのに成功扱い、レビューの根拠、必要な検証の終了条件を扱う。"><div class="kicker"><span class="line"></span>07 · まとめ（5分）</div><h2 class="title">次回：AI開発の品質を高める</h2><p class="subtitle">09:00:00 に結果が確定。5秒後、何時と表示されてほしい？</p><div class="w-body">
+<div class="s3-clock"><strong>09:00:00</strong><span>抽選から5秒後</span><strong>09:00:00 ？　09:00:05 ？</strong></div><dl class="s3-list s3-track">
+  <div><dt>第4回｜指示・手順を整える</dt><dd>何を確かめるか、先に決める</dd></div>
+  <div><dt>第5回｜成果を確かめる</dt><dd>同じ操作で修正前と修正後を比較<br>テスト・レビュー・公開前の確認</dd></div>
+</dl><div class="w-note">第6回では、確認した版・結果・残件を次の担当へ渡します。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide dark" data-note="今日の振り返り。AIに任せられる部分は任せ、必要な知識やルールは保ち、不要になった仕組みを見直す。質疑応答。"><div class="grain"></div><div class="kicker"><span class="line"></span>TAKEAWAY</div><h2 class="outro-title">AIに仕事を頼むだけでなく、<br><span class="intro-highlight">AIが仕事をしやすい環境を育てる。</span></h2><div class="outro-flow"><span>任せる</span><i>→</i><span>補う</span><i>→</i><span>確かめる</span><i>→</i><span>見直す</span></div><p class="takeaway">毎回守ることはルールに。繰り返す仕事はSkillに。<br>今のAIに必要なものを、自分で選ぶ。</p><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+配布元はユーザー提供の一覧に基づく。すべての最新版を実際に導入・検証したわけではない。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜外部スキル配布元 1</h2><p class="subtitle">過去の比較候補も含む。現行版の安全性・依存・適合性は導入時に確認。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">名称</th><th scope="col">配布元</th></tr></thead><tbody><tr><td>japanese-tech-writing</td><td><a href="https://github.com/hikimay/japanese-tech-writing" target="_blank" rel="noopener noreferrer">hikimay/japanese-tech-writing</a></td></tr><tr><td>ui-ux-pro-max</td><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">nextlevelbuilder/ui-ux-pro-max-skill</a></td></tr><tr><td>security-audit</td><td><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener noreferrer">cloudflare/security-audit-skill</a></td></tr><tr><td>humanizer</td><td><a href="https://github.com/blader/humanizer" target="_blank" rel="noopener noreferrer">blader/humanizer</a></td></tr><tr><td>yomiyasu</td><td><a href="https://github.com/nanaism/yomiyasu" target="_blank" rel="noopener noreferrer">nanaism/yomiyasu</a></td></tr></tbody></table></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+配布元はユーザー提供の一覧に基づく。typesafe-aiの型付き判定は第5回の発展候補。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜外部スキル配布元 2</h2><p class="subtitle">人気や星の数だけでなく、自分の作業への適合性を確認。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">名称</th><th scope="col">配布元</th></tr></thead><tbody><tr><td>frontend-slides</td><td><a href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener noreferrer">zarazhangrui/frontend-slides</a></td></tr><tr><td>find-skills</td><td><a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener noreferrer">vercel-labs/skills</a></td></tr><tr><td>typesafe-ai</td><td><a href="https://github.com/typesafe-ai/skills" target="_blank" rel="noopener noreferrer">typesafe-ai/skills</a></td></tr><tr><td>modern-web-guidance</td><td><a href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noopener noreferrer">GoogleChrome/modern-web-guidance</a></td></tr></tbody></table><div class="w-note">導入・転用前にライセンス、依存、実際の実行内容、権限を確認。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+初回導入と認証は第3回資料参照。実習前に対象ツールのバージョン・配置・読み込み条件を確認する。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜公式資料・教材</h2><p class="subtitle">仕様・製品の動作は変わる。開催直前にも確認する。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card"><h3>Agent Skills</h3><p><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">仕様書</a>｜SKILL.mdの形式</p></div><div class="w-card card"><h3>Codex</h3><p><a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">Skills</a> ／ <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener noreferrer">AGENTS.md</a></p></div><div class="w-card card"><h3>Antigravity</h3><p><a href="https://antigravity.google/docs/skills/" target="_blank" rel="noopener noreferrer">Skills</a> ／ <a href="https://antigravity.google/docs/rules/" target="_blank" rel="noopener noreferrer">Rules</a></p></div><div class="w-card card"><h3>練習教材</h3><p><a href="https://github.com/LGUG-jp/github-ai-workshop-demo" target="_blank" rel="noopener noreferrer">教材リポジトリ</a> ／ <a href="https://lgug-jp.github.io/github-ai-workshop-demo/" target="_blank" rel="noopener noreferrer">おみくじアプリ</a></p></div></div><div class="w-note">2026年12月14日に公式の基本仕様を参照。個別の実機環境では未検証。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+外部記事は考え方を補強する参考。Mori「Harness, Loop and Graph: How to Build AI Agents That Actually Finish the Job」は標準仕様ではなく解説記事。個人環境の再構築記録はスライド36を参照。研究の数値・製品性能を講師環境の実績と混同しない。内部の権限設定や非公開リポジトリの具体情報は掲載しない。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜指示を見直す参考資料</h2><p class="subtitle">モデルの進化に合わせて、従来の前提を再評価する。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card"><h3>OpenAI Developers</h3><p><a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra" target="_blank" rel="noopener noreferrer">Rethinking skills and prompts for GPT-6 Astra</a>（2026-09-11）<br>古い指示やスキルの再評価</p></div><div class="w-card card"><h3>Agent Skills</h3><p><a href="https://developers.openai.com/blog/eval-skills" target="_blank" rel="noopener noreferrer">Testing Agent Skills Systematically with Evals</a><br>スキルの評価・改善</p></div><div class="w-card card"><h3>FreeHand</h3><p><a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer">Microsoft Research（参考候補）</a><br>軽量ハーネスの考え方。講師環境では未検証。</p></div><div class="w-card card"><h3>Harness・Loop・Graph</h3><p><a href="https://x.com/0xjmori/status/2131733742292963674" target="_blank" rel="noopener noreferrer">Mori（2026-12-12）</a><br>空間・時間・経路の整理。第5・6回の発展資料。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+</main>
+  <script src="../assets/course-map.js" data-session="4"></script>
+  </div>
+
+  <div id="click-next" title="次のスライドへ" aria-hidden="true"></div>
+  <div id="progress"></div>
+  <div id="notesPanel" role="region" aria-label="講師用ノート"><h3>講師用ノート · Nキーで表示／非表示</h3><div id="notesText"></div></div>
+  <dialog id="overview" aria-labelledby="overviewTitle">
+    <div style="max-width:1100px;margin:auto">
+      <div class="overlay-heading">
+        <span id="overviewTitle">スライド一覧</span>
+        <form method="dialog"><button class="tool-button" type="submit">閉じる</button></form>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </dialog>
+  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
+  <nav id="toolbar" aria-label="スライド操作">
+    <div class="toolbar-group"><span class="toolbar-title">GitHub × AI 勉強会 発展編 第4回</span></div>
+    <div class="toolbar-group">
+      <button class="tool-button" id="overviewButton" title="スライド一覧（O）"><svg class="svg-icon"><use href="#ico-grid"/></svg><span class="label-short">一覧</span></button>
+      <button class="tool-button" id="notesButton" title="講師用ノート（N）"><svg class="svg-icon"><use href="#ico-notes"/></svg><span class="label-short">ノート</span></button>
+      <button class="tool-button" id="fullButton" title="全画面表示（F）"><svg class="svg-icon"><use href="#ico-fs"/></svg><span class="label-short">全画面</span></button>
+      <button class="tool-button" id="printButton" title="印刷・PDF保存（P）"><svg class="svg-icon"><use href="#ico-print"/></svg><span class="label-short">印刷</span></button>
+      <button class="tool-button" id="helpButton" title="操作方法（?）"><svg class="svg-icon"><use href="#ico-help"/></svg></button>
+    </div>
+    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 47</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
+  </nav>
+
+  <script>
+    (() => {
+      'use strict';
+      const slides=[...document.querySelectorAll('.slide')];
+      const deck=document.getElementById('deck');
+      const routes=document.querySelectorAll('.s3-branch button');
+      routes.forEach(button=>button.addEventListener('click',()=>{
+        document.getElementById('s3-result').textContent=button.dataset.result;
+        routes.forEach(route=>route.setAttribute('aria-pressed',String(route===button)));
+      }));
+      const progress=document.getElementById('progress');
+      const overview=document.getElementById('overview');
+      const helpPanel=document.getElementById('helpPanel');
+      const notesPanel=document.getElementById('notesPanel');
+      const pageCount=document.getElementById('page-count');
+      const prevButton=document.getElementById('prevButton');
+      const nextButton=document.getElementById('nextButton');
+      let current=0;
+      slides.forEach((s,i)=>{s.querySelector(".slide-index").textContent=String(i+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0")});
+      const slideTitles=slides.map(s=>s.querySelector("h1,h2").textContent.replace(/\s+/g," "));
+      function loadShot(frame,src){
+        const old=frame.querySelector('img'); if(old)old.remove();frame.classList.remove('has-image');
+        const img=document.createElement('img');img.alt=frame.querySelector('.shot-title').textContent;
+        img.onload=()=>{if(img.isConnected)frame.classList.add('has-image')};
+        img.onerror=()=>{if(img.isConnected){frame.classList.remove('has-image');img.remove()}};
+        frame.appendChild(img);img.src=src;
+      }
+      function display(i){
+        current=Math.max(0,Math.min(slides.length-1,i));
+        slides.forEach((s,j)=>{const active=j===current;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active))});
+        pageCount.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+        progress.style.width=((current+1)/slides.length*100)+'%';
+        document.getElementById('notesText').textContent=slides[current].dataset.note||'';notesPanel.scrollTop=0;
+        prevButton.disabled=current===0;nextButton.disabled=current===slides.length-1;
+        document.querySelectorAll('.overview-item').forEach((el,j)=>el.classList.toggle('selected',j===current));
+        try{history.replaceState(null,'','#slide-'+(current+1))}catch(e){}
+      }
+      function showOverview(){
+        helpPanel.classList.remove('open');
+        notesPanel.classList.remove('open');
+        overview.showModal();
+        overviewGrid.children[current].focus();
+      }
+      function showHelp(){notesPanel.classList.remove('open');helpPanel.classList.toggle('open')}
+      function toggleNotes(){helpPanel.classList.remove('open');notesPanel.classList.toggle('open')}
+      function fullscreen(){if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen?.()}}
+      function resize(){const h=window.innerHeight-76;const scale=Math.min((window.innerWidth-28)/1280,(h-24)/720);document.documentElement.style.setProperty('--scale',String(Math.max(.05,scale)))}
+      document.getElementById('prevButton').onclick=()=>display(current-1);
+      document.getElementById('nextButton').onclick=()=>display(current+1);
+      const overviewButton=document.getElementById('overviewButton');
+      overviewButton.onclick=showOverview;
+      overview.addEventListener('close',()=>{if(document.activeElement===document.body)overviewButton.focus()});
+      document.getElementById('notesButton').onclick=toggleNotes;
+      document.getElementById('fullButton').onclick=fullscreen;
+      document.getElementById('printButton').onclick=()=>window.print();
+      document.getElementById('helpButton').onclick=showHelp;
+      document.getElementById('click-next').onclick=()=>display(current+1);
+      const overviewGrid=document.getElementById('overviewGrid');
+      slideTitles.forEach((title,i)=>{const b=document.createElement('button');b.type='button';b.className='overview-item';b.innerHTML='<small>SLIDE '+String(i+1).padStart(2,'0')+'</small><strong></strong>';b.querySelector('strong').textContent=title;b.onclick=()=>{overview.close();display(i);overviewButton.focus()};overviewGrid.appendChild(b)});
+      document.querySelectorAll('.screenshot[data-image]').forEach(f=>loadShot(f,f.dataset.image));
+      document.querySelectorAll('.copy-button').forEach(btn=>btn.addEventListener('click',async()=>{
+        const p=btn.closest('.w-prompt'),txt=p.querySelector('pre').textContent,status=p.querySelector('.copy-status');
+        let copied=false;
+        if(navigator.clipboard&&window.isSecureContext){
+          try{await navigator.clipboard.writeText(txt);copied=true}catch{}
+        }
+        if(!copied){
+          const ta=document.createElement('textarea');
+          ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+          try{copied=document.execCommand('copy')}catch{}finally{ta.remove();btn.focus()}
+        }
+        status.textContent=copied?'コピーしました':'コピーできませんでした。本文を選択してコピーしてください。';
+      }));
+      document.querySelectorAll('.reveal-button').forEach(btn=>btn.addEventListener('click',()=>{const a=btn.nextElementSibling;a.hidden=!a.hidden;btn.setAttribute('aria-expanded',String(!a.hidden));btn.textContent=a.hidden?'判断例を表示':'判断例を隠す'}));
+      document.addEventListener('keydown',e=>{
+        if(overview.open)return;
+        const t=e.target; if(t instanceof HTMLElement&&((t.tagName==='INPUT'&&!t.matches('.s3-record input'))||t.tagName==='TEXTAREA'||t.isContentEditable||((t.tagName==='BUTTON'||t.tagName==='A'||t.tagName==='INPUT')&&e.key===' ')))return;
+        if(e.key==='Escape'){helpPanel.classList.remove('open');notesPanel.classList.remove('open');return}
+        if(helpPanel.classList.contains('open'))return;
+        if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();display(current+1)}
+        else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();display(current-1)}
+        else if(e.key==='Home')display(0);
+        else if(e.key==='End')display(slides.length-1);
+        else if(e.key.toLowerCase()==='o')showOverview();
+        else if(e.key.toLowerCase()==='n')toggleNotes();
+        else if(e.key.toLowerCase()==='f')fullscreen();
+        else if(e.key.toLowerCase()==='p'){e.preventDefault();window.print()}
+        else if(e.key==='?')showHelp();
+      });
+      window.addEventListener('resize',resize);
+      window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m)display(Number(m[1])-1)});
+      const initial=location.hash.match(/^#slide-(\d+)$/);
+      display(initial?Number(initial[1])-1:0);resize();
+    })();
+  </script>
+</body>
+</html>

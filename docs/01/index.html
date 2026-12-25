@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GitHub × AIではじめるアプリ開発｜基礎編 第1回</title>
+  <style>
+    :root { --navy:#14213b; --ink:#202e44; --muted:#61718a; --teal:#008f83; --mint:#bdf5e5; --blue:#4169d5; --paper:#f6f8fc; --line:#dbe3ed; --yellow:#ffdb8a; --scale:1; }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;background:#e9edf3;color:var(--ink)}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible,a:focus-visible{outline:4px solid #26b5a6;outline-offset:4px}
+    #stage{position:fixed;inset:0 0 76px;background:radial-gradient(circle at 60% 30%,#f7f9fc,#dce3ed);overflow:hidden}
+    #deck{position:absolute;width:1280px;height:720px;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;background:white;box-shadow:0 30px 100px #17243f33;border-radius:12px;overflow:hidden}
+    .slide{position:absolute;inset:0;padding:55px 70px 44px;display:none;overflow:hidden;background:#fff}
+    .slide.active{display:block}
+    .slide.light{background:#f7f9fc}
+    .slide.dark{background:var(--navy);color:#fff}
+    .grain{position:absolute;inset:0;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+    .kicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:900;letter-spacing:.13em;color:var(--teal);text-transform:uppercase}
+    .dark .kicker{color:#83ead3}
+    .kicker .line{width:36px;height:3px;background:currentColor;border-radius:4px}
+    .title{font-size:45px;line-height:1.28;letter-spacing:-.03em;margin:17px 0 10px;font-weight:850}
+    .subtitle{font-size:20px;color:var(--muted);margin:0;line-height:1.58}
+    .dark .subtitle{color:#bdcee3}
+    .slide-index{position:absolute;left:70px;bottom:26px;font-size:12px;color:#8899ac;font-weight:800;letter-spacing:.08em}
+    .dark .slide-index{color:#8ea1be}
+    .brand{position:absolute;right:70px;bottom:25px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#7e8fa5}
+    .dark .brand{color:#91a7c6}
+    .brand .brand-mark{width:9px;height:9px;border-radius:3px;background:#07a993;transform:rotate(45deg)}
+    .slide:not(.dark):before{content:"";position:absolute;height:10px;width:100%;left:0;top:0;background:linear-gradient(90deg,var(--teal),#4b8ccc 65%,#dce5f4)}
+    .row{display:flex;gap:20px}.col{display:flex;flex-direction:column;gap:16px}.grow{flex:1}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 7px 22px #1a3a6010}
+    .surface{background:#eef2f8;border:1px solid #e0e6ef;border-radius:16px}
+    .tag{display:inline-flex;align-items:center;border-radius:999px;gap:8px;padding:9px 15px;font-size:14px;font-weight:800;background:#e3f7f2;color:#06786e}
+    .tag.blue{background:#e8edfe;color:#3657b8}.tag.orange{background:#fff3d8;color:#91610c}.tag.white{background:#ffffff18;color:#fff;border:1px solid #ffffff45}
+    .pill{display:inline-block;padding:10px 15px;border-radius:10px;background:#e6f8f3;font-weight:800;color:#05776c;font-size:15px}
+    .small-label{font-size:14px;font-weight:900;letter-spacing:.04em;color:var(--teal)}
+    .svg-icon{width:28px;height:28px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+    .icon-xl{width:54px;height:54px}
+    .strong{font-weight:900;color:var(--navy)}
+    /* slide 1 */
+    .intro-ring{position:absolute;width:710px;height:710px;border:1px solid #f8ffff26;border-radius:50%;right:-158px;top:-168px;box-shadow:0 0 0 105px #f8ffff08,0 0 0 230px #f8ffff05}
+    .intro-highlight{display:inline-block;color:#83e9d2}
+    .hero-title{font-size:71px;line-height:1.26;letter-spacing:-.04em;margin:47px 0 24px;position:relative;z-index:1}
+    .hero-lead{font-size:25px;line-height:1.75;color:#c1d3e7;max-width:700px;position:relative;z-index:1}
+    .hero-footer{position:absolute;left:70px;bottom:82px;display:flex;align-items:center;gap:14px;z-index:1}
+    .hero-metric{border:1px solid #ffffff40;padding:14px 20px;border-radius:15px;color:#fff;font-size:18px;font-weight:800}
+    .hero-side{position:absolute;right:84px;top:170px;width:315px;z-index:1;transform:rotate(5deg)}
+    .hero-side .mini-panel{background:#f9fbff;color:var(--navy);padding:24px;border-radius:20px;box-shadow:0 17px 47px #0004;margin-bottom:14px}
+    .hero-side .mini-panel:nth-child(2){transform:translateX(22px);background:#d5faf0}
+    .hero-side .mini-panel:nth-child(3){transform:translateX(43px);background:#fef4df}
+    .hero-side b{font-size:23px}.hero-side p{font-size:15px;color:#526175;margin:7px 0 0;font-weight:650}
+    /* slide 2 */
+    .s2-layout{display:grid;grid-template-columns:458px 1fr;grid-template-rows:minmax(0,1fr);gap:30px;margin-top:26px;height:370px}
+    .repo-tree{align-self:center;font-size:21px;line-height:1.5;color:#344f69}
+    .repo-tree h3{font-size:30px;margin:0;color:#006b61}
+    .repo-tree p{margin:0 0 15px}
+    .repo-tree ul{list-style:none;padding:0 0 0 38px;margin:0}
+    .repo-tree li,.setup-choices button{position:relative}
+    .repo-tree li{padding:8px 0}
+    .repo-tree li::before,.setup-choices button::before{content:"";position:absolute;left:-28px;top:0;height:50%;width:20px;border-left:3px solid #608299;border-bottom:3px solid #608299}
+    .repo-tree li:not(:last-child)::after,.setup-choices button:first-child::after{content:"";position:absolute;left:-28px;top:50%;height:50%;border-left:3px solid #608299}
+    .repo-tree b{display:inline-block;min-width:102px;color:var(--navy)}
+    .screenshot{min-width:0;min-height:0;border:2px dashed #b6c6d7;border-radius:16px;background:linear-gradient(140deg,#f9fbff,#e9eff7);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;color:#63758b}
+    .screenshot .shot-fallback{padding:25px 16px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .screenshot .shot-fallback svg{width:56px;height:56px;opacity:.48}
+    .screenshot .shot-fallback strong{font-size:23px;color:#465a73}
+    .screenshot .shot-fallback small{font-size:14px;line-height:1.5}
+    .screenshot img{position:static;width:100%;height:0;flex:1 1 0%;min-height:0;object-fit:contain;display:none;background:#fff}
+    .screenshot.has-image{border:1px solid #d7e1ec;background:#fff;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+    .screenshot.has-image .shot-title{position:static;border-radius:0;background:#f4f7fb;border-bottom:1px solid #e4ebf2;padding:6px 12px;text-align:left;flex:none;color:#475a72;font-size:12px}
+    .screenshot.has-image .shot-fallback{display:none}
+    .screenshot.has-image img{display:block;padding:4px}
+    .file-hint{font-size:12px;padding:5px 9px;background:#fff;border:1px solid #d8e2ec;border-radius:7px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#687b8f}
+    .concept-note{border-top:2px solid #b8cbd3;padding-top:14px;color:#146f66;font-weight:800;font-size:22px;margin-top:20px}
+    /* slide 3 */
+    .glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+    .term-card{height:178px;padding:24px;position:relative;display:flex;flex-direction:column;gap:10px}
+    .term-card .term{font-size:26px;font-weight:900;color:#192843}
+    .term-card .term-en{font-size:14px;color:#8090a4;font-weight:850;letter-spacing:.01em;margin-left:5px}
+    .term-card .desc{font-size:18px;color:#5e6e83;line-height:1.5;margin-top:auto}
+    .term-num{position:absolute;right:19px;top:18px;font-size:14px;font-weight:900;color:#a1afc0}
+    .term-card:nth-child(4),.term-card:nth-child(5),.term-card:nth-child(6){border-top:4px solid #3a8fd0}
+    .term-card:nth-child(-n+3){border-top:4px solid #0aa993}
+    /* slide 4 */
+    .workflow{display:flex;align-items:center;gap:9px;margin-top:78px}
+    .flow-card{width:211px;height:247px;padding:23px 19px;background:#fff;border:1px solid #d9e3ed;border-radius:20px;box-shadow:0 8px 24px #1d365512;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+    .flow-card.highlight{background:#e7f9f3;border-color:#70dbc8}
+    .flow-card.accent{background:#edf1ff;border-color:#b7c7f8}
+    .flow-card .step{font-size:13px;color:#5f7389;font-weight:900;letter-spacing:.09em}
+    .flow-card .svg-icon{width:40px;height:40px;color:#007d74}
+    .flow-card.accent .svg-icon{color:#4c6ec8}
+    .flow-card h3{font-size:24px;line-height:1.3;margin:0;color:#162940}
+    .flow-card p{font-size:15px;line-height:1.55;margin:0;color:#66778b}
+    .flow-arrow{font-size:30px;color:#8aa0b9;flex-shrink:0}
+    .legend{display:flex;align-items:center;gap:26px;font-size:17px;margin-top:31px;color:#546a80}
+    .legend b{color:#162c43}
+    .legend-dot{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:#0eaf9a}
+    .legend-dot.blue{background:#577ae0}
+    /* slide 5 */
+    .roles{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;gap:10px;align-items:center;margin-top:51px}
+    .role-card{height:331px;border-radius:23px;padding:30px 25px;display:flex;flex-direction:column;gap:16px;background:white;border:1px solid #dce5ef;box-shadow:0 13px 33px #24426c0e}
+    .role-card h3{font-size:32px;margin:2px 0 0;color:#172842}
+    .role-card .role-name{font-size:16px;font-weight:900;color:#007b75}
+    .role-card .role-copy{font-size:18px;color:#647388;line-height:1.6;margin-top:6px}
+    .role-card .svg-icon{width:47px;height:47px;color:#008f82}
+    .roles .role-arrow{font-size:41px;color:#a5b5c5;text-align:center}
+    .roles-note{margin-top:24px;background:#e6f7f2;border-radius:14px;padding:18px 23px;font-size:20px;color:#176d65;font-weight:850}
+    /* slide 6 */
+    .setup-grid{display:grid;grid-template-columns:470px 1fr;grid-template-rows:minmax(0,1fr);gap:38px;margin-top:28px;height:445px}
+    .setup-steps{display:flex;flex-direction:column;justify-content:center}
+    .setup-steps h3{margin:0;font-size:26px}
+    .setup-steps p{font-size:20px;line-height:1.5;margin:6px 0 0}
+    .setup-choices{padding-left:40px;margin:8px 0 18px}
+    .setup-choices button{display:block;width:100%;background:transparent;text-align:left;border:0;color:var(--navy);padding:11px 16px;font-size:21px;line-height:1.45}
+    .setup-choices button b{display:block;font-size:24px}
+    .setup-choices button::before{left:-28px}
+    .setup-choices button:last-child::before{border-style:dashed;border-width:0 0 3px 3px}
+    .setup-choices button[aria-pressed=true]{background:#e1f4ef;color:#005e54;box-shadow:inset 5px 0 #006b61}
+    .setup-choices button:focus-visible{outline:3px solid #1b77bd;outline-offset:2px;z-index:1}
+    .setup-note{font-size:19px;line-height:1.55;padding:8px 0 8px 16px;border-left:5px solid #c38420;color:#73500f}
+    .setup-shots{display:grid;grid-template-rows:minmax(0,1fr);min-height:0}
+    .setup-shots .screenshot[hidden]{display:none}
+    @media print{
+      .setup-shots{grid-template-rows:1fr 1fr;gap:10px}
+      .setup-shots .screenshot[hidden]{display:flex}
+      .setup-choices button[aria-pressed=true]{box-shadow:none;background:none;color:var(--navy)}
+    }
+    .shot-title{position:absolute;left:13px;top:11px;font-size:13px;font-weight:850;color:#65778d;background:#ffffffd9;border-radius:8px;padding:5px 9px;z-index:2}
+    /* slide 7 */
+    .demo-head{display:flex;justify-content:space-between;align-items:flex-start}
+    .demo-grid{display:grid;grid-template-columns:345px 1fr;gap:22px;margin-top:20px;height:432px}
+    .demo-steps{display:flex;flex-direction:column;gap:9px}
+    .demo-step{display:flex;align-items:center;gap:13px;padding:12px 15px;border-radius:12px;background:#fff;border:1px solid #dce5ed;color:#273a51;text-align:left;height:67px}
+    .demo-step.active{border-color:#63cfc0;background:#e4f8f3;box-shadow:inset 4px 0 0 #0da88d}
+    .demo-step .step-circle{border-radius:9px;background:#edf1f6;color:#5f728b;width:32px;height:32px;display:grid;place-items:center;font-weight:900;flex-shrink:0}
+    .demo-step.active .step-circle{background:#008f83;color:#fff}
+    .demo-step .step-text{font-size:18px;font-weight:850}
+    .demo-step .step-sub{font-size:13px;color:#718095;margin-top:1px}
+    .demo-right{display:flex;flex-direction:column;gap:11px}
+    .demo-right .screenshot{height:350px}
+    .demo-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #dce5ee;border-radius:12px;padding:11px 16px;min-height:70px}
+    .demo-caption strong{display:block;font-size:19px;color:#203552}
+    .demo-caption span{display:block;font-size:14px;color:#66788b;margin-top:3px}
+    .demo-pill{display:flex;gap:9px;align-items:center;margin:4px 0 0}
+    .demo-pill span{padding:7px 12px;background:#f2f5fa;border-radius:999px;font-size:14px;font-weight:850;color:#526579}
+    .demo-pill span:nth-child(2){background:#e5f6ef;color:#087c6f}
+    /* slide 8 */
+    .safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+    .safety-card{height:330px;padding:28px 26px;border-radius:20px;background:#fff;border:1px solid #dfe7f0;display:flex;flex-direction:column;gap:18px}
+    .safety-card .svg-icon{height:49px;width:49px;color:#0b9989}
+    .safety-card:nth-child(3) .svg-icon{color:#ba7b29}
+    .safety-card h3{font-size:25px;line-height:1.42;margin:0;color:#1b2e46}
+    .safety-card p{font-size:18px;line-height:1.65;margin:0;color:#65778d}
+    .safety-bottom{margin-top:24px;background:#fef4df;border-radius:14px;padding:16px 24px;font-size:19px;color:#76581c;font-weight:800}
+    /* slide 9 */
+    .outro-title{font-size:66px;line-height:1.28;margin:55px 0 13px;letter-spacing:-.035em}
+    .outro-flow{display:flex;align-items:center;gap:11px;margin:40px 0 35px}
+    .outro-flow span{padding:17px 19px;border-radius:12px;background:#ffffff15;border:1px solid #ffffff36;color:#fff;font-size:23px;font-weight:850}
+    .outro-flow i{color:#79dcca;font-size:25px;font-style:normal}
+    .takeaway{font-size:23px;color:#bdd0e7;line-height:1.8;max-width:870px}
+    .refs{position:absolute;right:70px;bottom:78px;display:flex;gap:14px}
+    .refs a{font-size:15px;color:#e0f4f1;text-decoration:none;border:1px solid #4d6c80;padding:12px 16px;border-radius:10px}
+    /* controls */
+    #toolbar{position:fixed;inset:auto 0 0;height:76px;background:#111d32;color:#e8f2ff;display:flex;align-items:center;justify-content:space-between;padding:10px 30px;gap:18px;z-index:50}
+    .toolbar-group{display:flex;align-items:center;gap:9px}
+    .toolbar-title{font-size:15px;color:#bac9dd;font-weight:800;letter-spacing:.02em}
+    .tool-button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:40px;height:40px;border-radius:10px;background:#ffffff10;color:#f4f8ff;border:1px solid #ffffff20;font-size:14px;font-weight:750;padding:0 12px}
+    .tool-button:hover{background:#ffffff20}
+    .tool-button .svg-icon{width:19px;height:19px}
+    .tool-button:disabled{opacity:.25;cursor:default}
+    #page-count{min-width:76px;text-align:center;font-weight:850;font-variant-numeric:tabular-nums}
+    #progress{position:fixed;left:0;bottom:76px;height:4px;background:#0eb49d;width:0;z-index:60;transition:width .25s}
+    #overview,#helpPanel{position:fixed;inset:0 0 76px;background:#13233eeb;display:none;z-index:30;padding:55px 8vw;color:#fff;overflow-y:auto}
+    #overview.open,#helpPanel.open{display:block}
+    .overlay-heading{font-size:34px;font-weight:850;margin:0 0 20px}
+    .overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:1100px;margin:auto}
+    .overview-item{display:flex;flex-direction:column;gap:9px;text-align:left;background:#ffffff12;border:1px solid #ffffff33;border-radius:15px;color:#fff;padding:23px;min-height:140px}
+    .overview-item:hover,.overview-item.selected{background:#0f9a8833;border-color:#6ce4cb}
+    .overview-item small{color:#92e6cf;font-weight:900;letter-spacing:.07em}
+    .overview-item strong{font-size:19px;line-height:1.45}
+    #notesPanel{position:fixed;right:38px;bottom:100px;z-index:40;width:min(570px,calc(100vw - 70px));background:#12223e;color:#fff;border:1px solid #637a9d;border-radius:16px;box-shadow:0 18px 50px #0005;display:none;padding:23px 25px}
+    #notesPanel.open{display:block}
+    #notesPanel h3{color:#81e6cd;font-size:14px;letter-spacing:.07em;margin:0 0 10px}
+    #notesText{font-size:17px;line-height:1.85;white-space:pre-line}
+    .help-keys{max-width:850px;margin:30px auto;display:grid;grid-template-columns:210px 1fr;gap:14px 25px;align-items:center;font-size:21px;line-height:1.6}
+    kbd{font-family:ui-monospace,monospace;background:#ffffff24;padding:8px 13px;border-radius:9px;display:inline-block;color:#fff}
+    #click-next{position:fixed;top:0;right:0;width:4vw;height:calc(100vh - 80px);z-index:5;cursor:e-resize;opacity:0}
+    @media(max-width:1050px){#toolbar>.toolbar-group:first-child{display:none}}
+    @media(max-width:770px){#toolbar{padding:8px 10px;gap:6px}.toolbar-title{display:none}.tool-button{padding:0 8px;min-width:34px}.tool-button .label-short{display:none}#page-count{min-width:54px}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media print{
+      @page{size:13.333in 7.5in;margin:0}
+      html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+      #stage{position:static!important;overflow:visible!important;background:#fff!important;height:auto!important}
+      #deck{position:static!important;transform:none!important;width:1280px!important;height:auto!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+      .slide,.slide.active{display:block!important;position:relative!important;inset:auto!important;width:1280px!important;height:720px!important;page-break-after:always;break-after:page;overflow:hidden!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .slide:last-child{page-break-after:auto;break-after:auto}
+      #toolbar,#progress,#overview,#helpPanel,#notesPanel,#click-next{display:none!important}
+      .screenshot .shot-fallback{print-color-adjust:exact}
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/slide-lessons.css">
+  <script defer src="../assets/slide-lessons.js"></script>
+  <link rel="stylesheet" href="../assets/course-map.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="ico-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="ico-git" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="6" cy="20" r="2"/><path d="M6 6v12M6 12a6 6 0 0 0 6-6h4"/></symbol>
+    <symbol id="ico-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M9 3h6M8 12h.01M16 12h.01M8 16h8M1 11v5M23 11v5"/></symbol>
+    <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.3 9.3 0 0 1-4-.9L3 21l1.8-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8M8 15h5"/></symbol>
+    <symbol id="ico-pr" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m12 0V9a5 5 0 0 0-5-5H10m3-3-3 3 3 3"/></symbol>
+    <symbol id="ico-merge" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m0-10a12 12 0 0 0 12 12"/></symbol>
+    <symbol id="ico-upload" viewBox="0 0 24 24"><path d="M12 16V2m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="ico-ticket" viewBox="0 0 24 24"><circle cx="5" cy="7" r="2"/><path d="M8 7h12M4 12h16M4 17h16"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ico-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+    <symbol id="ico-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="m7 6 1-3h8l1 3"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="ico-spark" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></symbol>
+    <symbol id="ico-fs" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="ico-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="ico-notes" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="ico-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="15" width="12" height="6"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
+  </svg>
+  <div id="stage">
+  <main id="deck" aria-label="GitHubとAIの初心者向けスライド">
+
+  <!-- 1: cover -->
+  <section class="slide dark active" data-note="この勉強会は、プログラミングやGitのコマンドを覚えることが目的ではありません。GitHubでやることを管理し、AIに開発を手伝ってもらい、人が確認して反映する流れを体験します。完成形を最初に示して安心してもらいましょう。">
+    <div class="grain"></div><div class="intro-ring"></div>
+    <div class="kicker"><span class="line"></span>基礎編 第1回 · 60 MINUTES</div>
+    <h1 class="hero-title">GitHub <span class="intro-highlight">× AI</span>で<br>はじめるアプリ開発</h1>
+    <p class="hero-lead">コードを書けなくても大丈夫。<br>「やりたいこと」を伝えて、AIと一緒に改善する。</p>
+    <div class="hero-footer"><span class="hero-metric">初心者向け</span><span class="hero-metric">全10枚</span><span class="hero-metric">実演つき</span></div>
+    <div class="hero-side">
+      <div class="mini-panel"><b>01　伝える</b><p>Issueにやりたいことを書く</p></div>
+      <div class="mini-panel"><b>02　作ってもらう</b><p>AIがコードを修正する</p></div>
+      <div class="mini-panel"><b>03　確認して採用</b><p>PRをレビューしてマージ</p></div>
+    </div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+  </section>
+
+  <!-- 3: what GitHub is -->
+  <section class="slide light" data-note="Gitは変更の履歴を管理する仕組み。GitHubはその仕組みを使って、複数人で課題やコードを共有できるサービスです。リポジトリはプロジェクトの箱に相当します。補足として、GitHubに保存しただけでアプリが自動的に公開・配信されるわけではありません。右側は実際のリポジトリ画面のキャプチャに差し替えます。">
+    <div class="kicker"><span class="line"></span>PART 01 · 基本を知る</div>
+    <h2 class="title">GitHubって、そもそも何？</h2>
+    <p class="subtitle">アプリのファイルと「どんな変更をしたか」を、みんなで管理する場所</p>
+    <div class="s2-layout">
+      <div class="repo-tree">
+        <h3>GitHub で共有する</h3>
+        <p>開発の作業や履歴を共有するサービス</p>
+        <h3>おみくじのリポジトリ</h3>
+        <p>一つのプロジェクトをまとめる「箱」</p>
+        <ul>
+          <li><b>課題</b>抽選した時刻を知りたい</li>
+          <li><b>ファイル</b>おみくじの画面と処理</li>
+          <li><b>履歴</b>時刻を表示するように変更</li>
+          <li><b>レビュー</b>引き直すと更新される？</li>
+        </ul>
+      </div>
+      <div class="screenshot" data-image="images/github-repository.png">
+        <span class="shot-title">GitHub：リポジトリ画面</span>
+        <div class="shot-fallback"><svg class="svg-icon"><use href="#ico-camera"/></svg><strong>ここにGitHubの画面</strong><small>リポジトリ画面のキャプチャを差し込みます</small><span class="file-hint">images/github-repository.png</span></div>
+      </div>
+    </div>
+    <div class="concept-note">ファイルの変更履歴を管理する仕組みが Git。GitHub では、変更した理由や確認結果も共有できます。</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+  </section>
+
+  <!-- 4: vocabulary -->
+  <section data-lesson="terms" class="slide" data-note="ここは暗記テストではありません。『誰かがやってほしいことを書くのがIssue』『別の場所で直すのがブランチ』『変更の記録がコミット』『GitHubに送るのがPush』『取り込んでよいか相談するのがPR』『取り込むのがマージ』と、目的だけを説明します。Codex CloudなどではコミットやPushをAI側が行うこともあります。">
+    <div class="kicker"><span class="line"></span>PART 01 · 基本を知る</div>
+    <h2 class="title">GitHubの基本用語は、この6つ</h2>
+    <p class="subtitle">細かい操作を覚えるより、「何のための機能か」を知ろう</p>
+    <div class="glossary">
+      <div class="term-card card"><span class="term-num">01</span><span class="tag" style="width:max-content">依頼する</span><div class="term">Issue</div><div class="desc">やりたいこと・困りごとを記録する</div></div>
+      <div class="term-card card"><span class="term-num">02</span><span class="tag" style="width:max-content">分ける</span><div class="term">ブランチ</div><div class="desc">元の状態を守り、別の場所で直す</div></div>
+      <div class="term-card card"><span class="term-num">03</span><span class="tag" style="width:max-content">記録する</span><div class="term">コミット</div><div class="desc">変更内容を履歴として残す</div></div>
+      <div class="term-card card"><span class="term-num">04</span><span class="tag blue" style="width:max-content">送る</span><div class="term">Push</div><div class="desc">手元の変更をGitHubへ送る</div></div>
+      <div class="term-card card"><span class="term-num">05</span><span class="tag blue" style="width:max-content">確認する</span><div class="term">Pull Request</div><div class="desc">変更を見てもらい、取り込みを提案する</div></div>
+      <div class="term-card card"><span class="term-num">06</span><span class="tag blue" style="width:max-content">統合する</span><div class="term">Merge</div><div class="desc">確認した変更を本流に取り込む</div></div>
+    </div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+  </section>
+
+  <!-- 5: workflow -->
+  <section data-lesson="workflow" class="slide light" data-note="この一枚が勉強会の軸です。Issueでやることを決め、ブランチを分けて修正し、変更を記録してGitHubに送り、Pull Requestで確認して、問題なければマージします。緑の実装部分はAIが大きく支援できます。一方で、最終的に要望通りか、取り込んでよいかを決めるのは人です。">
+    <div class="kicker"><span class="line"></span>PART 01 · 基本を知る</div>
+    <h2 class="title">アプリ開発の流れを見てみよう</h2>
+    <p class="subtitle">やることを決める → 安全に修正する → 確認して反映する</p>
+    <div class="workflow">
+      <div class="flow-card"><span class="step">STEP 01</span><svg class="svg-icon"><use href="#ico-ticket"/></svg><h3>Issue</h3><p>どんな改善をしたいか書く</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card"><span class="step">STEP 02</span><svg class="svg-icon"><use href="#ico-git"/></svg><h3>ブランチ</h3><p>作業場所を分ける</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card highlight"><span class="step">STEP 03</span><svg class="svg-icon"><use href="#ico-bot"/></svg><h3>実装</h3><p>修正・コミット・Push</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card accent"><span class="step">STEP 04</span><svg class="svg-icon"><use href="#ico-pr"/></svg><h3>PRと<br>レビュー</h3><p>差分・動作を確認</p></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card"><span class="step">STEP 05</span><svg class="svg-icon"><use href="#ico-merge"/></svg><h3>Merge</h3><p>確認した変更を統合</p></div>
+    </div>
+    <div class="legend"><span><i class="legend-dot"></i><b>AIが支援：</b> コードの修正やテスト</span><span><i class="legend-dot blue"></i><b>人が確認：</b> 要望どおりか・採用してよいか</span></div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+  </section>
+
+  <!-- 6 roles -->
+  <section data-lesson="handoff" class="slide light" data-note="大まかな役割分担です。ChatGPTで作りたいものや条件を整理し、Codexに実装・修正・テストを依頼し、GitHubに課題や履歴、レビューを残します。ChatGPTのGitHub接続は標準的には読み取り・分析が中心で、書き込みはCodexが担当する、と区別してください。製品の機能や画面は更新されるため、講師の環境に合わせて表現を確認してください。">
+    <div class="kicker"><span class="line"></span>PART 02 · AIと連携する</div>
+    <h2 class="title">ChatGPT・Codex・GitHubの役割</h2>
+    <p class="subtitle">3つを組み合わせると、「考える・作る・管理する」がつながる</p>
+    <div class="roles">
+      <div class="role-card"><svg class="svg-icon"><use href="#ico-chat"/></svg><h3>ChatGPT</h3><span class="role-name">相談・仕様整理</span><div class="role-copy">アイデアを具体化する<br>Issueの内容を整理する<br>コードについて質問する</div></div>
+      <div class="role-arrow">→</div>
+      <div class="role-card"><svg class="svg-icon"><use href="#ico-bot"/></svg><h3>Codex</h3><span class="role-name">実装・修正</span><div class="role-copy">アプリのコードを直す<br>必要なテストを行う<br>変更内容を提出する</div></div>
+      <div class="role-arrow">→</div>
+      <div class="role-card"><svg class="svg-icon"><use href="#ico-git"/></svg><h3>GitHub</h3><span class="role-name">課題・変更の管理</span><div class="role-copy">Issueを記録する<br>変更履歴を残す<br>PRで確認・共同作業する</div></div>
+    </div>
+    <div class="roles-note">人の役割はなくならない：「何を作るか」「これでよいか」を決めるのは人</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+  </section>
+
+  <!-- 7 setup -->
+  <section class="slide" data-note="実際の講師環境で接続状況を見せるページです。GitHubアカウントと対象リポジトリを用意し、Codexで作業環境とリポジトリを設定します。ChatGPTへのGitHub接続は任意で、プラン・権限・ワークスペースによって表示や利用条件が異なります。接続時の権限は必要なリポジトリだけに絞ることを伝えます。画面名称や手順は勉強会直前に確認してください。">
+    <div class="kicker"><span class="line"></span>PART 02 · AIと連携する</div>
+    <h2 class="title">講師の実演環境を見てみよう</h2>
+    <p class="subtitle">今日は講師が操作します。自分の端末の準備と開発実習は第3回です。</p>
+    <div class="setup-grid">
+      <div class="setup-steps">
+        <h3>GitHub で準備する</h3>
+        <p>アカウントを作り、リポジトリを用意します。</p>
+        <div class="setup-choices" role="group" aria-label="接続先を選んで設定画面を見る">
+          <button type="button" aria-pressed="true"><b>Codex Cloud　今回の実演</b>GitHub との接続と作業環境を設定</button>
+          <button type="button" aria-pressed="false"><b>ChatGPT　任意</b>必要な場合だけ GitHub に接続</button>
+        </div>
+        <div class="setup-note"><b>許可するのは必要なリポジトリだけ。</b><br>使える機能はプラン、組織の設定、権限で異なります。実際の画面で確認してください。</div>
+      </div>
+      <div class="setup-shots" aria-live="polite">
+        <div class="screenshot" data-image="images/codex-connect.png"><span class="shot-title">Codex：GitHub／環境の設定画面</span><div class="shot-fallback"><svg class="svg-icon"><use href="#ico-camera"/></svg><strong>Codex 接続画面</strong><span class="file-hint">images/codex-connect.png</span></div></div>
+        <div class="screenshot" data-image="images/chatgpt-connect.png"><span class="shot-title">ChatGPT：GitHub接続画面（任意）</span><div class="shot-fallback"><svg class="svg-icon"><use href="#ico-camera"/></svg><strong>ChatGPT 接続画面</strong><span class="file-hint">images/chatgpt-connect.png</span></div></div>
+      </div>
+    </div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+  </section>
+
+  <!-- 8 demo -->
+  <section class="slide light" data-note="ここから約20分の実演です。作業の途中や最後に残す成果物を、ここではアーティファクトと呼びます。色の指定を残すIssueも、変更後に操作できる画面もその例です。簡単なおみくじアプリを事前にGitHubへ用意し、『結果ごとに色を変えたい』というIssueから実装まで進めます。左側の5つの項目をクリックするとキャプチャ枠と説明が切り替わります。デモが時間内に完了しない場合に備え、事前に完成済みのPRと動作画面を用意してください。">
+    <div class="kicker"><span class="line"></span>PART 03 · ライブデモ（20分）</div>
+    <div class="demo-head"><div><h2 class="title" style="margin-bottom:5px">実演！ AIでアプリを改善する</h2><p class="subtitle">おみくじの色分けで残す成果物（アーティファクト）：依頼文と動く画面</p></div><span class="tag orange" style="margin-top:19px">画面を見ながら体験</span></div>
+    <div class="demo-grid">
+      <div class="demo-steps" role="tablist" aria-label="実演の手順">
+        <button type="button" class="demo-step active" data-demo-step="0" role="tab" aria-selected="true"><span class="step-circle">1</span><span><div class="step-text">Issueを作る</div><div class="step-sub">3分 · 改善を依頼</div></span></button>
+        <button type="button" class="demo-step" data-demo-step="1" role="tab" aria-selected="false"><span class="step-circle">2</span><span><div class="step-text">ChatGPTで整理</div><div class="step-sub">3分 · 要件を明確に</div></span></button>
+        <button type="button" class="demo-step" data-demo-step="2" role="tab" aria-selected="false"><span class="step-circle">3</span><span><div class="step-text">Codexに実装を依頼</div><div class="step-sub">6分 · コード修正とテスト</div></span></button>
+        <button type="button" class="demo-step" data-demo-step="3" role="tab" aria-selected="false"><span class="step-circle">4</span><span><div class="step-text">PRの内容を確認</div><div class="step-sub">5分 · 差分と動作を確認</div></span></button>
+        <button type="button" class="demo-step" data-demo-step="4" role="tab" aria-selected="false"><span class="step-circle">5</span><span><div class="step-text">マージ前の確認</div><div class="step-sub">3分 · 今回は統合しない</div></span></button>
+      </div>
+      <div class="demo-right">
+        <div class="screenshot" id="demoScreenshot" data-image="images/demo-issue.png"><span class="shot-title" id="demoShotTitle">GitHub：Issue作成</span><div class="shot-fallback"><svg class="svg-icon"><use href="#ico-camera"/></svg><strong id="demoFallbackTitle">実際の操作画面をここに表示</strong><small>左側の手順を押すと表示が切り替わります</small><span class="file-hint" id="demoFileHint">images/demo-issue.png</span></div></div>
+        <div class="demo-caption"><div><strong id="demoCaptionTitle">やりたいことをIssueに書く</strong><span id="demoCaptionDesc">「大吉は緑、中吉は青、小吉はオレンジ」など、自然な日本語で書けばOK。</span></div><span class="tag" id="demoCounter">01 / 05</span></div>
+      </div>
+    </div>
+    <div class="demo-pill"><span>変更前：結果が同じ見た目</span><span>変更後：結果ごとに色が変わる</span><span>抽選処理は変更しない</span></div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+  </section>
+
+  <!-- 9 safety -->
+  <section class="slide" data-note="AIは自信を持って間違った修正をすることもあります。PRの差分とアプリの動作を確認してください。小さなIssueに分けると、間違いに気づきやすくなります。パスワードやAPIキー、個人情報、組織内の機密情報は、ルールを確かめずに公開リポジトリや外部サービスに登録しません。「課内に配ってよいか」と問い、開発の許可だけでは配布も業務利用も決められないと伝えます。なお、マージはソースコードの統合であり、Webアプリの公開とは別の場合があります。 ">
+    <div class="kicker"><span class="line"></span>PART 04 · 注意点とまとめ</div>
+    <h2 class="title">AI開発で気をつけたい3つのこと</h2>
+    <p class="subtitle">便利だからこそ、「最後に人が確認する」ことが大切</p>
+    <div class="safety-grid">
+      <div class="safety-card"><svg class="svg-icon"><use href="#ico-check"/></svg><h3>AIの修正内容を<br>必ず確認する</h3><p>要望どおりか、余計な変更がないか、実際に動くかを確かめる。</p></div>
+      <div class="safety-card"><svg class="svg-icon"><use href="#ico-git"/></svg><h3>小さな変更から<br>始める</h3><p>一度に大きく直さず、Issueを分けて少しずつ改善する。</p></div>
+      <div class="safety-card"><svg class="svg-icon"><use href="#ico-alert"/></svg><h3>公開してはいけない<br>情報を入れない</h3><p>パスワード、APIキー、個人情報、組織の機密情報に注意する。</p></div>
+    </div>
+    <div class="safety-bottom">試作が動いても、公開や業務利用は別の判断です。所属先の規程と相談先を確認します。</div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+  </section>
+
+  <!-- 10 closing -->
+  <section class="slide dark" data-note="最後に一連の流れをもう一度確認します。やりたいことをIssueに書く、AIに実装を手伝ってもらう、Pull Requestで人が確認する、マージして統合する。次回はおみくじを引いた時刻を知りたいという要望から、AIとIssue案を作ります。GitHub公式Hello WorldとOpenAI公式Codex Cloudのリンクを参考資料として案内します。">
+    <div class="grain"></div><div class="intro-ring" style="right:-400px;top:180px"></div>
+    <div class="kicker"><span class="line"></span>TAKEAWAY · まとめ</div>
+    <h2 class="outro-title">まずは<span class="intro-highlight">小さな改善</span>から。</h2>
+    <div class="outro-flow"><span>Issue</span><i>→</i><span>AIで実装</span><i>→</i><span>Pull Request</span><i>→</i><span>Merge</span></div>
+    <div class="takeaway">GitHubで課題と変更を管理し、AIに作業を手伝ってもらう。<br>第2回では、AIと相談して「いつ引いたか分かる」ための条件を決めます。</div>
+    <div class="refs"><a href="../02/index.html">第2回へ →</a><a href="https://docs.github.com/ja/get-started/using-github/hello-world" target="_blank" rel="noopener">GitHub公式：Hello World ↗</a><a href="https://help.openai.com/ja-jp/articles/20001545-using-codex-cloud" target="_blank" rel="noopener">OpenAI公式：Codex Cloud ↗</a></div>
+    <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>
+  </section>
+  </main>
+  <script src="../assets/course-map.js" data-session="1"></script>
+  </div>
+
+  <div id="click-next" title="次のスライドへ" aria-hidden="true"></div>
+  <div id="progress"></div>
+  <div id="notesPanel" role="region" aria-label="講師用ノート"><h3>講師用ノート · Nキーで表示／非表示</h3><div id="notesText"></div></div>
+  <div id="overview" role="dialog" aria-modal="true" aria-label="スライド一覧"><div style="max-width:1100px;margin:auto"><div class="overlay-heading">スライド一覧 <span style="font-size:17px;color:#9fb2ca">クリックして移動 · Escで閉じる</span></div><div class="overview-grid" id="overviewGrid"></div></div></div>
+  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
+  <nav id="toolbar" aria-label="スライド操作">
+    <div class="toolbar-group"><span class="toolbar-title">GitHub × AIではじめるアプリ開発</span></div>
+    <div class="toolbar-group">
+      <button class="tool-button" id="overviewButton" title="スライド一覧（O）"><svg class="svg-icon"><use href="#ico-grid"/></svg><span class="label-short">一覧</span></button>
+      <button class="tool-button" id="notesButton" title="講師用ノート（N）"><svg class="svg-icon"><use href="#ico-notes"/></svg><span class="label-short">ノート</span></button>
+      <button class="tool-button" id="fullButton" title="全画面表示（F）"><svg class="svg-icon"><use href="#ico-fs"/></svg><span class="label-short">全画面</span></button>
+      <button class="tool-button" id="printButton" title="印刷・PDF保存（P）"><svg class="svg-icon"><use href="#ico-print"/></svg><span class="label-short">印刷</span></button>
+      <button class="tool-button" id="helpButton" title="操作方法（?）"><svg class="svg-icon"><use href="#ico-help"/></svg></button>
+    </div>
+    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 10</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
+  </nav>
+
+  <script>
+    (() => {
+      'use strict';
+      const slides=[...document.querySelectorAll('.slide')];
+      const deck=document.getElementById('deck');
+      const progress=document.getElementById('progress');
+      const overview=document.getElementById('overview');
+      const helpPanel=document.getElementById('helpPanel');
+      const notesPanel=document.getElementById('notesPanel');
+      const pageCount=document.getElementById('page-count');
+      const prevButton=document.getElementById('prevButton');
+      const nextButton=document.getElementById('nextButton');
+      let current=0;
+      const slideTitles=slides.map((slide,i)=>{
+        slide.querySelector('.slide-index').textContent=String(i+1).padStart(2,'0')+' / '+slides.length;
+        return slide.querySelector('h1,h2').textContent;
+      });
+      const demoData=[
+        {image:'images/demo-issue.png',shot:'GitHub：Issue作成',title:'やりたいことをIssueに書く',desc:'「大吉は緑、中吉は青、小吉はオレンジ」など、自然な日本語で書けばOK。'},
+        {image:'images/demo-chatgpt.png',shot:'ChatGPT：Issueの内容を整理',title:'ChatGPTに実装条件を整理してもらう',desc:'変更する内容と変更しない内容を分けて、AIに伝わる依頼文にする。'},
+        {image:'images/demo-codex.png',shot:'Codex：修正依頼の入力例',title:'Codexにコードの修正をお願いする',desc:'対象リポジトリ、Issue、既存のPRを指定し、実装の確認と必要な修正を依頼する。'},
+        {image:'images/demo-pr.png',shot:'GitHub：Pull Request',title:'Pull Requestで差分と動作を確認',desc:'指示した改善になっているか、余計な変更がないかを確認する。'},
+        {image:'images/demo-merge.png',shot:'GitHub：マージ前のPR（未マージ）',title:'マージできる状態か確認する',desc:'「Ready to merge」で状態を確認する。研修用のPR #2は未マージのままにする。'}
+      ];
+      function loadShot(frame,src){
+        const old=frame.querySelector('img'); if(old)old.remove();frame.classList.remove('has-image');
+        const img=document.createElement('img');img.alt=frame.querySelector('.shot-title').textContent;
+        img.onload=()=>{if(img.isConnected)frame.classList.add('has-image')};
+        img.onerror=()=>{if(img.isConnected){frame.classList.remove('has-image');img.remove()}};
+        frame.appendChild(img);img.src=src;
+      }
+      function display(i){
+        current=Math.max(0,Math.min(slides.length-1,i));
+        slides.forEach((s,j)=>{const active=j===current;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active))});
+        pageCount.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+        progress.style.width=((current+1)/slides.length*100)+'%';
+        document.getElementById('notesText').textContent=slides[current].dataset.note||'';
+        prevButton.disabled=current===0;nextButton.disabled=current===slides.length-1;
+        document.querySelectorAll('.overview-item').forEach((el,j)=>el.classList.toggle('selected',j===current));
+        try{history.replaceState(null,'','#slide-'+(current+1))}catch(e){}
+      }
+      function showOverview(){helpPanel.classList.remove('open');notesPanel.classList.remove('open');overview.classList.toggle('open')}
+      function showHelp(){overview.classList.remove('open');notesPanel.classList.remove('open');helpPanel.classList.toggle('open')}
+      function toggleNotes(){helpPanel.classList.remove('open');overview.classList.remove('open');notesPanel.classList.toggle('open')}
+      function fullscreen(){if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen?.()}}
+      function setDemoStep(i){
+        const data=demoData[i],frame=document.getElementById('demoScreenshot');
+        document.querySelectorAll('.demo-step').forEach((btn,j)=>{btn.classList.toggle('active',j===i);btn.setAttribute('aria-selected',String(j===i))});
+        document.getElementById('demoShotTitle').textContent=data.shot;
+        document.getElementById('demoFallbackTitle').textContent=data.shot+' の画面をここに表示';
+        document.getElementById('demoFileHint').textContent=data.image;
+        document.getElementById('demoCaptionTitle').textContent=data.title;
+        document.getElementById('demoCaptionDesc').textContent=data.desc;
+        document.getElementById('demoCounter').textContent=String(i+1).padStart(2,'0')+' / 05';
+        loadShot(frame,data.image);
+      }
+      function resize(){const h=window.innerHeight-76;const scale=Math.min((window.innerWidth-28)/1280,(h-24)/720);document.documentElement.style.setProperty('--scale',String(Math.max(.05,scale)))}
+      document.getElementById('prevButton').onclick=()=>display(current-1);
+      document.getElementById('nextButton').onclick=()=>display(current+1);
+      document.getElementById('overviewButton').onclick=showOverview;
+      document.getElementById('notesButton').onclick=toggleNotes;
+      document.getElementById('fullButton').onclick=fullscreen;
+      document.getElementById('printButton').onclick=()=>window.print();
+      document.getElementById('helpButton').onclick=showHelp;
+      document.getElementById('click-next').onclick=()=>display(current+1);
+      document.querySelectorAll('[data-demo-step]').forEach(btn=>btn.onclick=()=>setDemoStep(Number(btn.dataset.demoStep)));
+      const overviewGrid=document.getElementById('overviewGrid');
+      slideTitles.forEach((title,i)=>{const b=document.createElement('button');b.type='button';b.className='overview-item';b.innerHTML='<small>SLIDE '+String(i+1).padStart(2,'0')+'</small><strong></strong>';b.querySelector('strong').textContent=title;b.onclick=()=>{overview.classList.remove('open');display(i)};overviewGrid.appendChild(b)});
+      document.querySelectorAll('.screenshot[data-image]').forEach(f=>{if(f.id!=='demoScreenshot')loadShot(f,f.dataset.image)});
+      const connections = document.querySelectorAll('.setup-choices button');
+      const examples = document.querySelectorAll('.setup-shots .screenshot');
+      function selectConnection(index) {
+        connections.forEach((button, i) => {
+          button.setAttribute('aria-pressed', i === index);
+          examples[i].hidden = i !== index;
+        });
+      }
+      connections.forEach((button, i) => button.onclick = () => selectConnection(i));
+      selectConnection(0);
+      setDemoStep(0);
+      document.addEventListener('keydown',e=>{
+        const t=e.target; if(t instanceof HTMLElement&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable||(t.tagName==='BUTTON'&&e.key===' ')))return;
+        if(e.key==='Escape'){overview.classList.remove('open');helpPanel.classList.remove('open');notesPanel.classList.remove('open');return}
+        if(overview.classList.contains('open')||helpPanel.classList.contains('open'))return;
+        if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();display(current+1)}
+        else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();display(current-1)}
+        else if(e.key==='Home')display(0);
+        else if(e.key==='End')display(slides.length-1);
+        else if(e.key.toLowerCase()==='o')showOverview();
+        else if(e.key.toLowerCase()==='n')toggleNotes();
+        else if(e.key.toLowerCase()==='f')fullscreen();
+        else if(e.key.toLowerCase()==='p'){e.preventDefault();window.print()}
+        else if(e.key==='?')showHelp();
+      });
+      window.addEventListener('resize',resize);
+      window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m)display(Number(m[1])-1)});
+      const initial=location.hash.match(/^#slide-(\d+)$/);
+      display(initial?Number(initial[1])-1:0);resize();
+    })();
+  </script>
+</body>
+</html>

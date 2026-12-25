@@ -12,9 +12,9 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 - **まずAIで試作してみたい** → 下の単独研修へ。GitHubの操作は不要です。
 - **開発の流れを知りたい** → 第1回から。AIへの頼み方を練習したい方は第2回へ。
-- **自分の環境で実習したい** → 第2.5回へ。AIへの指示や手順を再利用したい方は第3回へ。
+- **自分の環境で実習したい** → 第3回へ。AIへの指示や手順を再利用したい方は第4回へ。
 
-実習には架空のデータを使い、所属組織で許可されたAI・端末・実行環境を利用してください。
+実習には架空のデータを使い、所属組織で許可されたAI・端末・実行環境を利用してください。試作の許可と、公開や業務利用の承認は別です。
 
 ### 職場研修・イベント向け（単独開催）
 
@@ -26,27 +26,32 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 ### 継続学習：GitHub × AI 勉強会シリーズ
 
-| 回 | テーマ | 教材 |
-|---|---|---|
-| 第1回 | GitHub × AIではじめるアプリ開発 | [スライド](https://lgug-jp.github.io/github-ai-workshop/01/01-index.html) |
-| 第2回 | AIを使いこなす | [スライド](https://lgug-jp.github.io/github-ai-workshop/02/02-index.html)・[実習プロンプト](docs/02/prompts.md) |
-| 第2.5回（補足） | AI開発の第一歩 | [スライド](https://lgug-jp.github.io/github-ai-workshop/02-5/02-5-index-ai-first.html) |
-| 第3回 | AIの開発環境を育てる | [スライド](https://lgug-jp.github.io/github-ai-workshop/03/03-index.html)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/03/ai-workspace.html) |
-| 第4回 | AI開発の品質を高める | [スライド案](https://lgug-jp.github.io/github-ai-workshop/04/04-index.html)・[講師ノート](docs/04/04-instructor-notes.md) |
-| 第5回 | AIと一緒につくる共同開発基盤 | [スライド案](https://lgug-jp.github.io/github-ai-workshop/05/05-index.html)・[講師ノート](docs/05/05-instructor-notes.md) |
+基礎編では、AIと一緒に安全にアプリを開発します。発展編では、品質を確かめ、チームで継続的に開発・改善します。
+旧第2.5回まで受講した方は発展編 第4回から始めてください。配布済みのURLは同じテーマの教材を開きます。
 
-[実習カード：何ができたら完了か](docs/acceptance-card.md) を使うと、第2回のIssue案を第2.5回の実装と第4回の受入判断に引き継げます。
+| 現在 | 旧 | テーマ | 教材 |
+|---|---|---|---|
+| 基礎編 第1回 | 第1回 | GitHub × AIではじめるアプリ開発 | [スライド](https://lgug-jp.github.io/github-ai-workshop/01/index.html) |
+| 基礎編 第2回 | 第2回 | AIを使いこなす | [スライド](https://lgug-jp.github.io/github-ai-workshop/02/index.html)・[実習プロンプト](docs/02/prompts.md) |
+| 基礎編 第3回 | 第2.5回 | AIと一緒にアプリを開発する | [スライド](https://lgug-jp.github.io/github-ai-workshop/03/index.html) |
+| 発展編 第4回 | 第3回 | AIの開発環境を育てる | [スライド](https://lgug-jp.github.io/github-ai-workshop/04/index.html)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html) |
+| 発展編 第5回 | 第4回 | AI開発の品質を高める | [スライド案](https://lgug-jp.github.io/github-ai-workshop/05/index.html)・[講師ノート](docs/05/instructor-notes.md) |
+| 発展編 第6回 | 第5回 | AIと一緒につくる共同開発基盤 | [スライド案](https://lgug-jp.github.io/github-ai-workshop/06/index.html)・[講師ノート](docs/06/instructor-notes.md) |
+
+[実習カード：何ができたら完了か](docs/acceptance-card.md) を使うと、第2回のIssue案を第3回の実装と第5回の受入判断に引き継げます。
 
 ### 補足教材・技術図解
 
-- [Webアプリはどうやって動くの？](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)：ブラウザ・localhost・Python/PHPの導入と起動、ブランチ・Worktreeでの画面比較（第2.5回の補足）。[実践ガイド](docs/supplements/web-app-preview/guide.md)・[AIへの依頼文集](docs/supplements/web-app-preview/prompts.md)・[講師用ノート](docs/supplements/web-app-preview/instructor-notes.md)。
-- [AI Workspace](https://lgug-jp.github.io/github-ai-workshop/03/ai-workspace.html)：AI開発環境と作業工程の動く図解。
-- [並行開発と合流（第5回の補足）](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/index.html)：ブランチの起点、Worktree、合流後の再確認（35分）。
+- [Webアプリはどうやって動くの？](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)：ブラウザ・localhost・Python/PHPの導入と起動、ブランチ・Worktreeでの画面比較（第3回の補足）。[実践ガイド](docs/supplements/web-app-preview/guide.md)・[AIへの依頼文集](docs/supplements/web-app-preview/prompts.md)・[講師用ノート](docs/supplements/web-app-preview/instructor-notes.md)。
+- [AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html)：AI開発環境と作業工程の動く図解。
+- [補足教材　並行開発（第6回から）](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/index.html)：ブランチの起点、Worktree、合流後の再確認（35分）。
+
+[自治体実践編（企画中）](https://github.com/LGUG-jp/github-ai-workshop/issues/30) は本編とは別の勉強会です。試作を業務で使う前に何を確かめ、誰に相談するかを考えます。
 
 ### 講師・教材を配布する方へ
 
-- [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/speaker-notes.md)・[第3回の講師用ノート](docs/03/03-instructor-notes.md)
-- 端末に保存して使う場合は、`docs/` 以下のフォルダ構成を保ってください。第1・2・2.5・3回の図解には、各回のフォルダと同じ階層の `assets/` にある `slide-lessons.css` と `slide-lessons.js` が必要です。第1・2回は画像用の `images/`、第3回は連携図解の `ai-workspace.html` も一緒に保存してください。開催前に投影用の端末で画像と図解が開くことを確認してください。
+- [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/speaker-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
+- 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
 - スライドを作成・修正する方は、[教材デザインガイド](planning/slide-design.md)を参照してください。
 - 各回の学習目標・時間配分と今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
 
@@ -99,17 +104,18 @@ github-ai-workshop/
 │   │   └── ai-app-intro/
 │   ├── 01/              # 第1回スライド・画像
 │   ├── 02/              # 第2回スライド・画像・配布資料・ノート
-│   ├── 02-5/            # 第2.5回スライド
-│   ├── 03/              # 第3回スライド・AI Workspace・ノート
-│   ├── 04/              # 品質とレビューのスライド案・ノート
-│   └── 05/              # 共同開発のスライド案・ノート
+│   ├── 02-5/            # 旧第2.5回の配布URLから第3回へ転送
+│   ├── 03/              # 第3回スライド
+│   ├── 04/              # 第4回スライド・AI Workspace・ノート
+│   ├── 05/              # 品質とレビューのスライド案・ノート
+│   └── 06/              # 共同開発のスライド案・ノート
 └── planning/
     ├── workshop-roadmap.md
     ├── slide-design.md
     └── ai-app-intro-plan.md
 ```
 
-第4・5回と第5回の補足はブラウザで開き、左右キーで移動します。Nキーで講師メモが表示されます。
+第5・6回と補足教材「並行開発」は左右キーで移動し、Nキーで講師メモを表示します。
 
 ## ライセンス
 

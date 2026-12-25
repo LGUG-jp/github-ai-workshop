@@ -1,6 +1,7 @@
 # 実習カード：何ができたら完了か
 
-第2回で相談したことを、第2.5回の実装・確認、第4回のレビュー判断に引き継ぐカードです。ファイルにコピーして記入してください。第2回は「変更前に決める」までで完了です。第4回では検証結果を記入し、第5回では別の担当者が判断を再現できるか確認します。
+第2回で「変更前に決める」までを記入し、第3回の実装と動作確認、第5回の受入判断に使います。第6回では、別の担当者が判断を再現できるか確かめます。
+途中から参加する方は、下の「記入例」をコピーして使ってください。確認結果は自分で試してから記入します。
 
 ## 変更前に決める（第2回）
 
@@ -14,7 +15,7 @@
 
 ここまでをIssue案に転記できます。AIに渡しても、この段階ではGitHubへの登録やコード変更はしません。
 
-## 実装後に証拠を残す（第2.5回から第4回へ）
+## 実装後に証拠を残す（第3回から第5回へ）
 
 - **確認対象**（自分のForkのPR URL・確認したコミットID。PRなしなら手元の版）：
 - **確認した環境**（OS・ブラウザ等）：
@@ -41,9 +42,18 @@
 
 [デモリポジトリのIssue #8](https://github.com/LGUG-jp/github-ai-workshop-demo/issues/8) は、日付も含む `YYYY/MM/DD HH:mm:ss` の別仕様です。このカードの時刻だけを表示する実習とは混ぜず、日付も扱う発展課題として区別します。
 
+## 職場で使う前に確認する（第6回）
+
+作成者が異動しても、誰が不具合に対応できるでしょうか。
+自団体の規程に沿って次の項目を確認します。実習では架空の例を使い、実際の連絡先や内部情報は公開しません。
+
+- 配布先、扱う情報、外部への送信の有無：
+- 業務利用の相談先、承認手順、台帳登録の要否：
+- 管理責任者、保守の担当、異動時の引き継ぎ先、利用停止・廃止の手順：
+
 ## 関連教材
 
-- 第2回：[スライド](https://lgug-jp.github.io/github-ai-workshop/02/02-index.html)・[実習プロンプト](02/prompts.md)
-- 第2.5回：[スライド](https://lgug-jp.github.io/github-ai-workshop/02-5/02-5-index-ai-first.html)
-- 第4回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/04/04-index.html)・[講師ノート](04/04-instructor-notes.md)
-- 第5回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/05/05-index.html)・[講師ノート](05/05-instructor-notes.md)
+- 第2回：[スライド](https://lgug-jp.github.io/github-ai-workshop/02/index.html)・[実習プロンプト](02/prompts.md)
+- 第3回：[スライド](https://lgug-jp.github.io/github-ai-workshop/03/index.html)
+- 第5回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/05/index.html)・[講師ノート](05/instructor-notes.md)
+- 第6回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/06/index.html)・[講師ノート](06/instructor-notes.md)

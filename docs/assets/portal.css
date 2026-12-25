@@ -112,8 +112,12 @@ h3 { font-size: 1.06rem; line-height: 1.5; margin: 0; }
 .session-card:nth-child(1) { --chip: #a9ebcf; }
 .session-card:nth-child(2) { --chip: #ffb5d2; }
 .session-card:nth-child(3) { --chip: #ffda6a; }
-.session-card:nth-child(4) { --chip: #b8d9ff; }
-.session-card:nth-child(6) { --chip: #ffc69b; }
+.advanced .session-card:first-child { --chip: #b8d9ff; }
+.advanced .session-card:last-child { --chip: #ffc69b; }
+.course-stage { margin: 1.6rem 0 .8rem; }
+#roadmap-heading ~ details summary { cursor: pointer; }
+#roadmap-heading ~ details table { margin-top: .7rem; text-align: left; border-collapse: collapse; }
+#roadmap-heading ~ details :is(th,td) { border-bottom: 1px solid var(--border); padding: .4rem .65rem; }
 
 .session-card > div { flex: 1; }
 .supplement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

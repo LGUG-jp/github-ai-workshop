@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GitHub × AI 勉強会 基礎編 第3回｜AIと一緒にアプリを開発する</title>
+  <style>
+    :root { --navy:#14213b; --ink:#202e44; --muted:#61718a; --teal:#008f83; --mint:#bdf5e5; --blue:#4169d5; --paper:#f6f8fc; --line:#dbe3ed; --yellow:#ffdb8a; --scale:1; }
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;background:#e9edf3;color:var(--ink)}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible,a:focus-visible{outline:4px solid #26b5a6;outline-offset:4px}
+    #stage{position:fixed;inset:0 0 76px;background:radial-gradient(circle at 60% 30%,#f7f9fc,#dce3ed);overflow:hidden}
+    #deck{position:absolute;width:1280px;height:720px;top:50%;left:50%;transform:translate(-50%,-50%) scale(var(--scale));transform-origin:center center;background:white;box-shadow:0 30px 100px #17243f33;border-radius:12px;overflow:hidden}
+    .slide{position:absolute;inset:0;padding:55px 70px 44px;display:none;overflow:hidden;background:#fff}
+    .slide.active{display:block}
+    .slide.light{background:#f7f9fc}
+    .slide.dark{background:var(--navy);color:#fff}
+    .grain{position:absolute;inset:0;opacity:.16;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+    .kicker{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:900;letter-spacing:.13em;color:var(--teal);text-transform:uppercase}
+    .dark .kicker{color:#83ead3}
+    .kicker .line{width:36px;height:3px;background:currentColor;border-radius:4px}
+    .title{font-size:45px;line-height:1.28;letter-spacing:-.03em;margin:17px 0 10px;font-weight:850}
+    .subtitle{font-size:20px;color:var(--muted);margin:0;line-height:1.58}
+    .dark .subtitle{color:#bdcee3}
+    .slide-index{position:absolute;left:70px;bottom:26px;font-size:12px;color:#8899ac;font-weight:800;letter-spacing:.08em}
+    .dark .slide-index{color:#8ea1be}
+    .brand{position:absolute;right:70px;bottom:25px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#7e8fa5}
+    .dark .brand{color:#91a7c6}
+    .brand .brand-mark{width:9px;height:9px;border-radius:3px;background:#07a993;transform:rotate(45deg)}
+    .slide:not(.dark):before{content:"";position:absolute;height:10px;width:100%;left:0;top:0;background:linear-gradient(90deg,var(--teal),#4b8ccc 65%,#dce5f4)}
+    .row{display:flex;gap:20px}.col{display:flex;flex-direction:column;gap:16px}.grow{flex:1}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 7px 22px #1a3a6010}
+    .surface{background:#eef2f8;border:1px solid #e0e6ef;border-radius:16px}
+    .tag{display:inline-flex;align-items:center;border-radius:999px;gap:8px;padding:9px 15px;font-size:14px;font-weight:800;background:#e3f7f2;color:#06786e}
+    .tag.blue{background:#e8edfe;color:#3657b8}.tag.orange{background:#fff3d8;color:#91610c}.tag.white{background:#ffffff18;color:#fff;border:1px solid #ffffff45}
+    .pill{display:inline-block;padding:10px 15px;border-radius:10px;background:#e6f8f3;font-weight:800;color:#05776c;font-size:15px}
+    .small-label{font-size:14px;font-weight:900;letter-spacing:.04em;color:var(--teal)}
+    .svg-icon{width:28px;height:28px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+    .icon-lg{width:40px;height:40px}.icon-xl{width:54px;height:54px}
+    .icon-box{width:70px;height:70px;display:grid;place-items:center;border-radius:18px;background:#e4f8f3;color:#007f75}
+    .icon-box.blue{background:#e6ecff;color:#4164bc}.icon-box.purple{background:#efe8ff;color:#7759b6}
+    .round-number{width:37px;height:37px;border-radius:13px;background:#e0f6f0;color:#007e75;display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
+    .strong{font-weight:900;color:var(--navy)}
+    /* slide 1 */
+    .intro-ring{position:absolute;width:710px;height:710px;border:1px solid #f8ffff26;border-radius:50%;right:-158px;top:-168px;box-shadow:0 0 0 105px #f8ffff08,0 0 0 230px #f8ffff05}
+    .intro-highlight{display:inline-block;color:#83e9d2}
+    .hero-title{font-size:71px;line-height:1.26;letter-spacing:-.04em;margin:47px 0 24px;position:relative;z-index:1}
+    .hero-lead{font-size:25px;line-height:1.75;color:#c1d3e7;max-width:700px;position:relative;z-index:1}
+    .hero-footer{position:absolute;left:70px;bottom:82px;display:flex;align-items:center;gap:14px;z-index:1}
+    .hero-metric{border:1px solid #ffffff40;padding:14px 20px;border-radius:15px;color:#fff;font-size:18px;font-weight:800}
+    .hero-side{position:absolute;right:84px;top:170px;width:315px;z-index:1;transform:rotate(5deg)}
+    .hero-side .mini-panel{background:#f9fbff;color:var(--navy);padding:24px;border-radius:20px;box-shadow:0 17px 47px #0004;margin-bottom:14px}
+    .hero-side .mini-panel:nth-child(2){transform:translateX(22px);background:#d5faf0}
+    .hero-side .mini-panel:nth-child(3){transform:translateX(43px);background:#fef4df}
+    .hero-side b{font-size:23px}.hero-side p{font-size:15px;color:#526175;margin:7px 0 0;font-weight:650}
+    /* slide 2 */
+    .s2-layout{display:grid;grid-template-columns:430px 1fr;grid-template-rows:minmax(0,1fr);gap:26px;margin-top:24px;height:376px}
+    .concept-card{padding:13px 16px;display:flex;gap:19px;align-items:center}
+    .concept-card h3{margin:0 0 4px;font-size:23px}.concept-card p{margin:0;font-size:16px;color:#66778b;line-height:1.45}
+    .concept-card + .concept-card{margin-top:13px}
+    .screenshot{min-width:0;min-height:0;border:2px dashed #b6c6d7;border-radius:16px;background:linear-gradient(140deg,#f9fbff,#e9eff7);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;color:#63758b}
+    .screenshot .shot-fallback{padding:25px 16px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .screenshot .shot-fallback svg{width:56px;height:56px;opacity:.48}
+    .screenshot .shot-fallback strong{font-size:23px;color:#465a73}
+    .screenshot .shot-fallback small{font-size:14px;line-height:1.5}
+    .screenshot img{position:static;width:100%;height:0;flex:1 1 0%;min-height:0;object-fit:contain;display:none;background:#fff}
+    .screenshot.has-image{border:1px solid #d7e1ec;background:#fff;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+    .screenshot.has-image .shot-title{position:static;border-radius:0;background:#f4f7fb;border-bottom:1px solid #e4ebf2;padding:6px 12px;text-align:left;flex:none;color:#475a72;font-size:12px}
+    .screenshot.has-image .shot-fallback{display:none}
+    .screenshot.has-image img{display:block;padding:4px}
+    .file-hint{font-size:12px;padding:5px 9px;background:#fff;border:1px solid #d8e2ec;border-radius:7px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#687b8f}
+    .concept-note{background:#e4f7f1;border-radius:14px;padding:15px 20px;color:#146f66;font-weight:850;font-size:18px;margin-top:15px}
+    /* slide 3 */
+    .glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+    .term-card{height:178px;padding:24px;position:relative;display:flex;flex-direction:column;gap:10px}
+    .term-card .term{font-size:26px;font-weight:900;color:#192843}
+    .term-card .term-en{font-size:14px;color:#8090a4;font-weight:850;letter-spacing:.01em;margin-left:5px}
+    .term-card .desc{font-size:18px;color:#5e6e83;line-height:1.5;margin-top:auto}
+    .term-num{position:absolute;right:19px;top:18px;font-size:14px;font-weight:900;color:#a1afc0}
+    .term-card:nth-child(4),.term-card:nth-child(5),.term-card:nth-child(6){border-top:4px solid #3a8fd0}
+    .term-card:nth-child(-n+3){border-top:4px solid #0aa993}
+    /* slide 4 */
+    .workflow{display:flex;align-items:center;gap:9px;margin-top:78px}
+    .flow-card{width:211px;height:247px;padding:23px 19px;background:#fff;border:1px solid #d9e3ed;border-radius:20px;box-shadow:0 8px 24px #1d365512;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+    .flow-card.highlight{background:#e7f9f3;border-color:#70dbc8}
+    .flow-card.accent{background:#edf1ff;border-color:#b7c7f8}
+    .flow-card .step{font-size:13px;color:#5f7389;font-weight:900;letter-spacing:.09em}
+    .flow-card .svg-icon{width:40px;height:40px;color:#007d74}
+    .flow-card.accent .svg-icon{color:#4c6ec8}
+    .flow-card h3{font-size:24px;line-height:1.3;margin:0;color:#162940}
+    .flow-card p{font-size:15px;line-height:1.55;margin:0;color:#66778b}
+    .flow-arrow{font-size:30px;color:#8aa0b9;flex-shrink:0}
+    .legend{display:flex;align-items:center;gap:26px;font-size:17px;margin-top:31px;color:#546a80}
+    .legend b{color:#162c43}
+    .legend-dot{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px;background:#0eaf9a}
+    .legend-dot.blue{background:#577ae0}
+    /* slide 5 */
+    .roles{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;gap:10px;align-items:center;margin-top:51px}
+    .role-card{height:331px;border-radius:23px;padding:30px 25px;display:flex;flex-direction:column;gap:16px;background:white;border:1px solid #dce5ef;box-shadow:0 13px 33px #24426c0e}
+    .role-card h3{font-size:32px;margin:2px 0 0;color:#172842}
+    .role-card .role-name{font-size:16px;font-weight:900;color:#007b75}
+    .role-card .role-copy{font-size:18px;color:#647388;line-height:1.6;margin-top:6px}
+    .role-card .svg-icon{width:47px;height:47px;color:#008f82}
+    .roles .role-arrow{font-size:41px;color:#a5b5c5;text-align:center}
+    .roles-note{margin-top:24px;background:#e6f7f2;border-radius:14px;padding:18px 23px;font-size:20px;color:#176d65;font-weight:850}
+    /* slide 6 */
+    .setup-grid{display:grid;grid-template-columns:465px 1fr;grid-template-rows:minmax(0,1fr);gap:24px;margin-top:26px;height:448px}
+    .setup-steps{display:flex;flex-direction:column;gap:12px}
+    .setup-step{display:flex;align-items:center;gap:16px;background:#fff;padding:15px 16px;border:1px solid #e0e7ee;border-radius:14px;font-size:19px;font-weight:790}
+    .setup-step .round-number{width:36px;height:36px;font-size:16px}
+    .setup-note{font-size:16px;line-height:1.6;padding:16px 18px;border-radius:14px;background:#fff4dc;color:#7c5916;font-weight:700}
+    .setup-shots{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:16px;height:100%;min-height:0}
+    .shot-title{position:absolute;left:13px;top:11px;font-size:13px;font-weight:850;color:#65778d;background:#ffffffd9;border-radius:8px;padding:5px 9px;z-index:2}
+    /* slide 8 */
+    .safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+    .safety-card{height:330px;padding:28px 26px;border-radius:20px;background:#fff;border:1px solid #dfe7f0;display:flex;flex-direction:column;gap:18px}
+    .safety-card .svg-icon{height:49px;width:49px;color:#0b9989}
+    .safety-card:nth-child(3) .svg-icon{color:#ba7b29}
+    .safety-card h3{font-size:25px;line-height:1.42;margin:0;color:#1b2e46}
+    .safety-card p{font-size:18px;line-height:1.65;margin:0;color:#65778d}
+    .safety-bottom{margin-top:24px;background:#fef4df;border-radius:14px;padding:16px 24px;font-size:19px;color:#76581c;font-weight:800}
+    /* slide 9 */
+    .outro-title{font-size:66px;line-height:1.28;margin:55px 0 13px;letter-spacing:-.035em}
+    .outro-flow{display:flex;align-items:center;gap:11px;margin:40px 0 35px}
+    .outro-flow span{padding:17px 19px;border-radius:12px;background:#ffffff15;border:1px solid #ffffff36;color:#fff;font-size:23px;font-weight:850}
+    .outro-flow i{color:#79dcca;font-size:25px;font-style:normal}
+    .takeaway{font-size:23px;color:#bdd0e7;line-height:1.8;max-width:870px}
+    .refs{position:absolute;right:70px;bottom:78px;display:flex;gap:14px}
+    .refs a{font-size:15px;color:#e0f4f1;text-decoration:none;border:1px solid #4d6c80;padding:12px 16px;border-radius:10px}
+    /* controls */
+    #toolbar{position:fixed;inset:auto 0 0;height:76px;background:#111d32;color:#e8f2ff;display:flex;align-items:center;justify-content:space-between;padding:10px 30px;gap:18px;z-index:50}
+    .toolbar-group{display:flex;align-items:center;gap:9px}
+    .toolbar-title{font-size:15px;color:#bac9dd;font-weight:800;letter-spacing:.02em}
+    .tool-button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:40px;height:40px;border-radius:10px;background:#ffffff10;color:#f4f8ff;border:1px solid #ffffff20;font-size:14px;font-weight:750;padding:0 12px}
+    .tool-button:hover{background:#ffffff20}
+    .tool-button .svg-icon{width:19px;height:19px}
+    .tool-button:disabled{opacity:.25;cursor:default}
+    #page-count{min-width:76px;text-align:center;font-weight:850;font-variant-numeric:tabular-nums}
+    #progress{position:fixed;left:0;bottom:76px;height:4px;background:#0eb49d;width:0;z-index:60;transition:width .25s}
+    #overview,#helpPanel{position:fixed;inset:0 0 76px;background:#13233eeb;display:none;z-index:30;padding:55px 8vw;color:#fff;overflow-y:auto}
+    #overview[open],#helpPanel.open{display:block}
+    #overview{width:auto;height:auto;margin:0;border:0;max-width:none;max-height:none;overscroll-behavior:contain;scroll-padding-top:70px}
+    #overview::backdrop{background:transparent;overflow:hidden;overscroll-behavior:contain}
+    #overview .overlay-heading{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 0;background:var(--navy)}
+    .overlay-heading{font-size:34px;font-weight:850;margin:0 0 20px}
+    .overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;max-width:1100px;margin:auto}
+    .overview-item{display:flex;flex-direction:column;gap:9px;text-align:left;background:#ffffff12;border:1px solid #ffffff33;border-radius:15px;color:#fff;padding:23px;min-height:140px}
+    .overview-item:hover,.overview-item.selected{background:#0f9a8833;border-color:#6ce4cb}
+    .overview-item small{color:#92e6cf;font-weight:900;letter-spacing:.07em}
+    .overview-item strong{font-size:19px;line-height:1.45}
+    #notesPanel{position:fixed;right:38px;bottom:100px;z-index:40;width:min(570px,calc(100vw - 70px));background:#12223e;color:#fff;border:1px solid #637a9d;border-radius:16px;box-shadow:0 18px 50px #0005;display:none;padding:23px 25px}
+    #notesPanel.open{display:block} #notesPanel{max-height:calc(100vh - 130px);overflow-y:auto;overscroll-behavior:contain}
+    #notesPanel h3{color:#81e6cd;font-size:14px;letter-spacing:.07em;margin:0 0 10px}
+    #notesText{font-size:17px;line-height:1.85;white-space:pre-line}
+    .help-keys{max-width:850px;margin:30px auto;display:grid;grid-template-columns:210px 1fr;gap:14px 25px;align-items:center;font-size:21px;line-height:1.6}
+    kbd{font-family:ui-monospace,monospace;background:#ffffff24;padding:8px 13px;border-radius:9px;display:inline-block;color:#fff}
+    #click-next{position:fixed;top:0;right:0;width:4vw;height:calc(100vh - 80px);z-index:5;cursor:e-resize;opacity:0}
+    @media(max-width:1050px){#toolbar>.toolbar-group:first-child{display:none}}
+    @media(max-width:770px){#toolbar{padding:8px 6px;gap:6px}.toolbar-group{gap:4px}.tool-button{padding:0 5px;min-width:32px;height:44px}.tool-button .label-short{display:none}#page-count{min-width:52px}.overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:480px){.help-keys{grid-template-columns:120px minmax(0,1fr);gap:12px;font-size:17px}.help-keys kbd{font-size:15px;padding:5px 7px}}
+    @media print{
+      @page{size:13.333in 7.5in;margin:0}
+      html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+      #stage{position:static!important;overflow:visible!important;background:#fff!important;height:auto!important}
+      #deck{position:static!important;transform:none!important;width:1280px!important;height:auto!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+      .slide,.slide.active{display:block!important;position:relative!important;inset:auto!important;width:1280px!important;height:720px!important;page-break-after:always;break-after:page;overflow:hidden!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .slide:last-child{page-break-after:auto;break-after:auto}
+      #toolbar,#progress,#overview,#helpPanel,#notesPanel,#click-next{display:none!important}
+      .screenshot .shot-fallback{print-color-adjust:exact}
+    }
+  
+    /* Workshop #2: extension of the original design system */
+    .w-body{margin-top:24px;height:442px;display:flex;flex-direction:column;gap:16px;min-height:0}
+    .w-grid{display:grid;gap:18px;flex:1;min-height:0;grid-auto-rows:minmax(0,1fr)}
+    .w-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.w-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .w-card{padding:22px 24px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:12px}
+    .w-card h3{font-size:27px;line-height:1.3;letter-spacing:-.02em;margin:0;color:var(--navy);overflow-wrap:anywhere}
+    .w-card p{font-size:19px;line-height:1.55;margin:0;color:var(--muted)}
+    .w-card .tag{padding:6px 12px;font-size:13px}.w-card .icon-box{width:62px;height:62px}
+    .w-card.focus,.w-node.focus,.w-graph-node.focus{background:#e4f8f3;border-color:#7bd9c9}
+    .w-grid:has(>.w-card:nth-child(5)) .w-card{padding:16px 20px;gap:8px}.w-grid:has(>.w-card:nth-child(5)) h3{font-size:23px}.w-grid:has(>.w-card:nth-child(5)) p{font-size:17px}
+    .w-note{flex:none;background:#e4f7f1;border-radius:14px;padding:14px 20px;color:#146f66;font-weight:850;font-size:18px;line-height:1.5}
+    .w-flow{flex:1;display:flex;align-items:center;gap:9px;min-height:0}.w-node{flex:1;min-width:0;min-height:192px;padding:24px 16px;display:flex;flex-direction:column;justify-content:center;gap:12px}.w-node b{font-size:24px;line-height:1.4;color:var(--navy)}.w-node p{font-size:17px;line-height:1.5;color:var(--muted);margin:0}.w-arrow{font-size:25px;color:#8aa0b9;flex:none}
+    .w-split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.w-stack{min-height:0;display:grid;grid-auto-rows:minmax(0,1fr);gap:12px}.w-stack .w-card{padding:13px 19px;gap:5px}.w-stack .w-card h3{font-size:22px}.w-stack .w-card p{font-size:17px;line-height:1.45}
+    .w-prompt{flex:1;min-height:0;border:1px solid #b2d9d1;border-radius:16px;background:#f0fbf8;display:flex;flex-direction:column;padding:18px 24px;gap:10px;overflow:hidden}.w-prompt.neutral{background:#eef2f8;border-color:#dbe3ed}.w-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--navy);font-size:19px}.copy-button{background:white;border:1px solid #b9d4cd;color:#087c6f;font-weight:800;font-size:14px;padding:7px 13px;border-radius:8px;flex:none}.copy-button:hover{background:#dff5ee}.w-prompt pre{font:inherit;font-size:20px;line-height:1.53;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:var(--ink);user-select:text}.w-split .w-prompt pre{font-size:19px}.copy-status{color:#087c6f;font-size:13px;min-height:16px;margin-top:auto}
+    .w-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid var(--line);border-radius:15px;background:white;font-size:19px;line-height:1.4;flex:1}.w-table th{text-align:left;background:#e6f7f2;color:#176d65;font-size:17px}.w-table th,.w-table td{padding:13px 19px;border-bottom:1px solid var(--line)}.w-table td:first-child{font-weight:850;color:var(--navy);white-space:nowrap}.w-table tr:last-child td{border-bottom:0}.w-table tbody tr:nth-child(even){background:#f8fafc}
+    .w-graph{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}.w-graph-node,.w-graph-branches>div{border:1px solid var(--line);background:white;border-radius:14px;padding:15px 30px;font-size:22px;font-weight:850;text-align:center;color:var(--navy)}.w-graph-branches{display:flex;gap:20px}.w-down{font-size:26px;line-height:1;color:#8aa0b9}.w-graph-return{font-size:16px;color:var(--teal);font-weight:800}
+    .slide .w-body .screenshot{min-height:0}.hero-title{font-size:70px}.hero-lead{max-width:735px}.outro-title{font-size:62px;margin-top:40px}.outro-flow{margin:28px 0 22px}
+    figure.screenshot{margin:0}
+    .w-note a,.w-card a{color:inherit}
+    .w-paths{flex:1;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+    .w-path{display:grid;grid-template-columns:230px 1fr;align-items:center;gap:18px;padding:12px 20px}
+    .w-path h3{font-size:22px;margin:0;color:var(--navy)}
+    .w-path>p{margin:0;color:var(--muted);font-size:19px;line-height:1.4}
+    .w-path .w-node{min-height:0;padding:12px;font-size:18px;font-weight:800;text-align:center}
+    .w-steps{margin:0;padding-left:1.5em;color:var(--navy);font-size:21px;line-height:1.55}
+    .w-steps li+li{margin-top:9px}
+    .w-steps-card{justify-content:flex-start}
+    @media print{.copy-button,.copy-status{display:none!important}}
+
+  
+    /* 基礎編 第3回: 実習用の模式図・判断クイズ */
+    .hero-title{line-height:1.31}.w-table td,.w-table th{padding:9px 16px}.diagram{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px 18px}.diagram svg{width:100%;height:100%}.bt{font-size:23px;font-weight:850;fill:var(--navy)}.bs{font-size:19px;font-weight:750;fill:var(--muted)}
+    .w-prompt pre{font-family:ui-monospace,"BIZ UDGothic","Yu Gothic",Meiryo,monospace;font-size:18px;line-height:1.53}.w-split .w-prompt pre{font-size:17px;line-height:1.5}
+    .w-paths .w-path{min-height:0}.w-card p{overflow-wrap:anywhere}.w-card a,.w-path a{color:#087c6f;text-underline-offset:3px}.w-table td{white-space:normal}.w-table td:first-child{white-space:normal}
+    .quiz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:1;min-height:0}.quiz{padding:23px;display:flex;flex-direction:column;gap:15px}.quiz h3{font-size:25px;margin:0;color:var(--navy)}.quiz p{font-size:19px;line-height:1.5;color:var(--muted);margin:0}.quiz .quiz-answer{font-size:17px;color:var(--navy);background:#e7f7f3;padding:12px;border-radius:10px}.reveal-button{background:#e9f6f2;border:1px solid #a7dace;color:#087c6f;padding:10px;border-radius:9px;font-weight:800;margin-top:auto}
+    .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0}.check-item{display:flex;align-items:center;gap:18px;padding:24px;font-size:22px;font-weight:750;cursor:pointer}.check-item input{width:27px;height:27px;accent-color:var(--teal);flex:none}.check-item:has(input:checked){background:#e6f7f2;border-color:#7bd9c9}
+    @media print{.quiz-answer[hidden]{display:block!important}.reveal-button{display:none!important}}
+
+  
+    /* AI-first: 主役は依頼文、手動操作は参照枠 */
+    .w-split.ai-split{grid-template-columns:1.16fr .84fr;gap:18px}
+    .ai-main{border:2px solid #79d3bf;background:#effaf6;padding:23px 25px}
+    .ai-main pre{font-family:inherit!important;font-size:19px!important;line-height:1.5!important}
+    .ai-side{grid-template-rows:minmax(0,1fr) minmax(0,1.45fr);gap:12px}
+    .ai-side .w-prompt{padding:13px 16px;gap:6px;background:#f2f5f9;border-color:#dbe3ed}
+    .ai-side .w-prompt pre{font-size:15px;line-height:1.45}
+    .ai-side .w-prompt-head b{font-size:17px}
+    .ai-side .copy-status{font-size:12px;min-height:14px}
+    .merge-steps{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}
+    .merge-steps .ai-main{padding:13px 17px;gap:5px}
+    .merge-steps .ai-main pre{font-size:18px!important;line-height:1.45!important}
+    .merge-steps .w-prompt-head b{font-size:17px}
+    .hero-lead{white-space:pre-line}
+    /* 実習の現在地。依頼文と確認欄の高さは変えない。 */
+    .route,.choice{position:absolute;right:70px;top:33px;display:flex;align-items:center;gap:12px;margin:0;padding:0;list-style:none;font-size:17px;font-weight:700;color:#455972}
+    .route li,.choice b{padding:7px 10px;border-bottom:3px solid #bdcadb}
+    .route [aria-current],.choice [aria-current]{color:white;background:#076c65;border-color:var(--navy)}
+    .route [aria-current]::before,.choice [aria-current]::before{content:"現在："}
+    .readiness{gap:5px}
+    .readiness label{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+    .readiness input{width:21px;height:21px;accent-color:#076c65;margin:0}
+    .readiness input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+    .readiness .checked::after{content:" 済";font-weight:900;color:#076c65}
+    .routed .ai-side .w-card,.review .w-card{border:0;border-left:6px solid var(--teal);border-radius:0;box-shadow:none;background:#e4f7f1}
+    .routed .ai-side .w-card p,.review .w-card p{color:var(--ink)}
+    .schedule td:first-child{position:relative;padding-left:48px;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,transparent 22px,#09887d 22px 25px,transparent 25px)}
+    .schedule td:first-child::before{content:"";position:absolute;left:16px;top:calc(50% - 7px);width:15px;height:15px;border-radius:50%;background:#076c65}
+    .schedule tbody tr:nth-child(5){background:#d6f5ee}
+    .w-body:is(.roles,.setup,.scope-check) .w-grid{grid-template-columns:1fr;gap:0}
+    .w-body:is(.roles,.setup,.scope-check,.app,.folder) .w-card,.scope .w-stack .w-card{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:14px;padding:6px 12px;background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;box-shadow:none}
+    .roles .w-card:has(.tag){grid-template-columns:102px 315px 1fr}
+    .w-body:is(.roles,.setup,.scope-check,.app,.folder,.scope) .w-card p{font-size:20px;line-height:1.45;color:#354962}
+    .w-body:is(.roles,.setup,.scope-check) .w-card h3{font-size:23px}
+    .w-body:is(.roles,.scope-check,.scope,.app) .w-card .tag{font-size:19px;justify-content:center;color:#076c65}
+    .setup .w-card h3{padding-left:16px;border-left:6px solid var(--teal)}
+    .setup .w-card:nth-child(even) h3{border-color:var(--blue)}
+    .places .w-node,.cycle .w-node{box-shadow:none;border:0;border-radius:0;background:none;text-align:center}
+    .places .w-node p,.cycle .w-node p{font-size:20px;color:#344660;text-wrap:balance}
+    .places>.w-node{border-top:6px solid #7586a0}
+    .places>.w-node:nth-child(3){border-color:#08776b;background:#dcf7ef}
+    .places .w-arrow{font-size:22px;color:#076c65;font-weight:800}
+    .pc-zone{flex:1.7;display:flex;align-items:center;border:4px solid #405b85;border-bottom-width:14px;border-radius:14px;background:white}
+    .pc-zone .w-node+.w-node{border-left:2px dashed #899eb9}
+    .folder mark{background:#bdf5e5;color:var(--navy);font-weight:850}
+    .folder .w-prompt pre{font-size:21px}
+    .w-body.folder .w-card{grid-template-columns:160px 1fr}
+    .fortune{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;margin:0;background:white;border-top:8px solid #973636;color:#742f2f;font-size:23px}
+    .fortune figcaption{font-size:19px;color:var(--ink);font-weight:700}
+    .fortune strong{font-size:38px}
+    .app .w-stack:has(.fortune){grid-template-rows:105px 1fr 1.4fr 1fr;gap:2px}
+    .app .w-stack .fortune{display:grid;grid-template-columns:1fr auto;gap:0;padding:6px 14px;font-size:19px}
+    .app .w-stack .fortune strong{grid-area:1/2/3/3}
+    .w-body.app .w-card{grid-template-columns:108px 1fr;padding:3px 6px}
+    .app .w-card:has(.tag){grid-template-columns:78px 128px 1fr}
+    .app .w-split:has(>.fortune){grid-template-columns:380px 1fr}
+    .app .w-stack:not(:has(.fortune)){gap:0}
+    .app .w-stack .w-card p{font-size:19px}
+    .scope .w-split{grid-template-columns:430px 1fr;gap:65px;align-items:center}
+    .scope .w-split>.w-card{border:0;border-left:7px solid #b36927;background:#fff3df;box-shadow:none}
+    .scope .w-stack{position:relative;gap:0;height:100%;border-left:4px solid var(--teal)}
+    .scope .w-stack::before{content:"";position:absolute;right:100%;top:50%;width:67px;border-top:4px solid var(--teal)}
+    .scope .w-stack .w-card{grid-template-columns:120px 1fr;padding-left:27px}
+    .scope-check .w-grid .w-card{grid-template-columns:65px 248px 1fr 340px}
+    .scope-check strong{font-size:21px;color:#076c65}
+    .play-steps{display:flex;gap:12px;align-items:center}
+    .play-steps button,.scenario button{min-height:46px;padding:6px 14px;border:2px solid #608d95;border-radius:8px;background:white;color:var(--navy);font-size:20px;font-weight:750}
+    .play-steps button:hover,.scenario button:hover{background:#dcf7ef}
+    .play-steps .play{margin-left:auto}
+    .play-steps button[aria-pressed=true],.scenario button[aria-pressed=true]{background:#076c65;color:white}
+    .staged{padding:0;background:white}
+    .staged .bs{fill:#364f6b;font-size:21px}
+    @media screen{
+      .staged .pending{visibility:hidden}
+      .scenario tr:has([aria-pressed=true]){background:#d6f5ee}
+    }
+    .severity td:first-child{border-left:8px solid #ac4833}
+    .severity tr:nth-child(2) td:first-child{border-color:#bc7b1b}
+    .severity tr:nth-child(3) td:first-child{border-color:#4169d5}
+    .cycle .w-node{border-top:5px solid var(--teal);padding:12px 4px;min-height:145px}
+    .cycle .w-arrow{color:#076c65}
+    .review-return{border:3px solid #08786e;border-top:0;border-radius:0 0 28px 28px;padding:10px;text-align:center;font-size:22px;font-weight:800;color:#076c65}
+    .routed .check-grid{gap:0 24px}
+    .routed .check-item{border:0;border-bottom:2px solid var(--line);border-radius:0;box-shadow:none}
+    @media print{
+      .play-steps .play,.play-steps .restart{display:none}
+      .play-steps button,.scenario button,.route [aria-current],.choice [aria-current]{color:var(--navy)!important;background:none!important}
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/slide-lessons.css">
+  <script defer src="../assets/slide-lessons.js"></script>
+  <link rel="stylesheet" href="../assets/course-map.css">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+    <symbol id="ico-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol>
+    <symbol id="ico-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="ico-git" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="6" cy="20" r="2"/><path d="M6 6v12M6 12a6 6 0 0 0 6-6h4"/></symbol>
+    <symbol id="ico-bot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 3v4M9 3h6M8 12h.01M16 12h.01M8 16h8M1 11v5M23 11v5"/></symbol>
+    <symbol id="ico-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9.3 9.3 0 0 1-4-.9L3 21l1.8-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11h8M8 15h5"/></symbol>
+    <symbol id="ico-pr" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m12 0V9a5 5 0 0 0-5-5H10m3-3-3 3 3 3"/></symbol>
+    <symbol id="ico-merge" viewBox="0 0 24 24"><circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="20" r="2"/><path d="M6 6v12m0-10a12 12 0 0 0 12 12"/></symbol>
+    <symbol id="ico-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M1 12h7m8 0h7"/></symbol>
+    <symbol id="ico-upload" viewBox="0 0 24 24"><path d="M12 16V2m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="ico-ticket" viewBox="0 0 24 24"><circle cx="5" cy="7" r="2"/><path d="M8 7h12M4 12h16M4 17h16"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-3 8-8 10-5-2-8-5-8-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ico-alert" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+    <symbol id="ico-camera" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="2"/><path d="m7 6 1-3h8l1 3"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="ico-spark" viewBox="0 0 24 24"><path d="m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2Z"/></symbol>
+    <symbol id="ico-fs" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="ico-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="ico-notes" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="ico-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="15" width="12" height="6"/></symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
+  </svg>
+  <div id="stage">
+  <main id="deck" aria-label="GitHub × AI 勉強会 基礎編 第3回スライド">
+
+<section class="slide dark active" data-note="【トークスクリプト】
+
+基礎編の最終回です。第1回で見た開発の流れを、第2回の Issue 案を使って自分の環境で試します。AIが操作できない場合の手動手順も示します。
+
+【講師準備】
+Windows を例に、所属団体が許可した開発用 AI を使います。AIツール自体の導入・ログイン、組織の許可、利用枠、ローカル実行権限は事前に確認。権限を無条件に広げず、代替の講師実演を用意します。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>GitHub × AI 勉強会 · 基礎編 第3回 · 120分</div><h1 class="hero-title"><span class="intro-highlight">AIと一緒に</span><br/>アプリを開発する</h1><p class="hero-lead">おみくじに抽選時刻を表示します。
+自分の環境で実装し、動作確認からマージ後の整理まで進めます。</p><div class="hero-footer"><span class="hero-metric">基礎編のまとめ</span><span class="hero-metric">実践ハンズオン</span></div><div class="hero-side"><div class="mini-panel"><b>01　つなぐ</b><p>PC・GitHub・AI</p></div><div class="mini-panel"><b>02　直す</b><p>Issue・ブランチ・PR</p></div><div class="mini-panel"><b>03　取り込む</b><p>確認・Merge・整理</p></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+第1回で見た実演では、人が目的と受入を判断し、AI が変更を手伝いました。第2回で作ったのは未登録の Issue 案です。何ができたら完了か、カードを開いて確認しましょう。環境構築はつまずきやすいので、成功した人は実習へ、未設定の人は講師や周囲の支援で進めます。全員が同じAIを使う必要はありません。
+
+【補足・振り返り】
+
+アカウントや権限・利用枠・ネットワークの都合で実装できない場合は講師実演で確認します。共有教材のmainへ直接反映しません。"><div class="kicker"><span class="line"></span>PART 01 · 全体像（0–10分）</div><h2 class="title">第2回の Issue 案から始める</h2><p class="subtitle">第1回で見た開発の流れを、今回は自分の環境でマージ後の整理まで試す。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card"><span class="tag">01</span><h3>つなぐ</h3><p>AIにGit・ghの準備と連携を依頼し、教材を取得する。</p></div><div class="w-card card"><span class="tag">02</span><h3>進める</h3><p>AIにIssue登録・ブランチ作成・実装を依頼する。</p></div><div class="w-card card"><span class="tag">03</span><h3>判断する</h3><p>差分・動作・レビューを確認し、Mergeの可否を判断する。</p></div><div class="w-card card"><span class="tag">04</span><h3>片付ける</h3><p>AIにmain更新と整理を依頼し、完了を確かめる。</p></div></div><div class="w-note">途中参加の方は、<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/acceptance-card.md#記入例おみくじの結果欄に時刻を出す" target="_blank" rel="noopener noreferrer">実習カードの記入例</a>を Issue 案として使えます。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+後半40分は Issue・ブランチ5分、実装と動作確認15分、Commit・PR・レビュー15分、Merge判断5分。実習は基本形で1件だけ。Issueの粒度、並行型・派生型、クイズ、付録は参照用とし、進行中は飛ばせます。残り5分で必須条件がそろわなければ未Mergeで止め、準備済みPRで判断と操作を実演します。
+
+【補足・振り返り】
+
+講師は事前に動く環境・サンプルPRを用意。機器やOSが異なる場合は個別の導入案内を利用します。"><div class="kicker"><span class="line"></span>PART 01 · 全体像（0–10分）</div><h2 class="title">今日の流れ</h2><p class="subtitle">120分の目安。AIに作業を頼み、人は確認する実習。</p><div class="w-body"><table class="w-table schedule"><thead><tr><th scope="col">時間</th><th scope="col">内容</th><th scope="col">到達点</th></tr></thead><tbody><tr><td>0–10分</td><td>復習・実習環境の確認</td><td>役割を説明できる</td></tr><tr><td>10–45分</td><td>インストール・認証・連携</td><td>Git / gh / AIが使える</td></tr><tr><td>45–60分</td><td>Fork・Clone・読み込み</td><td>教材を手元で開ける</td></tr><tr><td>60–70分</td><td>休憩・設定トラブル対応</td><td>実習準備を整える</td></tr><tr><td>70–110分</td><td>Issue → PR → Merge</td><td>小さな変更を受け入れる</td></tr><tr><td>110–120分</td><td>ブランチ整理・振り返り</td><td>次の作業を始められる</td></tr></tbody></table><div class="w-note">端末の準備・認証が済んだ方は、安全確認（6枚目）の後、<a href="#slide-16">16枚目の Fork 作成</a>から実習開始。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+Gitは履歴を管理、GitHubはそれを共有する場所。ghはGitHub用のCLIです。AIツールがGitやghを呼び出せる場合がありますが、権限や環境によって異なります。
+
+【補足・振り返り】
+
+コマンド暗記が目的ではありません。何を操作しているか分かることが大切です。"><div class="kicker"><span class="line"></span>PART 01 · 全体像（0–10分）</div><h2 class="title">似た名前のツールを整理する</h2><p class="subtitle">GitHubを使うことと、Gitを使うことは同じではない。</p><div class="w-body roles"><div class="w-grid cols-2"><div class="w-card card"><span class="tag">履歴</span><h3>Git</h3><p>PC上でファイルの変更履歴を管理する。</p></div><div class="w-card card"><span class="tag">共有</span><h3>GitHub</h3><p>リポジトリ・Issue・PRをWeb上で共有する。</p></div><div class="w-card card"><span class="tag">操作</span><h3>GitHub CLI（gh）</h3><p>ターミナルからGitHubのIssue・PR等を操作する。</p></div><div class="w-card card focus"><span class="tag">AI</span><h3>開発用 AI</h3><p>コードを調べ、修正や確認を支援するAI開発ツール。</p></div></div><div class="w-note">AIはGitやghを操作する。人は操作先・権限・結果を判断する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+ForkはGitHub上のコピーで、Cloneはローカルに取得すること。実習は自分のFork内で完結させます。公開のForkは誰でも見られるので、実業務のデータや秘密情報を置いてはいけません。
+
+【補足・振り返り】
+
+元の教材はビルド不要の静的サイト（index.html、style.css、script.js）。公開Forkが許可されない組織では講師実演に切り替えます。"><div class="kicker"><span class="line"></span>PART 01 · 全体像（0–10分）</div><h2 class="title">今回使うのは自分の練習場所</h2><p class="subtitle">端末・AI・作業先は所属団体が許可したものか。許可が不明なら実演で確認する。</p><div class="w-body"><div class="w-flow places"><div class="w-node card focus"><b>共有教材</b><p><a href="https://github.com/LGUG-jp/github-ai-workshop-demo" target="_blank" rel="noopener noreferrer">おみくじデモ</a></p></div><span class="w-arrow">Fork →</span><div class="w-node card"><b>自分のFork</b><p>GitHub上の自分のコピー</p></div><span class="w-arrow">Clone →</span><div class="pc-zone"><div class="w-node card"><b>ローカル</b><p>自分のPCにClone</p></div><div class="w-node card"><b>AI</b><p>そのフォルダ内で作業</p></div></div></div><div class="w-note">架空データのみ使用。Issue・PR の送信先は自分の公開 Fork。認証情報は載せない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+AIツールが未導入なら、チャットAIに公式手順を案内させることはできてもPC上の作業は本人が行う必要があります。導入後、ローカルのファイルと端末を扱えるエージェントで進めます。Windowsは例。組織の制限・管理者権限を回避しないでください。GitHubはWebサービスであり、PCにインストールするものではありません。"><div class="kicker"><span class="line"></span>PART 02 · 環境構築（10–45分）</div><h2 class="title">最初だけ、人が準備する</h2><p class="subtitle">次の2枚は導入例。ほかの開発用 AI でも、許可された範囲で進める。</p><div class="w-body setup routed"><div class="choice">導入例 <b >A　Codex</b> または <b >B　Antigravity</b> → Git・ghの準備へ</div><div class="w-grid cols-2"><div class="w-card card"><h3>人｜AIを使える状態に</h3><p>許可された開発用 AI にログイン。GitHubアカウントも準備する。</p></div><div class="w-card card"><h3>AI｜環境構築を支援</h3><p>端末を調査し、不足するGit・ghの導入や設定を支援する。</p></div><div class="w-card card"><h3>人｜権限・認証を承認</h3><p>公式配布元、インストール先、認証先を確認。ログインや2要素認証は自分で行う。</p></div><div class="w-card card"><h3>AI｜完了を検証</h3><p>バージョン・認証・作業場所を確認し、成功・未完了を報告する。</p></div></div><div class="w-note">AIが実行できない操作は人が代行する。権限の無条件解除や秘密情報の貼り付けはしない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+Codexは利用環境によってデスクトップ・CLI・IDE・クラウドなど選択肢があります。本日はローカルの教材フォルダを扱う環境を選択します。
+
+【補足・振り返り】
+
+ChatGPTデスクトップアプリでCodexを選び、ローカルのフォルダを開きます。クラウドや別の作業ツリーでは、手元のindex.htmlに変更が見えないことがあります。講師は開催前にローカルの作業パスと端末の承認画面を実機で確認してください。
+
+【AI主体の実習】
+AIツール自体が動くまでは人が公式手順で導入します。起動後にGitやghの調査・導入をAIへ依頼します。ローカル実行が可能な環境を選択し、必要な権限がない場合は手動で進めます。"><div class="kicker"><span class="line"></span>PART 02 · 環境構築（10–45分）</div><h2 class="title">Codexでローカル開発を始める</h2><p class="subtitle">選択肢A｜ここだけは人が導入・ログイン。以降はAIに作業を頼む。</p><div class="w-body setup routed"><div class="choice">導入例 <b aria-current="step">A　Codex</b> または <b >B　Antigravity</b> → Git・ghの準備へ</div><div class="w-grid cols-2"><div class="w-card card"><h3>1｜入手</h3><p><a href="https://learn.chatgpt.com/docs/windows/windows-app" rel="noopener noreferrer" target="_blank">Windows版の公式手順</a>からChatGPTデスクトップアプリを入手。</p></div><div class="w-card card"><h3>2｜ログイン</h3><p>利用できるChatGPTアカウントでサインイン。Codexの利用可否・枠を確認。</p></div><div class="w-card card"><h3>3｜作業場所を選ぶ</h3><p>許可された練習用フォルダを開く。Clone後に教材のフォルダへ切り替える。</p></div><div class="w-card card focus"><h3>4｜権限を確認</h3><p>Windows版は「Ask for approval」を選ぶ。書き込み権限は別に確認し、可能なら読み取り専用にする。</p></div></div><div class="w-note">ローカル環境を使う。クラウド実行やIDE拡張との違いは補足で紹介。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+Antigravity Appを使う例です。New Project → Add Folderで練習フォルダを選び、モード選択が出たらLocal modeを選びます。Antigravity IDEを使う場合は対象フォルダを直接開きます。Clone後はいずれも教材フォルダだけを作業対象にします。
+
+【補足・振り返り】
+
+操作名称は製品更新で変わります。安全設定を無条件に解除しないこと。参加者は使い慣れた環境を選んで構いません。
+
+【AI主体の実習】
+AIツール自体が動くまでは人が公式手順で導入します。起動後にGitやghの調査・導入をAIへ依頼します。ローカル実行が可能な環境を選択し、必要な権限がない場合は手動で進めます。"><div class="kicker"><span class="line"></span>PART 02 · 環境構築（10–45分）</div><h2 class="title">Antigravityでローカル開発を始める</h2><p class="subtitle">選択肢B｜ここだけは人が導入・ログイン。Codexとの両方の導入は不要。</p><div class="w-body setup routed"><div class="choice">導入例 <b >A　Codex</b> または <b aria-current="step">B　Antigravity</b> → Git・ghの準備へ</div><div class="w-grid cols-2"><div class="w-card card"><h3>1｜入手</h3><p><a href="https://antigravity.google/download/" rel="noopener noreferrer" target="_blank">公式Download</a>から利用OSに合うAntigravity Appを入手。</p></div><div class="w-card card"><h3>2｜ログイン</h3><p>Googleアカウントでサインイン。利用条件と必要な許可を確認。</p></div><div class="w-card card"><h3>3｜フォルダを開く</h3><p>New Project → Add Folder。モードを選ぶ場合はLocal mode。</p></div><div class="w-card card focus"><h3>4｜権限を確認</h3><p>読み取りから開始。端末・ファイル編集・外部アクセスの承認を確認。</p></div></div><div class="w-note">導入方法は<a href="https://antigravity.google/docs/getting-started?hl=ja" rel="noopener noreferrer" target="_blank">公式スタートガイド</a>を参照。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+まずAIが読み取り確認を行い、未導入時にだけ導入を提案します。パッケージの識別子や配布元を確認して人が許可します。公式案内：https://git-scm.com/install/windows 。Windowsでwingetが利用可能な場合の手動例です。PATHが反映されない場合は端末やエージェントを再起動して再確認。"><div class="kicker"><span class="line"></span>PART 02 · 環境構築（10–45分）</div><h2 class="title">Gitの準備をAIに頼む</h2><p class="subtitle">最初に現状を確認。入っていれば再インストールしない。</p><div class="w-body routed"><ol class="route readiness" aria-label="準備の自己確認"><li aria-current="step"><label><input type="checkbox">Git 導入（自己確認）</label></li><li>gh 導入</li><li>本人認証</li><li>著者情報</li><li>連携先</li><li>結果確認</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>このPCでGitが使えるか確認してください。未導入なら公式の導入方法を調べ、配布元と予定する操作を示してください。
+インストールは私の許可後に実行してください。
+完了後にバージョンを確認し、未完了事項を報告してください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>すでに導入済みか、配布元は正しいか。許可後に導入し、git --version が成功するか。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>winget install --id Git.Git -e --source winget
+# 端末を開き直す
+git --version</pre></div></div></div><div class="w-note">Windowsで未導入の場合の例。インストール後に端末を開き直し、バージョンを確認する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+ghはGitHubの公式CLIです。AIが利用できるとブラウザ操作の代わりにIssueやPRを扱えます。公式案内：https://cli.github.com/ 。導入済みなら再インストール不要。権限・ネットワークの制約があれば手動操作へ切り替えます。"><div class="kicker"><span class="line"></span>PART 02 · 環境構築（10–45分）</div><h2 class="title">ghの準備をAIに頼む</h2><p class="subtitle">GitHubのIssue・PRをAIが操作するための道具。</p><div class="w-body routed"><ol class="route readiness" aria-label="準備の自己確認"><li>Git 導入</li><li aria-current="step"><label><input type="checkbox">gh 導入（自己確認）</label></li><li>本人認証</li><li>著者情報</li><li>連携先</li><li>結果確認</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>GitHub CLI（gh）が利用できるか確認してください。
+未導入なら公式の導入方法を示し、許可後にインストールしてください。
+導入できたらバージョンを報告してください。
+まだGitHub認証の変更は行わないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>Gitとghは別物。gh --version が成功するか。既存の設定を壊していないか。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>winget install --id GitHub.cli -e --source winget
+# 端末を開き直す
+gh --version</pre></div></div></div><div class="w-note">Windowsで未導入の場合の例。ghを使えないときはIssue・PRをGitHub Webで操作する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+まず状態確認。アカウントが違う場合は操作を止めます。gh auth login --git-protocol https は同じホストの全アカウントに適用され、Gitの認証設定も求められることがあります。既存のSSH・HTTPS設定は変えません。ghでHTTPS認証を補う場合も、gh auth setup-git --hostname github.com がGitの認証ヘルパー設定に及ぼす影響を先に確認してください。"><div class="kicker"><span class="line"></span>PART 02 · 環境構築（10–45分）</div><h2 class="title">GitHub認証をAIと進める</h2><p class="subtitle">認証操作の準備はAI、本人確認と許可は人。</p><div class="w-body routed"><ol class="route readiness" aria-label="準備の自己確認"><li>Git 導入</li><li>gh 導入</li><li aria-current="step"><label><input type="checkbox">本人認証（自己確認）</label></li><li>著者情報</li><li>連携先</li><li>結果確認</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>github.comでghが使うアカウントを、秘密値を表示せずに確認してください。
+未認証なら手順を案内するだけにしてください。別のアカウントなら停止してください。
+ブラウザでのログイン・認証は私が行います。
+GitのPush認証は別に確認し、設定を変える前に相談してください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>認証先がgithub.comで自分のアカウントか。既存認証を上書きする場合は承認する。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>gh auth status --hostname github.com
+# 未認証でHTTPSを使うと決めた場合だけ
+gh auth login --hostname github.com --git-protocol https --web
+gh auth status --hostname github.com</pre></div></div></div><div class="w-note">認証コード・トークン・パスワードはAIに貼らない。本人が公式の認証画面で操作する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+コミットの著者名・メールは履歴に記録されます。公開したくないメールアドレスはAIに送らず本人が設定を確認。https://github.com/settings/emails でGitHubのnoreplyアドレスを確認できます。設定済みの場合は変更不要。"><div class="kicker"><span class="line"></span>PART 02 · 環境構築（10–45分）</div><h2 class="title">コミット情報もAIに確認させる</h2><p class="subtitle">GitHubへのログインと、コミットの著者情報は別。</p><div class="w-body routed"><ol class="route readiness" aria-label="準備の自己確認"><li>Git 導入</li><li>gh 導入</li><li>本人認証</li><li aria-current="step"><label><input type="checkbox">著者情報（自己確認）</label></li><li>連携先</li><li>結果確認</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>Gitの著者名・メールが設定済みかだけ確認し、値は出力しないでください。
+未設定なら必要な設定と適用範囲を説明してください。
+公開用の名前・noreplyメールは私が指定します。
+まだ設定は変更しないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>公開される著者名・メールが意図したものか。必要に応じGitHubのSettings → Emailsで確認。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b><button class="copy-button" type="button">コピー</button></div><pre>git config --global --get user.name
+git config --global --get user.email
+# リポジトリ単位の設定は付録</pre><span aria-live="polite" class="copy-status"></span></div></div></div><div class="w-note">Clone後、Commit前に教材フォルダ内で有効な設定を確認。必要なら付録のローカル設定を使う。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+ローカル方式なら、PC上のフォルダをAIが開き、必要に応じてGitやghを実行します。クラウド側にはPCのフォルダや認証が自動共有されるわけではありません。
+
+【補足・振り返り】
+
+AIが持つ操作権限は実行環境・ツールのポリシーに依存します。読み取り可能でも書き込めるとは限りません。許可がなければWeb操作に切り替えます。"><div class="kicker"><span class="line"></span>PART 02 · 環境構築（10–45分）</div><h2 class="title">連携は3種類に分けて考える</h2><p class="subtitle">AIへGitHubのパスワードを渡さなくても開発できる。</p><div class="w-body roles routed"><ol class="route readiness" aria-label="準備の自己確認"><li>Git 導入</li><li>gh 導入</li><li>本人認証</li><li>著者情報</li><li aria-current="step"><label><input type="checkbox">連携先（自己確認）</label></li><li>結果確認</li></ol><div class="w-grid cols-2"><div class="w-card card"><h3>AIへのログイン</h3><p>AIサービスを利用するための認証。</p></div><div class="w-card card"><h3>GitHubへのログイン</h3><p>ghやブラウザでIssue・PR・Pushを扱うための認証。</p></div><div class="w-card card"><h3>ローカルフォルダを開く</h3><p>AIに作業場所を渡し、Gitで管理されたコードを参照させる。</p></div><div class="w-card card"><h3>別の連携が必要な場合</h3><p>クラウド実行・GitHubアプリ等は別途接続。必要なリポジトリだけを許可。</p></div></div><div class="w-note">AIがローカルで使うghと、チャットAIのGitHub連携は別の仕組み。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+AIが実際にコマンドを実行したか、実行できず推測していないかを確認します。ghが使えない場合はGit認証を別途設定しWebでIssue・PRを扱います。秘密値や内部情報を貼り付けない。"><div class="kicker"><span class="line"></span>PART 02 · 環境構築（10–45分）</div><h2 class="title">環境構築の結果を確認する</h2><p class="subtitle">AIの完了報告を、人が根拠と照らし合わせる。</p><div class="w-body routed"><ol class="route readiness" aria-label="準備の自己確認"><li>Git 導入</li><li>gh 導入</li><li>本人認証</li><li>著者情報</li><li>連携先</li><li aria-current="step"><label><input type="checkbox">結果確認（自己確認）</label></li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>開発環境の準備状況を確認してください。
+Git・ghのバージョン、GitHub認証の成否、利用アカウントを報告してください。
+秘密値は出力せず、できたこと・未完了・私の操作が必要なことを分けてください。
+設定変更はまだ行わないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>AIがローカルで操作可能か。Git・ghが利用可能か。ブラウザのGitHubアカウントが一致するか。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b><button class="copy-button" type="button">コピー</button></div><pre>git --version
+gh --version
+gh auth status --hostname github.com</pre><span aria-live="polite" class="copy-status"></span></div></div></div><div class="w-note">「できました」だけでなく、実行結果と未確認事項を見る。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+教材：https://github.com/LGUG-jp/github-ai-workshop-demo 。ghでは明示した教材を対象に --clone=false --remote=false を付け、Cloneや既存リモート設定の変更を避けます。公開Forkは誰でも見られるため架空データのみ。既存Forkがあれば勝手に上書き・再同期しない。Issuesが無効な場合は人が必要性を確認して有効化を許可。"><div class="kicker"><span class="line"></span>PART 03 · Clone・読み込み（45–60分）</div><h2 class="title">実習開始：自分の Fork を作る</h2><p class="subtitle">GitHub上に自分の練習場所を作る。元教材は参照用。</p><div class="w-body routed"><ol class="route"><li aria-current="step">共有教材 → 自分のFork</li><li>PCで保存先を選ぶ</li><li>Fork → PCにClone</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>LGUG-jp/github-ai-workshop-demo を自分のGitHubアカウントにForkしたいです。
+github.comの認証アカウント、作成先、既存Forkを確認してください。
+私の許可後にForkだけを作成し、URL・既定ブランチ・Issuesの状態を報告してください。Cloneや設定変更はまだ行わないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>Fork後｜所有者は自分か</h3><p>所有者が自分か。公開Forkになることを理解したか。既存Forkを壊していないか。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>教材のGitHubページ → Fork
+Owner：自分のアカウント
+Create fork → 自分のForkを開く
+必要なら Settings → General → Features → Issues</pre></div></div></div><div class="w-note">以降は自分のForkだけに書き込む。この資料はリポジトリ名を変えず、既定ブランチがmainの前提。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+フォルダ名に決まった正解はありません。AIが別プロジェクトを誤って変更しないよう対象を明確にします。
+
+【補足・振り返り】
+
+クラウド同期フォルダや共有フォルダは、同期・競合・機密性の問題を考慮。既存の.gitをコピーせずに再初期化しない。"><div class="kicker"><span class="line"></span>PART 03 · Clone・読み込み（45–60分）</div><h2 class="title">開発用フォルダを整理する</h2><p class="subtitle">一つのリポジトリを一つのフォルダで管理する。</p><div class="w-body folder routed"><ol class="route"><li>共有教材 → 自分のFork</li><li aria-current="step">PCで保存先を選ぶ</li><li>Fork → PCにClone</li></ol><div class="w-split"><div class="w-prompt neutral"><div class="w-prompt-head"><b>フォルダの例（模式図）</b></div><pre>C:\dev\
+├─ <mark>github-ai-workshop-demo\</mark>
+│  ├─ .git\
+│  ├─ index.html
+│  ├─ style.css
+│  ├─ script.js
+│  └─ README.md
+└─ another-project\</pre></div><div class="w-stack"><div class="w-card card"><h3>作業フォルダ</h3><p>自分が管理できる場所にまとめる。</p></div><div class="w-card card"><h3>.gitとは</h3><p>Gitの履歴・設定が入る隠しフォルダ。消したり別の場所に分離しない。</p></div><div class="w-card card"><h3>AIで開く場所</h3><p>親のdev全体ではなく、対象のリポジトリを選ぶ。</p></div></div></div><div class="w-note">ZIPダウンロードは履歴・リモート設定がない。今回はCloneを使う。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+自分のForkのCode → HTTPSからClone URLを確認します。公開Forkを取得するだけなら通常は認証不要ですが、PushはGit側の認証が必要です。別プロジェクトや既存フォルダを上書きしない。AIがワークスペース外に書き込めない場合は、人が練習用フォルダを開き直してください。"><div class="kicker"><span class="line"></span>PART 03 · Clone・読み込み（45–60分）</div><h2 class="title">AIにCloneを頼む</h2><p class="subtitle">自分のForkをPCに取得し、作業対象を確認する。</p><div class="w-body routed"><ol class="route"><li>共有教材 → 自分のFork</li><li>PCで保存先を選ぶ</li><li aria-current="step">Fork → PCにClone</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>https://github.com/USERNAME/github-ai-workshop-demo.git を、開いている練習用フォルダにCloneしてください。
+USERNAMEが未置換か、同名フォルダがあれば停止してください。
+取得先のパス、originのfetch・push先、現在のブランチ、作業状態を報告してください。
+元教材には書き込まないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>Clone後｜originの取得先と送信先</h3><p>USERNAMEをGitHubのログイン名に置換。originの取得先・送信先が両方とも自分のForkか。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre># 練習用フォルダの端末で1行ずつ
+git clone https://github.com/USERNAME/github-ai-workshop-demo.git
+cd github-ai-workshop-demo
+git remote -v
+git status</pre></div></div></div><div class="w-note">AIの作業フォルダをClone先へ切り替える。同名フォルダや別の作業があれば停止。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+おみくじ教材は外部API・DB不要です。AIに読み取らせるときは対象の場所と読み取りだけという制約を指定します。
+
+【補足・振り返り】
+
+接続やフォルダアクセスができない場合は対象ファイルを選んで渡すか講師実演に切り替えます。"><div class="kicker"><span class="line"></span>PART 03 · Clone・読み込み（45–60分）</div><h2 class="title">アプリを開き、AIに読み込ませる</h2><p class="subtitle">AIの読み取り結果と、人が見た実際の動作を照らし合わせる。</p><div class="w-body app"><div class="w-split"><div class="w-stack"><figure class="fortune"><figcaption>おみくじ｜画面例（模式図）</figcaption><strong>大吉</strong><span>結果欄に時刻はない</span></figure><div class="w-card card"><h3>ブラウザ</h3><p>教材フォルダのindex.htmlを開き、おみくじを引く。</p></div><div class="w-card card"><h3>AI</h3><p>開発用 AIで同じフォルダを開き、対象リポジトリとブランチを確認する。</p></div><div class="w-card card"><h3>Git</h3><p>変更がない状態であることをgit statusで確認。</p></div></div><div class="w-prompt"><div class="w-prompt-head"><b>AIへの読み取り依頼</b><button class="copy-button" type="button">コピー</button></div><pre>このフォルダの README.md、index.html、style.css、script.js を読み、現在の機能と構成を初心者向けに説明してください。
+現在のブランチとリモートも確認してください。
+まだファイル変更、commit、pushは行わないでください。</pre><span aria-live="polite" class="copy-status"></span></div></div><div class="w-note">AIが説明した内容と実際の動作を照らし合わせる。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+休憩後は小さな改善に入ります。まだできていない場合も焦って権限を広げたり、認証情報を貼り付けたりしないでください。
+
+【補足・振り返り】
+
+講師は準備済みの画面・PRを使って後半の代替実演を行えるようにしておきます。"><div class="kicker"><span class="line"></span>PART 03 · Clone・読み込み（45–60分）</div><h2 class="title">休憩前の到達点</h2><p class="subtitle">60–70分：休憩・設定トラブル対応。</p><div class="w-body app"><div class="w-split"><figure class="fortune"><figcaption>おみくじ｜画面例（模式図）</figcaption><strong>大吉</strong><span>結果欄に時刻はない</span></figure><div class="w-stack"><div class="w-card card"><h3>GitHub</h3><p>自分のForkを開ける。</p></div><div class="w-card card"><h3>PC</h3><p>Cloneした教材フォルダがある。</p></div><div class="w-card card"><h3>アプリ</h3><p>ブラウザで抽選できる。</p></div><div class="w-card card focus"><h3>AI</h3><p>教材のファイル構成を説明できる。</p></div></div></div><div class="w-note">70分時点でFork・Clone・試し引きができなければ講師実演へ。権限を広げて進めない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+前回と同じ教材なので仕様の理解に時間を使わずGitHub操作に集中できます。目的はいつ引いた結果か分かることです。
+
+【補足・振り返り】
+
+ボタンを押した瞬間ではなく、結果確定時の端末の時刻を HH:mm:ss で表示します。デモの Issue #8 は日付も含む別仕様です。実際の時刻精度を使う業務システムでは別途検討が必要ですが、今回は教材です。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">実習：おみくじに抽選時刻を表示</h2><p class="subtitle">第2回の Issue 案と実習カードで、表示のタイミングを確かめる。</p><div class="w-body app"><div class="w-split"><figure class="fortune"><figcaption>おみくじ｜画面例（模式図）</figcaption><span>抽選前　―</span><strong>大吉　14:05:03</strong><span>再抽選　吉　14:05:18</span></figure><div class="w-stack"><div class="w-card card"><span class="tag">条件1</span><h3>抽選前</h3><p>時刻を表示しない。</p></div><div class="w-card card focus"><span class="tag">条件2</span><h3>抽選後</h3><p>結果確定時の端末の時刻を、結果欄に24時間制（HH:mm:ss）で表示。</p></div><div class="w-card card"><span class="tag">条件3</span><h3>再抽選</h3><p>待つ間は固定。再抽選で置き換える。</p></div><div class="w-card card"><span class="tag">制約</span><h3>変更しないこと</h3><p>日付・履歴・外部通信は追加せず、抽選と演出を維持。</p></div></div></div><div class="w-note">実習開始時点で実装済みなら、講師が指定した未実装の小改善に切り替える。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+一つの目的に対して独立して受け入れられるかが重要です。単に変更ファイル数や行数で決めるのではありません。
+
+【補足・振り返り】
+
+時刻表示のためのHTML、CSS、JSを別々のIssueにする必要はありません。相互依存が強い作業は親Issueや段階的な実装で整理します。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">Issueはどの単位で作る？</h2><p class="subtitle">一つの目的・明確な完了条件・独立した受入判断。</p><div class="w-body scope"><div class="w-split"><div class="w-card card"><span class="tag">避けたい例</span><h3>大きすぎるIssue</h3><p>「おみくじアプリを改善する」<br>時刻、演出、種類、履歴、デザインを一度に変更。<br><br>どこまでできれば完了か曖昧。</p></div><div class="w-stack"><div class="w-card card"><h3>Issue A</h3><p>抽選時刻を表示する。</p></div><div class="w-card card"><h3>Issue B</h3><p>おみくじの種類を増やす。</p></div><div class="w-card card"><h3>Issue C</h3><p>抽選時の演出を改善する。</p></div></div></div><div class="w-note">独立して実装・検証・取り込みができる単位に分ける。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+変更を小さくするのはレビューをしやすくするためで、Issueの数を増やすためではありません。複数の変更が一体で成立するなら一つにする判断もあります。
+
+【補足・振り返り】
+
+1 Issue = 1 PRは初心者向けの基本形であり強制ではありません。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">Issueの粒度を決める3つの問い</h2><p class="subtitle">細かすぎても、大きすぎても、管理コストが上がる。</p><div class="w-body scope-check"><div class="w-grid cols-3"><div class="w-card card"><span class="tag">01</span><h3>目的は一つ？</h3><p>別の目的なら原則分ける。</p><strong>時刻表示だけに絞る</strong></div><div class="w-card card"><span class="tag">02</span><h3>単独で確認できる？</h3><p>明確な完了条件・検証方法があるか。</p><strong>再抽選で時刻が変わる</strong></div><div class="w-card card focus"><span class="tag">03</span><h3>単独で取り込める？</h3><p>中途半端な状態や既存機能の破壊を生まないか。</p><strong>演出の変更を待たずに取り込める</strong></div></div><div class="w-note">今回の目的は抽選時刻の表示。履歴を残す機能は別の課題に分ける。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+第2回の壁打ちで決めたことをIssue化します。AIが案を提示したら完了条件と公開範囲を確認し、許可後に登録を依頼します。ghが利用できない場合はAIのIssue案をコピーしWebで登録。元教材への書き込みは禁止。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">AIにIssue登録を頼む</h2><p class="subtitle">第2回の Issue 案を添え、登録先と本文を確認してから登録する。</p><div class="w-body"><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>添付の Issue 案を USERNAME/github-ai-workshop-demo 用に整えてください。
+抽選前と再読込後は非表示。結果確定時の端末時刻（24時間制 HH:mm:ss）を再抽選まで固定し、新しい時刻に置換。日付・保存・外部通信は追加せず、抽選・演出・狭い画面での操作を維持。
+登録先・タイトル・本文を示し、私の許可を待ってください。登録後はURLとIssue番号を報告してください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>タイトル・要件・完了条件・対象リポジトリ。実際に登録されたIssueを開いて確認。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>自分のFork → Issues → New issue
+タイトル・本文を入力して登録
+または gh issue create --repo USERNAME/github-ai-workshop-demo</pre></div></div></div><div class="w-note">USERNAMEはログイン名。以後、IssueのURLを ISSUE_URL、Issue番号の数字だけを ISSUE_NUMBER に入れる。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section data-lesson="branch" class="slide light" data-note="【トークスクリプト】
+
+Gitはブランチを作ることで、mainを直接変更せず作業できます。レビュー修正のたびに新しいブランチを作る必要はありません。
+
+【補足・振り返り】
+
+開始前に最新mainを取得。別の作業を始める時は未完了の作業ブランチではなくmainから分けることを基本とします。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">ブランチの基本形：mainから分ける</h2><p class="subtitle">通常は 1 Issue → 1 作業ブランチ → 1 PR を基本とする。</p><div class="w-body"><div class="diagram card"><svg viewBox="0 0 1120 300" role="img" aria-label="ブランチ運用パターン1"><path d="M75 66 H1040" stroke="#61718a" stroke-width="5" fill="none"/><text x="75" y="45" class="bt">main</text><path d="M200 66 L260 150 H805 L875 66" stroke="#008f83" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="66" r="8" fill="#61718a"/><circle cx="200" cy="66" r="8" fill="#61718a"/><circle cx="875" cy="66" r="8" fill="#61718a"/><circle cx="1040" cy="66" r="8" fill="#61718a"/><circle cx="355" cy="150" r="8" fill="#008f83"/><circle cx="520" cy="150" r="8" fill="#008f83"/><circle cx="685" cy="150" r="8" fill="#008f83"/><text x="520" y="188" class="bt" text-anchor="middle">feature/issue-1</text><text x="875" y="43" class="bt" text-anchor="middle">Merge</text><text x="520" y="132" class="bs" text-anchor="middle">実装・修正を同じブランチで続ける</text></svg></div><div class="w-note">mainを安定した状態に保つ。レビュー修正も同じPRのブランチに追加する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+複数人や複数AIが同時に作業するケースでは、独立した課題ならmainから分けます。後続PRは最新mainとの整合も確認します。
+
+【補足・振り返り】
+
+同じファイルを同時に変えれば競合することがあります。複数の作業を並行して進める方法は補足教材「並行開発」で扱います。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">並行型：mainから複数のブランチ</h2><p class="subtitle">独立した複数の課題は、別々に作業・レビュー・統合できる。</p><div class="w-body"><div class="play-steps" role="group" aria-label="分岐の模式図"><button type="button" data-step="0">1 main</button><button type="button" data-step="1">2 2本に分岐</button><button type="button" data-step="2">3 AをMerge</button><button type="button" data-step="3">4 Bを再検証・Merge</button><button type="button" class="play">再生</button><button type="button" class="restart">最初へ</button></div><div class="diagram staged"><svg viewBox="0 0 1120 300" role="img" aria-label="mainから独立した2本を分けて順に取り込む"><path d="M75 66 H1040" stroke="#61718a" stroke-width="5" fill="none"/><text data-phase="1" x="75" y="45" class="bt">main</text><path data-phase="2" d="M200 66 L265 135 H575" stroke="#008f83" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path data-phase="3" d="M575 135 L650 66" stroke="#008f83" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path data-phase="2" d="M200 66 L265 226 H850" stroke="#4169d5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path data-phase="4" d="M850 226 L925 66" stroke="#4169d5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle data-phase="1" cx="75" cy="66" r="8" fill="#61718a"/><circle data-phase="2" cx="200" cy="66" r="8" fill="#61718a"/><circle data-phase="3" cx="650" cy="66" r="8" fill="#61718a"/><circle data-phase="4" cx="925" cy="66" r="8" fill="#61718a"/><circle data-phase="4" cx="1040" cy="66" r="8" fill="#61718a"/><circle data-phase="2" cx="340" cy="135" r="8" fill="#008f83"/><circle data-phase="2" cx="455" cy="135" r="8" fill="#008f83"/><circle data-phase="2" cx="550" cy="135" r="8" fill="#008f83"/><circle data-phase="2" cx="350" cy="226" r="8" fill="#4169d5"/><circle data-phase="2" cx="540" cy="226" r="8" fill="#4169d5"/><circle data-phase="2" cx="770" cy="226" r="8" fill="#4169d5"/><text data-phase="2" x="420" y="117" class="bt" text-anchor="middle">feature/issue-1</text><text data-phase="2" x="550" y="260" class="bt" text-anchor="middle">feature/issue-2</text><text data-phase="3" x="650" y="43" class="bs" text-anchor="middle">Merge A</text><text data-phase="4" x="925" y="43" class="bs" text-anchor="middle">Merge B</text></svg></div><div class="w-note">先に取り込まれた変更の影響を確認し、必要なら最新mainを反映・再検証する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+大規模機能を複数作業に分け、親ブランチで統合してからmainへ取り込む方法もあります。例えばグループ管理の認証・画面・CSV出力を別作業にするケースです。
+
+【補足・振り返り】
+
+独立した作業にまで親子関係を持たせると管理が複雑化。依存関係、親から子への反映、PRのbase、統合順序を明示し、親PRの全体検証が必要。直列依存のstacked PRとは区別。今回は紹介のみ。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">派生型：親ブランチから子を分ける</h2><p class="subtitle">大規模な機能を中途半端な状態でmainに入れたくない場合。</p><div class="w-body"><div class="play-steps" role="group" aria-label="分岐の模式図"><button type="button" data-step="0">1 親を作る</button><button type="button" data-step="1">2 子A・Bを分ける</button><button type="button" data-step="2">3 親に統合・検証</button><button type="button" data-step="3">4 mainにMerge</button><button type="button" class="play">再生</button><button type="button" class="restart">最初へ</button></div><div class="diagram staged"><svg viewBox="0 0 1120 300" role="img" aria-label="子を親で統合し、最後に親をmainへ取り込む"><path d="M75 66 H1040" stroke="#61718a" stroke-width="5" fill="none"/><text data-phase="1" x="75" y="45" class="bt">main</text><path data-phase="1" d="M170 66 L235 113 H880" stroke="#008f83" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path data-phase="4" d="M880 113 L970 66" stroke="#008f83" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path data-phase="2" d="M290 113 L340 178 H510" stroke="#4169d5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path data-phase="3" d="M510 178 L570 113" stroke="#4169d5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path data-phase="2" d="M290 113 L340 255 H725" stroke="#8164b5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path data-phase="3" d="M725 255 L790 113" stroke="#8164b5" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle data-phase="1" cx="75" cy="66" r="8" fill="#61718a"/><circle data-phase="1" cx="170" cy="66" r="8" fill="#61718a"/><circle data-phase="4" cx="970" cy="66" r="8" fill="#61718a"/><circle data-phase="4" cx="1040" cy="66" r="8" fill="#61718a"/><circle data-phase="2" cx="290" cy="113" r="8" fill="#008f83"/><circle data-phase="3" cx="570" cy="113" r="8" fill="#008f83"/><circle data-phase="3" cx="790" cy="113" r="8" fill="#008f83"/><circle data-phase="3" cx="880" cy="113" r="8" fill="#008f83"/><circle data-phase="2" cx="380" cy="178" r="8" fill="#4169d5"/><circle data-phase="2" cx="480" cy="178" r="8" fill="#4169d5"/><circle data-phase="2" cx="380" cy="255" r="8" fill="#8164b5"/><circle data-phase="2" cx="540" cy="255" r="8" fill="#8164b5"/><circle data-phase="2" cx="690" cy="255" r="8" fill="#8164b5"/><text data-phase="1" x="650" y="95" class="bt" text-anchor="middle">feature/large-project（親）</text><text data-phase="2" x="445" y="164" class="bs" text-anchor="middle">子A</text><text data-phase="2" x="540" y="288" class="bs" text-anchor="middle">子B</text><text data-phase="4" x="970" y="43" class="bs" text-anchor="middle">最終Merge</text><text data-phase="3" x="850" y="153" class="bs" text-anchor="middle">親で統合テスト</text></svg></div><div class="w-note">子PRのbaseは親ブランチ。親で統合検証して、最後にmainへPRを出す。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+派生型は悪いわけではありません。複雑さに見合う理由がある場合に使うものです。
+
+【補足・振り返り】
+
+並行開発は第6回から案内する補足教材で扱います。今回は基本形のみハンズオンで実施。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">どういうときに使い分ける？</h2><p class="subtitle">初心者は基本形から。派生型は必要な場合だけ。</p><div class="w-body"><table class="w-table scenario"><thead><tr><th scope="col">場面</th><th scope="col">推奨</th><th scope="col">理由</th></tr></thead><tbody><tr><td><button type="button" aria-pressed="false">小さな改善・不具合修正</button></td><td>基本形</td><td>差分・確認・取り込みが明確</td></tr><tr><td><button type="button" aria-pressed="false">独立した複数の課題</button></td><td>並行型</td><td>個別に進められる</td></tr><tr><td><button type="button" aria-pressed="false">相互依存する大規模機能</button></td><td>派生型も検討</td><td>親で統合して受入判断</td></tr><tr><td><button type="button" aria-pressed="false">PRのレビュー修正</button></td><td>既存の作業ブランチ</td><td>同じPRで追加差分を確認</td></tr></tbody></table><div class="w-note" aria-live="polite">迷ったら「独立して受け入れられるか？」を考える。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+AIに作業を頼む際は対象のIssue、リポジトリ、基点を明示します。ローカル変更や履歴の分岐がある場合は停止し、勝手にstash・reset・強制操作をしない。手動例は各行の成功を確認して順に実行。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">AIに作業ブランチを作らせる</h2><p class="subtitle">Issueに対応する作業場所を最新mainから分ける。</p><div class="w-body"><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>ISSUE_URL のために feature/issue-ISSUE_NUMBER を作ってください。
+originの取得・送信先がIssueと同じForkか確認し、未コミット変更があれば停止してください。
+Forkのmainに手元のmainを早送りし、両者が同じコミットなら分岐してください。
+現在のブランチを報告してください。まだ実装・Pushは行わないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>originの両URLが自分のForkか。変更がある、コマンドが失敗する、git logに何か出る場合はそこで停止。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>git remote -v
+git status --short --branch
+git switch main
+git pull --ff-only origin main
+git log --oneline origin/main..main
+git switch -c feature/issue-ISSUE_NUMBER
+git branch --show-current</pre></div></div></div><div class="w-note">1行ずつ実行。git logの出力はmainに手元だけのコミットがある印。force・resetで消さない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+AIは作業を支援しますが、権限や環境によってIssueが読めない場合もあります。指示にIssue番号とForkを明示し、内容を説明できるか確かめます。
+
+【補足・振り返り】
+
+実装後に人が動作確認を行います。AIの自動実行権限を広げず、意図しない操作は承認しないでください。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">AIに実装を依頼する</h2><p class="subtitle">Issueを読ませ、要件と制約の範囲で作業させる。</p><div class="w-body"><div class="w-prompt"><div class="w-prompt-head"><b>AIへの指示（URLと番号を置換）</b><button type="button" class="copy-button">コピー</button></div><pre>ISSUE_URL の完了条件を確認し、feature/issue-ISSUE_NUMBER で実装してください。
+対象が自分のFork・指定ブランチと一致しない、または要件を取得できない場合は、編集前に停止してください。
+完了条件を満たす最小限の変更にし、既存の抽選・演出・デザインを維持してください。履歴保存や依存関係は追加しないでください。
+変更したファイル、確認したこと、未確認事項を報告してください。
+まだcommit・push・PR作成・Mergeは行わないでください。</pre><span class="copy-status" aria-live="polite"></span></div><div class="w-note">Issueを読めない場合は、同じForkのIssue本文を人が渡してから作業を続ける。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section data-lesson="draw" class="slide light" data-note="【トークスクリプト】
+
+アプリをブラウザで開き、Issueの完了条件に照らします。同じ秒に抽選すると同じ表示になるので、再抽選は少し間隔を空けます。
+
+【補足・振り返り】
+
+この教材では自動テストを新設することが必須ではありません。リポジトリに必須テストがある場合は実行します。未実施の検証を成功として扱わないこと。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">実際の動作を確認する</h2><p class="subtitle">実習カードに、試した操作と結果（成功・失敗・未確認）を条件ごとに記録する。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card"><h3>1｜抽選前</h3><p>初めて開いたときも、抽選後に再読み込みしたときも時刻はない。</p></div><div class="w-card card"><h3>2｜抽選する</h3><p>結果確定時の端末時刻が HH:mm:ss で結果と一緒に出る。</p></div><div class="w-card card"><h3>3｜再抽選</h3><p>数秒待っても時刻は固定。もう一度引くと新しい時刻だけが出る。</p></div><div class="w-card card focus"><h3>4｜既存機能</h3><p>抽選と演出が動く。狭い画面でも結果やボタンが隠れない。</p></div></div><div class="w-note">保存・外部通信の追加がないか差分で確認。必須条件の失敗・未確認は保留。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+git diffだけでは未追跡ファイルの内容は確認できません。AIにgit statusと差分を確認させ、新規ファイルも対象に含めます。AIの説明と人の受入確認を合わせて判断。ステージ後の最終差分も確認する。差分や動作の記録も成果物（アーティファクト）です。AIには変更箇所と確認条件を伝え、人は実画面で抽選時刻を見比べます。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">AIに差分と検証結果を説明させる</h2><p class="subtitle">Commit・Pushの前に、成果物（アーティファクト）の差分と動作記録を見比べる。</p><div class="w-body routed"><ol class="route"><li aria-current="step">PCで差分確認</li><li>Commit → ForkにPush</li><li>PRで提案</li><li>PRをレビュー</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>今回のIssueに対する変更差分を確認してください。
+変更したファイルと理由、意図しない変更や秘密情報の混入、確認した動作・未確認事項を説明してください。
+新規ファイルも含めて確認し、まだcommit・pushは行わないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>PCだけで確認｜まだ送らない</h3><p>目的どおりの変更か。新規ファイル・差分・動作確認結果を自分でも確認する。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b><button class="copy-button" type="button">コピー</button></div><pre>git status
+git diff
+# ステージ済みの差分
+git diff --cached</pre><span aria-live="polite" class="copy-status"></span></div></div></div><div class="w-note">AIの説明と実際の差分・実画面を照合。未実施の検証は成功扱いしない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+この指示は前ページの差分・検証確認が完了してから使います。ファイルやブランチ名は実際のものに置換。未確認のファイルはステージしない。送信先や対象が変わった場合は再確認。権限エラーをforce pushで解決しない。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">AIにCommit・Pushを頼む</h2><p class="subtitle">認証情報の混入がないか、送信先と公開範囲が正しいかを確認する。</p><div class="w-body routed"><ol class="route"><li>PCで差分確認</li><li aria-current="step">Commit → ForkにPush</li><li>PRで提案</li><li>PRをレビュー</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>ISSUE_URL の変更を feature/issue-ISSUE_NUMBER でコミットしてください。
+対象ファイルだけをステージし、最終差分に未確認の変更があれば停止してください。
+originのPush先がIssueと同じForkなら、今回の作業ブランチにだけPushしてください。
+コミットID・送信先・結果を報告してください。mainへのPushやPR作成、Mergeは行わないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>Push後｜Forkの作業ブランチを確認</h3><p>許可するのは確認済みの変更のみ。origin・ブランチ・ステージ済み差分が意図どおりか。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>git remote -v
+git branch --show-current
+git add -- FILE_PATHS
+git diff --cached
+# 確認後、1行ずつ
+git commit -m "抽選時刻を表示する"
+git push -u origin feature/issue-ISSUE_NUMBER</pre></div></div></div><div class="w-note">FILE_PATHSは確認済みのファイル名（空白を含む名前は引用符で囲む）。Push前に送信先を確認。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+GitHub Webでは比較画面の base repository と head repository の両方を自分のForkにします。Forkが候補に出ない場合は compare across forks で切り替えます。PRの本文で Closes #実際のIssue番号 と書くと、既定ブランチへのMergeで同じForkのIssueが自動で閉じます。継続の場合は番号を参照するだけにします。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">AIにPR作成を頼む</h2><p class="subtitle">PRは取り込み提案。まだmainへ統合しない。</p><div class="w-body routed"><ol class="route"><li>PCで差分確認</li><li>Commit → ForkにPush</li><li aria-current="step">PRで提案</li><li>PRをレビュー</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>USERNAME/github-ai-workshop-demo 内で feature/issue-ISSUE_NUMBER → main のPR案を作ってください。
+ISSUE_URL、変更内容、実際の検証結果、未確認事項を記載してください。
+base・headの所有者とブランチを示し、作成前に私の許可を待ってください。
+作成後にPRのURLとPR番号を報告してください。Mergeは行わないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>PR作成後｜mainはまだ変わらない</h3><p>base：自分のForkのmain。head：同じForkの作業ブランチ。検証結果が事実どおりか。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>自分のFork → Pull requests → New pull request
+base：自分のFork / main
+compare：自分のFork / 作業ブランチ
+CLIの例は付録</pre></div></div></div><div class="w-note">Issueを完了するなら本文に Closes #ISSUE_NUMBER。以後、PRのURLを PR_URL に入れる。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+AIレビューは実装と異なる視点で依頼します。別AIに依頼する際はIssue・対象PR・コードの参照可否を確かめます。AIの承認コメントだけで人の受入を省略しません。
+
+【補足・振り返り】
+
+PRにアクセスできない場合は安全な範囲の差分・Issueを渡す。正式なGitHubのレビュー承認とAIのチャット上の評価は別物。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">PRレビューを依頼する</h2><p class="subtitle">自分とは別の視点で、今回の変更を確認する。</p><div class="w-body review routed"><ol class="route"><li>PCで差分確認</li><li>Commit → ForkにPush</li><li>PRで提案</li><li aria-current="step">PRをレビュー</li></ol><div class="w-split"><div class="w-prompt"><div class="w-prompt-head"><b>AIへのレビュー依頼（URLを置換）</b><button type="button" class="copy-button">コピー</button></div><pre>PR_URL を読み取り専用でレビューしてください。関連Issueは ISSUE_URL です。
+Issueの完了条件、Files changed、既存機能への影響を確認し、バグやセキュリティ上の問題を指摘してください。
+マージ阻止・要修正・改善提案を区別し、理由と根拠を示してください。
+レビューはこのチャットに返し、GitHubへの投稿、修正、Mergeは行わないでください。</pre><span class="copy-status" aria-live="polite"></span></div><div class="w-stack"><div class="w-card card"><h3>Files changed</h3><p>変更差分を確認する。</p></div><div class="w-card card"><h3>Conversation / Checks</h3><p>指摘や必要なテストの結果を確認。</p></div><div class="w-card card"><h3>人にも依頼できる</h3><p>Reviewers 等で依頼。役割分担は第6回で扱う。</p></div></div></div><div class="w-note">可能なら実装とは別セッション・別のAIまたは人にレビューを依頼。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+AIは毎回違う改善案を出すことがあります。レビューの目的は完璧にすることではなく、今回の変更を安全に取り込む判断材料を得ることです。
+
+【補足・振り返り】
+
+要修正の見送りはリポジトリの規則に従い、理由と残存リスクを責任者が判断します。必須条件を免除してはいけません。履歴保存は今回「しない」としたため、実装しません。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">レビュー対応はいつまで続ける？</h2><p class="subtitle">指摘がゼロになるまでではなく、受け入れられる状態まで。</p><div class="w-body"><table class="w-table severity"><thead><tr><th scope="col">重要度</th><th scope="col">対応</th><th scope="col">例</th></tr></thead><tbody><tr><td>マージ阻止</td><td>必ず解消。未解消なら保留。</td><td>再抽選で時刻が更新されない</td></tr><tr><td>要修正</td><td>原則として今回修正する。</td><td>狭い画面で表示がはみ出す</td></tr><tr><td>改善提案</td><td>必要なら別Issueで検討。</td><td>抽選履歴も保存すると便利</td></tr></tbody></table><div class="review-return">要対応の指摘あり → 同じPRで修正・再検証 → 再レビュー</div><div class="w-note">必須の要件・安全性・検証は省略しない。要件外の改善を際限なく追加しない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+同じブランチにコミットしPushすれば、既存PRに変更が反映されます。変更後は元の確認結果が引き続き有効かも確認します。
+
+【補足・振り返り】
+
+実装・レビュー・検証が必要な範囲で循環する。無期限に続けない。重大な問題が見つかった場合は見送りや差し戻しも選択肢。
+
+【AIへの指示例】
+レビュー指摘のうち対応が必要なものを整理し、同じ作業ブランチで修正してください。影響範囲と必要なテストを確認し、追加差分・結果・未確認事項を報告してください。Commit・Pushはまだ行わず、私の確認を待ってください。要件外の改善は別課題として扱ってください。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">指摘を直したら同じPRで再確認</h2><p class="subtitle">レビュー対応のために、毎回新しいブランチを作らなくてよい。</p><div class="w-body"><div class="w-flow cycle"><div class="w-node card focus"><b>指摘</b><p>何が問題か確認</p></div><span class="w-arrow">→</span><div class="w-node card"><b>修正</b><p>同じ作業ブランチ</p></div><span class="w-arrow">→</span><div class="w-node card"><b>再検証</b><p>影響箇所＋必須テスト</p></div><span class="w-arrow">→</span><div class="w-node card"><b>Push</b><p>同じPRが更新される</p></div><span class="w-arrow">→</span><div class="w-node card"><b>判断</b><p>残る指摘を確認</p></div></div><div class="review-return">↶　未解消の指摘があれば、同じ作業ブランチで修正へ戻る</div><div class="w-note">AIに必要な修正と再検証を頼み、確認済みの追加差分だけを同じPRへPushする。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+まず自分の判断を考えてから、ボタンで例を表示してください。Aは必須の受入条件が満たされた前提。BとCは受入判断の根拠が不足しています。
+
+【補足・振り返り】
+
+改善案の有無ではなく、必要な確認が済んでいるかを考える。既存リポジトリのルールがある場合はそれを優先する。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">Merge判定ミニクイズ</h2><p class="subtitle">この3つの状況で、今取り込めるか考えてみよう。</p><div class="w-body"><div class="quiz-grid"><div class="card quiz"><h3>A</h3><p>動作確認済み、必須テスト成功。残る指摘は要件外の履歴追加のみ。</p><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><p class="quiz-answer" hidden>Merge可。履歴は今回の範囲外。人の受入判断が前提。</p></div><div class="card quiz"><h3>B</h3><p>AIは問題なしと言ったが、必須テストは未実施。</p><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><p class="quiz-answer" hidden>保留。必要な検証を行う。未実施は成功ではない。</p></div><div class="card quiz"><h3>C</h3><p>レビュー後にコードを修正。狭い画面で表示が崩れた。</p><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><p class="quiz-answer" hidden>保留。修正して影響範囲を再確認する。</p></div></div><div class="w-note">参加者が先に判断してから、理由を表示する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+Mergeは人の最終判断です。テストやレビューが最新の対象差分に有効であることを確認します。mainが更新された場合は影響も確認。
+
+【補足・振り返り】
+
+必須レビューが設定されている場合は承認要件を満たす。チェック項目は教材の基本形で、実際のプロジェクトの必須条件を置き換えるものではありません。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">Mergeしてよいタイミング</h2><p class="subtitle">最後は人間が判断する。AIに丸投げしない。</p><div class="w-body routed"><ol class="route"><li aria-current="step">受入判断</li><li>Merge</li><li>mainを更新</li><li>Issueを整理</li><li>一周を振り返る</li></ol><div class="check-grid"><label class="card check-item"><input type="checkbox"><span>Issueの要件・完了条件を満たす</span></label><label class="card check-item"><input type="checkbox"><span>実際の動作を確認した</span></label><label class="card check-item"><input type="checkbox"><span>意図しない変更・秘密情報がない</span></label><label class="card check-item"><input type="checkbox"><span>必要なテスト・検証が成功</span></label><label class="card check-item"><input type="checkbox"><span>対応すべきレビュー指摘を解消</span></label><label class="card check-item"><input type="checkbox"><span>最新の変更を人が受け入れた</span></label></div><div class="w-note">すべての適用条件が満たされてからMerge。必要な確認が未実施なら保留。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+判定と実行許可は別々の依頼にします。実習ではSquash mergeを例に、許可されている方式を使います。ghで実行するなら --match-head-commit HEAD_SHA で別のheadの取り込みを防げます。baseの更新も実行前に再確認し、競合や必須条件の未達は保留。auto-mergeや管理者バイパスで進めません。自分のForkでPagesが有効なら公開への影響も確認します。"><div class="kicker"><span class="line"></span>PART 04 · 実践（70–110分）</div><h2 class="title">Mergeは人が判断、操作はAIでもよい</h2><p class="subtitle">必須条件を満たしたら、取り込み先と対象版を明示して許可する。</p><div class="w-body routed"><ol class="route"><li>受入判断</li><li aria-current="step">Merge</li><li>mainを更新</li><li>Issueを整理</li><li>一周を振り返る</li></ol><div class="w-split ai-split"><div class="w-stack merge-steps"><div class="w-prompt ai-main merge-decision"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>PR_URL の差分・レビュー・必須検証・競合を確認してください。head・baseのブランチとコミットID、Merge可否と根拠を示してください。
+まだMergeしないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-prompt ai-main"><div class="w-prompt-head"><b>受入を決めた後だけ｜実行の依頼</b><button class="copy-button" type="button">コピー</button></div><pre>PR_URL（head: HEAD_SHA、base: BASE_SHA）を、MERGE_METHOD でMergeしてください。対象・条件が変わっていたら停止。ブランチは削除せず、結果を報告してください。</pre><span aria-live="polite" class="copy-status"></span></div></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>宛先は自分のForkのmain。URL・head/baseのコミットID・方式（例：Squash）を埋め、受入判断後に許可。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>PR画面 → Files changed / Checks
+許可されているMerge方法を選択
+Confirm merge
+Merged状態・mainを確認</pre></div></div></div><div class="w-note">確認後に変更が入ったら再確認。Mergeとリリースは別。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+リモート枝とローカル枝の削除は別です。GitHubが自動で消す設定もあるので、存在を先に確認します。ローカル枝の先端をPRに取り込まれたheadと照合し、追加コミットがないことを確認してから削除を許可します。git branch -d は追跡先を基準に許可されることがあり、Squash後には拒否されることもあります。削除は任意で、強制削除は行いません。"><div class="kicker"><span class="line"></span>PART 05 · 整理・まとめ（110–120分）</div><h2 class="title">AIにMerge後の整理を頼む</h2><p class="subtitle">次の作業は整理済みのmainから始める。</p><div class="w-body routed"><ol class="route"><li>受入判断</li><li>Merge</li><li aria-current="step">mainを更新</li><li>Issueを整理</li><li>一周を振り返る</li></ol><div class="w-split ai-split"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>基本｜AIへの依頼（コピー用）</b><button class="copy-button" type="button">コピー</button></div><pre>PR_URL が自分のForkのmainにMerged済みか、ISSUE_URL が完了したか確認してください。
+未コミット変更がなければmainに切り替え、同じForkのmainに早送りしてください。手元だけのコミットがあれば報告してください。
+作業ブランチの先端が取り込まれたheadと同じか、リモート枝が残っているかを報告してください。
+ブランチ削除やIssueのCloseは、別途許可するまで実行しないでください。</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack ai-side"><div class="w-card card"><h3>人が確認すること</h3><p>mainが最新か。Issueは完了か。削除対象に未反映の作業がないか。</p></div><div class="w-prompt neutral"><div class="w-prompt-head"><b>参考｜人が操作する場合</b></div><pre>git status
+git switch main
+git pull --ff-only origin main
+# 任意：先端を取り込まれたheadと照合後
+git branch -d feature/issue-ISSUE_NUMBER</pre></div></div></div><div class="w-note">Squash merge後に削除を拒否されたら停止。必要性を確認し、無理に消さない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+Issueは完了条件で判断します。複数PRに分かれる場合は最後に全体として確認してから完了にします。
+
+【補足・振り返り】
+
+自動Closeされなかったときは、参照先と対象ブランチを確認し、要件が済んでいれば手動Close。GitHubでは完了と見送りを区別できる場合があります。"><div class="kicker"><span class="line"></span>PART 05 · 整理・まとめ（110–120分）</div><h2 class="title">IssueをCloseする基準</h2><p class="subtitle">PRがMergeされたことと、Issueが完了したことを区別する。</p><div class="w-body roles routed"><ol class="route"><li>受入判断</li><li>Merge</li><li>mainを更新</li><li aria-current="step">Issueを整理</li><li>一周を振り返る</li></ol><div class="w-grid cols-2"><div class="w-card card focus"><span class="tag">完了</span><h3>今回のような小改善</h3><p>Issueの全完了条件を満たしたらClose。PR本文の Closes #ISSUE_NUMBER で同じForkのIssueを自動Closeできる。</p></div><div class="w-card card"><span class="tag">継続</span><h3>複数PRに分ける大規模機能</h3><p>一部をMergeしても全体の要件が残っていればIssueはOpen。</p></div><div class="w-card card"><span class="tag">別課題</span><h3>別の改善を発見</h3><p>今回の目的外なら別Issueにする。優先度を判断。</p></div><div class="w-card card"><span class="tag">判断</span><h3>見送る場合</h3><p>実装しない判断や理由を残してCloseする場合もある。</p></div></div><div class="w-note">最後にmainの動作・Issueの状態・未完了作業を確認する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+参加者に、どこが難しかったか、どの操作をAIに任せられたか、どの判断を自分で行ったかを振り返ってもらいます。
+
+【補足・振り返り】
+
+自分の Fork へのマージは業務利用の許可ではありません。上司や情報政策担当など、自団体の規程で定めた相談先を挙げてもらいます。設定で詰まった人も講師実演で流れを把握できれば次につながります。"><div class="kicker"><span class="line"></span>PART 05 · 整理・まとめ（110–120分）</div><h2 class="title">基礎編の振り返り</h2><p class="subtitle">AIに操作を頼み、人が目的・許可・検証・受入を確認する。</p><div class="w-body routed"><ol class="route"><li>受入判断</li><li>Merge</li><li>mainを更新</li><li>Issueを整理</li><li aria-current="step">一周を振り返る</li></ol><div class="w-flow cycle"><div class="w-node card focus"><b>Issue</b><p>目的・完了条件</p></div><span class="w-arrow">→</span><div class="w-node card"><b>Branch</b><p>独立した作業</p></div><span class="w-arrow">→</span><div class="w-node card"><b>AI実装</b><p>変更・確認</p></div><span class="w-arrow">→</span><div class="w-node card"><b>PR</b><p>レビュー・修正</p></div><span class="w-arrow">→</span><div class="w-node card"><b>Merge</b><p>人の受入判断</p></div></div><div class="review-return">↶　mainを更新し、次のIssueへ</div><div class="w-note">業務利用は別の判断。自団体の規程では、利用前に誰に相談しますか。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+今日繰り返した「送信先を確認する」という指示を、次の作業でも使うにはどう残せばよいでしょうか。第4回で試します。
+
+【補足・振り返り】
+
+実習カードに確認した版、環境、各条件の結果と未確認事項を残し、第5回に持ち寄ります。"><div class="kicker"><span class="line"></span>PART 05 · 整理・まとめ（110–120分）</div><h2 class="title">次回からは発展編</h2><p class="subtitle">第4回では、今回繰り返した指示を次の作業でも使えるようにする。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">回</th><th scope="col">テーマ</th><th scope="col">扱う内容</th></tr></thead><tbody><tr><td>第4回</td><td>AIの開発環境を育てる</td><td>AGENTS.md・Skills・指示の再利用</td></tr><tr><td>第5回</td><td>AI開発の品質を高める</td><td>指摘を確かめ、受け入れを判断する</td></tr><tr><td>第6回</td><td>AIと一緒につくる共同開発基盤</td><td>仕様とルールを残し、作業を引き継ぐ</td></tr></tbody></table><div class="w-note">第5回では、今回の実習カードに残した完了条件と確認結果を使う。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+必要に応じ参照するコマンド集です。すべてを使う必要はありません。
+
+【補足・振り返り】
+
+Gitの公式資料：https://git-scm.com/docs 。不明なエラーでforceやreset --hardを実行しない。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料</div><h2 class="title">付録：よく使うGitのコマンド</h2><p class="subtitle">暗記しなくてよい。AIに操作を依頼するときも意味は理解する。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">コマンド</th><th scope="col">意味</th></tr></thead><tbody><tr><td>git status</td><td>現在の変更・作業状態</td></tr><tr><td>git remote -v</td><td>リモートの取得先・送信先</td></tr><tr><td>git branch --show-current</td><td>現在のブランチ名</td></tr><tr><td>git switch -c 名前</td><td>作業ブランチを作成して切り替える</td></tr><tr><td>git diff / git diff --cached</td><td>未ステージ／ステージ済み差分</td></tr><tr><td>git add / git commit</td><td>選んだ変更を記録する</td></tr><tr><td>git push / git pull --ff-only</td><td>送信する／早送り可能なときだけ取得・反映する</td></tr></tbody></table><div class="w-note">Gitの操作は現在のフォルダとブランチで対象が変わる。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+ghはGitHub上の操作を行うツールです。ブラウザでも同じ目的を達成できます。CLIを使う場合は対象リポジトリを明示します。
+
+【補足・振り返り】
+
+認証済みの環境で実行します。実習ではGitHubへの書き込みは自分のForkのみ。gh公式マニュアル：https://cli.github.com/manual/ 。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料</div><h2 class="title">付録：よく使うghのコマンド</h2><p class="subtitle">自分のForkを明示する。USERNAMEはログイン名。ISSUE_NUMBERとPR_NUMBERは別々に確認。</p><div class="w-body"><div class="w-split"><div class="w-prompt"><div class="w-prompt-head"><b>読み取りの例</b><button class="copy-button" type="button">コピー</button></div><pre>gh auth status --hostname github.com
+gh repo view USERNAME/github-ai-workshop-demo
+gh issue list --repo USERNAME/github-ai-workshop-demo
+gh issue view ISSUE_NUMBER --repo USERNAME/github-ai-workshop-demo
+gh pr list --repo USERNAME/github-ai-workshop-demo
+gh pr view PR_NUMBER --repo USERNAME/github-ai-workshop-demo</pre><span aria-live="polite" class="copy-status"></span></div><div class="w-stack"><div class="w-card card"><h3>Issue登録</h3><p>gh issue create --repo USERNAME/github-ai-workshop-demo</p></div><div class="w-card card"><h3>PR作成</h3><p>gh pr create --repo USERNAME/github-ai-workshop-demo --base main --head feature/issue-ISSUE_NUMBER</p></div><div class="w-card card"><h3>Merge</h3><p>人が最終確認して許可した後、AIまたはブラウザで実行。</p></div></div></div><div class="w-note">ghの操作先は必ず自分のForkを指定する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+初回コミットで著者情報が必要になった場合に利用。global設定を変えなくてもリポジトリ単位で設定できます。
+
+【補足・振り返り】
+
+実名・組織のメールアドレスを公開することにならないか注意。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料</div><h2 class="title">付録：Gitの著者情報が未設定なら</h2><p class="subtitle">GitHubのメール設定を確認し、例を自分の情報に置き換える。</p><div class="w-body"><div class="w-split"><div class="w-prompt"><div class="w-prompt-head"><b>Cloneしたリポジトリ内で設定</b><button type="button" class="copy-button">コピー</button></div><pre>git config --local user.name &quot;YOUR-NAME&quot;
+git config --local user.email &quot;YOUR-NOREPLY-EMAIL&quot;
+
+git config --get user.name
+git config --get user.email</pre><span class="copy-status" aria-live="polite"></span></div><div class="w-stack"><div class="w-card card"><h3>この例の適用範囲</h3><p>現在のリポジトリだけに設定。</p></div><div class="w-card card"><h3>メール設定</h3><p><a href="https://github.com/settings/emails" target="_blank" rel="noopener noreferrer">GitHub Settings → Emails</a>で確認。</p></div><div class="w-card card"><h3>既存環境</h3><p>すでに適切に設定済みなら変更不要。</p></div></div></div><div class="w-note">noreplyアドレスは自分のGitHub設定画面に表示されるものを利用。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+初心者がエラー時に安易な強制操作をしないことが重要です。講師と一緒に原因を確認します。
+
+【補足・振り返り】
+
+AIに相談する場合はエラー文（秘密情報を除く）、実行コマンド、現在のブランチ、期待した結果を伝える。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料</div><h2 class="title">付録：困ったときの切り分け</h2><p class="subtitle">エラーを消すことより、どこで止まったかを確認する。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">症状</th><th scope="col">最初に確認すること</th></tr></thead><tbody><tr><td>コマンドが見つからない</td><td>インストール・端末の再起動・PATH</td></tr><tr><td>認証に失敗</td><td>gh auth status、利用アカウント、権限</td></tr><tr><td>Clone / Pushが失敗</td><td>ネットワーク、リモートURL、対象リポジトリ</td></tr><tr><td>AIがコードを読めない</td><td>開いているフォルダ・ファイルアクセス権限</td></tr><tr><td>PRの差分がおかしい</td><td>base / compare、現在のブランチ</td></tr><tr><td>Mergeできない</td><td>必須チェック、レビュー、競合、権限</td></tr></tbody></table><div class="w-note">エラーをそのままAIに渡す前に認証情報や内部情報がないか確認。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide light" data-note="【トークスクリプト】
+
+公式資料を開いて、製品の更新に対応します。資料は単一HTMLで表示できますが、外部リンクにはインターネット接続が必要です。
+
+【補足・振り返り】
+
+本資料では公開教材のみ参照し、Privateリポジトリの情報・実際の認証情報は使用していません。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料</div><h2 class="title">付録：公式資料と教材</h2><p class="subtitle">手順・UIは変化する。開催前に最新の実機と公式案内を確認。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card"><h3>Git / GitHub</h3><p><a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer">Gitの導入</a> ／ <a href="https://docs.github.com/ja/github-cli/github-cli/quickstart" target="_blank" rel="noopener noreferrer">ghクイックスタート</a><br><a href="https://docs.github.com/en/pull-requests/how-tos/work-with-forks" target="_blank" rel="noopener noreferrer">Forkの操作</a> ／ <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request" target="_blank" rel="noopener noreferrer">PRのMerge</a></p></div><div class="w-card card"><h3>AI開発ツール</h3><p><a href="https://developers.openai.com/learn/codex" target="_blank" rel="noopener noreferrer">Codex公式案内</a><br><a href="https://antigravity.google/docs/getting-started?hl=ja" target="_blank" rel="noopener noreferrer">Antigravityスタートガイド</a><br><a href="https://antigravity.google/download/" target="_blank" rel="noopener noreferrer">Antigravity Download</a></p></div><div class="w-card card"><h3>教材</h3><p><a href="https://github.com/LGUG-jp/github-ai-workshop-demo" target="_blank" rel="noopener noreferrer">教材リポジトリ</a><br><a href="https://lgug-jp.github.io/github-ai-workshop-demo/" target="_blank" rel="noopener noreferrer">おみくじアプリ</a></p></div><div class="w-card card"><h3>確認日</h3><p>2026年12月8日時点の公式案内を参照。製品UI・認証・利用枠は開催前に確認。</p></div></div><div class="w-note">GitHubの画面操作は模式的に記載。実機での実演を前提にする。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+
+<section class="slide dark" data-note="【トークスクリプト】&#10;&#10;今日学んだのは単なる操作手順ではなく、どの単位で作業を分け、何を確認して取り込むかという判断基準です。AIを使っても開発の主導権は人が持ちます。&#10;&#10;【補足】&#10;質疑応答。環境設定が未完了の人は、次回までに安全な練習場所を開ける状態を目指します。"><div class="grain"></div><div class="kicker"><span class="line"></span>TAKEAWAY</div><h2 class="outro-title">小さく直して、<br><span class="intro-highlight">確かめて取り込む。</span></h2><div class="outro-flow"><span>Issue</span><i>→</i><span>Branch</span><i>→</i><span>AI</span><i>→</i><span>PR</span><i>→</i><span>Merge</span></div><p class="takeaway">操作はAIに任せても、目的・作業範囲・受入の判断は人が行う。<br>まずは次の小さな改善を一つ、始めてみよう。</p><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #03</div></section>
+  </main>
+  <script src="../assets/course-map.js" data-session="3"></script>
+  </div>
+
+  <div id="click-next" title="次のスライドへ" aria-hidden="true"></div>
+  <div id="progress"></div>
+  <div id="notesPanel" role="region" aria-label="講師用ノート"><h3>講師用ノート · Nキーで表示／非表示</h3><div id="notesText"></div></div>
+  <dialog id="overview" aria-labelledby="overviewTitle">
+    <div style="max-width:1100px;margin:auto">
+      <div class="overlay-heading">
+        <span id="overviewTitle">スライド一覧</span>
+        <form method="dialog"><button class="tool-button" type="submit">閉じる</button></form>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </dialog>
+  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
+  <nav id="toolbar" aria-label="スライド操作">
+    <div class="toolbar-group"><span class="toolbar-title">GitHub × AI 勉強会 基礎編 第3回</span></div>
+    <div class="toolbar-group">
+      <button class="tool-button" id="overviewButton" title="スライド一覧（O）"><svg class="svg-icon"><use href="#ico-grid"/></svg><span class="label-short">一覧</span></button>
+      <button class="tool-button" id="notesButton" title="講師用ノート（N）"><svg class="svg-icon"><use href="#ico-notes"/></svg><span class="label-short">ノート</span></button>
+      <button class="tool-button" id="fullButton" title="全画面表示（F）"><svg class="svg-icon"><use href="#ico-fs"/></svg><span class="label-short">全画面</span></button>
+      <button class="tool-button" id="printButton" title="印刷・PDF保存（P）"><svg class="svg-icon"><use href="#ico-print"/></svg><span class="label-short">印刷</span></button>
+      <button class="tool-button" id="helpButton" title="操作方法（?）"><svg class="svg-icon"><use href="#ico-help"/></svg></button>
+    </div>
+    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 50</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
+  </nav>
+
+  <script>
+    (() => {
+      'use strict';
+      const slides=[...document.querySelectorAll('.slide')];
+      const deck=document.getElementById('deck');
+      const progress=document.getElementById('progress');
+      const overview=document.getElementById('overview');
+      const helpPanel=document.getElementById('helpPanel');
+      const notesPanel=document.getElementById('notesPanel');
+      const pageCount=document.getElementById('page-count');
+      const prevButton=document.getElementById('prevButton');
+      const nextButton=document.getElementById('nextButton');
+      let current=0;
+      let stopPlayback;
+      document.querySelectorAll('.play-steps').forEach(controls=>{
+        const phases=controls.nextElementSibling.querySelectorAll('[data-phase]');
+        const steps=[...controls.querySelectorAll('[data-step]')];
+        const play=controls.querySelector('.play');
+        let index=0;
+        function select(i){
+          index=i;
+          phases.forEach(el=>el.classList.toggle('pending',Number(el.dataset.phase)>i+1));
+          steps.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+        }
+        steps.forEach((button,i)=>button.onclick=()=>{stopPlayback?.();select(i)});
+        controls.querySelector('.restart').onclick=()=>{stopPlayback?.();select(0)};
+        play.onclick=()=>{
+          if(stopPlayback){stopPlayback();return}
+          if(index===steps.length-1)select(0);
+          play.textContent='停止';
+          const timer=setInterval(()=>{
+            select(index+1);
+            if(index===steps.length-1)stopPlayback();
+          },2500);
+          stopPlayback=()=>{
+            clearInterval(timer);
+            play.textContent='再生';
+            stopPlayback=null;
+          };
+        };
+        select(0);
+      });
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayback?.()});
+      const cases=document.querySelectorAll('.scenario button');
+      const readiness=document.querySelectorAll('.readiness');
+      readiness.forEach(list=>{
+        const currentStep=list.querySelector('[aria-current]');
+        const position=[...list.children].indexOf(currentStep);
+        const check=currentStep.querySelector('input');
+        check.onchange=()=>{
+          readiness.forEach(other=>{
+            if(other!==list)other.children[position].classList.toggle('checked',check.checked);
+          });
+        };
+      });
+      const examples=[
+        '抽選時刻の表示だけなら、mainから作業ブランチを1本分ける。',
+        '時刻表示と演出を別々に受け入れられるなら、mainから2本分ける。',
+        '子の変更をまとめて動かす必要があれば、親に集めてからmainへ提案する。',
+        '再抽選で時刻が変わらない場合は、同じブランチで直して再検証する。'
+      ];
+      const advice=document.querySelector('.scenario + .w-note');
+      const question=advice.textContent;
+      cases.forEach((button,i)=>button.onclick=()=>{
+        const selected=button.getAttribute('aria-pressed')!=='true';
+        cases.forEach(other=>other.setAttribute('aria-pressed',String(selected&&other===button)));
+        advice.textContent=selected?examples[i]:question;
+      });
+      slides.forEach((s,i)=>{s.querySelector(".slide-index").textContent=String(i+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0")});
+      const slideTitles=slides.map(s=>s.querySelector("h1,h2").innerText.replace(/\s+/g," "));
+      function loadShot(frame,src){
+        const old=frame.querySelector('img'); if(old)old.remove();frame.classList.remove('has-image');
+        const img=document.createElement('img');img.alt=frame.querySelector('.shot-title').textContent;
+        img.onload=()=>{if(img.isConnected)frame.classList.add('has-image')};
+        img.onerror=()=>{if(img.isConnected){frame.classList.remove('has-image');img.remove()}};
+        frame.appendChild(img);img.src=src;
+      }
+      function display(i){
+        stopPlayback?.();
+        current=Math.max(0,Math.min(slides.length-1,i));
+        slides.forEach((s,j)=>{const active=j===current;s.classList.toggle('active',active);s.setAttribute('aria-hidden',String(!active))});
+        pageCount.textContent=String(current+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+        progress.style.width=((current+1)/slides.length*100)+'%';
+        document.getElementById('notesText').textContent=slides[current].dataset.note||'';notesPanel.scrollTop=0;
+        prevButton.disabled=current===0;nextButton.disabled=current===slides.length-1;
+        document.querySelectorAll('.overview-item').forEach((el,j)=>el.classList.toggle('selected',j===current));
+        try{history.replaceState(null,'','#slide-'+(current+1))}catch(e){}
+      }
+      function showOverview(){
+        stopPlayback?.();
+        helpPanel.classList.remove('open');
+        notesPanel.classList.remove('open');
+        overview.showModal();
+        overviewGrid.children[current].focus();
+      }
+      function showHelp(){notesPanel.classList.remove('open');helpPanel.classList.toggle('open')}
+      function toggleNotes(){helpPanel.classList.remove('open');notesPanel.classList.toggle('open')}
+      function fullscreen(){if(document.fullscreenElement){document.exitFullscreen()}else{document.documentElement.requestFullscreen?.()}}
+      function resize(){const h=window.innerHeight-76;const scale=Math.min((window.innerWidth-28)/1280,(h-24)/720);document.documentElement.style.setProperty('--scale',String(Math.max(.05,scale)))}
+      document.getElementById('prevButton').onclick=()=>display(current-1);
+      document.getElementById('nextButton').onclick=()=>display(current+1);
+      const overviewButton=document.getElementById('overviewButton');
+      overviewButton.onclick=showOverview;
+      overview.addEventListener('close',()=>{if(document.activeElement===document.body)overviewButton.focus()});
+      document.getElementById('notesButton').onclick=toggleNotes;
+      document.getElementById('fullButton').onclick=fullscreen;
+      document.getElementById('printButton').onclick=()=>window.print();
+      document.getElementById('helpButton').onclick=showHelp;
+      document.getElementById('click-next').onclick=()=>display(current+1);
+      const overviewGrid=document.getElementById('overviewGrid');
+      slideTitles.forEach((title,i)=>{const b=document.createElement('button');b.type='button';b.className='overview-item';b.innerHTML='<small>SLIDE '+String(i+1).padStart(2,'0')+'</small><strong></strong>';b.querySelector('strong').textContent=title;b.onclick=()=>{overview.close();display(i);overviewButton.focus()};overviewGrid.appendChild(b)});
+      document.querySelectorAll('.screenshot[data-image]').forEach(f=>loadShot(f,f.dataset.image));
+      document.querySelectorAll('.copy-button').forEach(btn=>btn.addEventListener('click',async()=>{
+        const p=btn.closest('.w-prompt'),txt=p.querySelector('pre').textContent,status=p.querySelector('.copy-status');
+        let copied=false;
+        if(navigator.clipboard&&window.isSecureContext){
+          try{await navigator.clipboard.writeText(txt);copied=true}catch{}
+        }
+        if(!copied){
+          const ta=document.createElement('textarea');
+          ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+          try{copied=document.execCommand('copy')}catch{}finally{ta.remove();btn.focus()}
+        }
+        status.textContent=copied?'コピーしました':'コピーできませんでした。本文を選択してコピーしてください。';
+      }));
+      document.querySelectorAll('.reveal-button').forEach(btn=>btn.addEventListener('click',()=>{const a=btn.nextElementSibling;a.hidden=!a.hidden;btn.setAttribute('aria-expanded',String(!a.hidden));btn.textContent=a.hidden?'判断例を表示':'判断例を隠す'}));
+      document.addEventListener('keydown',e=>{
+        if(overview.open||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+        if(e.key==='Escape'){helpPanel.classList.remove('open');notesPanel.classList.remove('open');return}
+        const t=e.target; if(t instanceof HTMLElement&&(t.tagName==='TEXTAREA'||t.isContentEditable||((t.tagName==='BUTTON'||t.tagName==='A'||t.tagName==='INPUT')&&e.key===' ')))return;
+        if(helpPanel.classList.contains('open'))return;
+        if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();display(current+1)}
+        else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();display(current-1)}
+        else if(e.key==='Home')display(0);
+        else if(e.key==='End')display(slides.length-1);
+        else if(e.key.toLowerCase()==='o')showOverview();
+        else if(e.key.toLowerCase()==='n')toggleNotes();
+        else if(e.key.toLowerCase()==='f')fullscreen();
+        else if(e.key.toLowerCase()==='p'){e.preventDefault();window.print()}
+        else if(e.key==='?')showHelp();
+      });
+      window.addEventListener('resize',resize);
+      window.addEventListener('hashchange',()=>{const m=location.hash.match(/^#slide-(\d+)$/);if(m)display(Number(m[1])-1)});
+      const initial=location.hash.match(/^#slide-(\d+)$/);
+      display(initial?Number(initial[1])-1:0);resize();
+    })();
+  </script>
+</body>
+</html>

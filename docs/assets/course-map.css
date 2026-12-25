@@ -1,0 +1,48 @@
+.course-map h3 {
+  margin: 28px 0 18px;
+  font-size: 28px;
+  line-height: 1.4;
+}
+.course-map h3 span {
+  color: #06695f;
+  margin-right: 24px;
+}
+.course-map ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 3px solid #a8c6ce;
+}
+.course-map li {
+  position: relative;
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #243f58;
+}
+.course-map li::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 4px solid #547488;
+  border-radius: 50%;
+}
+.course-map li a, .course-map [aria-current] {
+  display: block;
+  padding: 23px 0 15px;
+  color: inherit;
+  text-decoration: none;
+}
+.course-map li b { display: block; font-size: 28px; }
+.course-map li a b { text-decoration: underline; text-underline-offset: 4px; }
+.course-map [aria-current] { background: #d5f7ed; color: #07574f; }
+.course-map [aria-current]::before { border-color: #08776b; background: #08776b; }
+.course-map a:focus-visible { outline: 4px solid #2756ba; outline-offset: 3px; }
+.course-map .course-home { position: absolute; right: 72px; top: 60px; font-size: 20px; color: #07574f; }
