@@ -40,8 +40,9 @@ const decks = [
   ['第3回','03/03-index.html',[[2,7],[9,12],[15,23],[25,30],[32,41]]],
   ['単独研修','workshops/ai-app-intro/index.html',[[4,8],[10,12],[14,15],[17,24],[31,31]],n=>'s'+String(n).padStart(2,'0')],
   ['Web補足','supplements/web-app-preview/index.html',[[7,9],[16,19],[27,29],[33,35]],String],
-  ['第4回（案）','04/04-index.html',[[1,31]]],
-  ['第5回（案）','05/05-index.html',[[1,37]]]
+  ['第4回（案）','04/04-index.html',[[1,28]]],
+  ['第5回（案）','05/05-index.html',[[1,26]]],
+  ['第5回（補足）','supplements/parallel-development/index.html',[[1,19]]]
 ];
 const byId = id => document.getElementById(id);
 const frame = document.querySelector('iframe');
@@ -67,6 +68,8 @@ function warn(text) {
 }
 async function show(changed) {
   const request=++navigation;
+  before.disabled=decks[deck.selectedIndex][1].includes('parallel-development/');
+  if(before.disabled) changed=true;
   current=changed;
   const [,path,,anchor=n=>'slide-'+n] = decks[deck.selectedIndex];
   const target = path+'#'+anchor(topic.value);
