@@ -27,7 +27,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 ### 継続学習：GitHub × AI 勉強会シリーズ
 
 基礎編では、AIと一緒に安全にアプリを開発します。発展編では、品質を確かめ、チームで継続的に開発・改善します。
-旧第2.5回まで受講した方は発展編 第4回から始めてください。配布済みのURLは同じテーマの教材を開きます。
+旧第2.5回まで受講した方は発展編 第4回から始めてください。以前の個別教材のURLは廃止しました。教材ポータルから開き直してください。
 
 | 現在 | 旧 | テーマ | 教材 |
 |---|---|---|---|
@@ -38,7 +38,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 | 発展編 第5回 | 第4回 | AI開発の品質を高める | [スライド案](https://lgug-jp.github.io/github-ai-workshop/05/index.html)・[講師ノート](docs/05/instructor-notes.md) |
 | 発展編 第6回 | 第5回 | AIと一緒につくる共同開発基盤 | [スライド案](https://lgug-jp.github.io/github-ai-workshop/06/index.html)・[講師ノート](docs/06/instructor-notes.md) |
 
-[実習カード：何ができたら完了か](docs/acceptance-card.md) を使うと、第2回のIssue案を第3回の実装と第5回の受入判断に引き継げます。
+[実習カード：何ができたら完了か](docs/resources/acceptance-card.md) を使うと、第2回のIssue案を第3回の実装と第5回の受入判断に引き継げます。
 
 ### 補足教材・技術図解
 
@@ -50,7 +50,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 ### 講師・教材を配布する方へ
 
-- [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/speaker-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
+- [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/instructor-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
 - 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
 - スライドを作成・修正する方は、[教材デザインガイド](planning/slide-design.md)を参照してください。
 - 各回の学習目標・時間配分と今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
@@ -99,12 +99,12 @@ github-ai-workshop/
 ├── docs/                # GitHub Pagesの公開対象
 │   ├── index.html       # 教材ポータル
 │   ├── assets/          # ポータルの画像とスタイル、教材の共通図解
+│   ├── resources/       # 各回で共用する実習カード
 │   ├── supplements/     # 補足教材・技術図解
 │   ├── workshops/       # 単独開催型の職場研修・体験教材
 │   │   └── ai-app-intro/
 │   ├── 01/              # 第1回スライド・画像
 │   ├── 02/              # 第2回スライド・画像・配布資料・ノート
-│   ├── 02-5/            # 旧第2.5回の配布URLから第3回へ転送
 │   ├── 03/              # 第3回スライド
 │   ├── 04/              # 第4回スライド・AI Workspace・ノート
 │   ├── 05/              # 品質とレビューのスライド案・ノート

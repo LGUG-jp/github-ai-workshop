@@ -5,12 +5,12 @@ AI と相談し、おみくじの改善案と完了条件を **Issue 案**（課
 
 - [投影用スライド](https://lgug-jp.github.io/github-ai-workshop/02/index.html)（39 枚、16:9、1280×720）
 - [配布用プロンプトと Issue 案の記入例](prompts.md)
-- [講師用ノート](speaker-notes.md)（スライドでは N キーで表示）
+- [講師用ノート](instructor-notes.md)（スライドでは N キーで表示）
 - [おみくじの教材リポジトリ](https://github.com/LGUG-jp/github-ai-workshop-demo)
 
 ## 準備
 
-[実習カード](../acceptance-card.md) の「変更前に決める」を手元にコピーします。
+[実習カード](../resources/acceptance-card.md) の「変更前に決める」を手元にコピーします。
 AI を使う場合は、所属団体が許可した端末と利用環境で、送信先と入力できる情報を確認してください。
 実業務の資料、個人情報、非公開情報、認証情報は入力せず、公開教材と架空データだけを使います。
 許可が不明なら送信せず、20 枚目の会話例と手元のメモで進めます。
