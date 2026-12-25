@@ -272,6 +272,15 @@
 #fault-demo .lab-caption{margin-top:24px;font-size:21px}
 @media screen and (prefers-reduced-motion:no-preference){
   .active .fault-line.show-result span,.active .fault-line.show-result strong{animation:show-check .36s ease-out both}
+  .active .reservation-path li:nth-child(-n+3){animation:show-check .45s ease-out backwards}
+  .active .reservation-path li:nth-child(2){animation-delay:.65s}
+  .active .reservation-path li:nth-child(3){animation-delay:1.3s}
+  .active .reservation-path li:nth-child(n+4){animation:booking-blocked .45s 2s ease-out backwards}
+  .active .reservation-path li:nth-child(4):before{animation:booking-stop .65s 2.2s ease-out backwards}
+  .active .reservation-gap{animation:show-check .45s 2.9s ease-out backwards}
+  .active .reservation-check{animation:show-check .45s 3.7s ease-out backwards}
+  @keyframes booking-blocked{from{opacity:.35}}
+  @keyframes booking-stop{0%{opacity:0;transform:scale(.6)}50%{opacity:1;transform:scale(1.6)}}
   .active .fault-line.show-result strong{animation-delay:.32s}
   .active .fault-line+.fault-line.show-result span{animation-delay:.58s}
   .active .fault-line+.fault-line.show-result strong{animation-delay:.92s}
