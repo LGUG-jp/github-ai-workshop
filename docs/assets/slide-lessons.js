@@ -105,9 +105,8 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
       const span=document.createElement('span');span.textContent=line;span.dataset.label=labels[i];
       if(i)pre.append('\n');pre.append(span);
     });
-    body.innerHTML=`<div class="tools">${['全体',...labels].map(button).join('')}</div><div class="writing"></div>`;
+    body.innerHTML='<div class="writing"></div>';
     find('.writing').append(...prompts);
-    choose('.tools button', index=>all('pre span').forEach((s,i)=>s.classList.toggle('current',i+1===index)));
   }
 
   function skills() {
@@ -149,13 +148,13 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
       '確認した変更が、元の版にも入る'
     ];
     body.innerHTML = `<div class="journey"><div class="steps">${stages.join('')}</div>
-      <div class="versions"><div class="tools">おみくじの表示例 ${button('再生')}${button('最初に戻す')}</div>
+      <div class="versions"><b>おみくじの表示例</b>
       <div aria-live="polite"><h3></h3>
         <div class="version"><b>元の版</b><span></span></div>
         <div class="version"><b>作業用の版</b><span></span></div>
       </div><p>取り込みと、利用者への公開は別の操作です。</p></div></div>
       <div class="paper">実装で作業用の版に時刻を追加。人が確認し、Merge で元の版に反映します。</div>`;
-    playback('.steps button', i => {
+    choose('.steps button', i => {
       const [main,work] = all('.version span');
       const result = timed => timed ? '大吉　抽選時刻 09:00:00' : '大吉　時刻なし';
       find('h3').textContent = messages[i];

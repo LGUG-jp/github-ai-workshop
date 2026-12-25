@@ -28,7 +28,7 @@
 .atlas>div:first-child>div{grid-template-columns:65px auto;min-height:148px;align-content:center}
 .atlas>div:first-child b{font-size:38px}.atlas>div:first-child span{grid-column:2;font-size:25px;color:var(--ink)}
 .atlas small{font:700 21px monospace}.atlas b{font-size:24px}
-.writing{display:grid;grid-template-columns:32% 1fr;gap:36px;height:319px}
+.writing{display:grid;grid-template-columns:32% 1fr;gap:36px;margin-top:30px}
 .lesson .writing .w-prompt{border:0;border-radius:0;background:none;padding:0;gap:7px;color:var(--ink);overflow:visible}
 .writing .w-prompt-head{border-bottom:2px solid var(--rule);padding-bottom:6px;font-size:21px}
 .lesson .writing pre{font:22px/1.42 system-ui;white-space:pre-wrap;overflow:visible;background:none;color:var(--ink);padding:0;margin:0}
@@ -55,7 +55,6 @@
 .steps button small{font-weight:500}
 .lesson .steps button[aria-pressed=true]{background:#e1f4ef;color:var(--sea);box-shadow:inset 6px 0 var(--sea)}
 .lesson .steps button:nth-child(3) b{color:var(--sea)}
-.versions .tools{justify-content:space-between}
 .versions h3{margin:29px 0 15px;min-height:76px;font-size:26px}
 .version{display:grid;grid-template-columns:170px 1fr;align-items:center;padding:8px 0;border-top:1px solid var(--rule)}
 .version span{padding:10px 14px;font-variant-numeric:tabular-nums}
