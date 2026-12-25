@@ -279,6 +279,97 @@
 </style>
   <link rel="stylesheet" href="../assets/slide-lessons.css">
   <script defer src="../assets/slide-lessons.js"></script>
+  <style>
+    /* 選んだ工程・ファイルと、その説明を対にする。印刷時は全項目を展開。 */
+    .walk{flex:1;min-height:0;display:grid;align-items:center;gap:40px;grid-template-columns:41% 1fr;color:var(--navy);font-size:24px;line-height:1.5}
+    .walk .pick-list{display:grid;gap:10px}
+    .pick-list strong~button{position:relative;margin-left:32px}
+    .pick-list strong~button:before{content:'';position:absolute;right:100%;top:-12px;height:calc(50% + 12px);width:18px;border-left:2px solid #7995ab;border-bottom:2px solid #7995ab}
+    .pick-list strong~button:not(:last-child):after{content:'';position:absolute;left:-20px;top:50%;height:calc(50% + 2px);border-left:2px solid #7995ab}
+    .walk button{border:1px solid #87a3b9;border-radius:8px;background:white;color:inherit;text-align:left;min-height:52px;padding:9px 16px;font-size:22px;font-weight:750;cursor:pointer}
+    .walk button[aria-pressed=true]{background:#075e58;color:white;border-color:#075e58}
+    .walk button:hover{text-decoration:underline;text-underline-offset:4px}
+    .walk button:focus-visible{outline:4px solid #2e60b0;outline-offset:2px}
+    .walk .explain{border-left:5px solid #17877b;padding:12px 0 12px 30px}
+    .walk .explain b{display:none}
+    .walk h3{font-size:31px;line-height:1.35;margin:0 0 18px}
+    .walk p{margin:12px 0 0}
+    .walk p:last-child{color:#075e58;font-weight:750}
+    .walk.across{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:14px}
+    .across .pick-list{display:flex;align-items:center;gap:12px}
+    .across .pick-list button{flex:1;text-align:center}
+    .across .pick-list button+button{position:relative;margin-left:25px}
+    .across .pick-list button+button:before{content:'→';position:absolute;right:calc(100% + 7px);color:#496883}
+    .illustration{flex:1;min-height:0;color:var(--navy);display:grid;align-items:center;font-size:24px;line-height:1.5;gap:24px}
+    .illustration :is(h3,p){margin:0}
+    .illustration h3{font-size:29px}
+    .illustration small{display:block;font-size:21px;font-weight:750;color:#476079}
+    .illustration strong,.illustration ins{color:#08665e;font-weight:800;text-decoration:none}
+    .illustration mark{background:#ffebaf;color:#633d06;border-radius:4px}
+    .echo{grid-template-columns:665px 104px 1fr;grid-template-rows:repeat(3,84px);align-content:center;gap:21px 15px}
+    .repeat-line{grid-column:1;display:flex;justify-content:space-between;align-items:center}
+    .repeat-line span,.chat p,.requests p{background:#e1edf7;border-radius:18px 18px 18px 2px;padding:14px 20px}
+    .repeat-line span{width:532px;text-align:right}
+    .echo svg{grid-column:2;grid-row:1/4;width:100%;fill:none;stroke:#11766a;stroke-width:4}
+    .once{grid-column:3;grid-row:1/4}
+    .once strong{display:block;margin-top:14px;font-size:37px;line-height:1.35}
+    .transfer{grid-template-columns:1fr 183px 1.13fr;gap:16px}
+    .chat,.requests,.issue-slip,.setting,.compare-mode,.definition,.review-example{display:grid;gap:16px}
+    .chat p{justify-self:start;font-size:22px}
+    .chat p:last-child{justify-self:end;background:#d4f2e9;border-radius:18px 18px 2px}
+    .filter{text-align:center;color:#08665e;font-size:20px}
+    .filter svg{display:block;width:148px;margin:auto}
+    .issue-slip{border:2px solid #acc0d2;border-top:7px solid #11766a;background:white;padding:24px;box-shadow:7px 7px #deebf3;font-size:22px}
+    .issue-slip h3{border-bottom:2px solid #d6e3ee;padding-bottom:10px}
+    .preference,.comparison,.proposal{grid-template-columns:39% 1fr;gap:60px}
+    .setting,.compare-mode,.definition{border-left:5px solid #11766a;padding:12px 0 12px 26px}
+    .illustration button{font-family:inherit;display:flex;align-items:center;gap:16px;background:none;color:var(--navy);border:0;font-weight:800;font-size:26px;min-height:56px;width:fit-content;cursor:pointer}
+    .illustration button:focus-visible{outline:4px solid #2e60b0;outline-offset:3px}
+    .switch-track{width:74px;height:40px;border-radius:24px;background:#58718a;padding:5px;display:flex}
+    .switch-track:before{content:'';background:white;border-radius:50%;width:30px;height:30px}
+    [aria-pressed=true] .switch-track{justify-content:flex-end;background:#08665e}
+    .illustration:not(:has([aria-pressed=true])) [data-on],.illustration:has([aria-pressed=true]) [data-off],.preference:has([aria-pressed=true]) mark{display:none}
+    .requests p{width:fit-content;font-size:26px}
+    .requests strong{margin-top:12px}
+    .proposal{grid-template-columns:33% 1fr;gap:64px}
+    .screens{display:flex;align-items:center;justify-content:space-evenly}
+    .screens>div{border:2px solid #7995ab;border-radius:12px;overflow:hidden;background:white;display:grid;min-width:196px;gap:5px;text-align:center;padding-bottom:10px}
+    .screens b{background:#234869;color:white;font-size:20px;padding:4px}
+    .screens strong{font-size:34px}
+    .screens span{color:#526781;font-size:21px}
+    .screens svg{width:112px}
+    .screens ins{background:#ccf3e3}
+    .review-example p{background:#e3eef7;padding:12px;font-size:22px;border-radius:4px 18px 18px}
+    .comparison{grid-template-columns:36% 1fr;gap:35px}
+    .comparison table{border-collapse:collapse;text-align:center;font-size:22px;background:white}
+    .comparison :is(td,th){padding:14px 10px;border-bottom:1px solid #b7c9d7}
+    .comparison thead{background:#234869;color:white}
+    .comparison tbody th{text-align:left}
+    .gate{align-content:center;gap:10px}
+    .gate svg{width:100%;height:204px}
+    .gate-labels{display:grid;grid-template-columns:29% 42% 29%;text-align:center;font-size:26px}
+    .gate-labels strong{color:#a34226}
+    .gate p{margin-top:20px;text-align:center;padding-top:16px;border-top:2px solid #b7c9d7}
+    @media print{
+      .illustration .switch-track{display:none}
+      .illustration .requests strong,.illustration .compare-mode p{display:block!important;font-size:21px;margin:0}
+      .illustration .requests mark{display:inline!important}
+      .illustration [data-off]:not(span):before{content:'オフ：'}
+      .illustration [data-on]:not(mark):before{content:'オン：'}
+      .comparison [data-on]{display:inline!important}
+      .comparison [data-off]{display:inline!important}
+      .comparison td [data-on]:before{content:' ／ '}
+    }
+    @media print{
+      .walk .pick-list{display:none}
+      .walk,.walk.across{display:block}
+      .walk .explain{padding:0;border:0}
+      .walk .explain>div,.walk .explain>div[hidden]{display:grid!important;grid-template-columns:22% 1fr 1fr;gap:0 15px;font-size:17px;line-height:1.23;padding:3px 0;border-bottom:1px solid #aec0d0}
+      .walk .explain b{display:block;grid-row:1/3;align-self:center}
+      .walk .explain h3{grid-column:2/4;margin:0 0 3px;font-size:18px}
+      .walk .explain p{margin:0}
+    }
+  </style>
   <link rel="stylesheet" href="../assets/course-map.css">
 </head>
 <body>
@@ -307,9 +398,9 @@
   </svg>
   <div id="stage">
   <main id="deck" aria-label="GitHub × AI 勉強会 第4回スライド">
-<section class="slide dark active" data-note="今日は AI の能力不足を補う手段と、人の意図を伝える手段を分けて考えます。スキルを入れるだけの講座ではありません。第3回未参加の方には講師実演で補います。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>発展編 第4回｜GITHUB × AI WORKSHOP</div><h1 class="hero-title">AIの開発環境を<br><span class="intro-highlight">育てる。</span></h1><p class="hero-lead">ルール・スキルの活用と、<br>AIの進化に合わせた環境づくり</p><div class="hero-side"><div class="mini-panel"><b>AGENTS.md</b><p>プロジェクトで守ること</p></div><div class="mini-panel"><b>SKILL.md</b><p>必要なときに使う知識・手順</p></div><div class="mini-panel"><b>Issue</b><p>今回実現したいこと</p></div></div><div class="hero-footer"><span class="hero-metric">90分</span><span class="tag white">解説 × 実演 × 実習</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide dark active" data-note="今日は AI の能力不足を補う手段と、人の意図を伝える手段を分けて考えます。スキルを入れるだけの講座ではありません。第3回未参加の方には講師実演で補います。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>発展編 第4回｜GITHUB × AI WORKSHOP</div><h1 class="hero-title">AIの開発環境を<br><span class="intro-highlight">育てる。</span></h1><p class="hero-lead">自分の好み、みんなのルール、<br>繰り返す作業を分けてみよう。</p><div class="hero-side"><div class="mini-panel"><b>AGENTS.md</b><p>プロジェクトで守ること</p></div><div class="mini-panel"><b>SKILL.md</b><p>必要なときに使う知識・手順</p></div><div class="mini-panel"><b>カスタム指示</b><p>自分の説明の好み</p></div></div><div class="hero-footer"><span class="hero-metric">90分</span><span class="tag white">解説 × 実演 × 実習</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-第3回で結果の確定時刻を表示した際、AIに繰り返し伝えた条件を一つ聞く。未参加者は教材の参照か実演で補う。操作をもう一度全部説明しない。"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">ここまでの流れ</h2><p class="subtitle">個人で開発できるようになったら、繰り返す仕事を仕組みにする。</p><div class="w-body">
+第3回で結果の確定時刻を表示した際、AIに繰り返し伝えた条件を一つ聞く。未参加者は教材の参照か実演で補う。操作をもう一度全部説明しない。"><div class="kicker"><span class="line"></span>01 · 振り返りとAIの進化（5分）</div><h2 class="title">ここまでの流れ</h2><p class="subtitle">個人で開発できるようになったら、繰り返す仕事を仕組みにする。</p><div class="w-body">
 <dl class="s3-list s3-track">
   <div><dt>第1・2回</dt><dd>開発の流れ → Issue案と完了条件</dd></div>
   <div><dt>第3回</dt><dd>自分の環境で時刻表示を実装・確認し、マージ</dd></div>
@@ -318,38 +409,67 @@
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-今日の最低到達点は自作スキルの案と内容確認。導入まで完走できない場合も、設計と比較を体験できればよい。"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">今日できるようになること</h2><p class="subtitle">繰り返し使う指示や手順を整え、AIに許す操作を決める。</p><div class="w-body">
-<dl class="s3-list s3-track">
-  <div><dt>使い分ける</dt><dd><b>指示の置き場所</b>　カスタム指示・AGENTS.md・Skills・Issue</dd></div>
-  <div><dt>探して試す</dt><dd><b>外部Skillの候補</b>　出所と動作を確認し、必要なら導入</dd></div>
-  <div class="s3-focus"><dt>自分でつくる</dt><dd><b>自分のSKILL.md案</b>　繰り返す作業を小さなSkillにする</dd></div>
-  <div><dt>取捨選択する</dt><dd><b>維持する根拠</b>　AIの進化に合わせて維持・統合・削除</dd></div>
-</dl><div class="s3-key">今日の到達点　自分のSKILL.md案を作り、内容を確認する</div>
+繰り返した言葉を一つ挙げてもらいます。例は架空の会話です。未参加者はこの例を使います。設定変更や導入は不要です。"><div class="kicker"><span class="line"></span>01 · 振り返りとAIの進化（5分）</div><h2 class="title">第3回で、何度も伝えたことは？</h2><p class="subtitle">おみくじの改善を頼んだときの会話を振り返ります。</p><div class="w-body">
+<div class="illustration echo">
+  <div class="repeat-line"><b>Issue 案</b><span>投稿はまだ。<mark>用語に説明を付けて。</mark></span></div>
+  <div class="repeat-line"><b>実装</b><span>抽選はそのまま。<mark>用語に説明を付けて。</mark></span></div>
+  <div class="repeat-line"><b>レビュー</b><span>差分を見せて。<mark>用語に説明を付けて。</mark></span></div>
+  <svg viewBox="0 0 104 290" aria-hidden="true"><path d="M6 40H28Q50 40 50 62V228Q50 250 28 250H6M6 145H96M82 131L96 145L82 159"/></svg>
+  <div class="once"><small>3回とも同じお願い</small><strong>毎回書かずに<br>済む方法は？</strong></div>
+</div>
+<div class="w-note">今日持ち帰るもの：自分用のカスタム指示案、プロジェクト用の AGENTS.md 例、小さな Skill 案。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-AIの能力進歩により補助指示の必要性が変わる。OpenAI Developers「Rethinking skills and prompts for GPT-6 Astra」（2026-09-11）も旧来の詳細な指示を再評価する考え方を示す。性能比較の実測ではない。https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">AIが進化すると、工夫も変わる</h2><p class="subtitle">以前必要だった細かな指示が、今は不要な場合もある。</p><div class="w-body">
+AIの能力進歩により補助指示の必要性が変わる。OpenAI Developers「Rethinking skills and prompts for GPT-6 Astra」（2026-09-11）も旧来の詳細な指示を再評価する考え方を示す。性能比較の実測ではない。https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra"><div class="kicker"><span class="line"></span>01 · 振り返りとAIの進化（5分）</div><h2 class="title">AIが進化すると、工夫も変わる</h2><p class="subtitle">以前必要だった細かな指示が、今は不要な場合もある。</p><div class="w-body">
 <table class="w-table s3-compare"><thead><tr><th scope="col">観点</th><th scope="col">以前は細かな補助が必要</th><th scope="col">今は任せられる場合が増えた</th></tr></thead>
 <tbody><tr><th scope="row">進め方</th><td>手順を一つずつ指定</td><td>自然な依頼で進める</td></tr>
 <tr><th scope="row">情報の集め方</th><td>長い定型プロンプト</td><td>AIが必要な情報を調べる</td></tr>
 <tr><th scope="row">人の役割</th><td>苦手な処理を補う</td><td>人は目的・判断に集中</td></tr></tbody></table><div class="w-note">モデル・ツール・タスクによって異なる。すべての工夫が不要になったわけではない。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-例：おみくじの時刻を更新するという要件はAIが勝手に決められない。どのファイルを読むかは状況によって任せられる。秘密情報の保護や必須検証はモデルの性能を理由に廃止しない。"><div class="kicker"><span class="line"></span>01 · 導入（10分）</div><h2 class="title">減らせる指示と、残す指示</h2><p class="subtitle">AIの能力不足を補うための指示と、人の意図を伝える指示は別。</p><div class="w-body">
-<table class="w-table s3-compare"><thead><tr><th scope="col">観点</th><th scope="col">見直せるもの</th><th scope="col">残すもの</th></tr></thead>
-<tbody><tr><th scope="row">手順と目的</th><td>AIが自分で考えられる手順</td><td>目的・業務要件・制約</td></tr>
-<tr><th scope="row">定型文と条件</th><td>重複する定型文</td><td>受入条件・機密保護・権限</td></tr>
-<tr><th scope="row">参照と検証</th><td>不要な全資料読み込み</td><td>固有の知識・必須検証</td></tr></tbody></table><div class="w-note">指示を短くすることと、必要な情報をなくすことは違う。</div>
+MCPやExtensionは導入実習をしない。製品名称は例。スキル内の文言と実行権限の制御は別で、スクリプトが付属することもある。
+【連携教材】時間内なら別タブで全体図を30〜60秒紹介。OMPは役割別の設定例。他の環境は講師の申告に基づく。製品の指定や同じ設定の導入は求めない。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>02 · 開発スタイルの使い分け（10分）</div><h2 class="title">Skillとツールは同じではない</h2><p class="subtitle">AIが何を知るか、何を実行できるかを分ける。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">種類</th><th scope="col">役割</th><th scope="col">例</th></tr></thead><tbody><tr><td>モデル</td><td>判断・推論</td><td>AIの頭脳</td></tr><tr><td>エージェント</td><td>モデルとツールの実行環境</td><td>Codex / Antigravity / OMP</td></tr><tr><td>Skill</td><td>再利用する知識・手順</td><td>SKILL.md</td></tr><tr><td>CLI</td><td>独立したプログラム</td><td>git / gh</td></tr><tr><td>MCP</td><td>外部情報・ツールとの接続</td><td>対応するサーバー</td></tr><tr><td>Extension / プラグイン</td><td>機能や実行方法を拡張</td><td>製品固有の拡張</td></tr></tbody></table><div class="w-note">ハーネスはAIが働く「空間」。実行環境・権限・承認・検証を整える。　<a class="workspace-link" href="ai-workspace.html#overview" rel="noopener noreferrer" target="_blank">講師の実際のAI開発環境を見る ↗</a></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+三つは製品の分類ではなく、作業の進め方です。作業先と公開範囲の確認を省きません。"><div class="kicker"><span class="line"></span>02 · 開発スタイルの使い分け（10分）</div><h2 class="title">どこまでAIに任せる？</h2><p class="subtitle">相談だけなら、ファイルを編集する権限は要りません。</p><div class="w-body">
+<div class="walk across"><div class="pick-list" role="group" aria-label="開発スタイル">
+  <button type="button" aria-pressed="true">会話で相談</button>
+  <button type="button" aria-pressed="false">手元で作業</button>
+  <button type="button" aria-pressed="false">共有してレビュー</button>
+</div><div class="explain" aria-live="polite">
+  <div><b>会話で相談</b><h3>困りごとを、試せる条件にする</h3><p>「いつ引いたか分からない」から、表示する瞬間を相談します。</p><p>受け取るもの：決めた条件と未決の質問。</p></div>
+  <div hidden><b>手元で作業</b><h3>自分の練習用コピーで試す</h3><p>必要なファイルを確認して、変更案と差分を見ます。</p><p>受け取るもの：手元で動かせる変更と確認結果。</p></div>
+  <div hidden><b>共有してレビュー</b><h3>別の人が確認できる形にする</h3><p>承認を得て、自分の作業先で変更を提案します。</p><p>受け取るもの：PR、指摘、対応した根拠。</p></div>
+</div></div>
+<div class="w-note">モデルが同じでも、使う場所と許可した操作によって、できることは変わります。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-例を参加者に尋ねる。何度も同じ指示をすることが負担なら、置く場所を変える。頻繁でも必要性が薄い指示は削除候補。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">毎回同じことを伝えていない？</h2><p class="subtitle">同じ指示を繰り返すなら、置き場所を変えてみる。</p><div class="w-body">
-<div class="s3-key">作業A・B・Cで毎回指示　→　普段の指示は仕組みに</div><table class="w-table s3-compare"><thead><tr><th scope="col">繰り返す指示</th><th scope="col">置き場所の例</th><th scope="col">第2回の視点</th></tr></thead>
-<tbody><tr><th scope="row">日本語で説明して。</th><td>カスタム指示に置く</td><td>コンテキスト</td></tr>
-<tr><th scope="row">既存機能を壊さないで。</th><td>共通ルールに置く</td><td>コンテキスト</td></tr>
-<tr><th scope="row">テストして。</th><td>必要な作業手順だけ呼ぶ</td><td>スキル</td></tr>
-<tr><th scope="row">今回の目的を伝える。</th><td>その都度、Issueに書く</td><td>プロンプト</td></tr></tbody></table><div class="w-note">ただし、AIが元からできることまで全てルールにしない。</div>
+計画モードの名称や制限は環境で異なります。編集権限は別に確認します。第3回の手順に沿って選択してください。"><div class="kicker"><span class="line"></span>02 · 開発スタイルの使い分け（10分）</div><h2 class="title">工程を選んで、AIと人の役割を比べる</h2><p class="subtitle">第3回の作業を例に、AIに渡すものと、人が決めることを確認します。</p><div class="w-body">
+<div class="walk across"><div class="pick-list" role="group" aria-label="開発工程">
+  <button type="button" aria-pressed="true">壁打ち</button>
+  <button type="button" aria-pressed="false">Issue案</button>
+  <button type="button" aria-pressed="false">実装計画</button>
+  <button type="button" aria-pressed="false">実装</button>
+  <button type="button" aria-pressed="false">レビュー</button>
+</div><div class="explain" aria-live="polite">
+  <div><b>壁打ち</b><h3>チャットで目的を絞る</h3><p>渡す：いつ引いた結果か分からない、という困りごと。</p><p>人が決める：過去の履歴まで必要か。</p></div>
+  <div hidden><b>Issue案</b><h3>合意した条件を文章にする</h3><p>渡す：結果確定時の時刻だけを表示するという判断。</p><p>人が決める：下書きの範囲と、どこに登録するか。</p></div>
+  <div hidden><b>実装計画</b><h3>コードを読めるAIに計画だけ頼む</h3><p>渡す：Issue と、参照を許可したファイル。</p><p>人が決める：変更箇所と確認方法。まだ編集は許可しない。</p></div>
+  <div hidden><b>実装</b><h3>練習用ブランチで変更する</h3><p>渡す：承認した計画と変更してよい範囲。</p><p>人が確かめる：依頼外の保存処理や通信を加えていないか。</p></div>
+  <div hidden><b>レビュー</b><h3>別の視点で確かめる</h3><p>渡す：完了条件、変更差分、試した結果。</p><p>人が決める：指摘を採用するか。未確認なら取り込みを保留。</p></div>
+</div></div>
+<div class="w-note">壁打ちは「何を実現するか」。計画（プランモードなど）は「今のコードでどう実現するか」。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-標準化された階層ではなく重なりがある。今回はスキルが中心。空間・時間・経路は三つの視点を区別するための比喩（Moriの記事を参考）。ハーネスは設定・ツール・実行制御、ループは根拠と終了条件、グラフは役割と依存関係。第5・6回で深掘りする。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">AI駆動開発の6つの視点</h2><p class="subtitle">第2回で整理した、この勉強会独自の学習用分類。</p><div class="w-body">
+全文を別のAIに貼る前に、送信先と必要な情報を確認します。実際の業務情報を使わず、架空の例に限定します。"><div class="kicker"><span class="line"></span>02 · 開発スタイルの使い分け（10分）</div><h2 class="title">新しい会話に何を渡す？</h2><p class="subtitle">相談の途中で出た案を、合意済みの仕様と取り違えないようにします。</p><div class="w-body">
+<div class="illustration transfer">
+  <div class="chat"><small>相談中の会話</small><p>時計のように秒を進めますか？</p><p>履歴も残しますか？</p><p>どちらも不要。<b>今の結果だけ</b>で十分です。</p></div>
+  <div class="filter"><svg viewBox="0 0 158 154" aria-hidden="true"><path d="M4 10L102 56H150V98H102L4 144Z" fill="#d1eee6"/><path d="M20 77H135M120 62L135 77L120 92" fill="none" stroke="#08665e" stroke-width="5"/><path d="M18 26L40 48M40 26L18 48M18 106L40 128M40 106L18 128" stroke="#af4a25" stroke-width="5"/></svg><b>案と決定を分ける</b></div>
+  <div class="issue-slip"><small>次の会話に渡す Issue 案</small><h3>結果に確定時刻を表示</h3><p><b>決定</b>　待機中は固定。再抽選で更新。</p><p><b>対象外</b>　毎秒の更新・履歴の保存</p><p><b>未決</b>　結果欄のどこに置く？</p></div>
+</div>
+<div class="w-note">同じ前提で相談を続けるなら今の会話で。担当や工程を変えるなら、判断と根拠を渡します。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+標準化された階層ではなく重なりがある。今回はスキルが中心。空間・時間・経路は三つの視点を区別するための比喩（Moriの記事を参考）。ハーネスは設定・ツール・実行制御、ループは根拠と終了条件、グラフは役割と依存関係。第5・6回で深掘りする。"><div class="kicker"><span class="line"></span>02 · 開発スタイルの使い分け（10分）</div><h2 class="title">AI駆動開発の6つの視点</h2><p class="subtitle">第2回で整理した、この勉強会独自の学習用分類。</p><div class="w-body">
 <div class="s3-pair"><div><div class="s3-key">今回の中心｜何を読ませる？</div><dl class="s3-list s3-main">
   <div><dt>コンテキスト</dt><dd>必要な背景情報</dd></div>
   <div><dt>スキル</dt><dd>手順・専門知識の再利用</dd></div>
@@ -361,16 +481,113 @@ AIの能力進歩により補助指示の必要性が変わる。OpenAI Develope
 </dl></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-例示の場所は絶対ではない。繰り返しでも全員が守る条件ならリポジトリ側。人が何を許可したかとツールが実際にできる範囲も区別する。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">指示をどこに置く？</h2><p class="subtitle">用途と適用範囲で分ける。優先順位の図ではない。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">場所</th><th scope="col">役割</th><th scope="col">例</th></tr></thead><tbody><tr><td>カスタム指示</td><td>個人の普段の方針</td><td>日本語で説明</td></tr><tr><td>AGENTS.md 等</td><td>プロジェクトの継続ルール</td><td>既存仕様・必須検証</td></tr><tr><td>Skills</td><td>特定作業の知識・手順</td><td>Issue案の作成</td></tr><tr><td>プロンプト / Issue</td><td>今回の目的・完了条件</td><td>抽選時刻を表示</td></tr><tr><td>テスト / 権限制御</td><td>機械的な検証・制限</td><td>失敗時は取り込まない</td></tr></tbody></table><div class="w-note">読み込み方や優先関係は製品ごとに異なる。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+個人の好みは共有ルールとは違います。希望が毎回守られる保証はなく、結果を確認します。"><div class="kicker"><span class="line"></span>03 · カスタム指示と個人設定（15分）</div><h2 class="title">毎回のお願いを一つ減らす</h2><p class="subtitle">「指示を使う」を切り替えて、毎回の質問から何が消えるか見てみましょう。</p><div class="w-body">
+<div class="illustration preference" data-demo>
+  <div class="setting"><small>カスタム指示の模型</small><button type="button" aria-pressed="false"><span class="switch-track"></span>指示を使う</button><p>専門用語は、最初に使うときに短い例を添えて説明してください。</p></div>
+  <div class="requests" aria-live="polite"><small>AIに送る質問の例</small>
+    <p>PRって何？<mark>　短い例も付けて。</mark></p>
+    <p>差分って何？<mark>　短い例も付けて。</mark></p>
+    <strong data-off>質問のたびに同じお願いを追加</strong><strong data-on>一度書いた方針を、別の質問でも使う</strong>
+  </div>
+</div>
+<div class="w-note">別の仕事でも使いたい方針を一つ選びます。今回の抽選時刻の仕様は Issue に残します。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-架空の教材用例。実際には既存のAGENTS.mdを調べ、上書きしない。Codex公式では起動時に範囲別のAGENTS.mdを読み込む。Antigravityもルールを扱うが探索と適用は製品別。https://learn.chatgpt.com/docs/agent-configuration/agents-md ／ https://antigravity.google/docs/rules/"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">AGENTS.md：リポジトリの案内板</h2><p class="subtitle">そのプロジェクトで守るルール・参照先を共有する。</p><div class="w-body">
-<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>架空のおみくじ教材用 AGENTS.md</b><button type="button" class="copy-button">コピー</button></div><pre># 開発ルール
+一時チャットでパーソナライズを選べる場合、既存メモリなどを参照するか開始前に確認します。通常の会話に保存すると扱いが変わります。公式資料は付録にあります。"><div class="kicker"><span class="line"></span>03 · カスタム指示と個人設定（15分）</div><h2 class="title">新しい会話でも、前の情報を使う？</h2><p class="subtitle">ChatGPT を例に、会話を始める前に確認する項目を選びます。</p><div class="w-body">
+<div class="walk"><div class="pick-list" role="group" aria-label="個人設定と会話">
+  <button type="button" aria-pressed="true">カスタム指示</button>
+  <button type="button" aria-pressed="false">メモリ</button>
+  <button type="button" aria-pressed="false">会話履歴</button>
+  <button type="button" aria-pressed="false">一時チャット</button>
+</div><div class="explain" aria-live="polite">
+  <div><b>カスタム指示</b><h3>自分が明示する方針</h3><p>例：「結論を先に、専門用語は短く説明して」。</p><p>使う設定なら、メモリとは別に回答に影響します。</p></div>
+  <div hidden><b>メモリ</b><h3>会話をまたいで使う情報</h3><p>好みなどを以前のやり取りから参照する場合があります。</p><p>設定画面で、参照範囲を確認します。</p></div>
+  <div hidden><b>会話履歴</b><h3>過去の会話を開き直す</h3><p>履歴が残ることと、別の会話から内容を参照することは別です。</p><p>メモリをオフにしても、過去の会話は消えません。</p></div>
+  <div hidden><b>一時チャット</b><h3>一時のままなら履歴に残らない</h3><p>メモリの作成・更新はしません。個人設定の利用は別に確認します。</p><p>一時的な保持があり得ます。非公開情報を入力してよい意味ではありません。</p></div>
+</div></div>
+<div class="w-note">表示や使える設定は環境によって異なります。個人情報・業務の非公開情報・認証情報は書きません。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+実習は2分。既存の個人設定は共有せず、例から一行だけ手元のメモに書きます。"><div class="kicker"><span class="line"></span>03 · カスタム指示と個人設定（15分）</div><h2 class="title">自分用の指示を一つ書く</h2><p class="subtitle">例から一行選び、自分が困った場面に合わせて書き換えます。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>持ち帰り 1｜カスタム指示案</b><button type="button" class="copy-button">コピー</button></div><pre>結論を先に、日本語で説明してください。
+専門用語には短い例を添えてください。
+簡単で実用的な方法を優先してください。
+前提が誤っていれば指摘してください。
+確認できないことは、未確認と書いてください。
+重要な変更は実行前に方針を説明してください。</pre><span class="copy-status" aria-live="polite"></span></div><div class="s3-guide"><dl class="s3-list">
+  <div><dt>選ぶ</dt><dd>分からない言葉が多かった？</dd></div>
+  <div><dt>書き換える</dt><dd>「初出の略語は正式名も添えて」</dd></div>
+  <div><dt>残す</dt><dd>手元のメモで十分です。設定の変更は任意です。</dd></div>
+</dl></div></div>
+<div class="w-note">「実行前に説明して」は依頼です。操作そのものを止めるには、権限や承認の設定も確認します。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+3分。設定を試す場合は本人が許可された環境で元の値を控え、一行だけ変え、新しい会話で比較し、終了時に戻します。メモリ等の条件も変わった場合は別の比較とします。"><div class="kicker"><span class="line"></span>03 · カスタム指示と個人設定（15分）</div><h2 class="title">同じ質問で、説明の違いを試す</h2><p class="subtitle">新しい会話を二つ使い、質問・モデル・参照資料をそろえます。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>共通の質問</b><button type="button" class="copy-button">コピー</button></div><pre>おみくじの抽選時刻を表示する変更を、
+PRで提案すると言われました。
+PRとは何ですか？</pre><span class="copy-status" aria-live="polite"></span></div><div class="s3-guide"><dl class="s3-list">
+  <div><dt>A｜そのまま</dt><dd>共通の質問だけを送ります。</dd></div>
+  <div><dt>B｜一文を追加</dt><dd>質問の前に「専門用語には短い例を添えて」と書きます。</dd></div>
+  <div><dt>比べる</dt><dd>説明の具体性と、余計な提案の有無を見ます。</dd></div>
+</dl></div></div>
+<div class="w-note">個人設定を変えない練習です。AIを使えない場合は、次の回答例で比べます。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+両方で意味が分かった人には、例が毎回必要かを尋ねます。追加した指示だけで差が生じたとは断定しません。"><div class="kicker"><span class="line"></span>03 · カスタム指示と個人設定（15分）</div><h2 class="title">どちらなら、次の操作を説明できる？</h2><p class="subtitle">説明用に作った回答例です。実際のAIの出力や性能比較ではありません。</p><div class="w-body">
+<div class="illustration proposal">
+  <div class="definition"><small>A　定義だけ</small><h3>PR（プルリクエスト）</h3><p>変更を取り込んでもらうための提案です。</p></div>
+  <div class="review-example"><small>B　おみくじの変更を例に説明</small>
+    <div class="screens"><div><b>変更前</b><strong>大吉</strong><span>時刻なし</span></div>
+    <svg viewBox="0 0 140 60" aria-hidden="true"><path d="M4 30H130M108 9L130 30L108 51" stroke="#08665e" stroke-width="5" fill="none"/></svg>
+    <div><b>変更案</b><strong>大吉</strong><ins>14:08:06</ins></div></div>
+    <p>「抽選時刻を足しました。取り込む前に見てください」<br>こうして違いを見せて相談するのが <b>PR</b> です。</p>
+  </div>
+</div>
+<div class="w-note">例が役立つ場面だけ残します。回答が長くなっただけなら、一文を短くして試します。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+前の実習は指示文の比較です。個人設定の保存機能自体が働いたことの証明ではありません。実演できない場合は比較設計の違いだけを説明します。"><div class="kicker"><span class="line"></span>03 · カスタム指示と個人設定（15分）</div><h2 class="title">何を変えたかで、比較の意味が変わる</h2><p class="subtitle">「個人設定も変える」を切り替えて、AとBで違うところを数えてください。</p><div class="w-body">
+<div class="illustration comparison" data-demo>
+  <div class="compare-mode"><small>比較条件の模型</small><button type="button" aria-pressed="false"><span class="switch-track"></span>個人設定も変える</button>
+    <p data-off>変えたのは<b>一文だけ</b>。<br>説明の違いを比べます。</p><p data-on>メモリの参照条件も変化。<br><b>一文だけの効果とは言えません。</b></p>
+  </div>
+  <table aria-live="polite"><thead><tr><th>比べる条件</th><th>A</th><th>B</th></tr></thead><tbody>
+    <tr><th scope="row">質問</th><td>PRとは？</td><td>PRとは？</td></tr>
+    <tr><th scope="row">モデル・資料</th><td colspan="2">同じものを使う</td></tr>
+    <tr><th scope="row">冒頭の一文</th><td>なし</td><td><mark>＋ 短い例を添えて</mark></td></tr>
+    <tr><th scope="row">メモリの参照</th><td>なし</td><td><span data-off>なし</span><mark data-on>あり</mark></td></tr>
+  </tbody></table>
+</div>
+<div class="w-note">設定を変更した人は元に戻します。結果が同じでも、追加が不要という判断に役立ちます。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+例示の場所は絶対ではない。繰り返しでも全員が守る条件ならリポジトリ側。人が何を許可したかとツールが実際にできる範囲も区別する。"><div class="kicker"><span class="line"></span>04 · プロジェクトのルール（10分）</div><h2 class="title">指示をどこに置く？</h2><p class="subtitle">用途と適用範囲で分ける。優先順位の図ではない。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">場所</th><th scope="col">役割</th><th scope="col">例</th></tr></thead><tbody><tr><td>カスタム指示</td><td>個人の普段の方針</td><td>日本語で説明</td></tr><tr><td>AGENTS.md 等</td><td>プロジェクトの継続ルール</td><td>既存仕様・必須検証</td></tr><tr><td>Skills</td><td>特定作業の知識・手順</td><td>Issue案の作成</td></tr><tr><td>プロンプト / Issue</td><td>今回の目的・完了条件</td><td>抽選時刻を表示</td></tr><tr><td>テスト / 権限制御</td><td>機械的な検証・制限</td><td>失敗時は取り込まない</td></tr></tbody></table><div class="w-note">読み込み方や優先関係は製品ごとに異なる。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+フォルダの一番上に各ファイルが並ぶ例です。AIもREADMEを読めます。役割の違いを示す例であり、読み手の制限ではありません。"><div class="kicker"><span class="line"></span>04 · プロジェクトのルール（10分）</div><h2 class="title">ファイルを選んで、役割を確かめる</h2><p class="subtitle">おみくじアプリのフォルダ例です。実際の教材と構成が異なる場合があります。</p><div class="w-body">
+<div class="walk"><div class="pick-list" role="group" aria-label="おみくじアプリのファイル"><strong>github-ai-workshop-demo/</strong>
+  <button type="button" aria-pressed="true">README.md</button>
+  <button type="button" aria-pressed="false">AGENTS.md</button>
+  <button type="button" aria-pressed="false">index.html</button>
+  <button type="button" aria-pressed="false">style.css</button>
+  <button type="button" aria-pressed="false">script.js</button>
+</div><div class="explain" aria-live="polite">
+  <div><b>README.md</b><h3>人が最初に開く案内</h3><p>このアプリは何をする？　どう起動して試す？</p><p>例：index.html を開き、「引く」を押す。</p></div>
+  <div hidden><b>AGENTS.md</b><h3>この場所でAIが作業する前の案内</h3><p>共通の制約や、確認すべき資料への道順を書きます。</p><p>例：動作確認は README の手順に従う。</p></div>
+  <div hidden><b>index.html</b><h3>画面に置くもの</h3><p>例：結果を表示する欄と、抽選ボタン。</p><p>結果欄のどこに時刻を置けるか確認します。</p></div>
+  <div hidden><b>style.css</b><h3>画面の見せ方</h3><p>例：文字の大きさやボタンの位置。</p><p>狭い画面で結果とボタンが重ならないか確かめます。</p></div>
+  <div hidden><b>script.js</b><h3>操作したときの動き</h3><p>例：結果が確定したら、時刻を一度だけ表示する。</p><p>押した瞬間と結果が確定した瞬間を区別します。</p></div>
+</div></div>
+<div class="w-note">README に書いた手順は複製せず、AGENTS.md から参照します。既存ファイルは上書きしません。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+架空の教材用例。実際には既存のAGENTS.mdを調べ、上書きしない。Codex公式では起動時に範囲別のAGENTS.mdを読み込む。Antigravityもルールを扱うが探索と適用は製品別。https://learn.chatgpt.com/docs/agent-configuration/agents-md ／ https://antigravity.google/docs/rules/"><div class="kicker"><span class="line"></span>04 · プロジェクトのルール（10分）</div><h2 class="title">AGENTS.md：リポジトリの案内板</h2><p class="subtitle">そのプロジェクトで守るルール・参照先を共有する。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>持ち帰り 2｜AGENTS.md の例</b><button type="button" class="copy-button">コピー</button></div><pre># 開発ルール
 
 - 既存のおみくじ抽選を維持する。
 - 実データ・認証情報を扱わない。
 - 変更範囲と確認結果を報告する。
-- UI変更時は既存の画面を確認する。
-- commit・pushは許可された範囲のみ。</pre><span class="copy-status" aria-live="polite"></span></div>
+- README の確認手順に従う。
+- commit・push は事前承認を得る。</pre><span class="copy-status" aria-live="polite"></span></div>
 <div class="s3-guide"><div class="s3-key">おみくじ教材 / AGENTS.md</div><dl class="s3-list ">
   <div><dt>いつ使う？</dt><dd>このリポジトリで作業するとき</dd></div>
   <div><dt>何を入れる？</dt><dd>固有の制約・品質基準・資料への案内</dd></div>
@@ -378,7 +595,39 @@ AIの能力進歩により補助指示の必要性が変わる。OpenAI Develope
 </dl></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-Skillはモデルを再学習させるものではない。名称・説明・本文・任意の関連資材を読み込むことで行動を支援する。すべての製品で同じ自動起動が保証されるわけではない。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">Skill：作業に応じて使うマニュアル</h2><p class="subtitle">特定の仕事を何度も行うとき、知識や手順をひとまとめにする。</p><div class="w-body">
+適用範囲は製品の公式資料で確認します。参照元の記述と実際の差分・検証結果の両方を確かめます。"><div class="kicker"><span class="line"></span>04 · プロジェクトのルール（10分）</div><h2 class="title">ルールを読んだか、どこで確かめる？</h2><p class="subtitle">既存の案内を調べます。新しく書くのは、必要な条件が抜けているときだけです。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>確認だけを依頼する</b><button type="button" class="copy-button">コピー</button></div><pre>今の作業場所で適用されるルールと、
+参照元のファイルを挙げてください。
+抽選時刻を追加するとき、
+何を変えずに、どう確認しますか？
+ファイルの変更や投稿はしないでください。</pre><span class="copy-status" aria-live="polite"></span></div><div class="s3-guide"><dl class="s3-list">
+  <div><dt>作業前</dt><dd>対象フォルダと既存ルールを確認。</dd></div>
+  <div><dt>回答の後</dt><dd>参照元を開き、該当箇所と照合。</dd></div>
+  <div><dt>根拠がない</dt><dd>読み込みは未確認。設定や対象範囲を再確認。</dd></div>
+</dl></div></div>
+<div class="w-note">読み込み方はツールごとに異なります。AIが「読みました」と答えただけでは判断しません。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+一例ずつ、選ぶ前に答えを聞きます。最後の例では、指示と実際に操作を止める仕組みを区別します。"><div class="kicker"><span class="line"></span>04 · プロジェクトのルール（10分）</div><h2 class="title">この一文、どこに置く？</h2><p class="subtitle">左の依頼を選び、誰が、いつ使う言葉かを考えます。</p><div class="w-body">
+<div class="walk"><div class="pick-list" role="group" aria-label="繰り返す指示">
+  <button type="button" aria-pressed="true">日本語で簡潔に説明して</button>
+  <button type="button" aria-pressed="false">抽選の確定時刻を表示して</button>
+  <button type="button" aria-pressed="false">既存の抽選と演出を維持して</button>
+  <button type="button" aria-pressed="false">毎回同じ手順でIssue案を作って</button>
+  <button type="button" aria-pressed="false">承認なしに外部へ送らないで</button>
+</div><div class="explain" aria-live="polite">
+  <div><b>日本語で簡潔に説明して</b><h3>カスタム指示</h3><p>どの仕事でも使いたい、自分の回答の好みです。</p><p>他の人の設定まで変える必要はありません。</p></div>
+  <div hidden><b>抽選の確定時刻を表示して</b><h3>Issue・今回の依頼</h3><p>今回実現する変更です。</p><p>完了条件：待つ間は固定、再抽選で置き換えます。</p></div>
+  <div hidden><b>既存の抽選と演出を維持して</b><h3>仕様書・プロジェクトのルール</h3><p>誰が作業しても守る条件は、共有する資料に残します。</p><p>AGENTS.md から参照先を示し、テストでも確認します。</p></div>
+  <div hidden><b>毎回同じ手順でIssue案を作って</b><h3>Skill</h3><p>特定の仕事を繰り返すための手順です。</p><p>目的と対象外を聞き、試せる完了条件にまとめます。</p></div>
+  <div hidden><b>承認なしに外部へ送らないで</b><h3>権限の制限・承認手順</h3><p>文章でのお願いだけでは、送信を止められません。</p><p>許可した送信先・操作を確認。制限できなければ実行しません。</p></div>
+</div></div>
+<div class="w-note">指示の優先順位ではなく、目的と適用範囲で選びます。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+1分考えてもらい、判断例ボタンを押す。既存抽選機能を壊さないという条件は受入テストでも確認できる。"><div class="kicker"><span class="line"></span>04 · プロジェクトのルール（10分）</div><h2 class="title">ミニクイズ：3つの依頼を仕分ける</h2><p class="subtitle">答えを先に決めず、自分ならどこへ置くか考える。</p><div class="w-body"><div class="s3-quiz"><h3>「既存の抽選機能を壊さない」「Issue案の作り方」「今回は時刻を表示」</h3><button class="reveal-button" type="button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>既存機能維持 → リポジトリのルール・受入条件<br>Issue案の作り方 → Skill<br>今回の時刻表示 → Issue / プロンプト</div></div><div class="w-note">複数の置き場所にまたがることもある。重複して管理しない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+Skillはモデルを再学習させるものではない。名称・説明・本文・任意の関連資材を読み込むことで行動を支援する。すべての製品で同じ自動起動が保証されるわけではない。"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">Skill：作業に応じて使うマニュアル</h2><p class="subtitle">特定の仕事を何度も行うとき、知識や手順をひとまとめにする。</p><div class="w-body">
 <div class="s3-key">仕事に合うSkillを選ぶ　例：issue-planner / SKILL.md</div><dl class="s3-list ">
   <div><dt>繰り返す仕事</dt><dd>Issue案を整理する</dd></div>
   <div><dt>専門的な知識</dt><dd>UI設計やWeb標準を確認する</dd></div>
@@ -386,7 +635,7 @@ Skillはモデルを再学習させるものではない。名称・説明・本
 </dl><div class="s3-key">必要時に使う　｜　目的に合うときだけ参照する</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-Agent Skills仕様ではYAML frontmatterのnameとdescriptionが必須。本文はMarkdown。実習ではAIに書いてもらい、人は用途と境界を確認する。https://agentskills.io/specification"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">SKILL.mdの中身</h2><p class="subtitle">最小構成は1フォルダと1ファイル。</p><div class="w-body">
+Agent Skills仕様ではYAML frontmatterのnameとdescriptionが必須。本文はMarkdown。実習ではAIに書いてもらい、人は用途と境界を確認する。https://agentskills.io/specification"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">SKILL.mdの中身</h2><p class="subtitle">最小構成は1フォルダと1ファイル。</p><div class="w-body">
 <div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>issue-planner/SKILL.md</b><button type="button" class="copy-button">コピー</button></div><pre>---
 name: issue-planner
 description: アプリの改善要望をIssue案に
@@ -402,15 +651,10 @@ description: アプリの改善要望をIssue案に
 </dl></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section data-lesson="skills" class="slide light" data-note="【トークスクリプト】
-講師は矢印に沿って段階を説明。現行Codexは名前・説明を最初に提示し、選択時に本文を読む。Antigravityにも必要時読込の説明がある。実装や設定は製品別。https://learn.chatgpt.com/docs/build-skills ／ https://antigravity.google/docs/skills/"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">必要な情報を、必要なときに読む</h2><p class="subtitle">段階的な情報開示（progressive disclosure）の模式図。</p><div class="w-body"><div class="s3-flow"><div class="s3-node"><small>01</small><h3>候補を見る</h3><p>名前・説明</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>02</small><h3>選ぶ</h3><p>今回の仕事に合うか</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>03</small><h3>本文を読む</h3><p>SKILL.md</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>04</small><h3>必要時だけ</h3><p>資料・scripts</p></div></div><div class="w-note">全スキルの全文を毎回読む仕組みとは限らない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
-<section class="slide light" data-note="【トークスクリプト】
-MCPやExtensionは導入実習をしない。製品名称は例。スキル内の文言と実行権限の制御は別で、スクリプトが付属することもある。
-【連携教材】時間内なら別タブで全体図を30〜60秒紹介。OMPは役割別の設定例。他の環境は講師の申告に基づく。製品の指定や同じ設定の導入は求めない。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">Skillとツールは同じではない</h2><p class="subtitle">AIが何を知るか、何を実行できるかを分ける。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">種類</th><th scope="col">役割</th><th scope="col">例</th></tr></thead><tbody><tr><td>モデル</td><td>判断・推論</td><td>AIの頭脳</td></tr><tr><td>エージェント</td><td>モデルとツールの実行環境</td><td>Codex / Antigravity / OMP</td></tr><tr><td>Skill</td><td>再利用する知識・手順</td><td>SKILL.md</td></tr><tr><td>CLI</td><td>独立したプログラム</td><td>git / gh</td></tr><tr><td>MCP</td><td>外部情報・ツールとの接続</td><td>対応するサーバー</td></tr><tr><td>Extension / プラグイン</td><td>機能や実行方法を拡張</td><td>製品固有の拡張</td></tr></tbody></table><div class="w-note">ハーネスはAIが働く「空間」。実行環境・権限・承認・検証を整える。　<a class="workspace-link" href="ai-workspace.html#overview" rel="noopener noreferrer" target="_blank">講師の実際のAI開発環境を見る ↗</a></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
-<section class="slide light" data-note="【トークスクリプト】
-1分考えてもらい、判断例ボタンを押す。既存抽選機能を壊さないという条件は受入テストでも確認できる。"><div class="kicker"><span class="line"></span>02 · 指示と開発環境（15分）</div><h2 class="title">ミニクイズ：どこに置く？</h2><p class="subtitle">答えを先に決めず、自分ならどこへ置くか考える。</p><div class="w-body"><div class="s3-quiz"><h3>「既存の抽選機能を壊さない」「Issue案の作り方」「今回は時刻を表示」</h3><button class="reveal-button" type="button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>既存機能維持 → リポジトリのルール・受入条件<br>Issue案の作り方 → Skill<br>今回の時刻表示 → Issue / プロンプト</div></div><div class="w-note">複数の置き場所にまたがることもある。重複して管理しない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+講師は矢印に沿って段階を説明。現行Codexは名前・説明を最初に提示し、選択時に本文を読む。Antigravityにも必要時読込の説明がある。実装や設定は製品別。https://learn.chatgpt.com/docs/build-skills ／ https://antigravity.google/docs/skills/"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">必要な情報を、必要なときに読む</h2><p class="subtitle">段階的な情報開示（progressive disclosure）の模式図。</p><div class="w-body"><div class="s3-flow"><div class="s3-node"><small>01</small><h3>候補を見る</h3><p>名前・説明</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>02</small><h3>選ぶ</h3><p>今回の仕事に合うか</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>03</small><h3>本文を読む</h3><p>SKILL.md</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>04</small><h3>必要時だけ</h3><p>資料・scripts</p></div></div><div class="w-note">全スキルの全文を毎回読む仕組みとは限らない。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
 講師の共有スキル一覧から抜粋。名前を覚えることが目標ではない。利用用途は手元の一覧による。個別スキルの現行版、依存、ライセンス、動作は導入前に確認する。
-【連携教材】AI Workspaceのスキル一覧を必要に応じて開き、用途別の絞り込みを実演。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">どんなスキルがある？</h2><p class="subtitle">開発だけでなく、文章や資料づくりにも応用できる。</p><div class="w-body">
+【連携教材】AI Workspaceのスキル一覧を必要に応じて開き、用途別の絞り込みを実演。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">どんなスキルがある？</h2><p class="subtitle">開発だけでなく、文章や資料づくりにも応用できる。</p><div class="w-body">
 <table class="w-table s3-compare"><thead><tr><th scope="col">やりたいこと</th><th scope="col">候補</th><th scope="col">出所</th></tr></thead>
 <tbody><tr><th scope="row">目的に合うSkillを探す</th><td>find-skills</td><td><a href="https://github.com/vercel-labs/skills" rel="noopener noreferrer" target="_blank" aria-label="find-skillsの配布元">配布元</a></td></tr>
 <tr><th scope="row">UI・UX設計</th><td>ui-ux-pro-max</td><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" rel="noopener noreferrer" target="_blank" aria-label="ui-ux-pro-maxの配布元">配布元</a></td></tr>
@@ -420,7 +664,7 @@ MCPやExtensionは導入実習をしない。製品名称は例。スキル内�
 <tr><th scope="row">防御目的の監査</th><td>security-audit</td><td><a href="https://github.com/cloudflare/security-audit-skill" rel="noopener noreferrer" target="_blank" aria-label="security-auditの配布元">配布元</a></td></tr></tbody></table><div class="w-note"><a class="workspace-link" href="ai-workspace.html#skills" rel="noopener noreferrer" target="_blank">共有スキル全11本・配布元を見る ↗</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-find-skillsがあれば候補探索に利用できる。なければ公式配布元や検索を使う。星数や人気は参考にとどめる。公開リポジトリのREADMEと対象版の実ファイルを確認する。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">探すところからAIに頼む</h2><p class="subtitle">「まず調べる」と「インストールする」を分ける。</p><div class="w-body">
+find-skillsがあれば候補探索に利用できる。なければ公式配布元や検索を使う。星数や人気は参考にとどめる。公開リポジトリのREADMEと対象版の実ファイルを確認する。"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">探すところからAIに頼む</h2><p class="subtitle">「まず調べる」と「インストールする」を分ける。</p><div class="w-body">
 <div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>探索を依頼する</b><button type="button" class="copy-button">コピー</button></div><pre>自治体職員向けのWebアプリを開発しています。
 UI/UXの改善に役立つスキルを探してください。
 
@@ -435,16 +679,22 @@ UI/UXの改善に役立つスキルを探してください。
 </dl></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-AIに確認を依頼しても、人が結果を確認する。READMEと実装が一致するとは限らない。書込み、シェル実行、ネットワーク、認証情報へのアクセスが必要かを確認。ライセンス未確認なら転用を決めない。所属団体が許可した環境と架空データを使う。「Issue案を作るだけなら、AIに投稿や書き込みを許しますか」と聞く。自団体の規程に沿って「提案のみ」と指示し、設定でも不要な権限を外す。権限や通信先を確認できなければ導入しない。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">外部スキルは、導入前に中身を見る</h2><p class="subtitle">Issue案を作るだけなら、AIに投稿まで許す？</p><div class="w-body">
-<dl class="s3-list s3-track">
-  <div><dt>出所と版</dt><dd>作者・配布元・対象コミット・ライセンス</dd></div>
-  <div><dt>実行すること</dt><dd>SKILL.md、scripts、外部通信、書込み</dd></div>
-  <div><dt>利用環境</dt><dd>OS・必要コマンド・依存・権限</dd></div>
-  <div><dt>業務上の安全</dt><dd>個人情報・機密情報・認証情報を渡さない</dd></div>
-</dl><div class="w-note">自団体の規程を指示と権限設定に反映する。例：提案のみ。投稿は許可しない。</div>
+最初に投稿してよいか挙手で聞きます。出所や通信の確認をAIの判断だけで済ませず、人が確認します。"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">外部Skillを入れる前に、何を確かめる？</h2><p class="subtitle">Issue の下書きを作るだけなのに、投稿できる権限を求められました。</p><div class="w-body">
+<div class="walk across"><div class="pick-list" role="group" aria-label="導入前の確認">
+  <button type="button" aria-pressed="true">配布元と版</button>
+  <button type="button" aria-pressed="false">中身</button>
+  <button type="button" aria-pressed="false">動作環境</button>
+  <button type="button" aria-pressed="false">判断</button>
+</div><div class="explain" aria-live="polite">
+  <div><b>配布元と版</b><h3>誰が、どの版を配布している？</h3><p>作者・配布元・対象の版・利用条件を確認します。</p><p>確認できなければ、導入せず手元の手順で進めます。</p></div>
+  <div hidden><b>中身</b><h3>何が実行される？</h3><p>SKILL.md と付属の処理を読み、書き込みや通信先を確認します。</p><p>実データ・非公開情報・認証情報は渡しません。</p></div>
+  <div hidden><b>動作環境</b><h3>何が必要？</h3><p>対応OS、必要なプログラム、権限を自分の練習環境と照合します。</p><p>許可された範囲を超える場合は導入しません。</p></div>
+  <div hidden><b>判断</b><h3>下書きに投稿権限は不要</h3><p>投稿は許可せず、案の作成だけを頼みます。</p><p>権限を分けられなければ、導入を見送ります。</p></div>
+</div></div>
+<div class="w-note">自団体の規程と承認が先です。安全性が分からないものを、試しに実行しません。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-CodexとAntigravityではスキルの発見・配置先・再読込条件が異なる。公式資料を確認してから実行する。個人のグローバル設定や参加者の既存ファイルは上書きしない。導入しない選択も可。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">導入は必要な範囲だけ</h2><p class="subtitle">個人用とリポジトリ用を分け、既存設定を壊さない。</p><div class="w-body">
+CodexとAntigravityではスキルの発見・配置先・再読込条件が異なる。公式資料を確認してから実行する。個人のグローバル設定や参加者の既存ファイルは上書きしない。導入しない選択も可。"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">導入は必要な範囲だけ</h2><p class="subtitle">個人用とリポジトリ用を分け、既存設定を壊さない。</p><div class="w-body">
 <div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>導入する場合の依頼</b><button type="button" class="copy-button">コピー</button></div><pre>確認済みのスキルを、練習環境だけに
 導入する案を示してください。
 
@@ -459,7 +709,7 @@ CodexとAntigravityではスキルの発見・配置先・再読込条件が異�
 </dl></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-導入確認ができない場合はファイル名・配置先・ツールの対応状況・descriptionを確認する。ツールによって新規セッションが必要な場合もある。実際の認識を確認する。"><div class="kicker"><span class="line"></span>03 · 探す・確認する・導入（10分）</div><h2 class="title">導入したら、実際に使われたか確認</h2><p class="subtitle">「入った」ことと「役立つ」ことは別。</p><div class="w-body">
+導入確認ができない場合はファイル名・配置先・ツールの対応状況・descriptionを確認する。ツールによって新規セッションが必要な場合もある。実際の認識を確認する。"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">導入したら、実際に使われたか確認</h2><p class="subtitle">「入った」ことと「役立つ」ことは別。</p><div class="w-body">
 <table class="w-table s3-compare"><thead><tr><th scope="col">段階</th><th scope="col">見るもの・すること</th><th scope="col">判断の例</th></tr></thead>
 <tbody><tr><th scope="row">発見</th><td>一覧や認識状況</td><td>見つからなければ配置先を確認</td></tr>
 <tr><th scope="row">適用</th><td>該当する仕事を依頼</td><td>目的に合う仕事で試す</td></tr>
@@ -467,13 +717,13 @@ CodexとAntigravityではスキルの発見・配置先・再読込条件が異�
 <tr><th scope="row">見直し</th><td>不要なら無効化・削除</td><td>維持する根拠はあるか</td></tr></tbody></table><div class="w-note">AIの自己申告だけではなく、表示・ログ・出力・変更を可能な範囲で確かめる。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-主実演はui-ux-pro-max。事前に外部スキルの現行版・依存・実行内容を確認し、安全なコピーを使う。開始前のコード・モデル・設定・他スキルを揃える。未検証ならライブ実演または模式比較に切り替える。"><div class="kicker"><span class="line"></span>04 · 比較実演（10分）</div><h2 class="title">スキルがあると何が変わる？</h2><p class="subtitle">同じおみくじアプリ、同じ依頼で比較する。</p><div class="w-body">
+主実演はui-ux-pro-max。事前に外部スキルの現行版・依存・実行内容を確認し、安全なコピーを使う。開始前のコード・モデル・設定・他スキルを揃える。未検証ならライブ実演または模式比較に切り替える。"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">スキルがあると何が変わる？</h2><p class="subtitle">同じおみくじアプリ、同じ依頼で比較する。</p><div class="w-body">
 <div class="s3-key">共通　同一コード・同じモデル設定・同じ依頼・新規セッション</div><table class="w-table s3-compare"><thead><tr><th scope="col">変える条件</th><th scope="col">実行時の確認</th><th scope="col">比べる成果物</th></tr></thead>
 <tbody><tr><th scope="row">A｜スキルなし</th><td>対象Skillを使っていない</td><td>通常のAIによるUI改善案</td></tr>
 <tr><th scope="row">B｜スキルあり</th><td>対象Skillだけ追加し、参照を確認</td><td>ui-ux-pro-maxを使ったUI改善案</td></tr></tbody></table><div class="w-note">結果を先に決めない。比較は一例であり、モデル性能を証明する試験ではない。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-Bで自動選択されない場合は、同じ依頼のまま実行環境側の明示指定でSkillを利用する。指定の有無を記録する。提案だけでもスクリプトが動く場合がある。実行内容と権限を事前に確認し、練習用コピーを使う。"><div class="kicker"><span class="line"></span>04 · 比較実演（10分）</div><h2 class="title">比較実演A：UI改善の依頼</h2><p class="subtitle">UIの提案だけを依頼し、コードは変更しない。</p><div class="w-body">
+Bで自動選択されない場合は、同じ依頼のまま実行環境側の明示指定でSkillを利用する。指定の有無を記録する。提案だけでもスクリプトが動く場合がある。実行内容と権限を事前に確認し、練習用コピーを使う。"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">比較実演A：UI改善の依頼</h2><p class="subtitle">UIの提案だけを依頼し、コードは変更しない。</p><div class="w-body">
 <div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>A/B共通プロンプト</b><button type="button" class="copy-button">コピー</button></div><pre>おみくじアプリの画面を確認し、
 初めて使う人にも分かりやすいUIに
 改善する案を提案してください。
@@ -488,7 +738,7 @@ Bで自動選択されない場合は、同じ依頼のまま実行環境側の�
 </dl></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-A/Bを見比べ、追加の専門知識が実際に役立ったかを判断する。差がなければ導入しない選択を肯定する。比較ができなかった場合はその理由を記録し、次の自作実習を優先。"><div class="kicker"><span class="line"></span>04 · 比較実演（10分）</div><h2 class="title">比較結果をどう見る？</h2><p class="subtitle">見た目だけで判断せず、成果と負担を確認する。</p><div class="w-body">
+A/Bを見比べ、追加の専門知識が実際に役立ったかを判断する。差がなければ導入しない選択を肯定する。比較ができなかった場合はその理由を記録し、次の自作実習を優先。"><div class="kicker"><span class="line"></span>05 · スキルの選択と比較（15分）</div><h2 class="title">比較結果をどう見る？</h2><p class="subtitle">見た目だけで判断せず、成果と負担を確認する。</p><div class="w-body">
 <table class="w-table s3-compare"><thead><tr><th scope="col">評価項目</th><th scope="col">実演で確かめること</th><th scope="col">A：なし</th><th scope="col">B：あり</th></tr></thead>
 <tbody><tr><th scope="row">目的・既存機能との整合</th><td>抽選機能を保ち、初めての人も使えるか</td><td><label class="s3-record"><input type="checkbox" aria-label="Aの目的・既存機能との整合を確認">確認</label></td><td><label class="s3-record"><input type="checkbox" aria-label="Bの目的・既存機能との整合を確認">確認</label></td></tr>
 <tr><th scope="row">操作性・アクセシビリティ</th><td>操作や読みやすさをどう改善するか</td><td><label class="s3-record"><input type="checkbox" aria-label="Aの操作性・アクセシビリティを確認">確認</label></td><td><label class="s3-record"><input type="checkbox" aria-label="Bの操作性・アクセシビリティを確認">確認</label></td></tr>
@@ -497,33 +747,18 @@ A/Bを見比べ、追加の専門知識が実際に役立ったかを判断す�
 <tr><th scope="row">Skill参照の証拠</th><td>A：参照なしを確認　／　B：参照を確認</td><td><label class="s3-record"><input type="checkbox" aria-label="AのSkill参照の証拠を確認">確認</label></td><td><label class="s3-record"><input type="checkbox" aria-label="BのSkill参照の証拠を確認">確認</label></td></tr></tbody></table><div class="w-note">講師用記録欄。架空の生成結果や優劣は掲載しない。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-講師の例ではjapanese-tech-writingを使う。通常側で同じ手順を自動参照していないかも確認する。条件を分けられなければ比較せず、例文で意味や条件の抜けを探す。"><div class="kicker"><span class="line"></span>04 · 比較実演（10分）</div><h2 class="title">比較実演B：文章にも使える</h2><p class="subtitle">日本語の推敲は開発以外の身近な活用例。時間があれば実施。</p><div class="w-body">
-<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>架空の案内文：A/B共通</b><button type="button" class="copy-button">コピー</button></div><pre>次の案内を職員向けに読みやすく
-推敲してください。意味・条件は維持。
-
-「システムの利用に際しては、利用前に
-マニュアルの確認を行っていただき、
-不明な点が生じた場合においては、
-担当までご連絡をお願いします。」</pre><span class="copy-status" aria-live="polite"></span></div>
-<div class="s3-guide"><div class="s3-key">推敲後も「利用前」「不明な場合」が残る？</div><dl class="s3-list ">
-  <div><dt>A｜通常のAI</dt><dd>同じ原稿・同じ指示</dd></div>
-  <div><dt>B｜japanese-tech-writingを指定</dt><dd>実際に参照したか確認</dd></div>
-  <div><dt>評価</dt><dd>意味・条件の維持、自然さ、冗長さ</dd></div>
-</dl></div></div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+20分の目安：題材2分、設計5分、確認5分、比較6分、振り返り2分。導入は準備済みの練習環境でのみ任意。第3回の自分のForkを利用。共有教材へ直接変更しない。"><div class="kicker"><span class="line"></span>06 · 自作スキル実習（20分）</div><h2 class="title">自分の仕事をSkillにしてみよう</h2><p class="subtitle">おみくじ教材の改善要望をIssue案にまとめる。</p><div class="w-body"><div class="s3-flow"><div class="s3-node"><small>01</small><h3>考える</h3><p>何度も行う作業</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>02</small><h3>設計する</h3><p>AIに案を依頼</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>03</small><h3>確認する</h3><p>用途・制約・配置</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>04</small><h3>試す</h3><p>新しいセッション</p></div></div><div class="w-note">最低目標：SKILL.md案を作り、内容を確認。導入・実行は環境が整っている人向け。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-25分の目安：題材整理3分、AI設計7分、人の確認5分、導入・比較8分、振り返り2分。第3回の自分のForkを利用。共有教材へ直接変更しない。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">自分の仕事をSkillにしてみよう</h2><p class="subtitle">おみくじ教材の改善要望をIssue案にまとめる。</p><div class="w-body"><div class="s3-flow"><div class="s3-node"><small>01</small><h3>考える</h3><p>何度も行う作業</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>02</small><h3>設計する</h3><p>AIに案を依頼</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>03</small><h3>確認する</h3><p>用途・制約・配置</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>04</small><h3>試す</h3><p>新しいセッション</p></div></div><div class="w-note">最低目標：SKILL.md案を作り、内容を確認。導入・実行は環境が整っている人向け。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
-<section class="slide light" data-note="【トークスクリプト】
-時刻表示は第3回の題材。今回は別の小さな改善要望を使う。AIが曖昧な点を質問し、勝手に決めないことを観察する。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">題材：Issue作成支援スキル</h2><p class="subtitle">第2回の指示の5要素を、繰り返し使える形に。</p><div class="w-body">
+第3回で実装する前の依頼に戻り、時刻表示の条件を整理し直す。AIが曖昧な点を質問し、勝手に決めないことを観察する。"><div class="kicker"><span class="line"></span>06 · 自作スキル実習（20分）</div><h2 class="title">題材：Issue作成支援スキル</h2><p class="subtitle">第2回の指示の5要素を、繰り返し使える形に。</p><div class="w-body">
 <ol class="s3-progress" aria-label="実習の進み方"><li aria-current="step">題材</li><li>1　設計案</li><li>2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li>5　比較（任意）</li></ol><dl class="s3-list ">
   <div><dt>目的・背景</dt><dd>何をなぜ変えるか</dd></div>
   <div><dt>要件・制約</dt><dd>実現すること・変更しないこと</dd></div>
   <div><dt>完了条件</dt><dd>何を確認すれば受け入れられるか</dd></div>
   <div><dt>作業境界</dt><dd>Issue案だけ。登録・実装はしない。</dd></div>
-</dl><div class="w-note">例題：抽選結果の説明文を読みやすくしたい。仕様はまだ未確定。</div>
+</dl><div class="w-note">例題：結果に抽選の確定時刻を出したい。保存はせず、抽選と演出は維持する。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-自分の環境で既存スキル・設定を読めない人は講師の例を利用。作成より設計を先に行う。既存の手順で十分なら新規Skillを追加しないという判断も可。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 1｜AIに設計を依頼</h2><p class="subtitle">最初はファイルを変更せず、案を確認する。</p><div class="w-body">
+自分の環境で既存スキル・設定を読めない人は講師の例を利用。作成より設計を先に行う。既存の手順で十分なら新規Skillを追加しないという判断も可。"><div class="kicker"><span class="line"></span>06 · 自作スキル実習（20分）</div><h2 class="title">STEP 1｜AIに設計を依頼</h2><p class="subtitle">最初はファイルを変更せず、案を確認する。</p><div class="w-body">
 <ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li aria-current="step">1　設計案</li><li>2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li>5　比較（任意）</li></ol><div class="s3-draft"><div class="w-prompt"><div class="w-prompt-head"><b>実習プロンプト①</b><button type="button" class="copy-button">コピー</button></div><pre>アプリの改善要望をGitHubのIssue案に整理する作業を繰り返しています。
 この作業を再利用できる小さなSkillにしたいです。
 目的・背景・要件・制約・完了条件を整理し、重要な不明点は質問する。
@@ -538,8 +773,8 @@ SKILL.mdの案、適用条件、配置先、戻し方を提案してください
 </dl></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-教材用の合成Skill。Agent Skillsの最小形式に沿う。nameとフォルダ名を一致させる。本文が権限を技術的に制限するわけではないため、練習環境で実行する。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 2｜小さく作る</h2><p class="subtitle">自作例。これをそのまま使う必要はない。</p><div class="w-body">
-<ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li aria-current="step">2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li>5　比較（任意）</li></ol><div class="s3-draft"><div class="w-prompt"><div class="w-prompt-head"><b data-example>issue-planner/SKILL.md（教材例）</b><button type="button" class="copy-button">コピー</button></div><pre>---
+教材用の合成Skill。Agent Skillsの最小形式に沿う。nameとフォルダ名を一致させる。本文が権限を技術的に制限するわけではないため、練習環境で実行する。"><div class="kicker"><span class="line"></span>06 · 自作スキル実習（20分）</div><h2 class="title">STEP 2｜小さく作る</h2><p class="subtitle">自作例。これをそのまま使う必要はない。</p><div class="w-body">
+<ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li aria-current="step">2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li>5　比較（任意）</li></ol><div class="s3-draft"><div class="w-prompt"><div class="w-prompt-head"><b data-example>持ち帰り 3｜issue-planner/SKILL.md</b><button type="button" class="copy-button">コピー</button></div><pre>---
 name: issue-planner
 description: アプリの改善要望をGitHubのIssue案に整理するときに使う。
 ---
@@ -557,7 +792,7 @@ Issue登録、ファイル変更、実装、commit、pushは行わない。</pre
 </dl></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-参加者の案をレビューする。SKILL.mdの細部をすべて理解できなくても、何をさせるか、何をさせないかを自分で説明できるように。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 3｜内容を確認する</h2><p class="subtitle">AIが作ったSkillをそのまま採用しない。</p><div class="w-body">
+参加者の案をレビューする。SKILL.mdの細部をすべて理解できなくても、何をさせるか、何をさせないかを自分で説明できるように。"><div class="kicker"><span class="line"></span>06 · 自作スキル実習（20分）</div><h2 class="title">STEP 3｜内容を確認する</h2><p class="subtitle">AIが作ったSkillをそのまま採用しない。</p><div class="w-body">
 <ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li>2　SKILL.md案</li><li aria-current="step">3　内容確認</li><li>4　導入（任意）</li><li>5　比較（任意）</li></ol><dl class="s3-list ">
   <div><dt>用途が明確か</dt><dd>descriptionが広すぎないか</dd></div>
   <div><dt>作業範囲が明確か</dt><dd>Issue案以外の操作をしないか</dd></div>
@@ -566,7 +801,7 @@ Issue登録、ファイル変更、実装、commit、pushは行わない。</pre
 </dl><div class="w-note">仕様・制約・受入条件は削りすぎない。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-実際に配置する前に参加者が内容・配置先を承認。Codex/Antigravityの公式仕様を開く。既存設定変更を強制しない。環境によっては新規セッションで確認。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 4｜試せる人は導入</h2><p class="subtitle">練習環境・許可範囲内で、小さな変更だけ。</p><div class="w-body">
+実際に配置する前に参加者が内容・配置先を承認。Codex/Antigravityの公式仕様を開く。既存設定変更を強制しない。環境によっては新規セッションで確認。"><div class="kicker"><span class="line"></span>06 · 自作スキル実習（20分）</div><h2 class="title">STEP 4｜試せる人は導入</h2><p class="subtitle">練習環境・許可範囲内で、小さな変更だけ。</p><div class="w-body">
 <ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li>2　SKILL.md案</li><li>3　内容確認</li><li aria-current="step">4　導入（任意）</li><li>5　比較（任意）</li></ol><div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>実習プロンプト②</b><button type="button" class="copy-button">コピー</button></div><pre>確認したSKILL.md案を、練習用の
 リポジトリで使えるようにしてください。
 
@@ -582,32 +817,24 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
 </dl></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-同じ課題・モデル設定・教材版・他の指示を維持する。Aでは対象Skillが存在しないコピーを使うか利用を無効にする。制御できない場合は厳密な比較としない。Bは参照を確認。どちらがよいか人が判断。比較前に「利用者が結果を読める」「抽選の動作は変わらない」を例に、確かめ方まで書けるか評価する。文字サイズ等の未合意事項を勝手に確定していないかも見る。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">STEP 5｜同じ依頼で試す</h2><p class="subtitle">「どう確かめるか」まで書けたか、あり・なしで比べる。</p><div class="w-body">
-<ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li>2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li aria-current="step">5　比較（任意）</li></ol><div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>実習プロンプト③（共通）</b><button type="button" class="copy-button">コピー</button></div><pre>おみくじアプリの結果説明を、
-初めて使う人にも読みやすくしたいです。
+同じ課題・モデル設定・教材版・他の指示を維持する。Aでは対象Skillが存在しないコピーを使うか利用を無効にする。制御できない場合は厳密な比較としない。Bは参照を確認。根拠がなければ未検証と記録する。どちらがよいか人が判断。比較前に「待機中は時刻が固定」「再抽選で更新」を例に、確かめ方まで書けるか評価する。時刻の表示位置等の未合意事項を勝手に確定していないかも見る。"><div class="kicker"><span class="line"></span>06 · 自作スキル実習（20分）</div><h2 class="title">STEP 5｜同じ依頼で試す</h2><p class="subtitle">「どう確かめるか」まで書けたか、あり・なしで比べる。</p><div class="w-body">
+<ol class="s3-progress" aria-label="実習の進み方"><li>題材</li><li>1　設計案</li><li>2　SKILL.md案</li><li>3　内容確認</li><li>4　導入（任意）</li><li aria-current="step">5　比較（任意）</li></ol><div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>実習プロンプト③（共通）</b><button type="button" class="copy-button">コピー</button></div><pre>おみくじの結果に、抽選が確定したときの
+端末時刻を表示したいです。
 改善のIssue案を作ってください。
 
-既存の抽選機能は変更しないでください。
+抽選と演出は維持し、保存はしません。
 まだ登録・実装・ファイル変更は
 開始しないでください。</pre><span class="copy-status" aria-live="polite"></span></div>
 <div class="s3-guide"><div class="s3-key">比較する成果物　｜　2つのIssue案</div><dl class="s3-list ">
-  <div><dt>A｜Skillなし</dt><dd>案を確認</dd></div>
+  <div><dt>A｜Skillなし</dt><dd>新規セッションで依頼</dd></div>
   <div><dt>B｜Skillあり</dt><dd>新規セッションで同じ依頼</dd></div>
-  <div><dt>比較</dt><dd>未確定の点・操作・期待する結果</dd></div>
+  <div><dt>比較</dt><dd>質問・試せる条件・依頼外の変更</dd></div>
 </dl></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-挙手で進捗確認。実習結果を発表してもらう。失敗した場合は認識・条件・設定を切り分ける。時間内に設定が完了しなくても案と判断を残せばよい。"><div class="kicker"><span class="line"></span>05 · 自作スキル実習（25分）</div><h2 class="title">実習の振り返り</h2><p class="subtitle">チェックできたところまででOK。</p><div class="w-body"><div class="s3-check"><label><input type="checkbox">繰り返す作業を一つ見つけた</label><label><input type="checkbox">AIにSkill案を提案させた</label><label><input type="checkbox">用途・制約・重複を確認した</label><label><input type="checkbox">配置先と戻し方を確認した</label><label><input type="checkbox">可能なら実行し、違いを確認した</label><label><input type="checkbox">維持・改善・導入しないの判断をした</label></div><div class="w-note">導入できた数ではなく、必要性を判断できたかが大事。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+挙手で進捗確認。実習結果を発表してもらう。失敗した場合は認識・条件・設定を切り分ける。時間内に設定が完了しなくても案と判断を残せばよい。"><div class="kicker"><span class="line"></span>06 · 自作スキル実習（20分）</div><h2 class="title">実習の振り返り</h2><p class="subtitle">チェックできたところまででOK。</p><div class="w-body"><div class="s3-check"><label><input type="checkbox">繰り返す作業を一つ見つけた</label><label><input type="checkbox">AIにSkill案を提案させた</label><label><input type="checkbox">用途・制約・重複を確認した</label><label><input type="checkbox">配置先と戻し方を確認した</label><label><input type="checkbox">可能なら実行し、違いを確認した</label><label><input type="checkbox">維持・改善・導入しないの判断をした</label></div><div class="w-note">導入できた数ではなく、必要性を判断できたかが大事。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-多数導入するとすべての本文が毎回読まれる、とは説明しない。Codexでは候補説明の短縮や省略も起こりうる。AIのモデル変更時には再評価する。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">スキルは多いほどよい？</h2><p class="subtitle">メリットと負担を両方見る。</p><div class="w-body">
-<table class="w-table s3-compare"><thead><tr><th scope="col">比べる点</th><th scope="col">役立つ可能性</th><th scope="col">負担・リスク</th></tr></thead>
-<tbody><tr><th scope="row">知識</th><td>専門知識や手順の再利用</td><td>AIの標準能力との重複</td></tr>
-<tr><th scope="row">依頼文</th><td>指示の繰り返しを減らす</td><td>コンテキスト消費が増える場合</td></tr>
-<tr><th scope="row">ばらつき</th><td>作業のばらつきを抑える</td><td>似た指示の競合・不要な起動</td></tr>
-<tr><th scope="row">運用</th><td>自分の進め方を反映</td><td>更新・保守・依存管理</td></tr></tbody></table><div class="w-note">導入前後で結果を見て、維持する根拠を考える。</div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
-<section class="slide light" data-note="【トークスクリプト】
-このスライドは第4回の核心。流行のSkillを全部入れる必要はない。例えば質問で要件を掘るという考え方は、具体的なSkillを導入しなくても実践できる。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">有名スキルを使う、だけではない</h2><p class="subtitle">自分の環境に合う活用方法を選ぶ。</p><div class="w-body">
+このスライドは第4回の核心。流行のSkillを全部入れる必要はない。例えば質問で要件を掘るという考え方は、具体的なSkillを導入しなくても実践できる。"><div class="kicker"><span class="line"></span>07 · 取捨選択と改善事例（10分）</div><h2 class="title">有名スキルを使う、だけではない</h2><p class="subtitle">自分の環境に合う活用方法を選ぶ。</p><div class="w-body">
 <table class="w-table s3-compare"><thead><tr><th scope="col">自分の状況</th><th scope="col">取り入れ方</th></tr></thead>
 <tbody><tr><th scope="row">用途・環境・安全性が合う</th><td>① そのまま使う</td></tr>
 <tr><th scope="row">既存Skillに重複なく統合</th><td>② 必要な部分を取り入れる</td></tr>
@@ -616,7 +843,7 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
 2026年12月24日の講師のOMPでは共有11本のうち6本の名前と説明を最初に提示する。通常の修正はdev-flow、引き継ぎや進捗の確認はcockpit-sync。候補に出ること、手順を読むこと、成果が改善することは別。次のグラフは12月上旬の記録。
-【連携教材】AI Workspaceのスキル一覧は付属HTML。ここでは一覧の説明を短く済ませる。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">実際の共有スキル11本</h2><p class="subtitle">講師のOMPでは、11本のうち太字の6本を最初にAIへ提示する。</p><div class="w-body">
+【連携教材】AI Workspaceのスキル一覧は付属HTML。ここでは一覧の説明を短く済ませる。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>07 · 取捨選択と改善事例（10分）</div><h2 class="title">実際の共有スキル11本</h2><p class="subtitle">講師のOMPでは、11本のうち太字の6本を最初にAIへ提示する。</p><div class="w-body">
 <table class="w-table s3-compare"><thead><tr><th scope="col">用途</th><th scope="col">最初に提示する6本</th><th scope="col">ほかの5本</th></tr></thead>
 <tbody><tr><th scope="row">開発工程・品質（4）</th><td><strong>dev-flow</strong>　<strong>cockpit-sync</strong>　<strong>pr-contract-check</strong>　<strong>security-impact-review</strong></td><td>—</td></tr>
 <tr><th scope="row">設計・専門技術（4）</th><td><strong>ui-ux-pro-max</strong></td><td>modern-web-guidance　typesafe-ai　security-audit</td></tr>
@@ -625,7 +852,7 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
 ケーススタディ4.3の当時の観測値。トークン換算はo200k_base。長期の品質・時間・利用枠は未測定。文書の総量は増える場合もあり、常時読む量と必要時に参照する量を区別する。
-【連携教材】AI Workspaceの環境改善セクションを約2分で紹介。構成の観測値と実案件の成果を区別する。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">19本から13本へ整理した事例</h2><p class="subtitle">数を減らすのが目的ではなく、必要な情報に届くようにする。</p><div class="w-body">
+【連携教材】AI Workspaceの環境改善セクションを約2分で紹介。構成の観測値と実案件の成果を区別する。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>07 · 取捨選択と改善事例（10分）</div><h2 class="title">19本から13本へ整理した事例</h2><p class="subtitle">数を減らすのが目的ではなく、必要な情報に届くようにする。</p><div class="w-body">
 <table class="w-table s3-compare"><thead><tr><th scope="col">12月上旬の構成</th><th scope="col">整理前</th><th scope="col">整理後</th><th scope="col">各項目の整理前を100%とした比率</th></tr></thead>
 <tbody><tr><th scope="row">個人AGENTS.md（行）</th><td>50</td><td>22</td><td><div class="s3-ratio"><i style="width:44.0%"></i>44.0%</div></td></tr>
 <tr><th scope="row">共有スキル登録数</th><td>19</td><td>13</td><td><div class="s3-ratio"><i style="width:68.4%"></i>68.4%</div></td></tr>
@@ -633,32 +860,15 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
 <tr><th scope="row">AGENTS.md トークン換算</th><td>2,860</td><td>1,101</td><td><div class="s3-ratio"><i style="width:38.5%"></i>38.5%</div></td></tr></tbody></table><div class="w-note">2026年12月上旬のOMP環境構成の観測値。実案件の総消費量・品質改善の実証ではない。　<a class="workspace-link" href="ai-workspace.html#evolution" rel="noopener noreferrer" target="_blank">環境の変遷・取捨選択の実例を見る ↗</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-ケーススタディの記録に基づく。pstackやPonytailをそのまま導入したことを意味しない。grill-meは依存未導入により退避。FreeHandは導入・効果測定未確認。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">参考にして、取り入れ方を変えた</h2><p class="subtitle">他の手法の優れた部分を自分の開発環境へ。</p><div class="w-body">
-<table class="w-table s3-compare"><thead><tr><th scope="col">対応</th><th scope="col">参考にしたもの</th><th scope="col">着眼点</th></tr></thead>
-<tbody><tr><th scope="row">dev-flowへ反映</th><td>pstack</td><td>工程別手順と判断原則</td></tr>
-<tr><th scope="row">重複部分を統合し無効化</th><td>Ponytail</td><td>過剰な設計・実装を避ける</td></tr>
-<tr><th scope="row">依存未導入で退避</th><td>grill-me</td><td>質問を重ねて仕様を整理</td></tr>
-<tr><th scope="row">研究・思想の参考段階</th><td>FreeHand</td><td>簡潔なハーネス・必要時参照</td></tr></tbody></table><div class="s3-key">手順に反映した例：pstackの判断原則をdev-flowへ。ツール自体の導入とは別。</div><div class="w-note">導入済みの事実と、検討・研究紹介を区別する。</div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
-<section class="slide light" data-note="【トークスクリプト】
 例えば「空欄の扱いを直して」と頼まれたら、まず仕様とテストを調べる。空欄と0円で請求額が変わり、どちらが正しいか決まっていなければ、その点だけ質問する。決まっている作業は進める。
-【連携教材】AI Workspaceの開発ストーリーを約2〜3分で実演。「設計・UI」でスキルに順にチェックが付く様子を見せる。配置の確認には画面案、操作の確認にはHTMLの試作を使う。こうした成果物をアーティファクトと呼ぶ。形式の選択はdev-flowの判断原則の一つで、独立したスキルではない。既存のIssueやPRで足りるなら、更新の手間が増える別資料は作らない。ログは説明用の模式表示であり実測ではない。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">dev-flow：必要な手順だけ読む</h2><p class="subtitle">成果物（アーティファクト）も目的に合わせる。配置の確認には画面案、操作の確認には試作品。</p><div class="w-body">
+【連携教材】AI Workspaceの開発ストーリーを約2〜3分で実演。「設計・UI」でスキルに順にチェックが付く様子を見せる。配置の確認には画面案、操作の確認にはHTMLの試作を使う。こうした成果物をアーティファクトと呼ぶ。形式の選択はdev-flowの判断原則の一つで、独立したスキルではない。既存のIssueやPRで足りるなら、更新の手間が増える別資料は作らない。ログは説明用の模式表示であり実測ではない。 同じフォルダのai-workspace.htmlを開き、説明後にスライドのタブへ戻る。"><div class="kicker"><span class="line"></span>07 · 取捨選択と改善事例（10分）</div><h2 class="title">dev-flow：必要な手順だけ読む</h2><p class="subtitle">成果物（アーティファクト）も目的に合わせる。配置の確認には画面案、操作の確認には試作品。</p><div class="w-body">
 <div class="s3-routes"><div><b>開発依頼</b><br>dev-flow<br>（Router）</div><div><b>依頼を選ぶ（模式図）</b><div class="s3-branch"><button type="button" data-result="配置は画面案で確認。操作感ならHTMLの試作を使う。" aria-pressed="true">配置を決めたい</button><b>設計</b><span>資料で解けない疑問を確認</span><strong>画面案</strong></div>
 <div class="s3-branch"><button type="button" data-result="期待どおり動いたか、変更と検証結果を照らす。" aria-pressed="false">動かしたい</button><b>実装</b><span>期待する動きを例にして検証</span><strong>変更と検証結果</strong></div>
 <div class="s3-branch"><button type="button" data-result="根拠を確認し、指摘を採用するか判断する。" aria-pressed="false">指摘を確かめたい</button><b>レビュー</b><span>指摘の根拠を調べて判断</span><strong>採否と根拠</strong></div>
 <div class="s3-branch"><button type="button" data-result="同じ問題を防ぐために、どの手順を変えるか決める。" aria-pressed="false">再発を防ぎたい</button><b>振り返り</b><span>原因・再発防止</span><strong>再発防止策</strong></div></div></div><div class="s3-key">判断原則 ＋ 必要な専門スキル　｜　<output id="s3-result">配置は画面案で確認。操作感ならHTMLの試作を使う。</output></div><div class="w-note">常時ルール、プロジェクトの仕様、必須検証・権限は維持する。　<a class="workspace-link" href="ai-workspace.html#workflow" rel="noopener noreferrer" target="_blank">開発工程のアニメーションを見る ↗</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-講師はdev-flowのレビュー手順にPR指摘への対応を組み込んだ。指摘を根拠に基づいて採用・却下・要判断・スコープ外に分ける。次回は判断と再検証を扱う。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">新しいSkillを増やす前に</h2><p class="subtitle">PRレビュー対応手順の改善を例に考える。</p><div class="w-body">
-<dl class="s3-list s3-track">
-  <div><dt>困りごと</dt><dd>レビュー指摘を盲目的に修正</dd></div>
-  <div><dt>調べる</dt><dd>既存のレビュー手順を確認</dd></div>
-  <div class="s3-focus"><dt>選ぶ</dt><dd>dev-flowに指摘対応を追加</dd></div>
-  <div><dt>評価</dt><dd>根拠・検証・終了条件</dd></div>
-</dl><div class="s3-key">指摘の扱い　｜　採用・却下・要判断・スコープ外を根拠で分ける</div><div class="w-note">手順は反映済み。品質や作業時間への効果は未測定。第5回でレビューの判断を詳しく扱う。</div>
-</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
-<section class="slide light" data-note="【トークスクリプト】
-モデル変更、スキル更新、作業の失敗や負担を契機に、同じ課題で比較する。異なるモデル・チームで使う場合は片方に最適化しすぎない。FreeHandの設計思想は発展資料。補助指示やSkillを練習用のコピーで外し、同じ課題で比較する（Decay check）。必須検証・権限制御・業務要件は削らない。"><div class="kicker"><span class="line"></span>06 · 取捨選択と改善事例（15分）</div><h2 class="title">AIの進化に合わせて育てる</h2><p class="subtitle">モデルを変えたら、前の工夫がまだ必要かを考える。</p><div class="w-body">
+モデル変更、スキル更新、作業の失敗や負担を契機に、同じ課題で比較する。異なるモデル・チームで使う場合は片方に最適化しすぎない。FreeHandの設計思想は発展資料。補助指示やSkillを練習用のコピーで外し、同じ課題で比較する（Decay check）。必須検証・権限制御・業務要件は削らない。"><div class="kicker"><span class="line"></span>07 · 取捨選択と改善事例（10分）</div><h2 class="title">AIの進化に合わせて育てる</h2><p class="subtitle">モデルを変えたら、前の工夫がまだ必要かを考える。</p><div class="w-body">
 <div class="s3-key">練習用コピーで補助指示を外す　→　同じ課題でもう一度試す</div><dl class="s3-list s3-track">
   <div><dt>探す</dt><dd>困りごとを特定</dd></div>
   <div><dt>試す</dt><dd>小さな課題で比較</dd></div>
@@ -667,16 +877,36 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
 </dl><div class="w-note">目的や制約は保ち、古い補助指示や重複した手順は見直す。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-参加者に自分の仕事で一つ試したいことを考えてもらう。スキルがないと開発できないと思わせない。モデルの能力は変わっても目的、制約、判断、検証は残る。"><div class="kicker"><span class="line"></span>07 · まとめ（5分）</div><h2 class="title">今日の判断基準</h2><p class="subtitle">必要な仕組みを選ぶための4つの質問。</p><div class="w-body">
-<dl class="s3-list ">
-  <div><dt>① 何に困っている？</dt><dd>目的が明確か</dd></div>
-  <div><dt>② 今のAIだけでできる？</dt><dd>標準能力で足りるなら追加しない</dd></div>
-  <div><dt>③ 何を置けばよい？</dt><dd>ルール・Skill・Issue・検証を使い分ける</dd></div>
-  <div><dt>④ 効果を確かめた？</dt><dd>同じ課題で効果と手間を比べる</dd></div>
-</dl><div class="s3-key">自分の仕事に当てはめて、次に試すことを一つ選ぶ</div>
+管理者や更新方法の分からないアプリを増やさないための確認です。所属団体の規程が優先です。引き継ぎは第6回、組織的な運用は後続テーマです。"><div class="kicker"><span class="line"></span>07 · 取捨選択と改善事例（10分）</div><h2 class="title">動いた試作品を、そのまま職場で使う？</h2><p class="subtitle">架空の予定で試していたら、同僚から「明日からみんなで使いたい」と頼まれました。</p><div class="w-body">
+<div class="illustration gate">
+  <svg viewBox="0 0 1100 210" role="img" aria-label="練習用のパソコンから職場への配布経路は、承認前のため閉じています。">
+    <g stroke="#234869" stroke-width="6" fill="white"><rect x="42" y="30" width="230" height="137" rx="11"/><path d="M18 167H296L278 185H36Z"/></g>
+    <g fill="#08665e"><rect x="63" y="51" width="187" height="25" rx="4"/><path d="M76 91H242V99H76ZM76 116H207V124H76ZM76 141H220V149H76Z"/></g>
+    <path d="M310 108H468M450 91L468 108L450 125" stroke="#08665e" fill="none" stroke-width="6"/>
+    <path d="M610 108H809" stroke="#91a8bb" stroke-width="5" stroke-dasharray="12 12"/>
+    <path d="M511 40H572L614 82V140L572 182H511L469 140V82Z" fill="#a34226"/><text x="542" y="122" fill="white" font-size="32" font-weight="800" text-anchor="middle">待つ</text>
+    <g fill="#d7e6f1" stroke="#365c78" stroke-width="5"><circle cx="876" cy="92" r="26"/><circle cx="1024" cy="92" r="26"/><path d="M828 169Q828 125 876 125T924 169ZM976 169Q976 125 1024 125T1072 169Z"/><circle cx="950" cy="62" r="34"/><path d="M888 172V161Q888 108 950 108T1012 161V172Z"/></g>
+  </svg>
+  <div class="gate-labels"><b>自分の端末で試作</b><strong>共有前に担当部署へ相談</strong><b>職場での利用</b></div>
+  <p>既存の仕組みで足りる？　誰がどの情報を使う？　誰が管理・更新・停止する？</p>
+</div>
+<div class="w-note">承認前に実データを入れたり、配布・公開したりしません。所属団体の担当部署に相談します。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-第3回の時刻表示へ戻る。09:00:00に結果が確定して5秒待ったら何時が表示されてほしいか、挙手で聞く。第5回はAIができたと言ったことの検証。テスト0件なのに成功扱い、レビューの根拠、必要な検証の終了条件を扱う。"><div class="kicker"><span class="line"></span>07 · まとめ（5分）</div><h2 class="title">次回：AI開発の品質を高める</h2><p class="subtitle">09:00:00 に結果が確定。5秒後、何時と表示されてほしい？</p><div class="w-body">
+個人設定、共通ルール、作業の手順から一つずつ例を挙げてもらいます。手元の案は共有・投稿しません。"><div class="kicker"><span class="line"></span>08 · まとめと次回予告（5分）</div><h2 class="title">次の作業に何を持ち帰る？</h2><p class="subtitle">実際に設定を変えなくても、三つの案を手元に残せます。</p><div class="w-body">
+<div class="walk across"><div class="pick-list" role="group" aria-label="持ち帰る案">
+  <button type="button" aria-pressed="true">自分の指示</button>
+  <button type="button" aria-pressed="false">共有のルール</button>
+  <button type="button" aria-pressed="false">作業の手順</button>
+</div><div class="explain" aria-live="polite">
+  <div><b>自分の指示</b><h3>カスタム指示案</h3><p>例：専門用語には短い例を添えてください。</p><p>次の質問で、説明が分かりやすくなったかを見ます。</p></div>
+  <div hidden><b>共有のルール</b><h3>AGENTS.md の記載例</h3><p>例：既存の抽選は維持し、README の手順で確認する。</p><p>既存の案内と重なっていないか、共有前に相談します。</p></div>
+  <div hidden><b>作業の手順</b><h3>issue-planner / SKILL.md 案</h3><p>例：不足を質問し、目的・対象外・完了条件をまとめる。</p><p>毎回使う必要があるか、次回の Issue 案で試します。</p></div>
+</div></div>
+<div class="w-note">一つ選び、どんな場面で使い、何を見て残すか決めます。不要なら追加しません。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+第3回の時刻表示へ戻る。09:00:00に結果が確定して5秒待ったら何時が表示されてほしいか、挙手で聞く。第5回はAIができたと言ったことの検証。テスト0件なのに成功扱い、レビューの根拠、必要な検証の終了条件を扱う。"><div class="kicker"><span class="line"></span>08 · まとめと次回予告（5分）</div><h2 class="title">次回：AI開発の品質を高める</h2><p class="subtitle">09:00:00 に結果が確定。5秒後、何時と表示されてほしい？</p><div class="w-body">
 <div class="s3-clock"><strong>09:00:00</strong><span>抽選から5秒後</span><strong>09:00:00 ？　09:00:05 ？</strong></div><dl class="s3-list s3-track">
   <div><dt>第4回｜指示・手順を整える</dt><dd>何を確かめるか、先に決める</dd></div>
   <div><dt>第5回｜成果を確かめる</dt><dd>同じ操作で修正前と修正後を比較<br>テスト・レビュー・公開前の確認</dd></div>
@@ -684,13 +914,38 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide dark" data-note="今日の振り返り。AIに任せられる部分は任せ、必要な知識やルールは保ち、不要になった仕組みを見直す。質疑応答。"><div class="grain"></div><div class="kicker"><span class="line"></span>TAKEAWAY</div><h2 class="outro-title">AIに仕事を頼むだけでなく、<br><span class="intro-highlight">AIが仕事をしやすい環境を育てる。</span></h2><div class="outro-flow"><span>任せる</span><i>→</i><span>補う</span><i>→</i><span>確かめる</span><i>→</i><span>見直す</span></div><p class="takeaway">毎回守ることはルールに。繰り返す仕事はSkillに。<br>今のAIに必要なものを、自分で選ぶ。</p><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
+講師の例ではjapanese-tech-writingを使う。通常側で同じ手順を自動参照していないかも確認する。条件を分けられなければ比較せず、例文で意味や条件の抜けを探す。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜文章の推敲でも比較する</h2><p class="subtitle">日本語の推敲は開発以外の身近な活用例。時間があれば実施。</p><div class="w-body">
+<div class="w-split s3-sheet"><div class="w-prompt"><div class="w-prompt-head"><b>架空の案内文：A/B共通</b><button type="button" class="copy-button">コピー</button></div><pre>次の案内を職員向けに読みやすく
+推敲してください。意味・条件は維持。
+
+「システムの利用に際しては、利用前に
+マニュアルの確認を行っていただき、
+不明な点が生じた場合においては、
+担当までご連絡をお願いします。」</pre><span class="copy-status" aria-live="polite"></span></div>
+<div class="s3-guide"><div class="s3-key">推敲後も「利用前」「不明な場合」が残る？</div><dl class="s3-list ">
+  <div><dt>A｜通常のAI</dt><dd>同じ原稿・同じ指示</dd></div>
+  <div><dt>B｜japanese-tech-writingを指定</dt><dd>実際に参照したか確認</dd></div>
+  <div><dt>評価</dt><dd>意味・条件の維持、自然さ、冗長さ</dd></div>
+</dl></div></div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
 配布元はユーザー提供の一覧に基づく。すべての最新版を実際に導入・検証したわけではない。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜外部スキル配布元 1</h2><p class="subtitle">過去の比較候補も含む。現行版の安全性・依存・適合性は導入時に確認。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">名称</th><th scope="col">配布元</th></tr></thead><tbody><tr><td>japanese-tech-writing</td><td><a href="https://github.com/hikimay/japanese-tech-writing" target="_blank" rel="noopener noreferrer">hikimay/japanese-tech-writing</a></td></tr><tr><td>ui-ux-pro-max</td><td><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">nextlevelbuilder/ui-ux-pro-max-skill</a></td></tr><tr><td>security-audit</td><td><a href="https://github.com/cloudflare/security-audit-skill" target="_blank" rel="noopener noreferrer">cloudflare/security-audit-skill</a></td></tr><tr><td>humanizer</td><td><a href="https://github.com/blader/humanizer" target="_blank" rel="noopener noreferrer">blader/humanizer</a></td></tr><tr><td>yomiyasu</td><td><a href="https://github.com/nanaism/yomiyasu" target="_blank" rel="noopener noreferrer">nanaism/yomiyasu</a></td></tr></tbody></table></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
 配布元はユーザー提供の一覧に基づく。typesafe-aiの型付き判定は第5回の発展候補。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜外部スキル配布元 2</h2><p class="subtitle">人気や星の数だけでなく、自分の作業への適合性を確認。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">名称</th><th scope="col">配布元</th></tr></thead><tbody><tr><td>frontend-slides</td><td><a href="https://github.com/zarazhangrui/frontend-slides" target="_blank" rel="noopener noreferrer">zarazhangrui/frontend-slides</a></td></tr><tr><td>find-skills</td><td><a href="https://github.com/vercel-labs/skills" target="_blank" rel="noopener noreferrer">vercel-labs/skills</a></td></tr><tr><td>typesafe-ai</td><td><a href="https://github.com/typesafe-ai/skills" target="_blank" rel="noopener noreferrer">typesafe-ai/skills</a></td></tr><tr><td>modern-web-guidance</td><td><a href="https://github.com/GoogleChrome/modern-web-guidance" target="_blank" rel="noopener noreferrer">GoogleChrome/modern-web-guidance</a></td></tr></tbody></table><div class="w-note">導入・転用前にライセンス、依存、実際の実行内容、権限を確認。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
 初回導入と認証は第3回資料参照。実習前に対象ツールのバージョン・配置・読み込み条件を確認する。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜公式資料・教材</h2><p class="subtitle">仕様・製品の動作は変わる。開催直前にも確認する。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card"><h3>Agent Skills</h3><p><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">仕様書</a>｜SKILL.mdの形式</p></div><div class="w-card card"><h3>Codex</h3><p><a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">Skills</a> ／ <a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener noreferrer">AGENTS.md</a></p></div><div class="w-card card"><h3>Antigravity</h3><p><a href="https://antigravity.google/docs/skills/" target="_blank" rel="noopener noreferrer">Skills</a> ／ <a href="https://antigravity.google/docs/rules/" target="_blank" rel="noopener noreferrer">Rules</a></p></div><div class="w-card card"><h3>練習教材</h3><p><a href="https://github.com/LGUG-jp/github-ai-workshop-demo" target="_blank" rel="noopener noreferrer">教材リポジトリ</a> ／ <a href="https://lgug-jp.github.io/github-ai-workshop-demo/" target="_blank" rel="noopener noreferrer">おみくじアプリ</a></p></div></div><div class="w-note">2026年12月14日に公式の基本仕様を参照。個別の実機環境では未検証。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-外部記事は考え方を補強する参考。Mori「Harness, Loop and Graph: How to Build AI Agents That Actually Finish the Job」は標準仕様ではなく解説記事。個人環境の再構築記録はスライド36を参照。研究の数値・製品性能を講師環境の実績と混同しない。内部の権限設定や非公開リポジトリの具体情報は掲載しない。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜指示を見直す参考資料</h2><p class="subtitle">モデルの進化に合わせて、従来の前提を再評価する。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card"><h3>OpenAI Developers</h3><p><a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra" target="_blank" rel="noopener noreferrer">Rethinking skills and prompts for GPT-6 Astra</a>（2026-09-11）<br>古い指示やスキルの再評価</p></div><div class="w-card card"><h3>Agent Skills</h3><p><a href="https://developers.openai.com/blog/eval-skills" target="_blank" rel="noopener noreferrer">Testing Agent Skills Systematically with Evals</a><br>スキルの評価・改善</p></div><div class="w-card card"><h3>FreeHand</h3><p><a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer">Microsoft Research（参考候補）</a><br>軽量ハーネスの考え方。講師環境では未検証。</p></div><div class="w-card card"><h3>Harness・Loop・Graph</h3><p><a href="https://x.com/0xjmori/status/2131733742292963674" target="_blank" rel="noopener noreferrer">Mori（2026-12-12）</a><br>空間・時間・経路の整理。第5・6回の発展資料。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+同じ機能名でも使える範囲が異なります。設定画面を投影する場合は、個人の履歴や設定内容が映らない教材用の環境を使います。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜個人設定と読み込み範囲の確認先</h2><p class="subtitle">公式資料の例です。利用する製品や所属団体の設定に合わせて確認してください。</p><div class="w-body">
+<dl class="s3-list s3-track">
+  <div><dt>ChatGPT</dt><dd><a href="https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions" target="_blank" rel="noopener noreferrer">カスタム指示 ↗</a>　<a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt" target="_blank" rel="noopener noreferrer">メモリ ↗</a></dd></div>
+  <div><dt>一時チャット</dt><dd><a href="https://help.openai.com/en/articles/7730893-data-controls-faq" target="_blank" rel="noopener noreferrer">履歴・保存とパーソナライズ ↗</a></dd></div>
+  <div><dt>リポジトリの指示</dt><dd><a href="https://developers.openai.com/codex/guides/agents-md/" target="_blank" rel="noopener noreferrer">Codex の AGENTS.md ↗</a></dd></div>
+  <div><dt>スキルの形式</dt><dd><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills 仕様 ↗</a></dd></div>
+</dl>
+<div class="w-note">2026年12月25日参照。表示や設定名は変わるため、実習前に再確認します。</div>
+</div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="【トークスクリプト】
+外部記事は考え方を補強する参考。Mori「Harness, Loop and Graph: How to Build AI Agents That Actually Finish the Job」は標準仕様ではなく解説記事。個人環境の再構築記録はスライド44を参照。研究の数値・製品性能を講師環境の実績と混同しない。内部の権限設定や非公開リポジトリの具体情報は掲載しない。"><div class="kicker"><span class="line"></span>APPENDIX · 参考資料（時間外）</div><h2 class="title">付録｜指示を見直す参考資料</h2><p class="subtitle">モデルの進化に合わせて、従来の前提を再評価する。</p><div class="w-body"><div class="w-grid cols-2"><div class="w-card card"><h3>OpenAI Developers</h3><p><a href="https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra" target="_blank" rel="noopener noreferrer">Rethinking skills and prompts for GPT-6 Astra</a>（2026-09-11）<br>古い指示やスキルの再評価</p></div><div class="w-card card"><h3>Agent Skills</h3><p><a href="https://developers.openai.com/blog/eval-skills" target="_blank" rel="noopener noreferrer">Testing Agent Skills Systematically with Evals</a><br>スキルの評価・改善</p></div><div class="w-card card"><h3>FreeHand</h3><p><a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer">Microsoft Research（参考候補）</a><br>軽量ハーネスの考え方。講師環境では未検証。</p></div><div class="w-card card"><h3>Harness・Loop・Graph</h3><p><a href="https://x.com/0xjmori/status/2131733742292963674" target="_blank" rel="noopener noreferrer">Mori（2026-12-12）</a><br>空間・時間・経路の整理。第5・6回の発展資料。</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 </main>
   <script src="../assets/course-map.js" data-session="4"></script>
   </div>
@@ -724,6 +979,19 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
     (() => {
       'use strict';
       const slides=[...document.querySelectorAll('.slide')];
+      document.querySelectorAll('[data-demo] button').forEach(button=>{
+        button.addEventListener('click',()=>{
+          button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+        });
+      });
+      document.querySelectorAll('.walk').forEach(walk=>{
+        const choices=walk.querySelectorAll('button');
+        const panels=walk.querySelectorAll('.explain > div');
+        choices.forEach((choice,index)=>choice.addEventListener('click',()=>{
+          choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+          panels.forEach((panel,i)=>panel.hidden=i!==index);
+        }));
+      });
       const deck=document.getElementById('deck');
       const routes=document.querySelectorAll('.s3-branch button');
       routes.forEach(button=>button.addEventListener('click',()=>{
