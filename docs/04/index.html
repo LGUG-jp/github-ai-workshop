@@ -867,6 +867,17 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
 <div class="s3-branch"><button type="button" data-result="根拠を確認し、指摘を採用するか判断する。" aria-pressed="false">指摘を確かめたい</button><b>レビュー</b><span>指摘の根拠を調べて判断</span><strong>採否と根拠</strong></div>
 <div class="s3-branch"><button type="button" data-result="同じ問題を防ぐために、どの手順を変えるか決める。" aria-pressed="false">再発を防ぎたい</button><b>振り返り</b><span>原因・再発防止</span><strong>再発防止策</strong></div></div></div><div class="s3-key">判断原則 ＋ 必要な専門スキル　｜　<output id="s3-result">配置は画面案で確認。操作感ならHTMLの試作を使う。</output></div><div class="w-note">常時ルール、プロジェクトの仕様、必須検証・権限は維持する。　<a class="workspace-link" href="ai-workspace.html#workflow" rel="noopener noreferrer" target="_blank">開発工程のアニメーションを見る ↗</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
+<section class="slide light" data-note="架空の施設予約。試作品では申請と同時に予約が確定します。担当者の審査が必要な施設でもよいかを聞きます。利用者と担当者に、いつ枠を確保し、誰が確定できるかを確認し、申請直後と承認後の表示を受入条件にします。第5回では、承認が必要な場合を通して試します。">
+<div class="kicker"><span class="line"></span>07 · 取捨選択と改善事例（10分）</div>
+<h2 class="title">「予約確定」と出たら、もう使える？</h2>
+<p class="subtitle">架空の会議室予約。試作品では、申請ボタンを押すとすぐに「予約確定」と表示されます。</p>
+<svg viewBox="0 0 1140 342" width="1140" height="342" role="img" aria-label="申請だけで使える施設はその場で予約確定。審査が必要なら申請受付と表示し、職員の承認後に予約確定。">
+<g fill="none" stroke="#8193ac" stroke-width="4"><path d="M220 172H288Q314 172 314 146V109Q314 82 341 82H575M288 172Q314 172 314 198V235Q314 262 341 262H575M790 262H918"/><path d="m560 69 15 13-15 13m0 154 15 13-15 13m343-26 15 13-15 13"/></g>
+<g font-size="24" font-weight="700" text-anchor="middle" fill="#14213b"><rect x="6" y="98" width="214" height="148" rx="15" fill="#fff" stroke="#a7b8ce" stroke-width="2"/><text x="113" y="146">会議室 A</text><rect x="26" y="168" width="174" height="56" rx="9" fill="#2455ac"/><text x="113" y="205" fill="white">申請する</text>
+<text x="454" y="60">審査が不要</text><text x="454" y="239">審査が必要</text><text x="853" y="235" font-size="20">職員が承認</text>
+<rect x="590" y="41" width="200" height="82" rx="12" fill="#ceefe6"/><rect x="590" y="221" width="200" height="82" rx="12" fill="#ffebc3"/><rect x="932" y="221" width="200" height="82" rx="12" fill="#ceefe6"/><text x="690" y="91">予約確定</text><text x="690" y="271">申請受付</text><text x="1032" y="271">予約確定</text><text x="932" y="90" font-size="21" fill="#087368">試作品と同じ動き</text></g></svg>
+<div class="s3-key">受入条件の例｜審査が必要なら、承認前は「申請受付」、承認後は「予約確定」と表示する。</div>
+<div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
 モデル変更、スキル更新、作業の失敗や負担を契機に、同じ課題で比較する。異なるモデル・チームで使う場合は片方に最適化しすぎない。FreeHandの設計思想は発展資料。補助指示やSkillを練習用のコピーで外し、同じ課題で比較する（Decay check）。必須検証・権限制御・業務要件は削らない。"><div class="kicker"><span class="line"></span>07 · 取捨選択と改善事例（10分）</div><h2 class="title">AIの進化に合わせて育てる</h2><p class="subtitle">モデルを変えたら、前の工夫がまだ必要かを考える。</p><div class="w-body">
 <div class="s3-key">練習用コピーで補助指示を外す　→　同じ課題でもう一度試す</div><dl class="s3-list s3-track">
@@ -972,7 +983,7 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
       <button class="tool-button" id="printButton" title="印刷・PDF保存（P）"><svg class="svg-icon"><use href="#ico-print"/></svg><span class="label-short">印刷</span></button>
       <button class="tool-button" id="helpButton" title="操作方法（?）"><svg class="svg-icon"><use href="#ico-help"/></svg></button>
     </div>
-    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 56</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
+    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 57</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
   </nav>
 
   <script>

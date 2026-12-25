@@ -253,7 +253,30 @@
 .dial:before{content:"";position:absolute;inset:10px;border-radius:50%;background:white}
 .dial:after{content:"";position:absolute;inset:calc(50% - 6px);border-radius:50%;background:var(--navy)}
 .dial i{position:absolute;bottom:50%;left:calc(50% - 3px);width:6px;height:43%;border-radius:3px;background:#00685f;transform-origin:bottom;transform:rotate(var(--angle))}
-#test-panel .lab-actions [aria-pressed=true]{background:#00685f;color:white}
+:is(#test-panel,#fault-demo) .lab-actions [aria-pressed=true]{background:#00685f;color:white}
+.reservation-example{margin:36px 0 28px;font-size:24px;color:#17487c}
+.reservation-path{display:flex;padding:0;margin:0;list-style:none;gap:38px}
+.reservation-path li{flex:1;position:relative;padding:23px 0 16px;text-align:center;font-size:23px;font-weight:800;border-top:5px solid #087368;background:#e4f6f0}
+.reservation-path li:nth-child(n+4){border-color:#8695ab;background:#e8eef6}
+.reservation-path small{display:block;margin-top:8px;font-size:18px;font-weight:500}
+.reservation-path li+li:before{content:'→';position:absolute;left:-38px;width:38px;top:28px;font-size:29px}
+.reservation-path li:nth-child(4):before{content:'×';color:#ac381a;border-bottom:3px dashed;line-height:1.45}
+.reservation-gap{margin:24px 0 32px;font-size:24px;font-weight:800;color:#943311;text-align:center}
+.reservation-check{padding:18px 24px;background:#14213b;color:white;font-size:21px;line-height:1.5}
+#fault-demo{margin-top:36px}
+#fault-demo .lab-actions{margin-bottom:22px}
+.fault-line{display:grid;grid-template-columns:300px 1fr 240px;align-items:center;border-bottom:2px solid #cdd9e6;padding:24px 12px;font-size:22px}
+.fault-line span{font-variant-numeric:tabular-nums}
+.fault-line strong{text-align:center;background:#ffe7cc;color:#843909;border-radius:8px;padding:12px}
+.fault-line strong.detected{background:#ccf4e7;color:#006155}
+#fault-demo .lab-caption{margin-top:24px;font-size:21px}
+@media screen and (prefers-reduced-motion:no-preference){
+  .active .fault-line.show-result span,.active .fault-line.show-result strong{animation:show-check .36s ease-out both}
+  .active .fault-line.show-result strong{animation-delay:.32s}
+  .active .fault-line+.fault-line.show-result span{animation-delay:.58s}
+  .active .fault-line+.fault-line.show-result strong{animation-delay:.92s}
+}
+@keyframes show-check{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
 #test-panel output span{display:inline-block;padding:2px 6px;margin-top:8px;border-bottom:3px solid #007267}
 #test-panel output .failed{color:#862d10;background:#ffe1c7;border-color:currentColor}
 @media screen and (prefers-reduced-motion:no-preference){
@@ -662,6 +685,15 @@ docs/design-system.md と対象差分を読み、共通部品・配色・余白�
 <div id="test-panel" class="lab-panel card"><div class="lab-caption">指摘：待機中に時刻が動く → 修正：確定時刻を保持 → 同じ期待値で再検証</div><div class="paper-example">初期・待機・再抽選・再読込を照合。0件なら失敗がなくても保留。A は待機で失敗、B は4件合格。</div><div class="lab-actions"><button type="button" class="lab-button" data-action="none">テスト未実行（0件）</button><button type="button" class="lab-button" data-action="A">修正前Aを検査</button><button type="button" class="lab-button" data-action="B">修正後Bを検査</button></div><div class="lab-result" aria-live="polite"><strong>未実行</strong><output>実行する条件を選んでください。</output></div><div class="lab-caption">教材内の簡易テストです。実アプリのCI結果を示すものではありません。</div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="時刻の文字だけでは操作や安全を判断できない。CIは変更をきっかけに自動で検査する仕組み。端末や運用環境での確認、通信の観察も組み合わせる。"><div class="kicker"><span class="line"></span>05 · テストと修正結果の確認（20分）</div><h2 class="title">4件通った。何が残った？</h2><p class="subtitle">自動テストが見ているのは、時刻を表す文字だけ。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">確認の場</th><th scope="col">確かめること</th><th scope="col">時刻テストだけでは分からない理由</th></tr></thead><tbody><tr><td>手元の端末</td><td>狭い画面で結果が読めてボタンを押せるか</td><td>画面崩れや操作しやすさは文字比較に出ない</td></tr><tr><td>変更差分</td><td>不要な保存処理や外部送信が増えていないか</td><td>画面上では裏側の保存や通信が見えない</td></tr><tr><td>共有環境（CI）</td><td>対象版と実行内訳が最新で一致しているか</td><td>自分の環境だけで動いた結果を区別するため</td></tr></tbody></table><div class="w-note">自動テストは強力な土台。画面操作・差分・共有環境の確認と組み合わせて判断する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
+<section class="slide light" data-note="最初は再抽選の例です。抽選直後に時刻が出たことしか調べない検査では、後で起きる不具合を見逃します。別の不具合も選び、どの操作の確認が必要かを聞きます。実装の一部を意図的に変え、テストが失敗するかを調べる方法をミューテーションテストと呼びます。教材内の模型だけで試します。">
+<div class="kicker"><span class="line"></span>05 · テストと修正結果の確認（20分）</div>
+<h2 class="title">不具合を入れても、テストは通る？</h2>
+<p class="subtitle">おみくじの操作模型。正しく動く版に、不具合を一つだけ入れて比べます。</p>
+<div id="fault-demo">
+<div class="lab-actions"><button type="button" class="lab-button" data-fault="2">再抽選で古い時刻が残る</button><button type="button" class="lab-button" data-fault="3">再読み込みで時刻が残る</button><button type="button" class="lab-button" data-fault="1">待つと時刻が進む</button></div>
+<div aria-live="polite" aria-atomic="true"><div class="fault-line"><b>抽選直後だけ調べる</b><span></span><strong></strong></div><div class="fault-line"><b>操作後の表示も調べる</b><span></span><strong></strong></div></div>
+<p class="lab-caption">不具合を入れても合格したら、どの操作や結果を見落としたか調べます。</p></div>
+<div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="意図が変わったときは旧条件を残す影響も考える。単なる成功目的の条件緩和やスキップに注意。"><div class="kicker"><span class="line"></span>05 · テストと修正結果の確認（20分）</div><h2 class="title">テストの期待を変えていい？</h2><p class="subtitle">AI「5秒後の期待を 09:00:05 に直せば成功します」</p><div class="w-body">
 <div class="w-split contrast"><div class="w-card card"><span class="tag orange">NG｜テストだけ緩める</span><h3>09:00:00 → 09:00:05</h3><p>今の合意では却下。表示に合わせて期待を変えると、時刻が進む不具合を見逃す。</p></div><div class="w-card card focus"><span class="tag">OK｜仕様変更として合意</span><h3>「現在時刻を見たい」なら</h3><p>目的の変更を利用者と合意してから、変更理由とテスト差分を一緒に残す。</p></div></div><div class="w-note">テストを「通すため」に期待値を変えない。変えるなら仕様変更の合意を先に取る。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
@@ -700,6 +732,15 @@ docs/design-system.md と対象差分を読み、共通部品・配色・余白�
   <button type="button" class="case" disabled><b>全条件を確認</b><span><strong>受入可　｜　実習カードに記録</strong>例：候補版 B で再抽選後は新しい時刻だけ。ほかの必須条件もすべて満たし、残件なし。</span></button>
 </div><div class="w-prompt ai-main"><div class="w-prompt-head"><b>保留の場合の記録例</b><button class="copy-button" type="button">コピー</button></div><pre>候補版 B は時刻 4 項目が成功。狭い画面の操作、抽選演出、保存・送信の有無が未確認のため保留。担当者は同じ版で確認し、結果を PR に追記してください。</pre><div class="copy-status" role="status"></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
+<section class="slide light" data-note="第4回の審査が必要な施設を使います。架空の申請を1件選び、利用者と職員の役で同じ受付番号・施設・時間帯を追います。職員の一覧から消えたら、利用者にはどう見えるでしょうか。通知が届かない場合も、承認記録と通知先を切り分けます。実際に通知は送りません。">
+<div class="kicker"><span class="line"></span>06 · 受入判断と業務利用（10分）</div>
+<h2 class="title">申請を受け付けたのに、職員の一覧にない</h2>
+<p class="subtitle">業務を最初から最後まで試す（E2E）。第4回の会議室予約で、同じ申請を追います。</p>
+<div class="reservation-example"><strong>受付番号 042</strong>　会議室 A　13:00〜14:00　｜　架空の例</div>
+<ol class="reservation-path"><li>空きを探す<small>利用者</small></li><li>申請する<small>利用者</small></li><li>受付番号が出る<small>利用者</small></li><li>一覧で承認する<small>職員</small></li><li>確定通知を読む<small>利用者</small></li></ol>
+<p class="reservation-gap">受付番号 042 が職員の一覧になければ、承認できず、確定通知も届きません。</p>
+<p class="reservation-check">合格条件｜職員が同じ申請を承認でき、利用者に届いた通知の会議室と時間帯が申請内容と一致する。</p>
+<div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="おみくじの直後だけの確認と、日付だけの確認の共通点を聞く。"><div class="kicker"><span class="line"></span>06 · 受入判断と業務利用（10分）</div><h2 class="title">自分の業務なら何を試す？</h2><p class="subtitle">応用例。申請期限を案内するページで「日付の確認は成功」と報告された。</p><div class="w-body">
 <div class="cases visual deadline">
 <button class="case" type="button" disabled><b>元の依頼</b>
@@ -738,7 +779,7 @@ docs/design-system.md と対象差分を読み、共通部品・配色・余白�
       <button class="tool-button" id="printButton" title="印刷・PDF保存（P）"><svg class="svg-icon"><use href="#ico-print"/></svg><span class="label-short">印刷</span></button>
       <button class="tool-button" id="helpButton" title="操作方法（?）"><svg class="svg-icon"><use href="#ico-help"/></svg></button>
     </div>
-    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 38</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
+    <div class="toolbar-group"><button class="tool-button" id="prevButton" aria-label="前へ">←</button><span id="page-count">01 / 40</span><button class="tool-button" id="nextButton" aria-label="次へ">→</button></div>
   </nav>
 
   <script>
@@ -904,17 +945,40 @@ docs/design-system.md と対象差分を読み、共通部品・配色・余白�
       renderDemo();
     }));
     renderDemo();
+    function sampleTimes(version, fault) {
+      const candidate=state(version);
+      const initial=displayTime(candidate);
+      act(candidate,'draw');
+      const first=displayTime(candidate);
+      act(candidate,'advance');
+      const waited=displayTime(candidate);
+      if(fault!==2) act(candidate,'draw');
+      const next=displayTime(candidate);
+      if(fault!==3) act(candidate,'reload');
+      return {first,values:[initial,waited,next,displayTime(candidate)]};
+    }
+    const expected=['空欄','09:00:00','09:00:05','空欄'];
+    const names=['初期','待機','再抽選','再読込'];
+    const faultDemo=document.getElementById('fault-demo');
+    function compareTests(fault) {
+      const {first,values}=sampleTimes(fault===1?'A':'B',fault);
+      faultDemo.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.fault)===fault)));
+      const lines=faultDemo.querySelectorAll('.fault-line');
+      lines.forEach(line=>line.classList.remove('show-result'));
+      void faultDemo.offsetWidth;
+      lines.forEach((line,i)=>{
+        const detected=i ? values.some((v,k)=>v!==expected[k]) : first!==expected[1];
+        line.querySelector('span').textContent=i ? names[fault]+'後　期待 '+expected[fault]+' ／ 表示 '+values[fault] : '抽選直後　期待 '+expected[1]+' ／ 表示 '+first;
+        const result=line.querySelector('strong');
+        result.textContent=detected?'不合格 → 検出':'合格 → 見逃し';
+        result.classList.toggle('detected',detected);
+        line.classList.add('show-result');
+      });
+    }
+    faultDemo.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>compareTests(Number(button.dataset.fault))));
+    compareTests(2);
     function runTests(version) {
-      const expected=['空欄','09:00:00','09:00:05','空欄'];
-      const names=['初期','待機','再抽選','再読込'];
-      const samples=[];
-      if(version!=='none') {
-        const candidate=state(version);
-        samples.push(displayTime(candidate));
-        act(candidate,'draw');act(candidate,'advance');samples.push(displayTime(candidate));
-        act(candidate,'draw');samples.push(displayTime(candidate));
-        act(candidate,'reload');samples.push(displayTime(candidate));
-      }
+      const samples=version==='none'?[]:sampleTimes(version).values;
       const rows=samples.map((value,i)=>({name:names[i],value,pass:value===expected[i]}));
       const failed=rows.filter(row=>!row.pass).length;
       const ok=names.every(name=>rows.some(row=>row.name===name&&row.pass))&&failed===0;
