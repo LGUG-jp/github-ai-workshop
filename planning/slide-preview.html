@@ -55,6 +55,7 @@ const [initialDeck,initialSlide] = params.has('page') && samples[Number(params.g
 let current = params.get('mode') !== 'before';
 let navigation = 0;
 // 比較URLの番号は旧版基準。全体図と旧版の枚数を超えるページは変更後のみ。
+// 第4回P46・第5回P32/P38の追加分など、途中挿入のある回は挿入位置以降で変更前後が1〜2枚ずれる。
 const isSeries = () => decks[deck.selectedIndex][0].startsWith('第');
 // Web補足は旧31・32枚目を1枚に統合した。
 const isWeb = () => decks[deck.selectedIndex][0] === 'Web補足';
