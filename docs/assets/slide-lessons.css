@@ -2,19 +2,29 @@
 .lesson button{font:inherit;font-size:21px;font-weight:700;cursor:pointer;border:1px solid var(--rule);background:#fff;color:var(--ink);padding:9px 19px;border-radius:6px}
 .lesson button:hover,.lesson button:focus-visible{outline:3px solid #1b77bd;outline-offset:2px}
 .lesson button[aria-pressed=true],.lesson .tools>button:first-child:not([aria-pressed]){color:white;background:var(--sea);border-color:var(--sea)}
-.lesson .tools,.lesson .tools>div{display:flex;align-items:center;gap:13px;justify-content:center}
+.lesson .tools{display:flex;align-items:center;gap:13px;justify-content:center}
 .lesson .w-note{font-size:21px;line-height:1.4;margin:0;border:none;border-top:1px solid var(--rule);padding:14px 0 0;background:none;color:var(--ink);border-radius:0}
 .lesson .paper,.lesson .timeline small{display:none}
 .lesson .current{color:var(--sea);background:#e3f6ef;font-weight:800;box-shadow:inset 5px 0 var(--sea)}
 .lesson h3{font-size:27px;margin:0 0 12px}
 .lesson small{display:block;font-size:21px;color:#456078}
-.experiment{display:grid;grid-template-columns:43% 1fr;gap:50px;align-items:center;flex:1;padding-bottom:22px}
+.experiment{display:grid;grid-template-columns:365px 1fr;gap:28px;align-items:center;flex:1;padding-bottom:10px}
 .lottery{border:2px solid var(--rule);border-radius:12px;overflow:hidden;text-align:center;padding-bottom:24px}
-.lottery .bar{background:var(--ink);color:white;font-size:20px;padding:9px 22px;text-align:left}
+.lottery .bar{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:white;font-size:20px;padding:9px 22px}
+.lottery select{font:inherit;color:var(--ink);background:white;border-radius:5px;padding:2px 8px}
+.lottery .result small:empty{display:none}
+.lottery .result small{font-weight:750}
+.experiment:has(.fail) .result small{color:#a3371b}
 .lottery .result{height:207px;display:grid;align-content:center;gap:12px;font-variant-numeric:tabular-nums}
 .lottery strong{color:var(--sea);font-size:50px}
-.checks ol{padding-left:34px;margin:12px 0 0;font-size:22px}
-.checks li{padding:6px 14px;margin:3px 0}
+.checks{border-collapse:collapse;font-size:20px;line-height:1.35;text-align:left}
+.checks caption{text-align:left;font-size:22px;font-weight:750;margin-bottom:8px}
+.checks th,.checks td{padding:9px 12px;border-bottom:1px solid var(--rule)}
+.checks thead{background:var(--ink);color:white}
+.checks td:last-child{white-space:nowrap;font-weight:800}
+.checks .pass{color:var(--sea)}.checks .fail{color:#a3371b}.checks .unknown{color:#775211}
+.branch .tools{justify-content:flex-start;gap:12px;margin:22px 0 12px}
+.branch .tools button{font-size:20px;padding:6px 14px;min-height:46px}
 .branch svg{width:100%;display:block;font:700 24px system-ui;color:var(--ink);fill:currentColor}
 .branch #route{stroke:var(--sea);stroke-dasharray:100;transition:stroke-dashoffset .65s ease}
 .branch svg{stroke:none}.branch svg>path#track{stroke:#c2d3de}
