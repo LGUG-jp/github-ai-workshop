@@ -37,10 +37,10 @@ const decks = [
   ['第1回','01/index.html',[[1,9]],undefined,'01/01-index.html'],
   ['第2回','02/index.html',[[1,38]],undefined,'02/02-index.html'],
   ['第3回','03/index.html',[[1,49]],undefined,'02-5/02-5-index-ai-first.html'],
-  ['第4回','04/index.html',[[1,55]],undefined,'03/03-index.html',46],
+  ['第4回','04/index.html',[[1,56]],undefined,'03/03-index.html',46],
   ['単独研修','workshops/ai-app-intro/index.html',[[4,8],[10,12],[14,15],[17,24],[31,31]],n=>'s'+String(n).padStart(2,'0')],
   ['Web補足','supplements/web-app-preview/index.html',[[3,4],[6,10],[12,12],[16,19],[23,25],[27,31],[33,36]],String],
-  ['第5回（案）','05/index.html',[[1,37]],undefined,'04/04-index.html',31],
+  ['第5回（案）','05/index.html',[[1,39]],undefined,'04/04-index.html',31],
   ['第6回（案）','06/index.html',[[1,39]],undefined,'05/05-index.html',37],
   ['補足教材　並行開発','supplements/parallel-development/index.html',[[1,19]]]
 ];
@@ -55,6 +55,7 @@ const [initialDeck,initialSlide] = params.has('page') && samples[Number(params.g
 let current = params.get('mode') !== 'before';
 let navigation = 0;
 // 比較URLの番号は旧版基準。全体図と旧版の枚数を超えるページは変更後のみ。
+// 第4回P46・第5回P32/P38の追加分など、途中挿入のある回は挿入位置以降で変更前後が1〜2枚ずれる。
 const isSeries = () => decks[deck.selectedIndex][0].startsWith('第');
 // Web補足は旧31・32枚目を1枚に統合した。
 const isWeb = () => decks[deck.selectedIndex][0] === 'Web補足';

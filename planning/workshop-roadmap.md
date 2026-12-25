@@ -15,8 +15,8 @@
 | 基礎編 第1回 | 第1回 | [GitHub × AIではじめるアプリ開発](https://lgug-jp.github.io/github-ai-workshop/01/index.html) | AIと人の役割、開発の流れを説明できる | 10枚・60分 | 開催済み |
 | 基礎編 第2回 | 第2回 | [AIを使いこなす](https://lgug-jp.github.io/github-ai-workshop/02/index.html) | AIと相談して改善案と完了条件をIssue案にまとめられる | 39枚・90分 | 開催済み |
 | 基礎編 第3回 | 第2.5回 | [AIと一緒にアプリを開発する](https://lgug-jp.github.io/github-ai-workshop/03/index.html) | 自分の環境で小さな変更を実装し、動作確認からPR・マージ後の整理まで進められる | 50枚・120分 | 開催済み |
-| 発展編 第4回 | 第3回 | [AIの開発環境を育てる](https://lgug-jp.github.io/github-ai-workshop/04/index.html) | 繰り返し使う指示や手順を整えられる | 56枚（付録6枚）・90分 | 教材公開済み |
-| 発展編 第5回 | 第4回 | [AI開発の品質を高める](https://lgug-jp.github.io/github-ai-workshop/05/index.html) | 動作と安全性の確認結果をもとに、変更を受け入れるか判断できる | 38枚・90分 | 初稿 |
+| 発展編 第4回 | 第3回 | [AIの開発環境を育てる](https://lgug-jp.github.io/github-ai-workshop/04/index.html) | 繰り返し使う指示や手順を整えられる | 57枚（付録6枚）・90分 | 教材公開済み |
+| 発展編 第5回 | 第4回 | [AI開発の品質を高める](https://lgug-jp.github.io/github-ai-workshop/05/index.html) | 動作と安全性の確認結果をもとに、変更を受け入れるか判断できる | 40枚・90分 | 初稿 |
 | 発展編 第6回 | 第5回 | [AIと一緒につくる共同開発基盤](https://lgug-jp.github.io/github-ai-workshop/06/index.html) | 仕様と検証結果を引き継ぎ、管理・保守・廃止の確認先を説明できる | 40枚・120分 | 初稿 |
 
 途中参加者は[実習カードの記入例](../docs/resources/acceptance-card.md)を使う。
