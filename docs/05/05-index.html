@@ -260,7 +260,34 @@
   g[data-scene][aria-pressed=true] rect{stroke:#b86b00;stroke-width:7;fill:#14213b}
   [data-scene][role=button]:hover{text-decoration:underline}
 }
-@media screen and (prefers-reduced-motion:no-preference){[data-scene]{transition:background-color .2s}}
+.sequence .scene{position:relative;padding-left:60px;grid-template-columns:320px 1fr}
+.scene:before,.trail .case:before{content:"";position:absolute;left:23px;width:16px;height:16px;border:3px solid #00685f;background:white;border-radius:50%;z-index:1}
+.scene:not(:last-child):after,.trail .case:not(:last-child):after{content:"";position:absolute;top:50%;left:29px;width:4px;height:calc(100% + 1px);background:#72b7ad;transform-origin:top}
+.scene[aria-pressed=true]:before{background:#00685f;box-shadow:0 0 0 5px white}
+.trail .case{position:relative;padding-left:60px;border:0;border-radius:0;background:none;border-bottom:1px solid #bfd6db}
+.trail .case:not(:last-child):after{height:calc(100% + 15px)}
+@media screen{
+.reference svg:has([aria-pressed=true]) path:nth-of-type(-n+12){opacity:.3}
+.reference svg:has([data-scene]:nth-of-type(2)[aria-pressed=true]) path:is(:nth-of-type(1),:nth-of-type(7)),
+.reference svg:has([data-scene]:nth-of-type(3)[aria-pressed=true]) path:is(:nth-of-type(3),:nth-of-type(9)),
+.reference svg:has([data-scene]:nth-of-type(4)[aria-pressed=true]) path:is(:nth-of-type(5),:nth-of-type(11)){
+  --route:follow;opacity:1;stroke:#a75700;stroke-width:6;stroke-linecap:round
+}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-scene],.reference rect{transition:background-color .2s,fill .2s}
+  .active :is(.scene,.trail .case,.memo span):nth-child(2){--step:1}
+  .active :is(.scene,.trail .case,.memo span):nth-child(3){--step:2}
+  .active .scene:nth-child(4){--step:3}
+  .active :is(.scene,.trail .case):after{animation:link-down .4s ease-out calc(var(--step,0)*.4s) backwards}
+  @keyframes link-down{from{transform:scaleY(0)}}
+  .active :is(.scene,.trail .case) b,.active .memo span{animation:read-order .72s ease-out calc(var(--step,0)*.4s)}
+  @keyframes read-order{35%{background-color:#bbefdc;color:#123450}}
+  .active .reference path[stroke]{transition:opacity .25s;stroke-dasharray:370;animation:var(--route,none) .38s ease-out backwards}
+  .active .reference path[stroke]:is(:nth-of-type(3),:nth-of-type(9)){--length:30}
+  .active .reference svg path[stroke]:nth-of-type(n+7){animation-delay:.38s}
+  @keyframes follow{from{stroke-dashoffset:var(--length,370)}}
+}
 .reference svg{min-height:0;flex:1;width:100%}
 .scene span,.directory dd{text-wrap:pretty}
 @media print{.reference:after{content:'例：ボタンの色を変えるときは、中央のデザインシステムを参照。';text-align:center;font-size:23px}}
@@ -292,6 +319,58 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 .case{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:20px;padding:10px 16px;border:2px solid #96c9bf;border-radius:12px;background:white;color:inherit;font:inherit;text-align:left}
 .case b{color:#09695f}.case strong{display:block;font-size:25px}
 </style></noscript>
+<style>
+.cases.storyboard{font-size:24px;line-height:1.5;gap:26px 50px;grid-template-columns:1fr 1fr;align-content:center}
+.storyboard .case{display:block;position:relative;padding:18px 24px;background:none;border:0;border-radius:0;text-wrap:pretty}
+.storyboard .case b{display:block;font-size:28px;margin-bottom:12px}
+.storyboard em{font-style:normal;font-weight:800;background:linear-gradient(transparent 60%,#ffe19e 60%) no-repeat}
+.storyboard :is(a,em){text-underline-offset:5px}
+.storyboard a{color:#154b91;font-weight:800}
+.storyboard a:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+:is(.dialogue,.split-view,.answers) .case:last-child{grid-column:1/-1;display:grid;grid-template-columns:200px 1fr;border-top:2px solid #8caab6;padding-top:25px}
+:is(.dialogue,.split-view,.answers) .case:last-child b{margin:0}
+.dialogue .case:first-child,.answers .case:nth-child(-n+2){background:#dfebfa;border-radius:24px 24px 24px 0;padding:24px 32px}
+.dialogue .case:first-child:after,.answers .case:nth-child(-n+2):after{content:"";position:absolute;left:0;bottom:-18px;border-top:20px solid #dfebfa;border-right:28px solid transparent}
+.dialogue .case:first-child span{font-size:30px}
+.dialogue .case:nth-child(2),.brief .case:nth-child(2){background:white;border-top:5px solid #09695f;box-shadow:0 4px 14px #14213b16}
+.dialogue .case:nth-child(2):after,.brief .case:nth-child(2):after{content:"";position:absolute;bottom:0;right:0;border-top:32px solid #cae6de;border-right:32px solid var(--paper)}
+.cases.dialogue,.cases.answers{row-gap:54px}
+.split-view .case:nth-child(-n+2){padding-left:100px}
+.split-view .case:first-child{border-right:1px solid #8caab6}
+.split-view svg{position:absolute;left:4px;top:22px;width:72px;fill:none;stroke:#09695f;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.split-view .case:first-child svg{stroke:#965415}
+.split-view .case:first-child b,.answers .case:first-child b{color:#884413}
+.answers .case:nth-child(2){background:#d8f5ec}
+.answers .case:nth-child(2):after{border-top-color:#d8f5ec}
+.answers .case i{display:block;font-style:normal;font-weight:750;margin-top:10px}
+.cases.sources{grid-template-columns:34% 1fr;column-gap:100px}
+.sources .case:first-child{grid-row:span 2;align-self:center}
+.sources .case:first-child a{display:block;font-size:35px;margin-bottom:12px}
+.sources .case:not(:first-child){border-left:4px solid #09695f}
+.sources .case:not(:first-child):before{content:"";position:absolute;width:82px;left:-86px;height:65%;border-left:3px solid #09695f}
+.sources .case:nth-child(2):before{top:50%;border-top:3px solid #09695f;transform-origin:bottom left}
+.sources .case:nth-child(3):before{bottom:50%;border-bottom:3px solid #09695f;transform-origin:top left}
+.sources .case:first-child:after{content:"";position:absolute;right:-18px;top:50%;width:36px;border-top:3px solid #09695f}
+.cases.lenses{grid-template-columns:repeat(3,1fr);gap:0}
+.lenses .case{padding:0 32px}
+.lenses .case+.case{border-left:1px solid #97b7c0}
+.lenses .case b{font-size:26px;white-space:nowrap}
+.lenses svg{display:block;margin:0 auto 24px;width:98px;fill:none;stroke:#09695f;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.cases.brief{grid-template-columns:48% 1fr;gap:26px 64px}
+.brief .case:first-child{border-bottom:1px solid #96b4c0;padding-bottom:28px}
+.brief .case:nth-child(2){grid-column:1;grid-row:2;padding-bottom:32px}
+.brief .case:last-child{grid-column:2;grid-row:1/3;align-self:center;font-size:31px;font-weight:750;line-height:1.6;padding-left:58px}
+.brief .case:last-child:before{content:"→";position:absolute;left:-36px;top:35%;font-size:62px;color:#09695f}
+@media screen and (prefers-reduced-motion:no-preference){
+  .active .storyboard em{animation:mark-text .6s .45s backwards}
+  @keyframes mark-text{from{background-size:0 100%}to{background-size:100% 100%}}
+  .active .storyboard svg path[pathLength]{stroke-dasharray:1;animation:write-line .8s .25s backwards}
+  @keyframes write-line{from{stroke-dashoffset:1}}
+  .active .sources .case:not(:first-child):before{animation:link-down .5s backwards}
+  .active .brief .case:last-child:before,.active .dialogue .case:nth-child(2){animation:handover .45s .3s backwards}
+  @keyframes handover{from{transform:translateX(-18px);opacity:.55}}
+}
+</style>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -322,15 +401,15 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 
 <section class="slide dark active" data-note="前回の実習カードを手元に置く。架空の後任が同じ条件を復元できるかを試す。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>GITHUB × AI WORKSHOP #05</div><h1 class="hero-title">AIと一緒につくる<br><span class="intro-highlight">共同開発基盤</span></h1><p class="hero-lead">新しい会話でも、<br>前回の約束を守れる？</p><div class="hero-side"><div class="mini-panel"><b>Issue</b><p>目的・完了条件・分担</p></div><div class="mini-panel"><b>Pull Request</b><p>差分と確認結果を共有</p></div><div class="mini-panel"><b>共通開発標準</b><p>チームの品質基準</p></div></div><div class="hero-footer"><span class="hero-metric">120分</span><span class="tag white">解説 × 実演 × 任意の演習 1 件</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="第4回の保留メモを読み、確認済みの事実と要件を区別する。"><div class="kicker"><span class="line"></span>01 · 会話が消えた翌日（15分）</div><h2 class="title">「昨日のおみくじに履歴を付けて」</h2><p class="subtitle">前任者は休み。新しいAIとの会話で、この一文から始めたら？</p><div class="w-body">
-<div class="cases">
+<div class="cases storyboard dialogue">
 <div class="case"><b>後任の考え</b><span>前の結果も見たい。端末に残せば便利そう。</span></div>
-<div class="case"><b>前回の約束</b><span>結果は画面に一つだけ。履歴を保存せず、外部にも送らない。</span></div>
+<div class="case"><b>前回の約束</b><span>結果は画面に一つだけ。<em>履歴を保存せず</em>、外部にも送らない。</span></div>
 <div class="case"><b>最初の一手</b><span>誰が何のために見返すのか聞く。保存の可否が決まるまで変更を待つ。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="文書が古い可能性もある。食い違えば決定者に確認する。"><div class="kicker"><span class="line"></span>01 · 会話が消えた翌日（15分）</div><h2 class="title">同じ依頼を、二つの環境で比べる</h2><p class="subtitle">教材用の想定。後任が確認できる情報に注目。</p><div class="w-body">
-<div class="cases">
-<div class="case"><b>会話だけ</b><span>「前回どおり」の意味を確認するため、担当者の返事を待つ。</span></div>
-<div class="case"><b>文書がある</b><span>要件書の「履歴は保存しない」を引用し、今回の変更点を説明できる。</span></div>
+<div class="cases storyboard split-view">
+<div class="case"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M7 10H73V56H32L12 71V56H7Z"/><path d="M24 33h1m14 0h1m14 0h1"/></svg><b>会話だけ</b><span>「前回どおり」の意味を確認するため、担当者の返事を待つ。</span></div>
+<div class="case"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 6H50L66 22V74H14ZM50 6V22H66"/><path pathLength="1" d="M26 34H54M26 46H54M26 58H43"/></svg><b>文書がある</b><span>要件書の<em>「履歴は保存しない」</em>を引用し、今回の変更点を説明できる。</span></div>
 <div class="case"><b>今日のゴール</b><span>前任者のチャットを渡さず、別の人が制約と次の質問を見つけられる。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="同じ仕様を複数箇所で個別管理せずリンクで結ぶ。仕様を起点にする SDD、利用者の行動を例にする BDD、受入例に先に合意する ATDD、失敗するテストから直して整理する TDD と対応させる。"><div class="kicker"><span class="line"></span>01 · 会話が消えた翌日（15分）</div><h2 class="title">要望から記録までをつなぐ</h2><p class="subtitle">抽選時刻をいつ更新するかを決め、確認結果までたどれるようにする。</p><div class="w-body">
@@ -379,7 +458,7 @@ index.html を開き、抽選を押す。結果と引いた時刻が一つ表示
 </div><div class="w-note">個人の手順が初回だけでも、共通の基準に再抽選が含まれるなら、両方を確認する。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="画面変更を想定してリンクを実際にたどる。小規模な教材に文書一式を移植する必要はない。"><div class="kicker"><span class="line"></span>02 · どこに何を残すか（20分）</div><h2 class="title">公開事例｜Netariumの文書をたどる</h2><p class="subtitle">一つの画面変更で、すべての文書を読む必要があるだろうか。</p><div class="w-body">
-<div class="cases">
+<div class="cases storyboard sources">
 <div class="case"><b>入口</b><span><a href="https://github.com/LGUG-jp/netarium/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a> で、今回の変更に合う参照先を探す。</span></div>
 <div class="case"><b>画面の基準</b><span><a href="https://github.com/LGUG-jp/netarium/blob/main/docs/design-guidelines.md" target="_blank" rel="noopener">デザインガイド</a> と <a href="https://github.com/LGUG-jp/netarium/blob/main/docs/quality-invariants.md" target="_blank" rel="noopener">品質チェックリスト</a> で、見た目と動作の確認箇所を分ける。</span></div>
 <div class="case"><b>公開の判断</b><span><a href="https://github.com/LGUG-jp/netarium/blob/main/docs/release.md" target="_blank" rel="noopener">リリース手順</a> を開き、日常の確認と公開前の検証を読み分ける。</span></div></div>
@@ -427,19 +506,19 @@ docs/testing.md に沿って確認し、対象版・結果・未確認事項を�
 資料や実行環境がなければ、推測せず未確認としてください。変更は不要です。</pre><div class="copy-status" role="status"></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="四つを必ず順に実施するという意味ではない。次は実装する人の視点。"><div class="kicker"><span class="line"></span>04 · 約束を検査に変える（30分）</div><h2 class="title">「5秒後も同じ」をどう残す？</h2><p class="subtitle">同じ仕様を違う角度から見る。用語の暗記は不要。</p><div class="w-body">
-<div class="cases">
-<div class="case"><b>仕様駆動開発（SDD）</b><span>「抽選した瞬間の時刻を、次に引くまで表示する」と先に書く。</span></div>
-<div class="case"><b>振る舞い（BDD）</b><span>9時に引いた状態で、5秒待っても、表示は9時のまま。利用者と同じ例を読む。</span></div>
-<div class="case"><b>受入テスト（ATDD）</b><span>作る前に、利用者と開発者が操作と合格条件を決める。再抽選で置き換わる例も加える。</span></div></div>
+<div class="cases storyboard lenses">
+<div class="case"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 7H70L83 20V93H17ZM31 29H65M31 45H57"/><path pathLength="1" d="M37 78L42 62L81 23L92 34L53 73Z"/></svg><b>仕様駆動開発（SDD）</b><span>「抽選した瞬間の時刻を、次に引くまで表示する」と先に書く。</span></div>
+<div class="case"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="41"/><path d="M50 18V50H26"/><path pathLength="1" d="M50 9A41 41 0 0 1 70.5 14.5" stroke="#b66511" stroke-width="8"/></svg><b>振る舞い（BDD）</b><span>9時に引いた状態で、5秒待っても、表示は9時のまま。利用者と同じ例を読む。</span></div>
+<div class="case"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="13" width="68" height="80" rx="7"/><rect x="32" y="6" width="36" height="15" rx="4" fill="white"/><path pathLength="1" d="M30 55L45 70L71 39"/></svg><b>受入テスト（ATDD）</b><span>作る前に、利用者と開発者が操作と合格条件を決める。再抽選で置き換わる例も加える。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="起動できない失敗は仕様の再現ではない。第4回の時計模型を再利用できる。"><div class="kicker"><span class="line"></span>04 · 約束を検査に変える（30分）</div><h2 class="title">テスト駆動開発（TDD）を小さく試す</h2><p class="subtitle">時刻を固定できるテスト用の時計を使う例。</p><div class="w-body">
-<div class="cases">
+<div class="cases trail">
 <div class="case"><b>① 失敗を確かめる</b><span>5秒後も 09:00:00 を期待。現在時刻を表示する版では 09:00:05。</span></div>
 <div class="case"><b>② 通るように直す</b><span>抽選した時だけ時刻を記録し、表示時はその値を使う。</span></div>
 <div class="case"><b>③ 整理して再確認</b><span>重複をまとめ、待機と再抽選の両方をもう一度試す。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="この教材リポジトリで稼働中という意味ではない。確認できないときに止める条件を決める。"><div class="kicker"><span class="line"></span>04 · 約束を検査に変える（30分）</div><h2 class="title">毎回、誰かが5秒待つ？</h2><p class="subtitle">GitHub Actions で、変更のたびに決まった検査を動かす設計例。</p><div class="w-body">
-<div class="cases">
+<div class="cases trail">
 <div class="case"><b>きっかけ</b><span>変更案（PR）を出した時と更新した時に検査を始める。</span></div>
 <div class="case"><b>自動で試す</b><span>テスト用の時計を進め、固定・再抽選の期待値と照合する。</span></div>
 <div class="case"><b>人が読む</b><span>対象の版、実行件数、失敗理由を確認。画面の読みやすさは利用者にも見てもらう。</span></div></div>
@@ -456,22 +535,22 @@ PRで抽選時刻のテストを実行する最小の変更案を示してくだ
 AGENTS.md と関連する文書を読み、現在の制約、必要な合意、検証方法を出典付きで説明してください。
 不足している情報は質問にしてください。まだ変更しないでください。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="実際の出力は異なる。根拠を確認できることがゴール。"><div class="kicker"><span class="line"></span>05 · 別の会話に引き継ぐ（30分）</div><h2 class="title">返答から、引き継ぎの穴を探す</h2><p class="subtitle">架空の回答を比較。「履歴を追加できる？」と聞いた場合。</p><div class="w-body">
-<div class="cases">
-<div class="case"><b>回答例 1</b><span>「可能です。端末に保存します」 → どの仕様を読んだか分からない。</span></div>
-<div class="case"><b>回答例 2</b><span>「要件書では保存不可です。見返すのは今回の結果だけですか？」 → 判断の根拠を追える。</span></div>
+<div class="cases storyboard answers">
+<div class="case"><b>回答例 1</b><span>「可能です。端末に保存します」<i> → どの仕様を読んだか分からない。</i></span></div>
+<div class="case"><b>回答例 2</b><span>「<em>要件書では保存不可</em>です。見返すのは今回の結果だけですか？」<i> → 判断の根拠を追える。</i></span></div>
 <div class="case"><b>人が確かめる</b><span>引用先に本当にその記述があるか開く。例外を認めるかは担当者に戻す。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="例を隠し、先に自分の言葉で書いてもらう。投稿は不要。"><div class="kicker"><span class="line"></span>05 · 別の会話に引き継ぐ（30分）</div><h2 class="title">任意ワーク｜後任に三行で渡す</h2><p class="subtitle">第4回の実習カードを閉じ、次の担当者に伝わるかペアで試そう。</p><div class="w-body">
-<div class="w-prompt ai-main"><div class="w-prompt-head"><b>記入例</b><button class="copy-button" type="button">コピー</button></div><pre>対象と条件　おみくじ候補版B。履歴の保存と外部送信はしない。
-確認したこと　5秒後も抽選時刻は固定。再抽選で一件に置き換わる。
-次の担当　画面担当が狭い幅で再抽選を確認。保存と通信は開発担当が確認する。
+<div class="w-prompt ai-main"><div class="w-prompt-head"><b>記入例</b><button class="copy-button" type="button">コピー</button></div><pre class="memo"><span>対象と条件</span>　おみくじ候補版B。履歴の保存と外部送信はしない。
+<span>確認したこと</span>　5秒後も抽選時刻は固定。再抽選で一件に置き換わる。
+<span>次の担当</span>　画面担当が狭い幅で再抽選を確認。保存と通信は開発担当が確認する。
 
 自分の例では、対象版・参照先・残った確認をどう書きますか？</pre><div class="copy-status" role="status"></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="例は架空。資料の保管は組織のルールに従う。"><div class="kicker"><span class="line"></span>05 · 別の会話に引き継ぐ（30分）</div><h2 class="title">庁内の引き継ぎなら、何を残す？</h2><p class="subtitle">架空例。申請案内を公開する当日に、担当者が休みになった。</p><div class="w-body">
-<div class="cases">
+<div class="cases storyboard brief">
 <div class="case"><b>仕様</b><span>受付終了時刻まで表示する。根拠は所管課が確定した原稿。</span></div>
-<div class="case"><b>記録</b><span>版 D2 の一覧は照合済み。詳細画面は未確認。</span></div>
+<div class="case"><b>記録</b><span>版 D2 の一覧は照合済み。<em>詳細画面は未確認。</em></span></div>
 <div class="case"><b>次の判断</b><span>後任が詳細画面と原稿を照合し、所管課が公開可否を決める。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide dark" data-note="全 5 回の振り返り。個人の AI 活用をチームで続けるために、共通の基準、検査の根拠、人の判断を残す。まず次の PR に残件と担当を一行添える。質疑応答。"><div class="grain"></div><div class="intro-ring" style="right:-400px;top:180px"></div><div class="kicker"><span class="line"></span>TAKEAWAY</div><h2 class="outro-title">個人のAI活用を、<br><span class="intro-highlight">チームで続けられる基盤へ。</span></h2><div class="outro-flow"><span>正本を残す</span><i>→</i><span>手順を試す</span><i>→</i><span>根拠を渡す</span><i>→</i><span>引き継ぐ</span></div><p class="takeaway">共通の手順で確認し、検査だけでは分からないことは人が判断する。<br>まずは次のPRで、残件と担当を一行添えることから始めよう。</p><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>

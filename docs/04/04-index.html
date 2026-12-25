@@ -247,7 +247,27 @@
 .route li{counter-increment:step;position:relative;display:grid;grid-template-columns:64px 330px 1fr;align-items:center;min-height:92px;border-bottom:1px solid #bfd6db;color:#123450;font:24px/1.45 sans-serif}
 .route li:before{content:counter(step,decimal-leading-zero);font:bold 24px monospace;color:#007267}
 .route li:not(:last-child):after{content:'↓';position:absolute;bottom:0px;left:4px;color:#007267;background:#f7f9fc}
-@media screen and (prefers-reduced-motion:no-preference){.active .route li,.active .w-body svg g[style]{animation:trace .35s ease-out backwards;animation-delay:calc(var(--i)*.22s)}@keyframes trace{from{opacity:0;transform:translateY(9px)}}}
+#demo-panel .lab-result{position:relative;padding-left:194px}
+#demo-panel .dial{position:absolute;left:32px;width:130px;height:130px;border:4px solid var(--navy);border-radius:50%;background:repeating-conic-gradient(from -1deg,var(--navy) 0 2deg,transparent 2deg 30deg)}
+.dial:before{content:"";position:absolute;inset:10px;border-radius:50%;background:white}
+.dial:after{content:"";position:absolute;inset:calc(50% - 6px);border-radius:50%;background:var(--navy)}
+.dial i{position:absolute;bottom:50%;left:calc(50% - 3px);width:6px;height:43%;border-radius:3px;background:#00685f;transform-origin:bottom;transform:rotate(var(--angle))}
+#test-panel .lab-actions [aria-pressed=true]{background:#00685f;color:white}
+#test-panel output span{display:inline-block;padding:2px 6px;margin-top:8px;border-bottom:3px solid #007267}
+#test-panel output .failed{color:#862d10;background:#ffe1c7;border-color:currentColor}
+@media screen and (prefers-reduced-motion:no-preference){
+  .active .dial i{transition:transform .55s ease-out}
+  .active .lab-result,.active .case{transition:background-color .25s,box-shadow .25s}
+  .active .case[aria-pressed=true] span{animation:point .32s ease-out}
+  .active #test-panel output span{animation:point .3s ease-out backwards;animation-delay:calc(var(--i)*.17s)}
+  @keyframes point{from{transform:translateX(-7px);opacity:.6}}
+  .active .w-body svg g[style]{animation:trace .45s ease-out backwards;animation-delay:calc(var(--i)*.5s)}
+  .active .w-body>svg path[stroke]{--length:200;animation:connect .45s ease-out .2s backwards;stroke-dasharray:var(--length)}
+  .active .w-body svg path[stroke]:nth-of-type(n+5){animation-delay:.7s}
+  .active .w-body svg path[stroke]:nth-of-type(9){animation-delay:1.2s;--length:30}
+  @keyframes connect{from{stroke-dashoffset:var(--length)}}
+  @keyframes trace{from{opacity:.55;transform:translateY(-5px)}}
+}
 .evidence{padding:20px 16px;border-radius:14px;background:var(--navy);color:white;text-align:center;font-size:24px;font-weight:750;font-variant-numeric:tabular-nums}
 .evidence b{color:#92f2da;font-size:29px}
 .evidence+.s3-quiz{padding:18px 26px}.evidence+.s3-quiz h3{margin-bottom:12px}.evidence+.s3-quiz .quiz-answer{margin-top:12px;line-height:1.4}
@@ -271,6 +291,55 @@
 @media screen and (scripting:none){
   html,body,#stage,#deck{position:static;overflow:auto;height:auto;transform:none}
   .slide{position:relative;display:block;height:720px}#toolbar,#progress,#click-next{display:none}
+}
+</style>
+<style>
+/* 比較、分岐、照合をそれぞれの読み方に合わせる */
+.cases.visual{position:relative;gap:24px 42px;align-content:center;font-size:24px;line-height:1.5}
+.visual .case{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:14px;background:none;border:0;border-radius:0;padding:15px 20px;text-wrap:pretty}
+.visual .case b{font-size:28px}
+.visual button.case:hover{background:#e6f3f1}
+.visual .case:focus-visible{outline-offset:2px}
+.visual .case em{font-style:normal;font-weight:800;background:linear-gradient(transparent 62%,#ffdb8a 62%) no-repeat}
+.visual svg{fill:none;stroke:#09695f;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.time-study .case{display:grid;grid-template-columns:225px 1fr;align-items:center;border-bottom:1px solid #aac3ce;gap:20px}
+.time-study .case strong{display:grid;grid-template-columns:1fr 50px 1fr;align-items:center;font-size:23px;margin-bottom:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.time-study .case i{font-style:normal;font-weight:400;color:#99b2c1;white-space:normal;text-align:center}
+.time-study time{font-size:38px;color:#09695f}
+.time-study .case:last-child strong>span:first-child time{color:#9c410a}
+.time-study .case b{border-left:6px solid var(--teal);padding:10px 20px}
+.visual.question,.visual.claim,.visual.deadline{grid-template-columns:44% 1fr}
+:is(.question,.claim,.deadline) .case:first-child{grid-row:span 2;border-right:2px solid #aec3ce;padding:26px 44px 26px 16px}
+:is(.question,.claim) .case:first-child span{font-size:34px;font-weight:800;line-height:1.55}
+.question .case:first-child:before{content:"“";font:100px/.6 Georgia;color:var(--teal)}
+.claim .case:first-child span{font-size:31px;padding:20px 18px;background:#e5edf7;border-radius:0 20px 20px}
+:is(.question,.claim,.deadline) .case:last-child{border-top:3px solid var(--teal)}
+.claim .case:last-child b,.deadline .case:last-child b{color:#8c400b}
+.visual.branches,.visual.library{grid-template-columns:repeat(3,1fr);gap:0 30px;align-items:stretch}
+.branches svg{width:100%;height:104px;grid-column:1/-1}
+.branches .case,.library .case{justify-content:start;padding:20px 16px;border-top:4px solid #09695f}
+.branches .case b{white-space:nowrap}
+.library .case{position:relative;padding-top:30px}
+.library .case:not(:last-child):after{content:"→";position:absolute;right:-32px;top:17px;font-size:38px;color:#09695f}
+.library a{display:block;width:fit-content;font-size:27px;font-weight:800;color:#164b91;margin-bottom:16px;text-underline-offset:6px}
+.library a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
+.visual.audit,.visual.device{grid-template-columns:37% 1fr;gap:6px 40px}
+:is(.audit,.device)>svg{grid-row:span 3;width:100%;height:370px;align-self:center}
+:is(.audit,.device) .case{display:block;padding:8px 12px;border-bottom:1px solid #abc1cb;line-height:1.4}
+:is(.audit,.device) .case b{display:block;font-size:25px;margin-bottom:3px}
+.visual svg text{stroke:none;fill:var(--navy);font:700 24px system-ui;text-anchor:middle}
+.visual svg .solid{fill:#09695f}
+.visual svg .inverse{fill:white}
+.deadline svg{width:200px;height:130px;align-self:center}
+@media screen and (prefers-reduced-motion:no-preference){
+  .active .visual em{animation:underline .65s .4s backwards}
+  @keyframes underline{from{background-size:0 100%}to{background-size:100% 100%}}
+  .active .visual path[pathLength]{stroke-dasharray:1;animation:inspect .85s .2s ease-out backwards}
+  @keyframes inspect{from{stroke-dashoffset:1}}
+  .active .device .focus-ring{animation:focus-ring .45s .6s backwards}
+  @keyframes focus-ring{from{opacity:0}}
+  .active .library .case:after{animation:point .45s .3s backwards}
+  .active .library .case:nth-child(2):after{animation-delay:.85s}
 }
 </style>
 </head>
@@ -303,17 +372,17 @@
 
 <section class="slide dark active" data-note="実習カードの完了条件を開く。模型の操作は講師が担当し、参加者は表示の変化を予想する。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>GITHUB × AI WORKSHOP #04</div><h1 class="hero-title">AI開発の品質を<br><span class="intro-highlight">高める。</span></h1><p class="hero-lead">AIが「完成」と言ったら、<br>どこを見ますか？</p><div class="hero-side"><div class="mini-panel"><b>受入条件</b><p>何ができれば完了か</p></div><div class="mini-panel"><b>テスト</b><p>同じ条件で修正前後を確認</p></div><div class="mini-panel"><b>レビュー</b><p>元の依頼から見直す</p></div></div><div class="hero-footer"><span class="hero-metric">90分</span><span class="tag white">解説 × 実演 × 任意演習1問</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="抽選直後だけを見せ、5秒後の表示を予想してもらう。意図が曖昧なら試作を見せて利用者に確認し、今の動作を正解と決めつけない。"><div class="kicker"><span class="line"></span>01 · 同じ表示、違う動き（10分）</div><h2 class="title">時計を置けば解決する？</h2><p class="subtitle">実演例：おみくじを引いた時刻を知りたい。今の時刻を出すだけでは違いがある。</p><div class="w-body">
-<div class="cases">
-  <button type="button" class="case" disabled><b>① 抽選直後</b><span><strong>時計　09:00:00　｜　引いた時刻　09:00:00</strong>引いた瞬間は、どちらも同じ。</span></button>
-  <button type="button" class="case" disabled><b>② 5秒後</b><span><strong>時計　09:00:05　｜　引いた時刻　09:00:00</strong>「あとから見ても、引いた瞬間のままがいい」。固定するのは右の時刻。</span></button>
+<div class="cases visual time-study">
+  <button type="button" class="case" disabled><b>① 抽選直後</b><span><strong><span>時計　<time>09:00:00</time></span><i>　｜　</i><span>引いた時刻　<time>09:00:00</time></span></strong>引いた瞬間は、どちらも同じ。</span></button>
+  <button type="button" class="case" disabled><b>② 5秒後</b><span><strong><span>時計　<time>09:00:<em>05</em></time></span><i>　｜　</i><span>引いた時刻　<time>09:00:00</time></span></strong>「あとから見ても、引いた瞬間のままがいい」。固定するのは右の時刻。</span></button>
 </div><div class="w-note">試作品の模式図。抽選直後だけのテストでは、どちらの表示も合格してしまう。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="講師が教材内の疑似時計で抽選し、5秒進めて再抽選。Aは現在時刻、Bは確定時刻を表示。版を切り替えると初期化。実アプリには接続しない。"><div class="kicker"><span class="line"></span>01 · 同じ表示、違う動き（10分）</div><h2 class="title">実演　5秒後に違いが出る</h2><p class="subtitle">09:00:00 に抽選。5秒後、A は 09:00:05 に進み、B は 09:00:00 のまま。</p><div class="w-body">
 <div id="demo-panel" class="lab-panel card"><div class="lab-caption">版Aは現在の時刻、版Bは抽選時刻。時計はボタンで進みます。</div><div class="paper-example">09:00:00 に抽選。5秒後は A が 09:00:05、B が 09:00:00。再抽選後は両方 09:00:05。</div><div class="lab-actions"><button type="button" class="lab-button" data-action="switch">版A ⇄ 版B</button><button type="button" class="lab-button" data-action="draw">抽選</button><button type="button" class="lab-button" data-action="advance">5秒進める</button><button type="button" class="lab-button" data-action="reload">再読込を模擬</button></div><div class="lab-result" aria-live="polite"><strong>表示時刻　空欄</strong><output>版 A　経過 0 秒</output></div><div class="lab-caption">架空の動作模型です。実アプリや実際の時計には接続していません。</div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="AとBを切り替えて再現。違いを言葉にしてからコードへ進む。"><div class="kicker"><span class="line"></span>01 · 同じ表示、違う動き（10分）</div><h2 class="title">「時刻が出た」で完了にしていい？</h2><p class="subtitle">おみくじの変更依頼（教材用）。第2回の実習カードと比べよう。</p><div class="w-body">
-<div class="cases">
-<button class="case" type="button" disabled><b>利用者の目的</b><span>少し時間がたっても、いつ引いた結果か分かる。</span></button>
+<div class="cases visual question">
+<button class="case" type="button" disabled><b>利用者の目的</b><span><em>少し時間がたっても</em>、いつ引いた結果か分かる。</span></button>
 <button class="case" type="button" disabled><b>作り手の確認例</b><span>引いた直後に時計と一致した。ここまでなら A も B も通る。</span></button>
 <button class="case" type="button" disabled><b>次に試すこと</b><span>5秒待つ。もう一度引く。前の結果と取り違えないかを見る。</span></button></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
@@ -336,16 +405,20 @@
 品質・安全・UIの各観点で、該当箇所、影響、再現手順、修正の要否を示してください。
 未確認事項と受入可否を分け、修正や投稿はしないでください。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="冒頭の候補版A・Bとは別の比較条件。件数が多くても重複や誤検知があり得る。"><div class="kicker"><span class="line"></span>02 · 同じ変更を三通りで読む（20分）</div><h2 class="title">同じ差分で、何が変わるか試す</h2><p class="subtitle">比較の設計。実測結果はまだない。元の依頼・変更の版・確認環境をそろえる。</p><div class="w-body">
-<div class="cases">
+<div class="cases visual branches">
+<svg viewBox="0 0 1140 104" aria-hidden="true">
+  <circle cx="570" cy="12" r="9" class="solid"/>
+  <path pathLength="1" d="M570 20V48H180V99"/><path pathLength="1" d="M570 20V99"/><path pathLength="1" d="M570 20V48H960V99"/>
+</svg>
 <button class="case" type="button" disabled><b>A　自己レビュー</b><span>実装した会話で、前のページの共通依頼文を使う。</span></button>
 <button class="case" type="button" disabled><b>B　独立レビュー</b><span>新しい会話に同じ資料と依頼文を渡す。A の結論は渡さない。</span></button>
 <button class="case" type="button" disabled><b>C　専門手順を追加</b><span>もう一つの新しい会話で同じ依頼にレビュー用Skillを指定。実際に読んだ手順も聞く。</span></button></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="根拠が足りないことと誤検知が確定したことを分ける。"><div class="kicker"><span class="line"></span>02 · 同じ変更を三通りで読む（20分）</div><h2 class="title">「履歴が残る」という指摘をどう読む？</h2><p class="subtitle">回答を評価するための架空例。どの方式のAIが出したかは伏せて考える。</p><div class="w-body">
-<div class="cases">
+<div class="cases visual claim">
 <button class="case" type="button" disabled><b>指摘の根拠</b><span>「時刻を変数に入れているから、端末に履歴が残る」。</span></button>
 <button class="case" type="button" disabled><b>人が調べる</b><span>変数は画面を開いている間だけか。保存処理や通信先まで追えたか。</span></button>
-<button class="case" type="button" disabled><b>判断</b><span>変数だけでは断定できない。保存先の根拠を求め、未確認として残す。</span></button></div>
+<button class="case" type="button" disabled><b>判断</b><span>変数だけでは断定できない。保存先の根拠を求め、<em>未確認として残す</em>。</span></button></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="疑似コードを指し、5秒後に再描画されると何が違うか聞く。"><div class="kicker"><span class="line"></span>03 · 専門レビューを試す（25分）</div><h2 class="title">コード品質｜どこで時刻を決めた？</h2><p class="subtitle">読み方の例。draw は抽選、render は画面を描き直す処理。</p><div class="w-body">
 <div class="w-prompt ai-main"><div class="w-prompt-head"><b>記入例</b><button class="copy-button" type="button">コピー</button></div><pre>案A　render → 現在時刻を読む → 時刻を表示
@@ -357,14 +430,31 @@ AIへの依頼例
 元の抽選演出に影響する箇所も報告してください。</pre><div class="copy-status" role="status"></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="実業務の画面やログは共有しない。公開先を誤った場合の判断へつなぐ。"><div class="kicker"><span class="line"></span>03 · 専門レビューを試す（25分）</div><h2 class="title">安全性｜画面から消えたら安心？</h2><p class="subtitle">今回の条件は「履歴を保存せず、抽選結果を外部へ送らない」。</p><div class="w-body">
-<div class="cases">
+<div class="cases visual audit">
+<svg viewBox="0 0 420 370" aria-hidden="true">
+  <rect x="90" y="18" width="240" height="115" rx="10" fill="white"/><path d="M90 47H330M106 33h6m10 0h6"/>
+  <text x="210" y="99">抽選結果</text>
+  <path pathLength="1" d="M210 134V175H100V217"/><path pathLength="1" d="M210 134V175H320V217"/>
+  <g stroke="#a25213"><ellipse cx="100" cy="240" rx="51" ry="14"/><path d="M49 240v45a51 14 0 0 0 102 0v-45M49 262a51 14 0 0 0 102 0"/>
+  <path d="M286 294a26 26 0 0 1-2-52a38 38 0 0 1 73 8a22 22 0 0 1 0 44Z"/></g>
+  <text x="100" y="341">保存先？</text><text x="320" y="341">通信先？</text>
+</svg>
 <button class="case" type="button" disabled><b>変更箇所を読む</b><span>結果をどこに渡すか、呼び出し先までAIに一覧にしてもらう。</span></button>
 <button class="case" type="button" disabled><b>動かして照合</b><span>架空データで抽選し、ブラウザの開発者ツールで保存領域と通信の変化を確認。</span></button>
 <button class="case" type="button" disabled><b>範囲を残す</b><span>再読込で空欄になっただけなら、保存先と通信は未確認。</span></button></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="認証情報の露出なら公開箇所の削除だけで済ませず管理者へ速やかに連絡。実データを外部AIへ渡さない。"><div class="kicker"><span class="line"></span>03 · 専門レビューを試す（25分）</div><h2 class="title">不具合の伝え先を選ぶ</h2><p class="subtitle">公開すると第三者が悪用できそうな問題に気づいた。</p><div class="w-body"><div class="s3-flow"><div class="s3-node"><small>STEP 1</small><h3>公開を止める</h3><p>公開IssueやPRへの詳細な投稿を止める。</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>STEP 2</small><h3>窓口を確認</h3><p>組織やプロジェクトの非公開窓口を確認する。</p></div><div class="s3-arrow">→</div><div class="s3-node"><small>STEP 3</small><h3>最小限で共有</h3><p>必要な情報だけを担当者へ引き継ぐ。</p></div></div><div class="w-note">認証情報の露出や脆弱性は、公開欄に詳細を書かず非公開経路で速やかに連絡する。</div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="390pxは教材上の例。自分の利用端末に置き換える。"><div class="kicker"><span class="line"></span>03 · 専門レビューを試す（25分）</div><h2 class="title">UI｜再抽選できないのは誰？</h2><p class="subtitle">架空例。幅の広い画面では、時刻も再抽選ボタンも見えている。</p><div class="w-body">
-<div class="cases">
+<div class="cases visual device">
+<svg viewBox="0 0 420 370" aria-hidden="true">
+  <rect x="91" y="8" width="238" height="314" rx="26" fill="white" stroke="#14213b" stroke-width="7"/>
+  <path d="M181 29h58M181 300h58" stroke="#14213b"/>
+  <text x="210" y="109">09:00:00</text>
+  <rect x="136" y="164" width="148" height="60" rx="9" class="solid"/>
+  <text class="inverse" x="210" y="203">再抽選</text>
+  <rect class="focus-ring" x="126" y="154" width="168" height="80" rx="14" stroke="#254fc5" stroke-width="5"/>
+  <path d="M91 339v18m0-9h61m116 0h61m0-9v18"/><text x="210" y="357">390px</text>
+</svg>
 <button class="case" type="button" disabled><b>狭い画面</b><span>幅390pxにして結果を表示。時刻の末尾やボタンが切れないか。</span></button>
 <button class="case" type="button" disabled><b>キーボード</b><span>Tabで再抽選へ移動。選択位置を見分け、Enterで一度だけ引けるか。</span></button>
 <button class="case" type="button" disabled><b>基準と照合</b><span>共通ボタンの見本と比べる。操作不能と、余白の提案を分ける。</span></button></div>
@@ -377,7 +467,7 @@ docs/design-system.md と対象差分を読み、共通部品・配色・余白�
 狭い画面とキーボード操作を確認。実行できなければ未確認と書く。
 操作不能は要修正。軽微な差は影響を添えて提案。箇所と根拠を示す。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="公開手順の例。発見件数や効果の実績は示していない。"><div class="kicker"><span class="line"></span>03 · 専門レビューを試す（25分）</div><h2 class="title">公開事例｜Netariumの画面レビュー</h2><p class="subtitle">公開文書を開いて、何をいつ確かめるか探そう。</p><div class="w-body">
-<div class="cases">
+<div class="cases visual library">
 <div class="case"><b>準備</b><span><a href="https://github.com/LGUG-jp/netarium/blob/main/AGENTS.md" target="_blank" rel="noopener">AGENTS.md</a> から画面変更で使う手順へ進む。</span></div>
 <div class="case"><b>比較</b><span><a href="https://github.com/LGUG-jp/netarium/blob/main/docs/design-guidelines.md" target="_blank" rel="noopener">デザインガイド</a> で操作の言葉やフォーカス表示を確認する。</span></div>
 <div class="case"><b>報告</b><span><a href="https://github.com/LGUG-jp/netarium/blob/main/.agents/skills/netarium-ui-review/SKILL.md" target="_blank" rel="noopener">UIレビュー用Skill</a> は必須修正・改善提案・人の確認を分ける。</span></div></div>
@@ -424,8 +514,13 @@ docs/design-system.md と対象差分を読み、共通部品・配色・余白�
 </div><div class="w-prompt ai-main"><div class="w-prompt-head"><b>保留の場合の記録例</b><button class="copy-button" type="button">コピー</button></div><pre>候補版 B は時刻 4 項目が成功。狭い画面の操作、抽選演出、保存・送信の有無が未確認のため保留。担当者は同じ版で確認し、結果を PR に追記してください。</pre><div class="copy-status" role="status"></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="おみくじの直後だけの確認と、日付だけの確認の共通点を聞く。"><div class="kicker"><span class="line"></span>05 · 次の人に判断を渡す（10分）</div><h2 class="title">自分の業務なら何を試す？</h2><p class="subtitle">応用例。申請期限を案内するページで「日付の確認は成功」と報告された。</p><div class="w-body">
-<div class="cases">
-<button class="case" type="button" disabled><b>元の依頼</b><span>住民が何時まで申請できるか分かるようにしたい。</span></button>
+<div class="cases visual deadline">
+<button class="case" type="button" disabled><b>元の依頼</b>
+<svg viewBox="0 0 200 130" aria-hidden="true">
+  <rect x="8" y="16" width="130" height="102" rx="8" fill="white"/><path d="M8 46H138M35 5V28M110 5V28"/>
+  <path pathLength="1" d="M32 78L47 93L77 61"/><circle cx="147" cy="80" r="44" fill="#fff3d8" stroke="#a25213"/><text x="147" y="89">？</text>
+</svg>
+<span>住民が<em>何時まで</em>申請できるか分かるようにしたい。</span></button>
 <button class="case" type="button" disabled><b>追加する確認</b><span>所管課の原稿と時刻を照合し、スマホ幅でも最後まで読めるか見る。</span></button>
 <button class="case" type="button" disabled><b>記録</b><span>日付だけ確認済み。終了時刻は所管課の回答待ち。公開判断は保留。</span></button></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
@@ -575,7 +670,15 @@ docs/design-system.md と対象差分を読み、共通部品・配色・余白�
       return clockTime(s.version==='A'&&s.drawnAt!==null?s.seconds:s.drawnAt);
     }
     let s=state('A');
+    const dial=document.createElement('span');
+    dial.className='dial';
+    dial.setAttribute('aria-hidden','true');
+    const hand=document.createElement('i');
+    dial.append(hand);
+    panel.querySelector('.lab-result').prepend(dial);
     function renderDemo() {
+      hand.hidden=s.drawnAt===null;
+      hand.style.setProperty('--angle',(s.version==='A'?s.seconds:s.drawnAt)*6+'deg');
       panel.querySelector('strong').textContent='表示時刻　'+displayTime(s);
       const expected=clockTime(s.drawnAt);
       const match=displayTime(s)===expected;
@@ -606,8 +709,17 @@ docs/design-system.md と対象差分を読み、共通部品・配色・余白�
       testPanel.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.action===version)));
       const label=version==='none'?'検出なし':'版 '+version;
       testPanel.querySelector('strong').textContent=label+'　実行 '+rows.length+' 件　失敗 '+failed+' 件';
-      const details=rows.map((row,i)=>row.name+' '+row.value+(row.pass?' ✓':' ×（期待 '+expected[i]+'）'));
-      testPanel.querySelector('output').textContent='失敗数だけで判定 → '+(failed?'失敗':'成功')+'　／　必須項目で判定 → '+(ok?'合格':'保留')+'\n'+(details.join('　')||'必須4項目がすべて未実行');
+      const output=testPanel.querySelector('output');
+      output.textContent='失敗数だけで判定 → '+(failed?'失敗':'成功')+'　／　必須項目で判定 → '+(ok?'合格':'保留')+'\n';
+      if(!rows.length)output.append('必須4項目がすべて未実行');
+      rows.forEach((row,i)=>{
+        const item=document.createElement('span');
+        item.style.setProperty('--i',i);
+        if(!row.pass)item.className='failed';
+        item.textContent=row.name+' '+row.value+(row.pass?' ✓':' ×（期待 '+expected[i]+'）');
+        if(i)output.append('　');
+        output.append(item);
+      });
     }
     testPanel.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>runTests(b.dataset.action)));
   })();

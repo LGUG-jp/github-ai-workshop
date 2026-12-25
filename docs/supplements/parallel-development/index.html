@@ -260,7 +260,34 @@
   g[data-scene][aria-pressed=true] rect{stroke:#b86b00;stroke-width:7;fill:#14213b}
   [data-scene][role=button]:hover{text-decoration:underline}
 }
-@media screen and (prefers-reduced-motion:no-preference){[data-scene]{transition:background-color .2s}}
+.dependencies svg,.fork svg{pointer-events:none;fill:none;stroke:var(--teal);stroke-width:5}
+@media screen{
+.fork:has([aria-pressed=true]) path{stroke:#b6abc9}
+.fork:has(>b[aria-pressed=true]) .stem,
+.fork:has(div b:first-child[aria-pressed=true]) :is(.stem,.upper),
+.fork:has(div b:last-child[aria-pressed=true]) :is(.stem,.lower),
+.fork:has(>b:last-child[aria-pressed=true]) path{stroke:var(--teal);stroke-width:7}
+  .slide [data-scene][aria-pressed=true]{background:#eee6ff;box-shadow:inset 6px 0 var(--teal)}
+  #join-panel .lab-button[aria-pressed=true]{background:var(--teal);color:white}
+  #join-panel .lab-button[aria-pressed=true]:before{content:"✓ "}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-scene],#join-panel .lab-button,#join-panel .lab-result{transition:background-color .25s}
+  .active .dependencies path,.active .fork:not(:has([aria-pressed=true])) path{stroke-dasharray:1;animation:draw-route .55s ease-out backwards}
+  .active .dependencies .wait{animation-delay:.85s}
+  .active .fork:not(:has([aria-pressed=true])) .stem{animation-duration:.2s}
+  .active .fork:not(:has([aria-pressed=true])) :is(.upper,.lower){animation-delay:.2s}
+  .active .fork:not(:has([aria-pressed=true])) .merge{animation-delay:.75s}
+  .active .fork:not(:has([aria-pressed=true])) .end{animation-delay:1.3s;animation-duration:.15s}
+  .active .fork path{transition:stroke .25s,stroke-width .25s}
+  @keyframes draw-route{from{stroke-dashoffset:1}}
+  .active .dependencies b:is(:nth-of-type(2),:nth-of-type(4)),.active .dependencies b:nth-of-type(3),
+  .active .fork:not(:has([aria-pressed=true])) div b,.active .fork:not(:has([aria-pressed=true]))>b:last-child{
+    animation:arrive .65s .48s ease-out
+  }
+  .active .dependencies b:nth-of-type(3),.active .fork:not(:has([aria-pressed=true]))>b:last-child{animation-delay:1.22s}
+  @keyframes arrive{40%{box-shadow:0 0 0 5px var(--teal);background:#eee6ff}}
+}
 .reference svg{min-height:0;flex:1;width:100%}
 .scene span,.directory dd{text-wrap:pretty}
 @media print{.reference:after{content:'例：ボタンの色を変えるときは、中央のデザインシステムを参照。';text-align:center;font-size:23px}}
@@ -292,6 +319,34 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 .case{display:grid;grid-template-columns:250px 1fr;align-items:center;gap:20px;padding:10px 16px;border:2px solid #96c9bf;border-radius:12px;background:white;color:inherit;font:inherit;text-align:left}
 .case b{color:#09695f}.case strong{display:block;font-size:25px}
  :root{--teal:#7243b9;--mint:#e3d5ff;--navy:#291c4a} .case{border-color:#b9a0e4}</style></noscript>
+<style>
+.cases.parallel-example{gap:28px 48px;font-size:24px;line-height:1.5;align-content:center}
+.parallel-example .case{position:relative;display:block;background:none;border:0;padding:0 16px;text-wrap:pretty}
+.parallel-example .case b{display:block;font-size:28px;color:#593090;margin-bottom:12px}
+.parallel-example svg{display:block;fill:none;stroke:var(--teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.parallel-example svg text{stroke:none;fill:var(--navy);font:700 24px system-ui;text-anchor:middle}
+.cases.two-tasks{grid-template-columns:1fr 1fr}
+.two-tasks .case:nth-child(-n+2){padding-left:158px;min-height:134px}
+.two-tasks svg{width:136px;position:absolute;left:0;top:6px}
+.two-tasks .case:last-child{grid-column:1/-1;display:grid;grid-template-columns:128px 1fr;border-top:2px solid #bca8d9;border-radius:0;padding-top:28px;margin-top:32px}
+.two-tasks .case:last-child b{margin:0}
+.cases.workspaces{grid-template-columns:35% 1fr;gap:18px 32px}
+.workspaces svg{grid-row:span 3;width:100%;align-self:center}
+.workspaces .case{padding-left:54px}
+.workspaces .case b{font-size:25px;margin-bottom:4px}
+.workspaces .case:before{content:"";position:absolute;left:12px;top:10px;width:20px;height:20px;background:white;border:4px solid var(--teal);border-radius:50%}
+.workspaces .case:not(:last-child):after{content:"";position:absolute;top:30px;left:21px;height:calc(100% - 2px);border-left:3px solid #a68acb}
+.workspaces .case:before{box-sizing:border-box}
+.cases.next-pr{grid-template-columns:repeat(3,1fr);gap:24px 32px}
+.next-pr svg{width:100%;grid-column:1/-1}
+.next-pr .case{padding:0 20px}
+.next-pr .case b{text-align:center}
+@media screen and (prefers-reduced-motion:no-preference){
+  .active .parallel-example path[pathLength]{stroke-dasharray:1;animation:draw-route .6s ease-out backwards}
+  .active .parallel-example .join-lines{animation-delay:.6s}
+  .active .parallel-example .record-lines{animation-delay:1.2s}
+}
+</style>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -322,14 +377,18 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 
 <section class="slide dark active" data-note="第5回の補足・発展教材（35分）。複数人や複数のAIで作業を分けるとき、着手順・作業場所・合流後の確認を模型で試す。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>GITHUB × AI WORKSHOP #05 補足</div><h1 class="hero-title">並行開発と<br><span class="intro-highlight">合流。</span></h1><p class="hero-lead">分けて進める変更と、<br>そろえて確かめる手順</p><div class="hero-side"><div class="mini-panel"><b>依存関係</b><p>今できる作業と待つ作業</p></div><div class="mini-panel"><b>作業場所</b><p>ブランチとWorktreeの使い分け</p></div><div class="mini-panel"><b>合流判断</b><p>反映後の再確認と引き継ぎ</p></div></div><div class="hero-footer"><span class="hero-metric">35分</span><span class="tag white">第5回の発展編 · 模型 × 任意演習1問</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05 補足</div></section>
 <section class="slide light" data-note="模型だけで進行できる。左右キーで移動、Nで講師ノート。"><div class="kicker"><span class="line"></span>01 · 並行開発（10分）</div><h2 class="title">二つの変更、どちらを先に進める？</h2><p class="subtitle">おみくじを複数人や複数のAIで直す場面を試そう。</p><div class="w-body">
-<div class="cases">
-<div class="case"><b>A　時刻表示</b><span>結果画面を直す。完成した表示は読み上げ確認にも使う。</span></div>
-<div class="case"><b>B　説明の誤字</b><span>遊び方の文を直す。結果画面の完成を待つ必要はある？</span></div>
+<div class="cases parallel-example two-tasks">
+<div class="case"><svg viewBox="0 0 140 130" aria-hidden="true"><rect x="5" y="10" width="130" height="106" rx="9" fill="white"/><path d="M6 34H134M17 22h2m9 0h2"/><text x="70" y="82">09:00:00</text><path pathLength="1" d="M17 94H123"/></svg><b>A　時刻表示</b><span>結果画面を直す。完成した表示は読み上げ確認にも使う。</span></div>
+<div class="case"><svg viewBox="0 0 140 130" aria-hidden="true"><path fill="white" d="M21 8H96L118 30V122H21ZM96 8V30H118"/><path d="M39 44H95M39 62H81M39 80H95"/><path pathLength="1" stroke="#a25213" d="M38 90l8-5 8 5 8-5 8 5 8-5 8 5 8-5"/></svg><b>B　説明の誤字</b><span>遊び方の文を直す。結果画面の完成を待つ必要はある？</span></div>
 <div class="case"><b>目標</b><span>今できる作業を選び、合流した後に何を確かめ直すか決める。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05 補足</div></section>
 <section class="slide light" data-note="A は結果表示、B は説明文ファイルを変える。C は A が作る表示に依存すると仮定する。図は左から右へ読み、C の確認方法は先に検討できると補足する。利用者役も決めておく。"><div class="kicker"><span class="line"></span>01 · 並行開発（10分）</div><h2 class="title">並行できる作業と、前の結果を待つ作業</h2><p class="subtitle">おみくじの実演例。A と B は同時に始められる。C の動作確認には A の表示が必要。</p><div class="w-body">
 <div class="dependencies" role="img" aria-label="作業の模式図。開始時に A と B に分岐。A の時刻表示ができたら C の読み上げを確認する。B の誤字修正は独立して進む。">
-  <svg viewBox="0 0 1140 300" aria-hidden="true"><path d="M135 150H190V72H259M190 150V228H259M585 72H790" fill="none" stroke="#007267" stroke-width="5"/><path fill="#007267" d="M259 62L277 72L259 82ZM259 218L277 228L259 238ZM790 62L808 72L790 82Z"/></svg>
+  <svg viewBox="0 0 1140 312" aria-hidden="true">
+    <path pathLength="1" d="M155 156H197V72H272M260 61L272 72L260 83"/>
+    <path pathLength="1" d="M155 156H197V228H272M260 217L272 228L260 239"/>
+    <path pathLength="1" class="wait" d="M585 72H802M790 61L802 72L790 83"/>
+  </svg>
   <b>同時に着手</b><b>A　時刻を固定して表示<small>結果画面を変更</small></b><span>表示ができたら</span><b>C　読み上げを確認<small>実際の時刻表示を使う</small></b>
   <b>B　遊び方の誤字を修正<small>説明文だけを変更</small></b><p>B は A や C の完了を待たずに進められる。</p>
 </div><div class="w-note">C の確認方法と、利用者役を誰に頼むかは、A の作業中に決められる。</div>
@@ -340,7 +399,14 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <section class="slide light" data-note="ファイルが別でも前提が共通なら影響しうる。同時に始められる作業と、先に取り込める変更を区別する。"><div class="kicker"><span class="line"></span>01 · 並行開発（10分）</div><h2 class="title">同時に始めても、取り込みの条件は別</h2><p class="subtitle">A と B は並行して作業できる。先に取り込めるのは、必要な確認と承認が済んだ変更。</p><div class="w-body"><div class="s3-quiz card"><h3>作業の順番は、ファイル名ではなく必要な結果で決まる</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>AとBは同時に着手できる。Cの確認方法は先に考えられる。実際の読み上げ確認にはAの表示が必要。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05 補足</div></section>
 <section class="slide light" data-note="上が A、下が B、右端は両方を含む統合候補。線が合流しても承認済みとは限らない。作業中の変更がある場合は勝手に捨てない。"><div class="kicker"><span class="line"></span>02 · 作業場所を分ける（10分）</div><h2 class="title">二つのブランチを試す</h2><p class="subtitle">共通の出発点から、AとBの変更を別々に試す。</p><div class="w-body">
 <div class="fork" data-diagram>
-<svg viewBox="0 0 1140 280" aria-hidden="true"><path d="M220 140H300L405 65H730L840 140H950M300 140L405 215H730L840 140" fill="none" stroke="#007267" stroke-width="5"/></svg>
+<svg viewBox="0 0 1140 280" aria-hidden="true">
+  <path class="stem" pathLength="1" d="M265 140H300"/>
+  <path class="upper" pathLength="1" d="M300 140L385 65H570"/>
+  <path class="lower" pathLength="1" d="M300 140L385 215H570"/>
+  <path class="merge" pathLength="1" d="M745 65L840 140"/>
+  <path class="merge" pathLength="1" d="M745 215L840 140"/>
+  <path class="end" pathLength="1" d="M840 140H880"/>
+</svg>
 <b data-scene="元の版：結果だけを表示。説明文には「抽せんん」と誤字。">共通の出発点</b>
 <div><b data-scene="A は結果に時刻を追加。説明文の誤字はまだ残る。">A　時刻表示のブランチ</b><b data-scene="B は「抽せん」に修正。結果に時刻はまだ出ない。">B　誤字修正のブランチ</b></div>
 <b data-scene="候補：結果に時刻が付き、説明文も修正済み。受入はまだ。">両方を含む<br>統合候補</b></div><div class="w-note">両方の変更を取り込んだ版で、必要な確認と受入判断を行う。</div>
@@ -349,7 +415,15 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <div class="choice" data-diagram><div class="w-split"><div class="w-card card" data-scene="A を取り込む → 共通の最新版 → C の読み上げ対応"><span class="tag">初心者におすすめ</span><h3>Aの取り込みを待つ</h3><p>共通の最新版から始められるため、Aの修正に合わせた追随や差分のやり直しが起きにくい。</p></div><div class="w-card card" data-scene="A2 から C を作る → A3 に変わったら C も合わせて再確認"><span class="tag orange">急ぐときの選択肢</span><h3>作業中のAから派生する</h3><p>早く試せるが、親PRを明記し、Aの修正に合わせて追随する必要がある。</p></div></div></div><div class="w-note">派生した場合は合流前に「比較先・Cだけの差分・確認結果」を必ず再点検する。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05 補足</div></section>
 <section class="slide light" data-note="Web補足のWorktree比較と併用。自動で統合できても動作は別に確認する。"><div class="kicker"><span class="line"></span>02 · 作業場所を分ける（10分）</div><h2 class="title">作業フォルダを分けても、衝突は起こる</h2><p class="subtitle">Worktree は同じリポジトリの別ブランチを別フォルダで開く仕組み。</p><div class="w-body">
-<div class="cases">
+<div class="cases parallel-example workspaces">
+<svg viewBox="0 0 400 360" aria-hidden="true">
+  <path fill="#eee7fb" d="M22 36H78L95 54H170V137H22ZM230 36H286L303 54H378V137H230Z"/>
+  <text x="96" y="106">A</text><text x="304" y="106">B</text>
+  <path pathLength="1" d="M96 138V176L175 228"/><path pathLength="1" d="M304 138V176L225 228"/>
+  <path fill="white" d="M135 225H240L265 250V333H135ZM240 225V250H265"/>
+  <path class="join-lines" pathLength="1" stroke="#a25213" d="M157 267H243M157 283H243"/>
+  <text x="200" y="317">共通</text>
+</svg>
 <div class="case"><b>作業前</b><span>A は結果画面、B は説明文。共通ファイルを両方が触るなら担当と順序を先に決める。</span></div>
 <div class="case"><b>作業中</b><span>別フォルダで開き、ブランチ名を照合。二つのサーバーを使うならポートも分ける。</span></div>
 <div class="case"><b>合流前</b><span>両方の差分を見比べる。競合したら意図を確認し、片方を丸ごと上書きしない。</span></div></div>
@@ -376,7 +450,15 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <div class="handoff"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>B1（誤字修正）は単独で受入可。A2（時刻表示）は公開前検査が時間切れのため保留。B反映後の候補で作業担当が影響範囲と公開前検査を確認し、結果を添えて受入担当へ戻す。</pre><div class="copy-status" role="status"></div></div><div class="record"><b>先に受入可｜B1 のみ</b><b>作業担当｜B 反映後に再確認</b><b>受入担当｜結果を見て判断</b></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05 補足</div></section>
 <section class="slide light" data-note="実際の操作は不要。別の担当者に次の一手を説明できたら終了。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">次の共同作業で決める三つのこと</h2><p class="subtitle">例題の答えを、次のPRの作業メモに置き換える。</p><div class="w-body">
-<div class="cases">
+<div class="cases parallel-example next-pr">
+<svg viewBox="0 0 1140 132" aria-hidden="true">
+  <path pathLength="1" d="M85 66H118L164 24H266"/><path pathLength="1" d="M85 66H118L164 108H266"/>
+  <circle cx="85" cy="66" r="9" fill="white"/><circle cx="266" cy="24" r="9" fill="white"/><circle cx="266" cy="108" r="9" fill="white"/>
+  <path pathLength="1" class="join-lines" d="M474 24H532L580 66H668"/><path pathLength="1" class="join-lines" d="M474 108H532L580 66"/>
+  <circle cx="474" cy="24" r="9" fill="white"/><circle cx="474" cy="108" r="9" fill="white"/><circle cx="668" cy="66" r="9" fill="white"/>
+  <path fill="white" d="M912 9H986L1010 33V122H912ZM986 9V33H1010"/>
+  <path pathLength="1" class="record-lines" d="M932 48H990M932 67H990M932 86H972"/>
+</svg>
 <div class="case"><b>着手</b><span>B の誤字は独立。C の読み上げ確認は A の表示を待つ。</span></div>
 <div class="case"><b>合流</b><span>B を先に取り込んだら、A に B を反映した新しい候補で再確認。</span></div>
 <div class="case"><b>引き継ぎ</b><span>候補の版、確認済みの操作、未確認の理由、次に判断する人を記録する。</span></div></div>
@@ -531,6 +613,8 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
       panel.querySelector('[data-action="behavior"]').disabled=!reflected;
       panel.querySelector('[data-action="publication"]').disabled=!reflected;
       panel.querySelector('[data-action="reflect"]').disabled=reflected;
+      panel.querySelector('[data-action="behavior"]').setAttribute('aria-pressed',String(behavior));
+      panel.querySelector('[data-action="publication"]').setAttribute('aria-pressed',String(publication));
       panel.querySelector('strong').textContent=reflected?'B反映済み　動作 '+(behavior?'合格':'未確認')+'　公開前 '+(publication?'合格':'未確認'):'B未反映　A2の動作は合格・公開前は時間切れ';
       const done=reflected&&behavior&&publication;
       panel.querySelector('.lab-result').dataset.status=done?'pass':'hold';
