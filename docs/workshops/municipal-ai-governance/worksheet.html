@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>演習ワークシート｜【自治体実践編】野良アプリを防ぐための業務利用前確認</title>
+<style>
+:root{font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;color:#14213b;background:#f2f6fa;line-height:1.65}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#0f172a;color:#ffffff;padding:28px 24px}
+header>div,main{max-width:960px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(22px,3.6vw,34px);line-height:1.35}
+header p{color:#cbd5e1;margin-top:8px}
+.eyebrow{color:#5eead4;font-size:13px;font-weight:700;letter-spacing:.08em}
+main{padding:24px 18px 48px}
+.notice{background:#fff7ed;border-left:5px solid #c2410c;padding:14px 17px;border-radius:6px;margin-bottom:18px}
+.notice strong{display:block;color:#9a3412}
+.scenario{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:16px 18px;margin-bottom:18px}
+.scenario strong{display:block;color:#1e3a8a;margin-bottom:4px}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+button,a.btn{font:inherit;font-weight:700;padding:9px 14px;border:2px solid #0f172a;border-radius:8px;background:#0f172a;color:#ffffff;text-decoration:none;cursor:pointer}
+button.secondary,a.btn.secondary{background:#ffffff;color:#0f172a}
+button:hover,a.btn:hover{filter:brightness(1.08)}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0284c7;outline-offset:3px}
+section{border:1px solid #cbd5e1;background:#ffffff;border-radius:14px;padding:20px;margin-bottom:18px}
+h2{font-size:21px;line-height:1.35;margin-bottom:12px}
+h2 span{font-size:14px;color:#c2410c;font-weight:800;margin-right:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+label{display:flex;flex-direction:column;gap:5px;font-size:15px;font-weight:700;min-width:0}
+textarea{font:inherit;font-weight:400;color:#14213b;width:100%;resize:vertical;min-height:92px;border:1px solid #94a3b8;padding:10px;border-radius:8px;background:#fdfefe}
+select{font:inherit;font-weight:400;color:#14213b;width:100%;padding:8px;border:1px solid #94a3b8;border-radius:8px;background:#ffffff}
+textarea::placeholder{color:#64748b}
+.print-value{display:none}
+.hint{color:#475569;font-size:14px;margin-bottom:12px}
+.triage-table{width:100%;border-collapse:collapse;margin-bottom:10px;font-size:14px}
+.triage-table th,.triage-table td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;vertical-align:top}
+.triage-table th{background:#f1f5f9;color:#0f172a}
+.end{color:#475569;font-size:13px;margin-top:8px}
+#status{font-size:14px;color:#0f766e;font-weight:700}
+dialog{border:1px solid #cbd5e1;border-radius:12px;max-width:90vw;padding:20px}
+dialog::backdrop{background:rgba(15,23,42,.65)}
+@media(max-width:760px){.grid,.grid-3{grid-template-columns:1fr}section{padding:16px}h2{font-size:19px}}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body,:root{background:#ffffff;color:#0f172a;font-size:10pt}
+  header{background:#ffffff;color:#0f172a;border-bottom:2px solid #0f172a;padding:0 0 8px}
+  header p,.eyebrow{color:#0f172a}
+  h1{font-size:16pt}
+  main{padding:8px 0}
+  .actions,.end,dialog,textarea,select{display:none!important}
+  .notice,.scenario{padding:6px 10px;margin-bottom:8px;font-size:9.5pt}
+  section{padding:10px;margin-bottom:8px;border-radius:5px;break-inside:avoid}
+  h2{font-size:13pt;margin-bottom:6px}
+  .grid{grid-template-columns:1fr 1fr;gap:8px}
+  .grid-3{grid-template-columns:repeat(3,1fr);gap:8px}
+  .print-value{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:400;border:1px solid #94a3b8;padding:4px 6px;min-height:34px;font-size:9.5pt}
+  #status{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <p class="eyebrow">WORK SHEET / 自治体実践編（90分特別回）</p>
+    <h1>野良アプリを防ぐための業務利用前確認シート</h1>
+    <p>架空事例を「職員・管理職・情報政策担当」の3視点で検討し、保留の理由と相談先を整理します。</p>
+  </div>
+</header>
+<main>
+  <div class="notice">
+    <strong>実業務データ・個人情報・実在の庁内システム名や内部連絡先は入力しない</strong>
+    架空の題材（架空市・見本氏名）で記入してください。入力内容はブラウザのページ内のみに保持し、外部送信・永続保存を行いません。再読み込みやタブを閉じると消去されます。
+  </div>
+
+  <div class="scenario">
+    <strong>演習の架空事例（共有フォルダの Excel 申請集計アプリ）</strong>
+    架空市○○課の職員が、AI を使って「Excel の申請データを自動集計するアプリ」を試作した。架空データでは期待どおり動いたため、課内の共有フォルダに置いて課員全員で使いたい。配布前に何を確認し、集計ミスや作成者の異動にどう備えるか。
+  </div>
+
+  <div class="actions">
+    <a class="btn" href="index.html#slide-13" target="_blank" rel="noopener">スライド 13（演習説明）を開く</a>
+    <a class="btn secondary" href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/workshops/municipal-ai-governance/exercise-answers.md" target="_blank" rel="noopener">回答例（GitHub）</a>
+    <button id="print" type="button">印刷・PDF 保存</button>
+    <button id="clear" class="secondary" type="button">すべて消去</button>
+    <span id="status" role="status"></span>
+  </div>
+
+  <section>
+    <h2><span>STEP 1</span>5 軸トリアージ（相談が必要な場面を見分ける）</h2>
+    <p class="hint">LG-Security-Lab 様式 02 の研究案を参考に、この事例で高リスクまたは未確認の軸を選びます（全国共通規則ではなく自庁規程の確認材料です）。</p>
+    <table class="triage-table">
+      <thead>
+        <tr><th style="width:22%">確認する軸</th><th style="width:24%">見立て（選択）</th><th>気になった点・未確認の点</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. 扱う情報<br><small>個人情報・機密性</small></td>
+          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：申請 Excel に住民氏名や口座情報が入る可能性"></textarea><span class="print-value"></span></td>
+        </tr>
+        <tr>
+          <td>2. 外部通信<br><small>CDN・外部送信</small></td>
+          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：コード内に外部通信や CDN 参照がないか未確認"></textarea><span class="print-value"></span></td>
+        </tr>
+        <tr>
+          <td>3. 権限<br><small>上書き・削除範囲</small></td>
+          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：共有フォルダの元申請データを上書き・削除する恐れ"></textarea><span class="print-value"></span></td>
+        </tr>
+        <tr>
+          <td>4. 誤処理の影響<br><small>給付・通知・統計</small></td>
+          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：集計ミスが給付額や対外公表資料の誤りに直結"></textarea><span class="print-value"></span></td>
+        </tr>
+        <tr>
+          <td>5. 継続性<br><small>異動・引き継ぎ</small></td>
+          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：課内必須業務になると作成者異動後に保守不能"></textarea><span class="print-value"></span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span>STEP 2</span>3 つの立場から考える（ロールプレイ）</h2>
+    <p class="hint">「なぜ今は配布を保留するか」「誰に何を相談するか」「集計ミス・作成者異動に誰がどう対応するか」を立場ごとに書き出します。</p>
+    <div class="grid-3">
+      <label>試作した職員の立場
+        <textarea autocomplete="off" placeholder="例：元ファイルを上書きしない設計と架空データ検算を確認し、所属長と情報政策部門へ相談する"></textarea><span class="print-value"></span>
+      </label>
+      <label>所属長・管理職の立場
+        <textarea autocomplete="off" placeholder="例：既存 Excel 機能で足りるか比較し、管理責任者・検算担当・異動時の廃止判断ルールを決める"></textarea><span class="print-value"></span>
+      </label>
+      <label>情報政策担当者の立場
+        <textarea autocomplete="off" placeholder="例：境界持込手順・静的確認・隔離検証と、内製アプリ台帳への登録対象かを確認する"></textarea><span class="print-value"></span>
+      </label>
+    </div>
+  </section>
+
+  <section>
+    <h2><span>STEP 3</span>保留の理由・運用ルール・自団体での次の一手</h2>
+    <div class="grid">
+      <label>配布を一旦保留する理由と、最初の相談先
+        <textarea autocomplete="off" placeholder="例：個人情報扱いと誤集計影響が大きいため即時配布は保留し、所属長→情報政策部門の順に相談する"></textarea><span class="print-value"></span>
+      </label>
+      <label>集計ミス発覚時と作成者異動時の対応
+        <textarea autocomplete="off" placeholder="例：ミス時は即時停止し手集計で検証。異動1か月前に後任引継ぎか廃止かを所属長が判断する"></textarea><span class="print-value"></span>
+      </label>
+      <label>自団体で確認する規程・窓口（公開しない範囲でメモ）
+        <textarea autocomplete="off" placeholder="例：情報セキュリティポリシー、外部AI利用ガイドライン、ソフト導入・媒体持込規程"></textarea><span class="print-value"></span>
+      </label>
+      <label>明日からの最初の一歩（1つだけ）
+        <textarea autocomplete="off" placeholder="例：課内共有フォルダにある既存ツールの棚卸し方針を所属長と相談する"></textarea><span class="print-value"></span>
+      </label>
+    </div>
+  </section>
+
+  <p class="end">教材：LGUG-jp GitHub × AI 勉強会【自治体実践編】／原本参照：LG-Security-Lab #118（ガイド 12・様式 01〜05 研究案）</p>
+</main>
+
+<dialog id="confirm" aria-labelledby="clear-question">
+  <p id="clear-question">入力・選択した内容をすべて消去しますか？</p>
+  <div class="actions" style="margin-top:12px;margin-bottom:0">
+    <button id="do-clear" type="button">消去する</button>
+    <button id="cancel" class="secondary" type="button" autofocus>キャンセル</button>
+  </div>
+</dialog>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const areas = [...document.querySelectorAll('textarea')];
+const selects = [...document.querySelectorAll('select')];
+
+function syncPrintValues() {
+  areas.forEach(a => { a.nextElementSibling.textContent = a.value || '　'; });
+  selects.forEach(s => { s.nextElementSibling.textContent = s.value || '未選択'; });
+}
+
+areas.forEach(a => a.addEventListener('input', syncPrintValues));
+selects.forEach(s => s.addEventListener('change', syncPrintValues));
+
+$('print').addEventListener('click', () => {
+  syncPrintValues();
+  window.print();
+});
+
+$('clear').addEventListener('click', () => {
+  $('confirm').showModal();
+});
+
+$('cancel').addEventListener('click', () => $('confirm').close());
+$('do-clear').addEventListener('click', () => {
+  areas.forEach(a => { a.value = ''; });
+  selects.forEach(s => { s.selectedIndex = 0; });
+  syncPrintValues();
+  $('confirm').close();
+  $('status').textContent = '入力を消去しました';
+  setTimeout(() => { $('status').textContent = ''; }, 3000);
+});
+
+syncPrintValues();
+</script>
+</body>
+</html>

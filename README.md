@@ -25,6 +25,12 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 [開催方法・講師用資料](docs/workshops/ai-app-intro/README.md) ｜ [実習プロンプト](docs/workshops/ai-app-intro/prompts.md) ｜ [ワークシート](https://lgug-jp.github.io/github-ai-workshop/workshops/ai-app-intro/worksheet.html)
 
+**[【自治体実践編】野良アプリを防ぐために、AIで試作したアプリを業務で使う前に何を確認するか](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/)**（90分・単独開催）
+
+開発する職員・管理職・情報政策担当者が一緒に参加できる特別回です（GitHub操作・本編受講不要）。[LG-Security-Lab #118](https://github.com/LGUG-jp/lg-security-lab/issues/118) の公開済みガイド 12・様式 01〜05 を原本参照し、5軸トリアージ・棚卸し・台帳・保守／引き継ぎ／廃止を架空事例で練習します。
+
+[開催方法・講師用資料・Lab還元手順](docs/workshops/municipal-ai-governance/README.md) ｜ [演習ワークシート](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/worksheet.html) ｜ [演習回答例](docs/workshops/municipal-ai-governance/exercise-answers.md)
+
 ### 継続学習：GitHub × AI 勉強会シリーズ
 
 基礎編では、AIと一緒に安全にアプリを開発します。発展編では、品質を確かめ、チームで継続的に開発・改善します。
@@ -103,7 +109,8 @@ github-ai-workshop/
 │   ├── resources/       # 各回で共用する実習カード
 │   ├── supplements/     # 補足教材・技術図解
 │   ├── workshops/       # 単独開催型の職場研修・体験教材
-│   │   └── ai-app-intro/
+│   │   ├── ai-app-intro/
+│   │   └── municipal-ai-governance/
 │   ├── 01/              # 第1回スライド・画像
 │   ├── 02/              # 第2回スライド・画像・配布資料・ノート
 │   ├── 03/              # 第3回スライド
