@@ -363,6 +363,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   .active .parallel-example .record-lines{animation-delay:1.2s}
 }
 </style>
+<link rel="stylesheet" href="../../assets/booking.css">
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -392,21 +393,21 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   <main id="deck" aria-label="GitHub × AI 勉強会 補足教材　並行開発">
 
 <section class="slide dark active" data-note="第6回から案内する補足教材（35分）。複数人や複数のAIで作業を分けるとき、着手順・作業場所・合流後の確認を模型で試す。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div><h1 class="hero-title">補足教材　<br><span class="intro-highlight">並行開発</span></h1><p class="hero-lead">分けて進める変更と、<br>そろえて確かめる手順</p><div class="hero-side"><div class="mini-panel"><b>依存関係</b><p>今できる作業と待つ作業</p></div><div class="mini-panel"><b>作業場所</b><p>ブランチとWorktreeの使い分け</p></div><div class="mini-panel"><b>合流判断</b><p>反映後の再確認と引き継ぎ</p></div></div><div class="hero-footer"><span class="hero-metric">35分</span><span class="tag white">第6回の補足 · 模型 × 任意演習1問</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
-<section class="slide light" data-note="模型だけで進行できる。左右キーで移動、Nで講師ノート。"><div class="kicker"><span class="line"></span>01 · 並行開発（10分）</div><h2 class="title">二つの変更、どちらを先に進める？</h2><p class="subtitle">おみくじを複数人や複数のAIで直す場面を試そう。</p><div class="w-body">
+<section class="slide light" data-note="模型だけで進行できる。左右キーで移動、Nで講師ノート。"><div class="kicker"><span class="line"></span>01 · 並行開発（10分）</div><h2 class="title">二つの変更、どちらを先に進める？</h2><p class="subtitle">会議室予約の分担例です。ここでのA・B・Cは作業名で、デモの版とは別です。</p><div class="w-body">
 <div class="cases parallel-example two-tasks">
-<div class="case"><svg viewBox="0 0 140 130" aria-hidden="true"><rect x="5" y="10" width="130" height="106" rx="9" fill="white"/><path d="M6 34H134M17 22h2m9 0h2"/><text x="70" y="82">09:00:00</text><path pathLength="1" d="M17 94H123"/></svg><b>A　時刻表示</b><span>結果画面を直す。完成した表示は読み上げ確認にも使う。</span></div>
-<div class="case"><svg viewBox="0 0 140 130" aria-hidden="true"><path fill="white" d="M21 8H96L118 30V122H21ZM96 8V30H118"/><path d="M39 44H95M39 62H81M39 80H95"/><path pathLength="1" stroke="#a25213" d="M38 90l8-5 8 5 8-5 8 5 8-5 8 5 8-5"/></svg><b>B　説明の誤字</b><span>遊び方の文を直す。結果画面の完成を待つ必要はある？</span></div>
+<div class="case"><svg viewBox="0 0 140 130" aria-hidden="true"><rect x="5" y="10" width="130" height="106" rx="9" fill="white"/><path d="M6 34H134M17 22h2m9 0h2"/><text x="70" y="82">申請中</text><path pathLength="1" d="M17 94H123"/></svg><b>A　案内表示</b><span>申請画面を直す。完成した表示は読み上げ確認にも使う。</span></div>
+<div class="case"><svg viewBox="0 0 140 130" aria-hidden="true"><path fill="white" d="M21 8H96L118 30V122H21ZM96 8V30H118"/><path d="M39 44H95M39 62H81M39 80H95"/><path pathLength="1" stroke="#a25213" d="M38 90l8-5 8 5 8-5 8 5 8-5 8 5 8-5"/></svg><b>B　説明の誤字</b><span>使い方の文を直す。申請画面の完成を待つ必要はある？</span></div>
 <div class="case"><b>目標</b><span>今できる作業を選び、合流した後に何を確かめ直すか決める。</span></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
-<section class="slide light" data-note="A は結果表示、B は説明文ファイルを変える。C は A が作る表示に依存すると仮定する。図は左から右へ読み、C の確認方法は先に検討できると補足する。利用者役も決めておく。"><div class="kicker"><span class="line"></span>01 · 並行開発（10分）</div><h2 class="title">並行できる作業と、前の結果を待つ作業</h2><p class="subtitle">おみくじの実演例。A と B は同時に始められる。C の動作確認には A の表示が必要。</p><div class="w-body">
-<div class="dependencies" role="img" aria-label="作業の模式図。開始時に A と B に分岐。A の時刻表示ができたら C の読み上げを確認する。B の誤字修正は独立して進む。">
+<section class="slide light" data-note="A は待機案内、B は説明文ファイルを変える。C は A が作る表示に依存すると仮定する。図は左から右へ読み、C の確認方法は先に検討できると補足する。利用者役も決めておく。"><div class="kicker"><span class="line"></span>01 · 並行開発（10分）</div><h2 class="title">並行できる作業と、前の結果を待つ作業</h2><p class="subtitle">会議室予約の例。A と B は同時に始められる。C の動作確認には A の表示が必要。</p><div class="w-body">
+<div class="dependencies" role="img" aria-label="作業の模式図。開始時に A と B に分岐。A の案内表示ができたら C の読み上げを確認する。B の誤字修正は独立して進む。">
   <svg viewBox="0 0 1140 312" aria-hidden="true">
     <path pathLength="1" d="M155 156H197V72H272M260 61L272 72L260 83"/>
     <path pathLength="1" d="M155 156H197V228H272M260 217L272 228L260 239"/>
     <path pathLength="1" class="wait" d="M585 72H802M790 61L802 72L790 83"/>
   </svg>
-  <b>同時に着手</b><b>A　時刻を固定して表示<small>結果画面を変更</small></b><span>表示ができたら</span><b>C　読み上げを確認<small>実際の時刻表示を使う</small></b>
-  <b>B　遊び方の誤字を修正<small>説明文だけを変更</small></b><p>B は A や C の完了を待たずに進められる。</p>
+  <b>同時に着手</b><b>A　待機案内を追加<small>申請画面を変更</small></b><span>表示ができたら</span><b>C　読み上げを確認<small>実際の案内表示を使う</small></b>
+  <b>B　使い方の誤字を修正<small>説明文だけを変更</small></b><p>B は A や C の完了を待たずに進められる。</p>
 </div><div class="w-note">C の確認方法と、利用者役を誰に頼むかは、A の作業中に決められる。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="矢印をたどり、分岐はどちらか一方、並列は両方と説明。第5回の修正と再検査は反復の例。AIを複数使うことは前提にしない。"><div class="kicker"><span class="line"></span>01 · 並行開発（10分）</div><h2 class="title">進み方を四つに分ける</h2><p class="subtitle">矢印は作業の順序を示します。どの結果を待つかに注目してください。</p><div class="w-body">
@@ -449,21 +450,21 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   <path class="merge" pathLength="1" d="M745 215L840 140"/>
   <path class="end" pathLength="1" d="M840 140H880"/>
 </svg>
-<b data-scene="元の版：結果だけを表示。説明文には「抽せんん」と誤字。">共通の出発点</b>
-<div><b data-scene="A は結果に時刻を追加。説明文の誤字はまだ残る。">A　時刻表示のブランチ</b><b data-scene="B は「抽せん」に修正。結果に時刻はまだ出ない。">B　誤字修正のブランチ</b></div>
-<b data-scene="候補：結果に時刻が付き、説明文も修正済み。受入はまだ。">両方を含む<br>統合候補</b></div><div class="w-note">両方の変更を取り込んだ版で、必要な確認と受入判断を行う。</div>
+<b data-scene="元の版：状態だけを表示。説明文には「承認認」と誤字。">共通の出発点</b>
+<div><b data-scene="A は申請中の案内を追加。説明文の誤字はまだ残る。">A　案内表示のブランチ</b><b data-scene="B は「承認」に修正。待機案内はまだ出ない。">B　誤字修正のブランチ</b></div>
+<b data-scene="候補：申請に案内が付き、説明文も修正済み。受入はまだ。">両方を含む<br>統合候補</b></div><div class="w-note">両方の変更を取り込んだ版で、必要な確認と受入判断を行う。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="初心者は待つ選択でよい。派生する場合は親PRを明記し、Aの取り込み後に比較先、重複差分、確認結果を再点検。"><div class="kicker"><span class="line"></span>02 · 作業場所を分ける（10分）</div><h2 class="title">Cはどの版から始める？</h2><p class="subtitle">A の取り込みを待つと、作業中の A の修正に合わせて C を直す手間を減らせる。</p><div class="w-body">
 <div class="choice" data-diagram><div class="w-split"><div class="w-card card" data-scene="A を取り込む → 共通の最新版 → C の読み上げ対応"><span class="tag">初心者におすすめ</span><h3>Aの取り込みを待つ</h3><p>共通の最新版から始められるため、Aの修正に合わせた追随や差分のやり直しが起きにくい。</p></div><div class="w-card card" data-scene="A2 から C を作る → A3 に変わったら C も合わせて再確認"><span class="tag orange">急ぐときの選択肢</span><h3>作業中のAから派生する</h3><p>早く試せるが、親PRを明記し、Aの修正に合わせて追随する必要がある。</p></div></div></div><div class="w-note">派生した場合は合流前に「比較先・Cだけの差分・確認結果」を必ず再点検する。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="今回は A と B が同じ見出しを変えた場合の例。共通ファイルを触る前に担当と順序を相談。作業中はブランチ名を照合し、サーバーを二つ使うならポートも分ける。競合時は片方を丸ごと上書きしない。"><div class="kicker"><span class="line"></span>02 · 作業場所を分ける（10分）</div><h2 class="title">作業フォルダを分けても、衝突は起こる</h2><p class="subtitle">Worktree で別々のブランチを開き、どちらも同じファイルの同じ行を変更した例です。</p><div class="w-body">
 <svg class="work-flow" viewBox="0 0 1140 366" role="group" aria-label="別フォルダで同じ見出しを異なる文に変更したときの競合例">
-  <text class="name" x="127" y="119">変更前</text><text x="127" y="173">index.html</text><text x="127" y="222">「おみくじ」</text>
+  <text class="name" x="127" y="119">変更前</text><text x="127" y="173">index.html</text><text x="127" y="222">「予約申請」</text>
   <path class="route" pathLength="1" d="M231 180H273V85H345L331 73M345 85L331 97"/><path class="route" pathLength="1" d="M273 180V272H345L331 260M345 272L331 284"/>
   <g class="appear" style="--delay:.5s">
     <path class="stage" d="M368 14H476L497 35H764V158H368ZM368 201H476L497 222H764V345H368Z"/>
-    <text x="566" y="81">フォルダ A ／ index.html</text><text class="name" x="566" y="130">「今日のおみくじ」</text>
-    <text x="566" y="268">フォルダ B ／ index.html</text><text class="name" x="566" y="317">「おみくじを引く」</text>
+    <text x="566" y="81">フォルダ A ／ index.html</text><text class="name" x="566" y="130">「会議室の申請」</text>
+    <text x="566" y="268">フォルダ B ／ index.html</text><text class="name" x="566" y="317">「予約を申請する」</text>
   </g>
   <path class="route" pathLength="1" style="--delay:1s" d="M765 85H797L850 180"/><path class="route" pathLength="1" style="--delay:1s" d="M765 272H797L850 180"/>
   <g class="appear" style="--delay:1.55s">
@@ -474,8 +475,8 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 </svg>
 <div class="w-note">同じファイルでも、別の行なら自動で合流できる場合がある。合流後は画面でも確認する。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
-<section class="slide light" data-note="PR に役割を明記し、担当者が対応可能か確認する。担当者を指定しただけでは承認を得たことにならない。"><div class="kicker"><span class="line"></span>02 · 作業場所を分ける（10分）</div><h2 class="title">レビューを頼む相手を決める</h2><p class="subtitle">同じ候補版を指定し、利用者役とレビュー担当に別々の確認を頼む。</p><div class="w-body"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>A（時刻表示）の結果表示を変更しました。利用者役は引き直しを、レビュー担当は保存処理の追加がないかを、次の打合せまでに候補版A2（時刻表示）で確認してください。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
-<section class="slide light" data-note="講師の一例はチャットで相談、開発ツール（例：OMP）で作業、別のAIでレビュー、人が判断。製品をそろえる必要はない。引き継ぎに使う成果物をアーティファクトと呼ぶ。図は同じ要件の二つの見せ方。AIが条件を探すときは項目名と値が手掛かりになり、人が変化を確かめるときは時刻を並べると違いが分かる。人もAIも両方を使える。図は期待例で、実測ではない。元のIssueを参照し、同じ仕様を二重に管理しない。"><div class="kicker"><span class="line"></span>02 · 作業場所を分ける（10分）</div><h2 class="title">誰が、何を残す？</h2><p class="subtitle">AI製品は違っても、成果物（アーティファクト）と判断の根拠をGitHubに残せば、次の人も判断をたどれる。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">役割</th><th scope="col">担うこと</th><th scope="col">残すもの</th></tr></thead><tbody><tr><td>人</td><td>目的・例外・最終判断を決める</td><td>合意した条件・受入可否の理由</td></tr><tr><td>AI</td><td>差分と根拠を整理し、未確認を示す</td><td>検証記録・指摘と根拠・残件</td></tr><tr><td>GitHub</td><td>合意、変更履歴、検証結果をつなぐ</td><td>Issue・PR・コミット・検査結果</td></tr></tbody></table><div class="w-flow" role="group" aria-label="抽選時刻の要件を二通りに表した例"><div class="w-node card"><b>AIが条件を探す</b><p>操作：抽選して5秒待つ<br>期待：抽選時刻を保つ</p></div><div class="w-arrow">←</div><div class="w-node card focus"><b>共通の要件（Issue）</b><p>結果が確定した時刻を表示する</p></div><div class="w-arrow">→</div><div class="w-node card"><b>人が表示を見比べる</b><p>抽選直後　→　5秒後（期待）<br>09:00:00　→　09:00:00</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
+<section class="slide light" data-note="PR に役割を明記し、担当者が対応可能か確認する。担当者を指定しただけでは承認を得たことにならない。"><div class="kicker"><span class="line"></span>02 · 作業場所を分ける（10分）</div><h2 class="title">レビューを頼む相手を決める</h2><p class="subtitle">同じ候補版を指定し、利用者役とレビュー担当に別々の確認を頼む。</p><div class="w-body"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>Aで待機案内を追加しました。利用者役は承認前後の案内を、レビュー担当は保存処理の追加がないかを、次の打合せまでに候補版A2（案内表示）で確認してください。</pre><div class="copy-status" role="status"></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
+<section class="slide light" data-note="講師の一例はチャットで相談、開発ツール（例：OMP）で作業、別のAIでレビュー、人が判断。製品をそろえる必要はない。引き継ぎに使う成果物をアーティファクトと呼ぶ。図は同じ要件の二つの見せ方。AIが条件を探すときは項目名と値が手掛かりになり、人が変化を確かめるときは状態を並べると違いが分かる。人もAIも両方を使える。図は期待例で、実測ではない。元のIssueを参照し、同じ仕様を二重に管理しない。"><div class="kicker"><span class="line"></span>02 · 作業場所を分ける（10分）</div><h2 class="title">誰が、何を残す？</h2><p class="subtitle">AI製品は違っても、成果物（アーティファクト）と判断の根拠をGitHubに残せば、次の人も判断をたどれる。</p><div class="w-body"><table class="w-table"><thead><tr><th scope="col">役割</th><th scope="col">担うこと</th><th scope="col">残すもの</th></tr></thead><tbody><tr><td>人</td><td>目的・例外・最終判断を決める</td><td>合意した条件・受入可否の理由</td></tr><tr><td>AI</td><td>差分と根拠を整理し、未確認を示す</td><td>検証記録・指摘と根拠・残件</td></tr><tr><td>GitHub</td><td>合意、変更履歴、検証結果をつなぐ</td><td>Issue・PR・コミット・検査結果</td></tr></tbody></table><div class="w-flow" role="group" aria-label="案内表示の要件を二通りに表した例"><div class="w-node card"><b>AIが条件を探す</b><p>操作：申請して承認<br>期待：待機案内が消える</p></div><div class="w-arrow">←</div><div class="w-node card focus"><b>共通の要件（Issue）</b><p>申請中に承認待ちを案内する</p></div><div class="w-arrow">→</div><div class="w-node card"><b>人が表示を見比べる</b><p>申請直後　→　承認後（期待）<br>承認待ち　→　予約確定</p></div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="アイデア募集なら集まった案だけで議論可能。必須検査は多数決にしない。検査の失敗と未完了を区別する。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">合流の条件を先に決める</h2><p class="subtitle">動作確認と公開前検査が必須なら、片方が時間切れの間は取り込みを保留する。</p><div class="w-body"><div class="s3-quiz card"><h3>時間切れは未完了。検査で不具合が見つかった場合とは区別する。</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>保留。時間切れの原因と再実行の担当を記録する。もう一方の結果は版と条件が変わっていなければ使える。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="作業元と取り込み先、PR の状態、投稿済みのコメントを示す。同じ PR でも追加の変更で版は変わる。コミット ID（版の識別子）が違えば、差分を見て再確認の範囲を決める。マージには別の許可が必要。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">中断した作業を再開する</h2><p class="subtitle">前任者が「PR を作成」を押した直後に接続が切れた。</p><div class="w-body">
 <div class="sequence" data-diagram>
@@ -485,10 +486,10 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 </div><div class="w-note">投稿済みか分からなければ再送しない。版が違えば、変更点を確かめてから再開する。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="A2とB1は架空の版名。B1は独立、必要な承認済みと仮定。Bだけ先に進める理由を説明。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">二つのPRを読み比べる</h2><p class="subtitle">同じ元の版から出発した二つのPR。状況を並べて判断する。</p><div class="w-body">
-<table class="w-table verdicts"><thead><tr><th scope="col">PR（版）</th><th scope="col">変更内容</th><th scope="col">動作確認</th><th scope="col">公開前検査</th><th scope="col">現時点の扱い</th></tr></thead><tbody><tr><td>A2</td><td>時刻表示の修正</td><td>合格</td><td>時間切れ（未完）</td><td>保留</td></tr><tr><td>B1</td><td>説明文の誤字修正</td><td>完了</td><td>完了（承認済み）</td><td>単独で受入可</td></tr></tbody></table><div class="w-note">独立して必須条件を満たした B1 を先に進め、A2 は B 反映後に再確認して判断する。</div>
+<table class="w-table verdicts"><thead><tr><th scope="col">PR（版）</th><th scope="col">変更内容</th><th scope="col">動作確認</th><th scope="col">公開前検査</th><th scope="col">現時点の扱い</th></tr></thead><tbody><tr><td>A2</td><td>案内表示の修正</td><td>合格</td><td>時間切れ（未完）</td><td>保留</td></tr><tr><td>B1</td><td>説明文の誤字修正</td><td>完了</td><td>完了（承認済み）</td><td>単独で受入可</td></tr></tbody></table><div class="w-note">独立して必須条件を満たした B1 を先に進め、A2 は B 反映後に再確認して判断する。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
-<section class="slide light" data-note="任意の演習。書かずに例を読むだけでもよい。実習カードでは確認対象に自分の Fork の PR URL と確認したコミット ID を記す。例では PR A と A2 がその代わり。待機中と再抽選時の違いを記録から示す。外部操作はしない。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">任意演習｜レビュー担当に引き継ぐ</h2><p class="subtitle">版 A2 の確認結果、保留の理由、次に誰が何を判断するかをメモにまとめる。</p><div class="w-body">
-<div class="handoff"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>引き継ぎメモの例（架空）</b><button class="copy-button" type="button">コピー</button></div><pre>PR A（版 A2）：待機中は時刻が変わらず、再抽選で新しい時刻だけを表示。結果は投稿済み。公開前検査は時間切れで保留。レビュー担当は同じ版の記録を確認し、再投稿せずに B1 を先に進められるか判断してください。</pre><div class="copy-status" role="status"></div></div><div class="record"><b>投稿済み｜A2 の動作確認</b><b>保留｜公開前検査が時間切れ</b><b>後任｜同じ版なら再投稿しない</b></div></div>
+<section class="slide light" data-note="任意の演習。書かずに例を読むだけでもよい。実習カードでは確認対象に自分の Fork の PR URL と確認したコミット ID を記す。例では PR A と A2 がその代わり。申請中と確定時の違いを記録から示す。外部操作はしない。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">任意演習｜レビュー担当に引き継ぐ</h2><p class="subtitle">版 A2 の確認結果、保留の理由、次に誰が何を判断するかをメモにまとめる。</p><div class="w-body">
+<div class="handoff"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>引き継ぎメモの例（架空）</b><button class="copy-button" type="button">コピー</button></div><pre>PR A（版 A2）：申請中は承認待ちを案内し、承認後は待機案内を消去。結果は投稿済み。公開前検査は時間切れで保留。レビュー担当は同じ版の記録を確認し、再投稿せずに B1 を先に進められるか判断してください。</pre><div class="copy-status" role="status"></div></div><div class="record"><b>投稿済み｜A2 の動作確認</b><b>保留｜公開前検査が時間切れ</b><b>後任｜同じ版なら再投稿しない</b></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="B を反映し、どちらか一方だけ合格したところで判断を聞く。実線は完了、破線は未完了。両方合格しても統合の承認は別。実際の PR は変更しない。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">実演　どちらを先に進める？</h2><p class="subtitle">B1 は単独で受入可。A2 は動作確認に合格したが、公開前検査は時間切れ。</p><div class="w-body">
 <div id="join-panel" class="lab-panel">
@@ -496,7 +497,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   <path class="route" d="M57 112H106L181 51H255M106 112L181 173H255"/>
   <circle cx="57" cy="112" r="12" fill="var(--teal)"/>
   <text x="65" y="78">元の版</text>
-  <circle cx="255" cy="51" r="11" fill="var(--teal)"/><text x="255" y="28">A2　時刻表示</text>
+  <circle cx="255" cy="51" r="11" fill="var(--teal)"/><text x="255" y="28">A2　案内表示</text>
   <circle cx="255" cy="173" r="11" fill="var(--teal)"/><text x="255" y="211">B1　誤字修正</text>
   <g data-step="reflect">
     <path class="route pending" pathLength="1" d="M266 51H323L394 112M266 173H323L394 112H413"/>
@@ -519,7 +520,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <div class="lab-result" aria-live="polite"><strong>B の反映後に両方を再検査</strong><output>動作と公開前検査が両方合格したら、人が受入を判断します。</output></div><div class="lab-caption">実線は完了、破線は未完了。架空の結果を使う模型で、実際の PR は変更しません。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="確認済み資料は条件が変わらない部分だけ再利用。影響不明の場合は確認範囲を広げる。以前の承認の有効性も確認。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">取り込み直前に差分が変わった</h2><p class="subtitle">A2 の後に修正が入り、対象は A3 に変わった。変更の影響を受ける項目は再確認する。</p><div class="w-body"><div class="s3-quiz card"><h3>A2 の結果を使えるのは、確認条件が変わらない部分だけ。</h3><button type="button" class="reveal-button" aria-expanded="false">判断例を表示</button><div class="quiz-answer" hidden>A2とA3の差分を確認。影響を受ける項目と最新版で必須の検査をやり直し、対象版を記録する。</div></div></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="最初のA2時点の回答例。A3なら対象版と再検証項目を更新する。保留理由を示す。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">受入担当のメモを比べる</h2><p class="subtitle">A2 と B1 の時点の記録例。先に進める変更と、再確認が必要な変更を分ける。</p><div class="w-body">
-<div class="handoff"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>B1（誤字修正）は単独で受入可。A2（時刻表示）は公開前検査が時間切れのため保留。B反映後の候補で作業担当が影響範囲と公開前検査を確認し、結果を添えて受入担当へ戻す。</pre><div class="copy-status" role="status"></div></div><div class="record"><b>先に受入可｜B1 のみ</b><b>作業担当｜B 反映後に再確認</b><b>受入担当｜結果を見て判断</b></div></div>
+<div class="handoff"><div class="w-prompt ai-main"><div class="w-prompt-head"><b>記録・依頼文の例</b><button class="copy-button" type="button">コピー</button></div><pre>B1（誤字修正）は単独で受入可。A2（案内表示）は公開前検査が時間切れのため保留。B反映後の候補で作業担当が影響範囲と公開前検査を確認し、結果を添えて受入担当へ戻す。</pre><div class="copy-status" role="status"></div></div><div class="record"><b>先に受入可｜B1 のみ</b><b>作業担当｜B 反映後に再確認</b><b>受入担当｜結果を見て判断</b></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
 <section class="slide light" data-note="実際の操作は不要。別の担当者に次の一手を説明できたら終了。合流を承認しただけで課内配布も許可したことにはなりません。所属先の規程に沿って、管理担当と相談先を確認します。"><div class="kicker"><span class="line"></span>03 · 合流の前後を試す（15分）</div><h2 class="title">次の共同作業で決める三つのこと</h2><p class="subtitle">合流の判断は、公開や業務利用の承認とは別です。</p><div class="w-body">
 <div class="cases parallel-example next-pr">

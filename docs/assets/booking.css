@@ -1,0 +1,46 @@
+/* 発展編の比較表と、承認順を追う操作模型 */
+.booking .booking-rows {
+  display: grid;
+  grid-auto-rows: 1fr;
+  flex: 1;
+  margin: 0;
+  gap: 10px;
+}
+.booking-rows > div {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 7px solid var(--teal);
+  border-radius: 14px;
+  padding: 10px 24px;
+  gap: 16px;
+}
+.booking-rows dt { font-size: 25px; font-weight: 850; color: var(--navy) }
+.booking-rows dd { font-size: 24px; line-height: 1.4; margin: 0 }
+.booking-tip { font-weight: 700; font-size: 22px; color: var(--navy); padding: 12px 20px; background: #def4ef; border-radius: 12px }
+.booking a { color: #075a58; text-decoration: underline }
+.booking .w-prompt pre { font-size: 23px; line-height: 1.6; white-space: pre-wrap }
+.booking .s3-node p { font-size: 23px }
+.booking :is(button,a):focus-visible { outline: 4px solid #a64500; outline-offset: 3px }
+.race { display: grid; grid-template-columns: 1fr auto; gap: 16px; font-size: 23px }
+.race-tools { display: flex; gap: 12px }
+.race button { padding: 10px 22px; font: inherit; font-weight: bold; background: white; border: 2px solid #147469; border-radius: 12px; color: #104946; cursor: pointer }
+.race [aria-pressed=true] { background: #075a58; color: white; text-decoration: underline }
+.race-grid, .race p, .race .booking-tip { grid-column: 1/-1 }
+.race-grid { display: grid; grid-template-columns: 15% 45% 20% 20%; text-align: center; align-items: center; background: white; padding: 16px; row-gap: 15px; border-radius: 12px }
+.race-grid b { font-size: 21px }
+.race-grid > div { background: linear-gradient(to right,#eef3f7 33.33%,#ffdeac 33.33% 66.66%,#eef3f7 66.66%) }
+.race-grid > div > span { display: block; width: 66.666%; padding: 8px; background: #123d63dc; color: white; border-radius: 8px }
+.race-grid div:last-of-type span { margin-left: auto }
+.race output { color: #924200; font-weight: bold }
+.race .fixed { color: #006753 }
+.race p { margin: 0; font-weight: 700 }
+@media print { .race button { border-color: #777 } }
+.race-grid .race-axis { position: relative; height: 32px }
+.race-axis span { position: absolute; transform: translateX(-50%); top: 0 }
+.race-axis span:nth-child(1) { left: 0 }
+.race-axis span:nth-child(2) { left: 33.33% }
+.race-axis span:nth-child(3) { left: 66.66% }
+.race-axis span:nth-child(4) { left: 100% }

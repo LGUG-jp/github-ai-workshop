@@ -45,7 +45,9 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 | 発展編 第5回 | 第4回 | AI開発の品質を高める | [スライド案](https://lgug-jp.github.io/github-ai-workshop/05/index.html)・[講師ノート](docs/05/instructor-notes.md) |
 | 発展編 第6回 | 第5回 | AIと一緒につくる共同開発基盤 | [スライド案](https://lgug-jp.github.io/github-ai-workshop/06/index.html)・[講師ノート](docs/06/instructor-notes.md) |
 
-[実習カード：何ができたら完了か](docs/resources/acceptance-card.md) には、第2回で決めた条件、第3回で試した結果、第5回の受入判断を記録します。第6回では、別の担当者がその記録から「次に誰が何を確認するか」を読み取れるか試します。
+基礎編は[おみくじ](https://lgug-jp.github.io/github-ai-workshop-demo/)、発展編は[会議室予約の固定版と比較手順](https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md)を使います。第4回は開始版Aで案内改善を依頼し、第5回はBとCで二重確定を検証、第6回は仕様変更の相談と引き継ぎを練習します。
+
+途中参加の方は[実習カード](docs/resources/acceptance-card.md)の発展編を開き、ZIPを展開して `meeting-room/index.html` を開きます。1画面で架空の申請者と職員を演じ、再読み込みで初期化します。実際の予約・認証・外部通知はありません。
 
 ### 補足教材・技術図解
 
@@ -58,7 +60,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 ### 講師・教材を配布する方へ
 
 - [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/instructor-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
-- 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
+- 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。発展編と並行開発補足では `assets/booking.css`、第5回では `assets/booking.js` も使います。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
 - スライドを作成・修正する方は、[教材デザインガイド](planning/slide-design.md)を参照してください。
 - 各回の学習目標・時間配分と今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
 
@@ -89,7 +91,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 ## 実習用リポジトリ
 
-- [github-ai-workshop-demo](https://github.com/LGUG-jp/github-ai-workshop-demo)：開発実習用のおみくじアプリ
+- [github-ai-workshop-demo](https://github.com/LGUG-jp/github-ai-workshop-demo)：おみくじと会議室予約の実習用アプリ
 - [教材用アプリ](https://lgug-jp.github.io/github-ai-workshop-demo/)：動作を確認するための公開ページ
 
 本リポジトリは教材の管理・公開用です。シリーズでGitHubを使う開発実習では実習用リポジトリを自分のアカウントにForkして使用し、共有リポジトリを無断で変更しないでください。職場研修・体験ワークショップではGitHubの操作を必須としません。
