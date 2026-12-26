@@ -1,7 +1,13 @@
-# 【自治体実践編】野良アプリを防ぐために、AIで試作したアプリを業務で使う前に何を確認するか
+# 【自治体実践編】安全に始めるAI駆動開発と内製アプリのマネジメント
 
-試作が動いたあと、業務で使う前に何を確かめ、誰に相談するかを練習する **90 分・単独開催型の特別研修教材** です。
+試作から業務利用までの判断を練習し、庁内ルールの条文案と未決事項を持ち帰る **90 分・単独開催型の特別研修教材** です。
 開発する職員・管理職・情報政策担当者が一緒に参加でき、GitHub の操作経験や本編（全 6 回）の受講を前提としません。
+
+## 受講後に残すもの
+
+1. [スライド26](index.html#slide-26)の申請集計を例に、判断と根拠を[ワークシート](worksheet.html)のSTEP 1〜3に記入します。
+2. [スライド30](index.html#slide-30)で、同じタブのSTEP 4に課内利用の条文案と、未決事項・確認先・期限を書きます。規程づくりから始める人は[STEP 4](worksheet.html#step4)から使えます。
+3. 草案を保存し、庁内で既存規程と照合します。所管部署と決裁権者に確認し、対象・責任・検査・記録・停止条件を補ってください。研修の草案は未承認です。
 
 ## 教材ファイル
 
@@ -9,18 +15,25 @@
 
 | ファイル | 用途 |
 | :--- | :--- |
-| [index.html](index.html) | 投影用スライド（全 18 枚・外部通信なし・90 分構成） |
-| [worksheet.html](worksheet.html) | 5 軸トリアージ・3 視点ロールプレイ・次の一手を記入・印刷できる演習シート |
+| [index.html](index.html) | 投影用スライド（全 33 枚・外部通信なし・90 分構成） |
+| [worksheet.html](worksheet.html) | 5軸判定・4者の役割・条文案の記入、印刷、草案のMarkdown保存 |
 | [instructor-notes.md](instructor-notes.md) | 講師用進行ガイド（90 分タイムテーブル・スライド別解説・想定質問） |
-| [exercise-answers.md](exercise-answers.md) | 架空事例（共有フォルダ上の Excel 申請集計アプリ）の演習回答例（職員・管理職・情報政策担当の 3 視点） |
+| [exercise-answers.md](exercise-answers.md) | 架空事例（共有フォルダ上の Excel 申請集計アプリ）の演習回答例（3班で4者の役割を検討、条文例付き） |
 
 ## 根拠と参照原本（LG-Security-Lab #118）
 
 本教材の整理は、[LG-Security-Lab（Issue #118）](https://github.com/LGUG-jp/lg-security-lab/issues/118) の公開済み研究成果を原本として参照しています（確認日：2026 年 12 月 26 日）。ガイドおよび様式の原本は LG-Security-Lab 側で管理します。
 
-- [自治体における安全な AI 駆動開発の実践研究ガイド（ガイド 12・第 1.0 版）](https://lgug-jp.github.io/lg-security-lab/research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html)
+- [自治体における安全な AI 駆動開発の実践研究ガイド（ガイド 12・第 1.1 版）](https://lgug-jp.github.io/lg-security-lab/research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html)
 - [最小運用様式セット（様式 01〜05）](https://github.com/LGUG-jp/lg-security-lab/tree/main/docs/templates/ai-driven-dev)
-  - `01` 開発ガイドラインひな形 ／ `02` 業務利用前トリアージチェックリスト（5 軸・Stage 判定） ／ `03` AI 生成コード確認基準 ／ `04` 内製アプリ管理台帳（CSV 含む） ／ `05` 既存野良アプリ棚卸し・是正ガイド
+
+  - [01 ガイドラインひな形](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/01_ai-driven-development-guideline-template.md)（第1.1版）
+  - [02 利用段階と5軸の判断票](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/02_development-and-usage-triage-checklist.md)（第1.1版）
+  - [03 レビュー基準と記録票](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/03_ai-generated-code-security-review-criteria.md)（第1.1版）
+  - [04 管理台帳と異動・廃止確認票](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/04_inhouse-app-ledger-and-lifecycle.md)（第1.0版）
+  - [05 棚卸しと4分類](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/05_shadow-app-inventory-and-remediation-guide.md)（第1.0版）
+
+LGUG-jp「LG-Security-Lab」のガイドと様式（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）を研修用に要約・再構成し、架空事例と条文例を追加しました。起案時にはリンク先の版を再確認してください。
 
 **重要（研究案の位置づけ）**：LG-Security-Lab のガイド・様式は、公開一次資料（デジタル庁 DS-930、総務省ガイドライン等）を踏まえた **研究案・参考ひな形** であり、全国一律の法的規則や強制ルールではありません。研修では「自団体の情報セキュリティポリシー・規程・承認手順に照らして確認する」ことを前提に進めてください。
 
@@ -29,8 +42,8 @@
 手元の端末で使う場合は、同じフォルダに `index.html` と `worksheet.html` を配置してブラウザで開きます。いずれも外部ライブラリ・外部通信なしで動作します（外部参考リンクを開く場合を除く）。
 
 - `←` / `→` / `Space`：スライド移動、`Home` / `End`：先頭・末尾、`O`：一覧、`N`：講師ノート、`F`：全画面、`P`：印刷、`?`：操作方法
-- 5・7 枚目は図の項目をクリックするか、`Tab` で移動して `Enter` または `Space` で選ぶと、確認例が切り替わります。
-- ワークシートの入力内容はブラウザのページ内のみに保持し、外部送信・永続保存を行いません。再読み込みやタブを閉じると消去されます。
+- 3・4・7・9・13・15・16・19・24・29・31 枚目は図の項目をクリックするか、`Tab` で移動して `Enter` または `Space` で選ぶと、確認例が切り替わります。
+- シートは外部送信・自動保存を行いません。スライドのリンクを押すたびに新規シートが開くので、記入中は同じタブに戻ります。閉じる前に全体を印刷・PDF保存するか、STEP 4のみをMarkdownで保存します。保存済みのファイルはシートを消去しても残ります。
 
 ## 開催前の安全確認
 

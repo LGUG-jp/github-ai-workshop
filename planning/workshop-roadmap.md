@@ -27,7 +27,7 @@
 - [職場研修・イベント向けAIアプリ開発体験](../docs/workshops/ai-app-intro/README.md)は単独研修のたたき台。第0回や必須の事前研修とはしない。[制作計画](ai-app-intro-plan.md)を参照。
 - [Webアプリはどうやって動くの？](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)は第3回の補足。ブラウザでの表示や変更前後の比較を復習する。[実践ガイド](../docs/supplements/web-app-preview/guide.md)・[AIへの依頼文集](../docs/supplements/web-app-preview/prompts.md)も利用できる。
 - [補足教材　並行開発](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/)は第6回から案内する。作業を分ける順番と合流後の確認を扱う。
-- [自治体実践編](../docs/workshops/municipal-ai-governance/index.html)（[Issue #30](https://github.com/LGUG-jp/github-ai-workshop/issues/30)）は職員・管理職・情報政策担当者による90分の事例演習。第7回とはせず、第6回から案内する。
+- [自治体実践編](../docs/workshops/municipal-ai-governance/index.html)（[Issue #30](https://github.com/LGUG-jp/github-ai-workshop/issues/30)）は職員・管理職・情報政策担当者による90分の事例演習と庁内ルールの草案作成。第7回とはせず、第6回から案内する。
 - [LG-Security-Lab #118](https://github.com/LGUG-jp/lg-security-lab/issues/118)でルールや様式を研究する。本編では研究の完了を待たず、自団体の規程と相談先を確かめる練習を各回に組み込む。
 
 ### 共通の実習先
@@ -235,7 +235,7 @@ AGENTS.md等とSkillsの適用範囲、読み込み方、優先関係はツー�
 | 引き継ぎと管理判断の演習 | 20分 |
 | 全6回の振り返り | 5分 |
 
-職員・管理職・情報政策担当者の立場で判断する演習は[自治体実践編](../docs/workshops/municipal-ai-governance/index.html)、ガイドや様式の研究は[LG-Security-Lab #118](https://github.com/LGUG-jp/lg-security-lab/issues/118)で扱う。
+職員・管理職・情報政策担当者の立場で判断し、庁内ルールの草案を作る演習は[自治体実践編](../docs/workshops/municipal-ai-governance/index.html)、ガイドや様式の研究は[LG-Security-Lab #118](https://github.com/LGUG-jp/lg-security-lab/issues/118)で扱う。
 
 - [講師ノート](../docs/06/instructor-notes.md)に時間配分、任意ワーク、公開事例の参照先を記載。
 - [補足教材　並行開発](../docs/supplements/parallel-development/index.html)（35分）は任意。作業グラフ、ブランチの起点、Worktree、複数人・AIの分担と合流後の確認を扱う。

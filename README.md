@@ -25,9 +25,9 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 [開催方法・講師用資料](docs/workshops/ai-app-intro/README.md) ｜ [実習プロンプト](docs/workshops/ai-app-intro/prompts.md) ｜ [ワークシート](https://lgug-jp.github.io/github-ai-workshop/workshops/ai-app-intro/worksheet.html)
 
-**[【自治体実践編】野良アプリを防ぐために、AIで試作したアプリを業務で使う前に何を確認するか](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/)**（90分・単独開催）
+**[【自治体実践編】安全に始めるAI駆動開発と内製アプリのマネジメント](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/)**（90分・単独開催）
 
-開発する職員・管理職・情報政策担当者が一緒に参加できる特別回です（GitHub操作・本編受講不要）。[LG-Security-Lab #118](https://github.com/LGUG-jp/lg-security-lab/issues/118) の公開済みガイド 12・様式 01〜05 を原本参照し、5軸トリアージ・棚卸し・台帳・保守／引き継ぎ／廃止を架空事例で練習します。
+開発する職員・管理職・情報政策担当者が一緒に参加できる特別回です（GitHub操作・本編受講不要）。[LG-Security-Lab #118](https://github.com/LGUG-jp/lg-security-lab/issues/118) の公開済みガイド 12・様式 01〜05 を原本参照し、安全な試作、5軸の判断、審査・承認、台帳・保守・廃止を架空事例で学びます。ワークシートで庁内ルールの条文案と未決事項を作成し、Markdownで持ち帰れます。
 
 [開催方法・講師用資料・Lab還元手順](docs/workshops/municipal-ai-governance/README.md) ｜ [演習ワークシート](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/worksheet.html) ｜ [演習回答例](docs/workshops/municipal-ai-governance/exercise-answers.md)
 
@@ -53,7 +53,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 - [AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html)：AI開発環境と作業工程の動く図解。
 - [補足教材　並行開発（第6回から）](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/index.html)：ブランチの起点、Worktree、合流後の再確認（35分）。
 
-[自治体実践編（90分特別回）](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/index.html) は本編とは別の勉強会です。試作を業務で使う前に何を確かめ、誰に相談するかを考えます。
+[自治体実践編（90分特別回）](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/index.html) は本編とは別の勉強会です。試作から業務利用までの判断を練習し、庁内ルールの草案を作ります。
 
 ### 講師・教材を配布する方へ
 
