@@ -29,20 +29,20 @@ button,a{font:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #38bdf8;outline-offset:3px}
 
-.viewport{position:fixed;inset:0 0 60px 0;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#172540 0%,#070d19 100%)}
+.viewport{position:fixed;inset:0 0 60px 0;display:grid;grid-template:100% / 100%;place-items:center;background:radial-gradient(circle at 50% 35%,#172540 0%,#070d19 100%)}
 .stage{width:1280px;height:720px;position:relative;transform:scale(var(--scale));transform-origin:center center;box-shadow:0 24px 70px rgba(0,0,0,.55);border-radius:10px;overflow:hidden;background:var(--slide-bg)}
 
 .slide{position:absolute;inset:0;padding:48px 58px 54px;display:none;flex-direction:column;justify-content:flex-start;background:var(--slide-bg);color:var(--ink)}
 .slide.active{display:flex}
 .slide.dark{background:linear-gradient(135deg,#0f172a 0%,#1e293b 65%,#134e4a 100%);color:#f8fafc}
 
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-bottom:10px}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-bottom:10px}
 .slide.dark .kicker{color:#5eead4}
 .kicker .bar{width:28px;height:4px;border-radius:2px;background:currentColor}
 h1{margin:0;font-size:48px;line-height:1.25;letter-spacing:-.01em}
-h2{margin:0;font-size:36px;line-height:1.28;color:var(--navy)}
+h2{margin:0;font-size:41px;line-height:1.28;color:var(--navy)}
 .slide.dark h2{color:#ffffff}
-.lead{margin:12px 0 20px;font-size:21px;line-height:1.5;color:var(--muted)}
+.lead{margin:10px 0 16px;font-size:24px;line-height:1.5;color:var(--muted)}
 .slide.dark .lead{color:#cbd5e1}
 
 .content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:0}
@@ -50,34 +50,56 @@ h2{margin:0;font-size:36px;line-height:1.28;color:var(--navy)}
 .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cols-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 
-.card{background:#ffffff;border:1.5px solid var(--line);border-radius:14px;padding:20px 22px}
+.card{background:#ffffff;border:1.5px solid var(--line);border-radius:14px;padding:17px 20px}
 .card.blue{background:var(--blue-soft);border-color:#93c5fd}
 .card.teal{background:var(--accent-soft);border-color:#99f6e4}
 .card.amber{background:var(--amber-soft);border-color:#fcd34d}
 .card.red{background:var(--red-soft);border-color:#fca5a5}
 .slide.dark .card{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#f8fafc}
 
-.card h3{margin:0 0 10px;font-size:22px;line-height:1.3;color:var(--navy)}
+.card h3{margin:0 0 10px;font-size:25px;line-height:1.3;color:var(--navy)}
 .slide.dark .card h3{color:#5eead4}
-.card p,.card li{font-size:18px;line-height:1.55;margin:0}
+.card p,.card li{font-size:24px;line-height:1.4;margin:0}
 .card ul{margin:6px 0 0;padding-left:22px;display:grid;gap:6px}
 
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#0f766e;color:#ffffff;margin-bottom:10px}
+.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:18px;font-weight:700;background:#0f766e;color:#ffffff;margin-bottom:10px}
 .badge.amber{background:#b45309}
 .badge.red{background:#b91c1c}
 .badge.blue{background:#1d4ed8}
 
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
-.step{background:#ffffff;border:1.5px solid var(--line);border-radius:14px;padding:18px;position:relative}
-.step .num{font-size:14px;font-weight:800;color:var(--blue);letter-spacing:.06em;margin-bottom:6px}
-.step h3{margin:0 0 8px;font-size:20px;color:var(--navy)}
-.step p{margin:0;font-size:16.5px;line-height:1.5;color:var(--ink)}
+.sequence{gap:38px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr)}
+.sequence > *{position:relative}
+.sequence > :not(:last-child)::after{
+  content:"";position:absolute;top:50%;right:-34px;width:28px;height:22px;
+  background:var(--accent);clip-path:polygon(0 40%,58% 40%,58% 0,100% 50%,58% 100%,58% 60%,0 60%)
+}
+.choice{position:relative;display:flex;flex-direction:column;text-align:left;color:var(--ink);padding:16px}
+.choice strong{font-size:24px;color:var(--navy);margin-bottom:10px}
+.choice span{font-size:22px;line-height:1.45}
+.choice:hover{border-color:var(--accent)}
+.choice[aria-pressed="true"]{box-shadow:0 0 0 4px var(--accent);background:var(--accent-soft)}
+.choice[aria-pressed="true"]::before{content:"✓";position:absolute;top:-14px;right:8px;background:var(--accent);color:white;border-radius:50%;width:28px;line-height:28px;text-align:center;font-weight:bold}
+.choice:focus-visible{outline:4px solid var(--blue);outline-offset:6px}
+.explanation{min-height:108px;font-size:24px;line-height:1.5;padding:18px 22px;border-radius:12px;background:var(--navy);color:white}
+.explanation strong{color:#5eead4;margin-right:18px}
+.routes{display:grid;grid-template-columns:auto 54px 1fr;align-items:center;gap:8px 0;font-size:23px;font-weight:bold}
+.routes strong{grid-row:span 2;padding:20px;color:white;background:var(--navy);border-radius:12px}
+.routes svg{grid-row:span 2;width:100%;height:100%;color:var(--accent)}
+.routes span{padding:10px 16px;background:var(--accent-soft);color:var(--accent);border-left:5px solid}
+.routes .hold{background:var(--red-soft);color:var(--red)}
+@media screen and (prefers-reduced-motion:no-preference){
+  .choice{transition:background-color .2s,box-shadow .2s}
+  .slide.active .content,.explanation.updated{animation:reveal .24s ease-out}
+  @keyframes reveal{from{opacity:.35;transform:translateY(9px)}}
+}
+@media (prefers-reduced-motion:reduce){#progress{transition:none}}
 
-.table{width:100%;border-collapse:collapse;background:#ffffff;border-radius:10px;overflow:hidden;font-size:17px}
+.table{width:100%;border-collapse:collapse;background:#ffffff;border-radius:10px;overflow:hidden;font-size:22px}
 .table th,.table td{border:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top}
 .table th{background:#0f172a;color:#ffffff;font-weight:700}
 
-.callout{border-left:6px solid var(--accent);background:var(--accent-soft);padding:16px 20px;border-radius:8px;font-size:19px;line-height:1.55}
+.callout{border-left:6px solid var(--accent);background:var(--accent-soft);padding:16px 20px;border-radius:8px;font-size:23px;line-height:1.55}
 .callout.amber{border-left-color:var(--amber);background:var(--amber-soft)}
 .callout.red{border-left-color:var(--red);background:var(--red-soft)}
 .slide.dark .callout{background:rgba(94,234,212,.12);border-left-color:#5eead4;color:#f8fafc}
@@ -85,21 +107,22 @@ h2{margin:0;font-size:36px;line-height:1.28;color:var(--navy)}
 .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .pill{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);font-size:16px;font-weight:700;color:#ffffff}
 
-.refs{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.refs{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .refs a{display:inline-block;padding:10px 16px;border-radius:10px;background:#ffffff;color:#0f172a;text-decoration:none;font-weight:700;font-size:16px;border:1.5px solid var(--line)}
 .slide.dark .refs a{background:#f8fafc;border-color:transparent}
 
-.footer-meta{position:absolute;left:58px;right:58px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.footer-meta{position:absolute;left:58px;right:58px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;color:var(--muted)}
 .slide.dark .footer-meta{color:#94a3b8}
 
 /* Presenter Controls */
 .controls{position:fixed;left:0;right:0;bottom:0;height:60px;background:#0f172a;border-top:1px solid #334155;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;z-index:20}
 .controls .group{display:flex;align-items:center;gap:8px}
-.controls button{background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:700}
+.controls svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.controls button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:700}
 .controls button:hover:not(:disabled){background:#334155}
 .controls button:disabled{opacity:.4;cursor:default}
 .progress-bar{position:fixed;left:0;bottom:60px;height:4px;background:#14b8a6;transition:width .2s ease;z-index:21}
-#pageCount{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;min-width:74px;text-align:center}
+#pageCount{font-variant-numeric:tabular-nums;font-size:15px;font-weight:700;min-width:64px;text-align:center}
 
 /* Notes Panel */
 #notesPanel{position:fixed;right:18px;bottom:74px;width:min(480px,92vw);max-height:42vh;overflow:auto;background:#0f172a;color:#f1f5f9;border:1px solid #475569;border-radius:12px;padding:16px 18px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:none;z-index:30}
@@ -108,8 +131,11 @@ h2{margin:0;font-size:36px;line-height:1.28;color:var(--navy)}
 #notesText{font-size:15px;line-height:1.65;white-space:pre-wrap}
 
 /* Overview Dialog */
-dialog#overview{width:min(1080px,94vw);max-height:86vh;border:1px solid #475569;border-radius:14px;background:#0f172a;color:#f8fafc;padding:20px}
-dialog#overview::backdrop{background:rgba(7,13,25,.8)}
+dialog{width:min(1080px,94vw);max-height:86vh;border:1px solid #475569;border-radius:14px;background:#0f172a;color:#f8fafc;padding:20px}
+dialog::backdrop{background:rgba(7,13,25,.8)}
+#help{width:min(540px,94vw);line-height:1.65}
+@media(max-width:960px){.toolbar-title{display:none}}
+@media(max-width:560px){.controls button span{display:none}.controls button{min-width:42px}}
 .ov-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .ov-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
 .ov-item{text-align:left;background:#1e293b;color:#f8fafc;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
@@ -117,9 +143,20 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
 .ov-item small{color:#94a3b8;font-size:12px}
 .ov-item strong{font-size:14px;line-height:1.35}
 
+@media screen and (max-width:780px){
+  .controls{height:96px;flex-direction:column;justify-content:center;gap:6px;padding:4px}
+  .controls button{padding:6px 8px;font-size:13px;white-space:nowrap}
+  .controls .group{gap:4px}
+  .viewport{bottom:96px}
+  .progress-bar{bottom:96px}
+  #notesPanel{bottom:106px;right:4vw}
+}
 @media print{
-  @page{size:16in 9in;margin:0}
-  html,body{overflow:visible;height:auto;background:#ffffff}
+  .screen-only{display:none}
+  .slide:last-child{break-after:auto}
+
+  @page{size:1280px 720px;margin:0}
+  html,body{print-color-adjust:exact;overflow:visible;height:auto;background:#ffffff}
   .viewport{position:static;display:block;background:#ffffff}
   .stage{width:auto;height:auto;transform:none!important;box-shadow:none;border-radius:0}
   .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page}
@@ -236,30 +273,23 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
     <section class="slide" data-note="15分パート開始。野良アプリは悪意からではなく「親切な業務改善」から生まれる。4段階のどこで立ち止まればよかったかを参加者と確認する。">
       <div class="kicker"><span class="bar"></span>02 · 野良アプリ化の仕組みと棚卸し（15分）</div>
       <h2>個人の便利なツールが、課の必須業務になるまで</h2>
-      <p class="lead">「野良アプリ」は悪意ではなく、現場の善意と少しずつの拡大から生まれます。</p>
-      <div class="content">
-        <div class="flow">
-          <div class="step">
-            <div class="num">STEP 1</div>
-            <h3>個人で試作</h3>
-            <p>自分の手作業を楽にするため、AI で集計ツールを作成。手元の架空データでうまく動く。</p>
-          </div>
-          <div class="step">
-            <div class="num">STEP 2</div>
-            <h3>課内へ共有</h3>
-            <p>「便利だね」と言われ、共有フォルダへ配置。課員全員が毎月の申請処理で使い始める。</p>
-          </div>
-          <div class="step">
-            <div class="num">STEP 3</div>
-            <h3>手順の置き換わり</h3>
-            <p>元の手作業手順を誰も覚えなくなり、いつの間にか「これがないと締日に間に合わない」必須業務に。</p>
-          </div>
-          <div class="step" style="border-color:#fca5a5;background:#fef2f2">
-            <div class="num" style="color:#b91c1c">STEP 4</div>
-            <h3>異動・仕様変更で停止</h3>
-            <p>作成者が異動。OS 更新や様式変更でエラーが出るが、中身も責任者も分からず誰も直せない。</p>
-          </div>
+      <p class="lead">利用が広がる過程（模式図）。どこで相談しますか？<span class="screen-only">　各項目を選ぶと確認例が変わります。</span></p>
+      <div class="content diagram">
+        <div class="flow sequence">
+          <button type="button" class="card choice" aria-pressed="false" data-tip="試した条件と結果を残す。実際の申請データを使う前に、扱える情報を確認する。">
+            <strong>1. 個人で試作</strong><span>架空の申請データで集計を試す。手計算と結果が合った。</span>
+          </button>
+          <button type="button" class="card choice" aria-pressed="true" data-tip="共有する前に所属長に相談し、利用者の範囲と検算する人を決める。">
+            <strong>2. 課内で共有</strong><span>共有フォルダに置くと、課員が毎月の集計に使い始めた。</span>
+          </button>
+          <button type="button" class="card choice" aria-pressed="false" data-tip="アプリを止めても集計できるよう、手作業に戻す手順を別の職員と一緒に試す。">
+            <strong>3. 手作業が途絶える</strong><span>元の集計手順が忘れられ、アプリなしでは締日に間に合わない。</span>
+          </button>
+          <button type="button" class="card choice" aria-pressed="false" data-tip="異動前に引継ぎ先を決める。保守できない場合は代替手段と廃止時期を相談する。">
+            <strong>4. 異動後に停止</strong><span>作成者が異動。申請様式が変わると集計が止まり、誰も直せない。</span>
+          </button>
         </div>
+        <div class="explanation" aria-live="polite" aria-atomic="true"><strong>課内で共有</strong><span>共有する前に所属長に相談し、利用者の範囲と検算する人を決める。</span></div>
       </div>
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
@@ -300,30 +330,26 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
     <section class="slide" data-note="15分パート（5軸トリアージ）。専門用語を噛み砕き、一般職員でも管理職でも「相談が必要か」を同じ尺度で見分けられる5つの質問として示す（様式02参考）。">
       <div class="kicker"><span class="bar"></span>03 · 5 軸トリアージ（15分）</div>
       <h2>相談が必要な場面を見分ける「5 つの軸」</h2>
-      <p class="lead">技術に詳しくなくても、次の 5 つの問いでリスクの大きさを大まかに見分けられます（様式 02 参考）。</p>
-      <div class="content">
+      <p class="lead">様式 02 を参考に、集計アプリで考えます（架空例）。<span class="screen-only">　各項目を選ぶと確認例が変わります。</span></p>
+      <div class="content diagram">
         <div class="cols-5">
-          <div class="card blue">
-            <h3>1. 扱う情報</h3>
-            <p>住民の個人情報や非公開情報（機密性 2 以上）を入れるか？</p>
-          </div>
-          <div class="card blue">
-            <h3>2. 外部通信</h3>
-            <p>外部サイト・外部 API・外部 CDN と通信する仕組みか？</p>
-          </div>
-          <div class="card amber">
-            <h3>3. 権限</h3>
-            <p>共有フォルダや元データを上書き・削除できる権限で動くか？</p>
-          </div>
-          <div class="card red">
-            <h3>4. 誤処理影響</h3>
-            <p>計算や抽出を間違えると、給付・通知・公表値に影響するか？</p>
-          </div>
-          <div class="card teal">
-            <h3>5. 継続性</h3>
-            <p>複数人で毎月使い、作成者が異動すると業務が止まるか？</p>
-          </div>
+          <button type="button" class="card choice" aria-pressed="false" data-tip="申請一覧に氏名や口座番号が含まれるか、項目の定義を確認する。">
+            <strong>1. 扱う情報</strong><span>住民の個人情報や非公開情報（機密性 2 以上）を入れるか？</span>
+          </button>
+          <button type="button" class="card choice" aria-pressed="true" data-tip="通信先や送信内容が不明なら配布を保留し、情報政策担当に確認を依頼する。">
+            <strong>2. 外部通信</strong><span>外部サービスの利用や外部からの部品の読み込みがあるか？</span>
+          </button>
+          <button type="button" class="card choice" aria-pressed="false" data-tip="元のファイルを読み取り専用にして、集計結果を別の場所に出せるか確認する。">
+            <strong>3. 権限</strong><span>元の申請ファイルを上書き・削除できるか？</span>
+          </button>
+          <button type="button" class="card choice" aria-pressed="false" data-tip="通知に使う合計額を、別の職員が元の一覧から検算できるか確認する。">
+            <strong>4. 誤処理の影響</strong><span>集計ミスが給付額や通知、公表値に影響するか？</span>
+          </button>
+          <button type="button" class="card choice" aria-pressed="false" data-tip="作成者が不在でも、後任が手順書だけで月末の集計をやり直せるか確認する。">
+            <strong>5. 継続性</strong><span>複数人で毎月使い、作成者が異動すると業務が止まるか？</span>
+          </button>
         </div>
+        <div class="explanation" aria-live="polite" aria-atomic="true"><strong>外部通信</strong><span>通信先や送信内容が不明なら配布を保留し、情報政策担当に確認を依頼する。</span></div>
       </div>
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
@@ -333,6 +359,16 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
       <div class="kicker"><span class="bar"></span>03 · 5 軸トリアージ（15分）</div>
       <h2>1 つでも「高」または「不明」なら、一旦保留して相談</h2>
       <div class="content">
+        <div class="routes">
+          <strong>5 軸を確認</strong>
+          <svg viewBox="0 0 54 100" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 50H20V23H48M20 50V77H48" fill="none" stroke="currentColor" stroke-width="4"/>
+            <path d="M42 16l12 7-12 7zM42 70l12 7-12 7z" fill="currentColor"/>
+          </svg>
+          <span class="hold">高い・不明な項目あり → 配布を保留し、所属長や情報政策担当に相談</span>
+          <span>すべて低い → 自庁の規程に沿って、利用範囲と必要な承認を確認</span>
+        </div>
+        <strong style="font-size:22px">利用範囲に応じた対応例（研究案）</strong>
         <div class="cols-3">
           <div class="card teal">
             <span class="badge">Stage 1（個人・軽量）</span>
@@ -349,9 +385,6 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
             <h3>対外提供・高機密</h3>
             <p>住民向け公開や機密性 3A/3B/3C。内製にこだわらず、情報政策部門と<strong>調達・委託</strong>も含め検討。</p>
           </div>
-        </div>
-        <div class="callout amber">
-          <strong>ポイント：</strong>「よく分からない（不明）」は「安全」ではありません。分からない項目がある時点で、利用を保留する立派な理由になります。
         </div>
       </div>
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
@@ -469,7 +502,7 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
       <div class="content">
         <div class="card">
           <h3>設定（すべて架空）</h3>
-          <p style="font-size:21px;line-height:1.6">架空市○○課の職員が、AI で<strong>「Excel の申請データを自動集計するアプリ」</strong>を試作した。<br>架空データでは期待どおり動いたため、<strong>課内の共有フォルダに置いて課員全員で使いたい</strong>。</p>
+          <p style="font-size:24px;line-height:1.6">架空市○○課の職員が、AI で<strong>「Excel の申請データを自動集計するアプリ」</strong>を試作した。<br>架空データでは期待どおり動いたため、<strong>課内の共有フォルダに置いて課員全員で使いたい</strong>。</p>
         </div>
         <div class="cols-3">
           <div class="card">
@@ -595,7 +628,7 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
       <h2>演習で残った疑問を、LG-Security-Lab へ返す手順</h2>
       <p class="lead">「ここが現場で判断しにくい」「様式のこの欄が足りない」という声は、次の研究改善に生かせます。</p>
       <div class="content">
-        <div class="cols-3">
+        <div class="cols-3 sequence">
           <div class="card red">
             <span class="badge red">手順 1（必須）</span>
             <h3>非公開情報を除く</h3>
@@ -635,19 +668,38 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
   </main>
 </div>
 
-<div class="controls" role="toolbar" aria-label="スライド操作">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="ico-fs" viewBox="0 0 24 24"><path d="M9 3H3v6m18 0V3h-6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="ico-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="ico-notes" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+<symbol id="ico-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="15" width="12" height="6"/></symbol>
+<symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
+</svg>
+<nav class="controls" aria-label="スライド操作">
+  <strong class="toolbar-title">GitHub × AI 勉強会　自治体実践編</strong>
   <div class="group">
-    <button id="prevBtn" type="button" aria-label="前のスライド">← 前へ</button>
-    <span id="pageCount">01 / 18</span>
-    <button id="nextBtn" type="button" aria-label="次のスライド">次へ →</button>
+    <button id="overviewBtn" type="button" aria-label="一覧" title="一覧（O）"><svg aria-hidden="true"><use href="#ico-grid"/></svg><span>一覧</span></button>
+    <button id="notesBtn" type="button" aria-label="ノート" title="ノート（N）"><svg aria-hidden="true"><use href="#ico-notes"/></svg><span>ノート</span></button>
+    <button id="fullBtn" type="button" aria-label="全画面" title="全画面（F）"><svg aria-hidden="true"><use href="#ico-fs"/></svg><span>全画面</span></button>
+    <button id="printBtn" type="button" aria-label="印刷" title="印刷（P）"><svg aria-hidden="true"><use href="#ico-print"/></svg><span>印刷</span></button>
+    <button id="helpBtn" type="button" aria-label="操作方法" title="操作方法（?）"><svg aria-hidden="true"><use href="#ico-help"/></svg><span>操作方法</span></button>
   </div>
   <div class="group">
-    <button id="overviewBtn" type="button">一覧 (O)</button>
-    <button id="notesBtn" type="button">ノート (N)</button>
-    <button id="fullBtn" type="button">全画面 (F)</button>
-    <button id="printBtn" type="button">印刷 (P)</button>
+    <button id="prevBtn" type="button" aria-label="前のスライド">←</button>
+    <span id="pageCount" aria-live="polite">01 / 18</span>
+    <button id="nextBtn" type="button" aria-label="次のスライド">→</button>
   </div>
-</div>
+</nav>
+
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="ov-head">
+    <strong id="helpTitle">操作方法</strong>
+    <form method="dialog"><button>閉じる（Esc）</button></form>
+  </div>
+  <p>← / → で前後に移動、Home / End で先頭・末尾へ。Space でも次に進めます。</p>
+  <p>O で一覧、N で講師ノート、F で全画面、P で印刷、? で操作方法を開きます。</p>
+  <p>5・7 枚目は図の項目を選ぶと確認例が切り替わります。Tab で移動し、Enter または Space で選択できます。</p>
+</dialog>
 
 <aside id="notesPanel" role="region" aria-label="講師用ノート">
   <h3>講師用ノート（N キーで開閉）</h3>
@@ -672,6 +724,8 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
   const progress = document.getElementById('progress');
   const notesPanel = document.getElementById('notesPanel');
   const notesText = document.getElementById('notesText');
+  const help = document.getElementById('help');
+  document.getElementById('helpBtn').addEventListener('click', () => help.showModal());
   const overview = document.getElementById('overview');
   const ovGrid = document.getElementById('ovGrid');
   let current = 0;
@@ -688,6 +742,18 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
     btn.querySelector('strong').textContent = title;
     btn.addEventListener('click', () => { overview.close(); show(i); });
     ovGrid.appendChild(btn);
+  });
+
+  document.querySelectorAll('.diagram').forEach(diagram => {
+    const choices = diagram.querySelectorAll('.choice');
+    const panel = diagram.querySelector('.explanation');
+    panel.addEventListener('animationend', () => panel.classList.remove('updated'));
+    choices.forEach(choice => choice.addEventListener('click', () => {
+      choices.forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
+      panel.querySelector('strong').textContent = choice.querySelector('strong').textContent.replace(/^\d+\. /, '');
+      panel.querySelector('span').textContent = choice.dataset.tip;
+      panel.classList.add('updated');
+    }));
   });
 
   function show(index) {
@@ -708,7 +774,7 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
 
   function resize() {
     const w = window.innerWidth - 28;
-    const h = window.innerHeight - 84;
+    const h = document.querySelector('.viewport').clientHeight - 24;
     const scale = Math.max(0.1, Math.min(w / 1280, h / 720));
     document.documentElement.style.setProperty('--scale', String(scale));
   }
@@ -727,9 +793,11 @@ dialog#overview::backdrop{background:rgba(7,13,25,.8)}
   document.getElementById('printBtn').addEventListener('click', () => window.print());
 
   document.addEventListener('keydown', e => {
-    if (overview.open) return;
+    if (help.open || overview.open || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === ' ' && e.target.closest('button, a')) return;
     const tag = e.target && e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.key === '?') { help.showModal(); return; }
     if (e.key === 'Escape') { notesPanel.classList.remove('open'); return; }
     if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(current + 1); }
     else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); show(current - 1); }

@@ -42,7 +42,16 @@ textarea::placeholder{color:#64748b}
 #status{font-size:14px;color:#0f766e;font-weight:700}
 dialog{border:1px solid #cbd5e1;border-radius:12px;max-width:90vw;padding:20px}
 dialog::backdrop{background:rgba(15,23,42,.65)}
-@media(max-width:760px){.grid,.grid-3{grid-template-columns:1fr}section{padding:16px}h2{font-size:19px}}
+@media screen and (max-width:760px){
+  .triage-table,.triage-table tbody,.triage-table tr,.triage-table td{display:block}
+  .triage-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .triage-table td{border:none;padding:5px 0}
+  .triage-table td:first-child{font-weight:bold;border-top:2px solid #cbd5e1;padding-top:12px}
+  .triage-table td:nth-child(2)::before{content:"見立て（選択）"}
+  .triage-table td:nth-child(3)::before{content:"気になった点・未確認の点"}
+  .triage-table tr{margin-bottom:12px}
+}
+@media screen and (max-width:760px){.grid,.grid-3{grid-template-columns:1fr}section{padding:16px}h2{font-size:19px}}
 @media print{
   @page{size:A4 portrait;margin:10mm}
   body,:root{background:#ffffff;color:#0f172a;font-size:10pt}
@@ -98,28 +107,28 @@ dialog::backdrop{background:rgba(15,23,42,.65)}
       <tbody>
         <tr>
           <td>1. 扱う情報<br><small>個人情報・機密性</small></td>
-          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
-          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：申請 Excel に住民氏名や口座情報が入る可能性"></textarea><span class="print-value"></span></td>
+          <td><select aria-label="1. 扱う情報の見立て" autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea aria-label="1. 扱う情報の気になった点・未確認の点" autocomplete="off" style="min-height:54px" placeholder="例：申請 Excel に住民氏名や口座情報が入る可能性"></textarea><span class="print-value"></span></td>
         </tr>
         <tr>
           <td>2. 外部通信<br><small>CDN・外部送信</small></td>
-          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
-          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：コード内に外部通信や CDN 参照がないか未確認"></textarea><span class="print-value"></span></td>
+          <td><select aria-label="2. 外部通信の見立て" autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea aria-label="2. 外部通信の気になった点・未確認の点" autocomplete="off" style="min-height:54px" placeholder="例：コード内に外部通信や CDN 参照がないか未確認"></textarea><span class="print-value"></span></td>
         </tr>
         <tr>
           <td>3. 権限<br><small>上書き・削除範囲</small></td>
-          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
-          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：共有フォルダの元申請データを上書き・削除する恐れ"></textarea><span class="print-value"></span></td>
+          <td><select aria-label="3. 権限の見立て" autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea aria-label="3. 権限の気になった点・未確認の点" autocomplete="off" style="min-height:54px" placeholder="例：共有フォルダの元申請データを上書き・削除する恐れ"></textarea><span class="print-value"></span></td>
         </tr>
         <tr>
           <td>4. 誤処理の影響<br><small>給付・通知・統計</small></td>
-          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
-          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：集計ミスが給付額や対外公表資料の誤りに直結"></textarea><span class="print-value"></span></td>
+          <td><select aria-label="4. 誤処理の影響の見立て" autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea aria-label="4. 誤処理の影響の気になった点・未確認の点" autocomplete="off" style="min-height:54px" placeholder="例：集計ミスが給付額や対外公表資料の誤りに直結"></textarea><span class="print-value"></span></td>
         </tr>
         <tr>
           <td>5. 継続性<br><small>異動・引き継ぎ</small></td>
-          <td><select autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
-          <td><textarea autocomplete="off" style="min-height:54px" placeholder="例：課内必須業務になると作成者異動後に保守不能"></textarea><span class="print-value"></span></td>
+          <td><select aria-label="5. 継続性の見立て" autocomplete="off"><option value="">選択してください</option><option>高リスク（要相談）</option><option>未確認（確認が必要）</option><option>低リスク</option></select><span class="print-value"></span></td>
+          <td><textarea aria-label="5. 継続性の気になった点・未確認の点" autocomplete="off" style="min-height:54px" placeholder="例：課内必須業務になると作成者異動後に保守不能"></textarea><span class="print-value"></span></td>
         </tr>
       </tbody>
     </table>

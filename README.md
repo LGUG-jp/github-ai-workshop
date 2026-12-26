@@ -53,7 +53,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 - [AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html)：AI開発環境と作業工程の動く図解。
 - [補足教材　並行開発（第6回から）](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/index.html)：ブランチの起点、Worktree、合流後の再確認（35分）。
 
-[自治体実践編（企画中）](https://github.com/LGUG-jp/github-ai-workshop/issues/30) は本編とは別の勉強会です。試作を業務で使う前に何を確かめ、誰に相談するかを考えます。
+[自治体実践編（90分特別回）](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/index.html) は本編とは別の勉強会です。試作を業務で使う前に何を確かめ、誰に相談するかを考えます。
 
 ### 講師・教材を配布する方へ
 

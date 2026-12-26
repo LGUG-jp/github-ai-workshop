@@ -77,7 +77,7 @@ AGENTS.md を作業の入口にして、第 5 回の画面確認手順を共有�
 次の担当者が判断を引き継げる記録を残すことを、組織で使い続ける条件として振り返る。
 
 ## 本編の後に案内する教材
-[自治体実践編（企画 #30）](https://github.com/LGUG-jp/github-ai-workshop/issues/30) は、職員・管理職・情報政策担当者の立場で判断を考える事例演習の企画。本編は第6回で完結する。
+[自治体実践編（90分特別回）](../workshops/municipal-ai-governance/index.html) は、職員・管理職・情報政策担当者の立場で業務利用前の判断を練習する事例演習。本編は第6回で完結する。
 [補足教材　並行開発](../supplements/parallel-development/index.html) は独立した発展教材（19枚・35分）。
 
 | スライド | 内容 |
