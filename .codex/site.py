@@ -17,8 +17,14 @@ def check(port):
         try:
             connection.request("GET", route)
             response = connection.getresponse()
-            if response.status != 200 or response.read() != expected.read_bytes():
+            if response.status != 200:
                 raise SystemExit(f"{route} の応答を確認してください (HTTP {response.status})")
+            expected_bytes = expected.read_bytes()
+            if response.read(len(expected_bytes) + 1) != expected_bytes:
+                raise SystemExit(
+                    f"{route} の内容が作業中のファイルと一致しません。"
+                    "別のサービスやブランチを配信していないか確認してください。"
+                )
             print(f"OK {route}")
         finally:
             connection.close()
