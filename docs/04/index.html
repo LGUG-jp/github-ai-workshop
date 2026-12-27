@@ -378,6 +378,8 @@
       @keyframes booking-step{from{opacity:0;transform:translateY(7px)}}
     }
   </style>
+  <link rel="stylesheet" href="../assets/slide-swipe.css">
+  <script defer src="../assets/slide-swipe.js"></script>
   <link rel="stylesheet" href="../assets/course-map.css">
 <link rel="stylesheet" href="../assets/booking.css">
   <link rel="stylesheet" href="../assets/handoff.css">
@@ -406,7 +408,7 @@
     <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
   </svg>
-  <div id="stage">
+  <div id="stage" data-slide-swipe>
   <main id="deck" aria-label="GitHub × AI 勉強会 第4回スライド">
 <section class="slide dark active" data-note="指示する端末と作業場所を区別し、次の環境に残す条件を考えます。スキルを入れるだけの講座ではありません。会議室予約は講師の画面で試します。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>発展編 第4回｜GITHUB × AI WORKSHOP</div><h1 class="hero-title">AIを使い分け、<br>自分の開発環境を<br><span class="intro-highlight">育てる。</span></h1><p class="hero-lead">別の環境でも、同じ条件で<br>作業を続けるには？</p><div class="hero-side"><div class="mini-panel"><b>AGENTS.md</b><p>プロジェクトで守ること</p></div><div class="mini-panel"><b>SKILL.md</b><p>必要なときに使う知識・手順</p></div><div class="mini-panel"><b>カスタム指示</b><p>自分の説明の好み</p></div></div><div class="hero-footer"><span class="hero-metric">90分</span><span class="tag white">解説 × 実演 × 実習</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
@@ -1019,7 +1021,7 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
       <div class="overview-grid" id="overviewGrid"></div>
     </div>
   </dialog>
-  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
+  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div>スワイプ</div><div>左へ払うと次へ、右へ払うと前へ</div><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
   <nav id="toolbar" aria-label="スライド操作">
     <div class="toolbar-group"><span class="toolbar-title">GitHub × AI 勉強会 発展編 第4回</span></div>
     <div class="toolbar-group">

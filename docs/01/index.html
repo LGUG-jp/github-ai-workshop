@@ -203,6 +203,8 @@
   </style>
   <link rel="stylesheet" href="../assets/slide-lessons.css">
   <script defer src="../assets/slide-lessons.js"></script>
+  <link rel="stylesheet" href="../assets/slide-swipe.css">
+  <script defer src="../assets/slide-swipe.js"></script>
   <link rel="stylesheet" href="../assets/course-map.css">
 </head>
 <body>
@@ -227,7 +229,7 @@
     <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
   </svg>
-  <div id="stage">
+  <div id="stage" data-slide-swipe>
   <main id="deck" aria-label="GitHubとAIの初心者向けスライド">
 
   <!-- 1: cover -->
@@ -400,7 +402,7 @@
   <div id="progress"></div>
   <div id="notesPanel" role="region" aria-label="講師用ノート"><h3>講師用ノート · Nキーで表示／非表示</h3><div id="notesText"></div></div>
   <div id="overview" role="dialog" aria-modal="true" aria-label="スライド一覧"><div style="max-width:1100px;margin:auto"><div class="overlay-heading">スライド一覧 <span style="font-size:17px;color:#9fb2ca">クリックして移動 · Escで閉じる</span></div><div class="overview-grid" id="overviewGrid"></div></div></div>
-  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
+  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div>スワイプ</div><div>左へ払うと次へ、右へ払うと前へ</div><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
   <nav id="toolbar" aria-label="スライド操作">
     <div class="toolbar-group"><span class="toolbar-title">GitHub × AIではじめるアプリ開発</span></div>
     <div class="toolbar-group">

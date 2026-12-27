@@ -180,10 +180,12 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
   .controls,.progress-bar,#notesPanel,dialog{display:none!important}
 }
 </style>
+  <link rel="stylesheet" href="../../assets/slide-swipe.css">
+  <script defer src="../../assets/slide-swipe.js"></script>
 </head>
 <body>
 <div class="progress-bar" id="progress"></div>
-<div class="viewport">
+<div class="viewport" data-slide-swipe>
   <main class="stage" id="stage">
 
     <!-- Slide 01 -->
@@ -800,6 +802,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
     <strong id="helpTitle">操作方法</strong>
     <form method="dialog"><button>閉じる（Esc）</button></form>
   </div>
+  <p>スライドや余白を左にスワイプすると次へ、右にスワイプすると前へ戻ります。</p>
   <p>← / → で前後に移動、Home / End で先頭・末尾へ。Space でも次に進めます。</p>
   <p>O で一覧、N で講師ノート、F で全画面、P で印刷、? で操作方法を開きます。</p>
   <p>選択式の図では、項目を選ぶと確認例が切り替わります。Tab で移動し、Enter または Space で選択できます。</p>
