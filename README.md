@@ -66,7 +66,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 - 全6回・補足教材「Webアプリはどうやって動くの？」「並行開発」・AIアプリ開発体験・自治体実践編のスマホ操作には、`docs/assets/slide-swipe.js` と `docs/assets/slide-swipe.css` が必要です。AI Workspaceの工程切り替えにも同じJSを使います。
 - [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/instructor-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
 - 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。第4回の比較図には `assets/handoff.css` と `assets/handoff.js`、発展編では `assets/booking.css`、第5回では `assets/booking.js` も使います。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
-- 開発環境とスキル管理の補足教材は、各フォルダと `docs/assets/` の `supplement.css`、`supplement.js`、`slide-swipe.css`、`slide-swipe.js` を一緒に保存してください。開発環境の経路図には、同じ場所の `handoff.css` と `handoff.js` も必要です。
+- 開発環境とスキル管理の補足教材は、各教材のフォルダ全体と `docs/assets/` の `supplement.css`、`supplement.js`、`slide-swipe.css`、`slide-swipe.js` を一緒に保存してください。開発環境の 9〜12 枚目では、PC の電源と手元だけの変更を切り替えてから、遠隔操作とクラウドを選べます。
 - どちらの補足教材も、講師ノートを開いたまま左右キーやスワイプで移動できます。スマホの縦画面では、下に続く内容を縦にスクロールして読めます。
 - スキル管理は `docs/supplements/ai-skills/` を `booking-review/SKILL.md`（v2）ごと保存します。v1 はガイド S4 にあります。実物を試す人は [S3 の開始版 A と指定仕様書](docs/supplements/ai-skills/guide.html#check)も許可の範囲で用意してください。
 - スライドを作成・修正する方は、[教材デザインガイド](planning/slide-design.md)を参照してください。
