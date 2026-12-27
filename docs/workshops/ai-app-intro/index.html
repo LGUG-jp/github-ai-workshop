@@ -1297,11 +1297,31 @@ dialog::backdrop { background: rgba(7, 13, 25, 0.76); }
   .draw-line { stroke-dashoffset: 0 !important; }
   #controls, #progress, dialog, .float-win, .timerbox, .toast, .copybtn, .minor { display: none !important; }
 }
+@media screen and (max-width: 900px) {
+  #controls { gap: 4px; padding: 5px; padding-bottom: max(5px, env(safe-area-inset-bottom)) }
+  #controls button { font-size: 14px; padding: 4px 8px; min-height: 44px }
+  #controls .navbtn { font-size: 20px }
+  #controls .shortcut { display: none }
+}
+@media screen and (max-width: 690px) {
+  #controls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  #controls > :nth-child(-n+3) { grid-column: span 2 }
+  #controls button { padding-inline: 1px; font-size: 13px }
+  .notes-win { bottom: 110px; left: 4vw; max-height: calc(100dvh - 120px) }
+  .modal { padding: 16px }
+  .modal p { font-size: 16px }
+}
+@media screen and (max-width: 370px) {
+  #controls button { grid-column: span 2 }
+  .notes-win { bottom: 158px; max-height: calc(100dvh - 170px) }
+}
 </style>
+<link rel="stylesheet" href="../../assets/slide-swipe.css">
+<script defer src="../../assets/slide-swipe.js"></script>
 </head>
 <body>
 <noscript><p class="noscript">スライドの操作にはJavaScriptが必要です。</p></noscript>
-<main class="deck-viewport" id="stage">
+<main class="deck-viewport" id="stage" data-slide-swipe>
   <div class="deck-stage" id="deck">
 
   <section id="s01" class="slide cover" aria-label="1 「あったらいいな」を 自分でつくる">
@@ -2423,11 +2443,11 @@ dialog::backdrop { background: rgba(7, 13, 25, 0.76); }
   <button id="prev" class="navbtn" aria-label="前のスライド">←</button>
   <span id="counter" aria-live="polite">01 / 33</span>
   <button id="next" class="navbtn" aria-label="次のスライド">→</button>
-  <button id="btn-overview">一覧 O</button>
-  <button id="btn-notes" aria-expanded="false">ノート N</button>
-  <button id="btn-full">全画面 F</button>
-  <button id="btn-print">印刷 P</button>
-  <button id="btn-timer" aria-expanded="false">タイマー T</button>
+  <button id="btn-overview">一覧<span class="shortcut"> O</span></button>
+  <button id="btn-notes" aria-expanded="false">ノート<span class="shortcut"> N</span></button>
+  <button id="btn-full">全画面<span class="shortcut"> F</span></button>
+  <button id="btn-print">印刷<span class="shortcut"> P</span></button>
+  <button id="btn-timer" aria-expanded="false">タイマー<span class="shortcut"> T</span></button>
   <button id="btn-help">操作方法</button>
 </nav>
 <aside id="notes" class="float-win notes-win" aria-label="講師用ノート">
@@ -2448,7 +2468,8 @@ dialog::backdrop { background: rgba(7, 13, 25, 0.76); }
 </dialog>
 <dialog id="help" class="modal">
   <div class="dialoghead"><h2>操作方法</h2><button data-close="help">閉じる</button></div>
-  <p>← →：移動　Home / End：最初 / 最後
+  <p>スライドや余白を左にスワイプすると次へ、右で前へ戻ります。
+← →：移動　Home / End：最初 / 最後
 O：一覧　N：講師用ノート　F：全画面　P：印刷
 T：任意設定のタイマー（通常は非表示）
 プロンプトのコピーボタンは、環境によって手動コピー画面を表示します。
@@ -2636,14 +2657,6 @@ document.addEventListener('keydown', e => {
   else if (k === 'p') window.print();
   else if (k === 't') toggleTimer();
 });
-
-// タッチスワイプ対応
-let tx = 0;
-$('stage').addEventListener('touchstart', e => { tx = e.changedTouches[0].clientX; }, {passive: true});
-$('stage').addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - tx;
-  if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
-}, {passive: true});
 
 // ミニ実演（Slide 16）
 const checks = [...document.querySelectorAll('.demo-check')];

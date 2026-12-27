@@ -1,13 +1,13 @@
 // スライド本体と投影用の余白で、横方向の一本指操作だけを受け付ける。
 (() => {
   const surface = document.querySelector('[data-slide-swipe]');
-  const prev = document.querySelector('#prevButton, #prevBtn');
-  const next = document.querySelector('#nextButton, #nextBtn');
+  const prev = document.querySelector('#prevButton, #prevBtn, #prev');
+  const next = document.querySelector('#nextButton, #nextBtn, #next');
   if (!surface || !prev || !next) return;
 
-  const counter = document.querySelector('#page-count, #pageCount');
-  const controls = 'a, button, input, select, textarea, label, summary, video, audio, iframe, canvas, [contenteditable], [role="button"], [role="slider"], [draggable="true"]';
-  const overlay = 'dialog[open], #overview.open, #helpPanel.open';
+  const counter = document.querySelector('#page-count, #pageCount, #counter');
+  const controls = 'a, button, input, select, textarea, label, summary, video, audio, iframe, canvas, [data-no-swipe], [contenteditable], [role="button"], [role="slider"], [draggable="true"]';
+  const overlay = 'dialog[open], #overview.open, #helpPanel.open, #panel:not([hidden])';
   const zoomed = () => window.visualViewport && window.visualViewport.scale > 1.01;
   let start;
 
