@@ -475,16 +475,27 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   <div class="scene" data-scene="更新の担当も承認の記録も不明。責任者に相談し、公式の案内を参照する。"><b>半年後</b><span>作成者が異動。後任にはコードだけが残った。</span></div>
 </div><div class="w-note">作成時の会話を読めない後任は、何を根拠に変更できるでしょうか。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
-<section class="slide light booking" data-note="コード変更は始めない。申請から承認までの待ち時間や、承認されなかった場合を聞く。">
+<section class="slide light booking" data-note="左は現行のR05、右は未決の提案。斜線は希望が重なる30分間。破線の043は受け付けられない申請の例。仮押さえと予約確定を区別し、変更前に業務担当に期限と取消の扱いを聞く。">
 <div class="kicker"><span class="line"></span>01 · 作成者が異動したら（10分）</div>
 <h2 class="title">「申請した時点で枠を確保したい」</h2>
-<p class="subtitle">前任者が異動し、後任に届いた新しい要望です。今すぐ直してよいでしょうか。</p>
+<p class="subtitle">会議室Aを希望する二組。斜線の30分間が重なると、後から申し込む人はどうなりますか？</p>
 <div class="w-body">
-<dl class="booking-rows">
-  <div><dt>現行の仕様</dt><dd>申請中の重複を認め、職員が承認したときに枠を確保する。</dd></div>
-  <div><dt>変わること</dt><dd>先に申請した042が、後から申し込む043を止める。今のR05は同じ手順で試せない。</dd></div>
-  <div><dt>最初の一手</dt><dd>誰の何を解決するか、仮押さえの期限や取消の扱いを業務担当に聞く。</dd></div>
-</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
+<div class="hold-pair">
+  <div class="hold-case">
+    <h3>現行｜承認時に枠を確保</h3>
+    <div class="slot"><span>042　13:00〜14:00</span></div>
+    <div class="slot later"><span>043　13:30〜14:30</span></div>
+    <p>両方とも申請中。職員が043を先に承認すれば、043だけが確定します。</p>
+  </div>
+  <div class="hold-case proposal">
+    <h3>提案｜申請時に仮押さえ</h3>
+    <div class="slot held"><span>042　13:00〜14:00</span></div>
+    <div class="slot later blocked"><span>043　13:30〜14:30</span></div>
+    <p>042の申請で枠を仮押さえ。次の申請（043）は受け付けられません。</p>
+  </div>
+</div>
+<p class="hold-question">後任のあなたは、仮押さえの期限や取消のルールを誰に確認しますか？</p>
+<div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="文書が古い可能性もある。食い違えば決定者に確認する。"><div class="kicker"><span class="line"></span>01 · 作成者が異動したら（10分）</div><h2 class="title">同じ依頼を、二つの環境で比べる</h2><p class="subtitle">教材用の想定。後任が確認できる情報に注目。</p><div class="w-body">
 <div class="cases storyboard split-view">

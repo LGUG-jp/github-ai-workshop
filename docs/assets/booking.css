@@ -26,13 +26,11 @@
 .booking :is(button,a):focus-visible { outline: 4px solid #a64500; outline-offset: 3px }
 .race { display: grid; grid-template-columns: 1fr auto; gap: 16px; font-size: 23px }
 .race-tools { display: flex; gap: 12px }
-.race button { padding: 10px 22px; font: inherit; font-weight: bold; background: white; border: 2px solid #147469; border-radius: 12px; color: #104946; cursor: pointer }
+.race button { padding: 10px 16px; font: inherit; font-weight: bold; background: white; border: 2px solid #147469; border-radius: 12px; color: #104946; cursor: pointer }
 .race [aria-pressed=true] { background: #075a58; color: white; text-decoration: underline }
 .race-grid, .race p, .race .booking-tip { grid-column: 1/-1 }
 .race-grid { display: grid; grid-template-columns: 15% 45% 20% 20%; text-align: center; align-items: center; background: white; padding: 16px; row-gap: 15px; border-radius: 12px }
 .race-grid b { font-size: 21px }
-.race-grid > div { background: linear-gradient(to right,#eef3f7 33.33%,#ffdeac 33.33% 66.66%,#eef3f7 66.66%) }
-.race-grid > div > span { display: block; width: 66.666%; padding: 8px; background: #123d63dc; color: white; border-radius: 8px }
 .race-grid div:last-of-type span { margin-left: auto }
 .race output { color: #924200; font-weight: bold }
 .race .fixed { color: #006753 }
@@ -44,3 +42,68 @@
 .race-axis span:nth-child(2) { left: 33.33% }
 .race-axis span:nth-child(3) { left: 66.66% }
 .race-axis span:nth-child(4) { left: 100% }
+
+/* 90分の軸を30分ずつに分け、中央だけに斜線を重ねる。 */
+.slot {
+  position: relative;
+  border-radius: 8px;
+  background: #edf2f7;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.slot span {
+  display: block;
+  width: calc(200% / 3);
+  padding: 9px 0;
+  border: 2px solid #264c70;
+  background: #264c70;
+  color: white;
+  border-radius: 8px;
+}
+.slot.later span { margin-left: auto }
+.slot::after {
+  content: "";
+  position: absolute;
+  inset: 0 calc(100% / 3);
+  background: linear-gradient(135deg, transparent 40%, var(--stripe, #ffffff38) 40% 60%, transparent 60%) 0 0 / 13px 13px;
+  border-inline: 2px solid #ffce73;
+  pointer-events: none;
+}
+.slot.confirmed span { background: #006454; border-color: #006454 }
+.slot.conflict span { background: #9a361d; border-color: #9a361d }
+.slot.held span { background: #87500b; border-color: #87500b }
+.slot.blocked span { background: #fff4ec; border: 3px dashed #a23a1d; color: #82280f }
+.slot.blocked::after { --stripe: #a23a1d26 }
+.hold-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 22px }
+.hold-case {
+  display: grid;
+  gap: 12px;
+  padding: 17px 24px;
+  background: white;
+  border-radius: 16px;
+  border-top: 6px solid #08766a;
+}
+.hold-case.proposal { border-color: #b6680a }
+.hold-case h3 { margin: 0; color: #075a58; font-size: 28px }
+.proposal h3 { color: #87500b }
+.hold-case p, .hold-question { margin: 0; font-size: 24px; line-height: 1.45 }
+.hold-question { color: var(--navy); font-weight: 750 }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .active .race .later span { transition: background-color .32s }
+  .active .race .confirmed span { animation: booking-confirm .45s ease-out }
+  .active .race .conflict::after, .active .race .blocked::after { animation: booking-overlap .65s ease-out }
+  .active .hold-case .slot span { animation: booking-request .48s ease-out backwards }
+  .active .hold-case .later span { animation-delay: .6s }
+  .active .proposal .held span { animation-delay: 1.35s }
+  .active .proposal .blocked span { animation-delay: 1.95s }
+  .active .proposal .blocked::after { animation: booking-overlap .65s 2.4s ease-out }
+  @keyframes booking-confirm { 40% { box-shadow: 0 0 0 5px #49c7a9 } }
+  @keyframes booking-overlap { 40% { box-shadow: inset 0 0 0 5px #ffbc42 } }
+  @keyframes booking-request { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+}
+@media print {
+  .slot { print-color-adjust: exact }
+  .slot span { border-color: currentColor }
+}

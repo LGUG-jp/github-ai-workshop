@@ -442,24 +442,24 @@
 <div class="w-body">
 <div class="s3-flow"><div class="s3-node"><small>01</small><h3>申請前</h3><p>4月1日・会議室A。確定済みは10時からの041だけ。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>申請直後</h3><p>13時からの042は両一覧で申請中。まだ使えない。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>承認後</h3><p>同じ042が予約確定。待機案内が消える。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light booking" data-note="①→②→③と選ぶ。③のままCに切り替え、042の行だけが変わることを確認する。模型と実物は別。BとCのZIPでも同じ操作を実演する。">
+<section class="slide light booking" data-note="①→②→③と選ぶ。③のままCに切り替え、斜線の30分間を指し、両一覧で042だけが申請中に戻る理由を聞く。模型と実物は別。BとCのZIPでも同じ操作を実演する。">
 <div class="kicker"><span class="line"></span>01 · 同じ表示、違う動き（10分）</div>
 <h2 class="title">043を先に承認すると、042は？</h2>
-<p class="subtitle">R05の操作模型｜同じ日の会議室A。重なる30分間を二組で使うことはできません。</p>
+<p class="subtitle">R05の操作模型｜会議室Aで、希望時間が重なる30分間（13:30〜14:00）を斜線で示します。</p>
 <div class="w-body">
 <div class="race">
   <div class="race-tools" role="group" aria-label="承認順を追う">
     <button type="button" aria-pressed="true">① 2件を申請</button>
     <button type="button" aria-pressed="false">② 043を承認</button>
-    <button type="button" aria-pressed="false">③ 042を承認する操作</button>
+    <button type="button" aria-pressed="false">③ 042も承認してみる</button>
   </div>
   <div class="race-tools" role="group" aria-label="比較する版">
-    <button type="button" aria-pressed="true">B</button><button type="button" aria-pressed="false">C</button>
+    <button type="button" aria-pressed="true">B レビュー用</button><button type="button" aria-pressed="false">C 修正版</button>
   </div>
   <div class="race-grid" aria-label="利用者と職員の受付状況">
     <b>受付番号</b><b class="race-axis"><span>13:00</span><span>13:30</span><span>14:00</span><span>14:30</span></b><b>利用者の一覧</b><b>職員の一覧</b>
-    <strong>042</strong><div><span>13:00〜14:00</span></div><output></output><output></output>
-    <strong>043</strong><div><span>13:30〜14:30</span></div><output></output><output></output>
+    <strong>042</strong><div class="slot"><span>13:00〜14:00</span></div><output>申請中</output><output>申請中</output>
+    <strong>043</strong><div class="slot later"><span>13:30〜14:30</span></div><output>申請中</output><output>申請中</output>
   </div>
   <p role="status"></p>
   <div class="booking-tip">実測｜Bは二重確定。Cは043だけが確定し、042は理由付きで申請中。</div>
