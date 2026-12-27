@@ -1,0 +1,26 @@
+.guide :target { scroll-margin-top:1rem }
+.guide nav { margin-block:1em }
+.guide caption { text-align:left; font-weight:bold; margin:.5em 0 }
+.guide th, .guide td { vertical-align:top }
+.guide th:first-child { width:24% }
+.guide pre { line-height:1.6 }
+.guide figure { margin:1em 0; padding:14px; border-left:5px solid #69458c; background:#f3eff9 }
+.guide figcaption { font-weight:bold }
+.copy-controls { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin:-6px 0 18px }
+.copy-controls button { background:var(--accent); color:white; border:0; border-radius:6px; padding:6px 14px; min-height:44px }
+@media screen and (max-width:600px) {
+  .guide h2 { font-size:22px }
+  .guide pre { padding:10px; font-size:16px }
+  .guide ol, .guide ul { padding-left:1.4em }
+  .guide table { table-layout:fixed }
+  .guide .stacked :is(tbody,tr,th,td) { display:block; width:auto }
+  .guide .stacked thead { display:none }
+  .guide .stacked td::before { content:attr(data-label) '：'; font-weight:700 }
+}
+@media print {
+  .copy-controls { display:none }
+  .guide thead { background:white; color:black }
+  .guide th, .guide td { border:1px solid #888 }
+  .guide caption { break-after:avoid }
+  .guide figure { break-inside:avoid }
+}

@@ -2,7 +2,7 @@
 
 左右キーで移動、Oで一覧、Nで各ページの進行メモを表示する。
 
-手順を引き継ぐ練習には、[スキルの更新と復旧](../supplements/ai-skills/guide.html#update)を使えます。
+手順を引き継ぐ練習には、[スキルの更新と復旧](../supplements/ai-skills/guide.html#update)と[後任に渡す記録例](../supplements/ai-skills/guide.html#s10)を使えます。保存した版と製品が読み込んだ版を分け、旧版にない確認を誰が手で補うか尋ねます。
 
 | スライド | 内容 |
 |---|---|
