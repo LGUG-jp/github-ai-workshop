@@ -1,4 +1,4 @@
-/* 第4回の二つの比較図。行を直接選び、印刷時は両方の解説を残す。 */
+/* 第4回の操作模型と比較図。印刷時は全ての解説を残す。 */
 .handoff-paths { display: grid; gap: 16px }
 .handoff-path {
   display: grid;
@@ -24,7 +24,7 @@
 .handoff-detail, .handoff-summary { margin: 0; font-size: 24px; font-weight: 650; line-height: 1.45 }
 .handoff-detail { padding: 12px 22px; background: #d9f4ee; border-radius: 12px; min-height: 94px }
 .handoff-summary { color: var(--navy) }
-@media screen and (prefers-reduced-motion:no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .slide.active .handoff-path[aria-pressed=true] span:not(:last-child) { animation: handoff-step .48s ease-out both }
   .slide.active .handoff-path[aria-pressed=true] span:nth-of-type(2) { animation-delay: .48s }
   .slide.active .handoff-path[aria-pressed=true] i { animation: handoff-arrow .3s .2s ease-out both }
@@ -43,9 +43,9 @@
     min-height: 44px;
     font-size: 14px;
   }
-  .w-body.handoff strong { grid-column: 1/-1; font-size: 17px; margin-bottom: 8px }
-  .w-body.handoff span { padding: 8px 2px; text-wrap: balance }
-  .w-body.handoff i { font-size: 16px }
+  .w-body.handoff .handoff-path strong { grid-column: 1/-1; font-size: 17px; margin-bottom: 8px }
+  .w-body.handoff .handoff-path span { padding: 8px 2px; text-wrap: balance }
+  .w-body.handoff .handoff-path i { font-size: 16px }
   .w-body.handoff .handoff-detail { padding: 10px; min-height: 0 }
 }
 @media print {
@@ -55,4 +55,77 @@
   .handoff-path[aria-pressed=true] span:last-child { background: #edf2fa; color: var(--navy) }
   .handoff-path span { padding: 6px 0 }
   .handoff-path::after { content: attr(data-detail); grid-column: 1/-1; text-align: left; font-size: 22px; margin-top: 8px }
+}
+
+/* 会議室の申請と承認。受付番号を同じ位置に残し、変わる状態を見比べる。 */
+.receipt {
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr 48px 1fr;
+  align-items: center;
+  text-align: center;
+  color: #356481;
+  font-size: 36px;
+}
+.receipt-step {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  background: white;
+  color: var(--navy);
+  border: 3px solid #c3cfdd;
+  border-radius: 16px;
+  font-size: 23px;
+  line-height: 1.4;
+}
+.receipt-step strong { font-size: 26px }
+.receipt-step > span { font-variant-numeric: tabular-nums; line-height: 42px }
+.receipt-step em { font: 800 32px/1 monospace; vertical-align: middle }
+.receipt-step b { padding: 9px 0; border-radius: 8px; background: #edf2fa }
+.receipt-step:nth-of-type(2) b { background: #fff0ca; color: #754300 }
+.receipt-step:last-child b { background: #d8f4eb; color: #005b50 }
+.receipt-step[aria-pressed=true] { border-color: #08776e }
+.receipt-step[aria-pressed=true] strong { text-decoration: underline; text-underline-offset: 6px }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .slide.active .receipt-step[aria-pressed=true] b { animation: receipt-state .4s ease-out }
+  @keyframes receipt-state { from { transform: translateY(-7px); opacity: .4 } }
+}
+@media screen and (max-width: 700px),
+       screen and (pointer: coarse) and (max-width: 960px) {
+  .booking-phrase { display: inline-block }
+  .receipt { grid-template-columns: minmax(0, 1fr); font-size: 20px }
+  .receipt > span { transform: rotate(90deg); justify-self: center; line-height: 1.1 }
+  .receipt-step { grid-template-columns: 1fr 45%; align-items: center; padding: 8px; gap: 4px; font-size: 14px }
+  .receipt-step strong { font-size: clamp(14px, 4.2vw, 16px); grid-column: 1 }
+  .receipt-step > span { grid-column: 1; line-height: 24px; text-wrap: balance }
+  .receipt-step em { font-size: 18px }
+  .receipt-step b { grid-column: 2; grid-row: 1/3; padding: 10px 2px; text-wrap: balance }
+}
+@media print {
+  .receipt-step, .receipt-step[aria-pressed=true] { border-color: #c3cfdd; align-self: stretch; grid-template-rows: auto auto auto 1fr; padding: 12px; gap: 6px }
+  .receipt-step[aria-pressed=true] strong { text-decoration: none }
+  .receipt-step::after { content: attr(data-detail); font-size: 20px; text-align: left }
+}
+
+/* 第5回と同じ時間軸で、二組目を承認する前後だけを比較する。 */
+.booking-order .race-grid { grid-template-columns: 25% 54% 21% }
+.booking-order .race-grid strong { font-variant-numeric: tabular-nums }
+.booking-order .slot::after { border-color: #ffce7390 }
+.booking-order .order-print { display: none }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .active .booking-order:has(.approve-later[aria-pressed=true]) .later span { animation: booking-confirm .45s ease-out }
+}
+@media screen {
+  .booking-order:has(.approve-later[aria-pressed=false]) .fixed,
+  .booking-order:has(.approve-later[aria-pressed=true]) .pending { display: none }
+  .booking-order:has(.approve-later[aria-pressed=true]) .later span { background: #006454; border-color: #006454 }
+}
+@media screen and (max-width: 700px),
+       screen and (pointer: coarse) and (max-width: 960px) {
+  .booking-order .race-grid { grid-template-columns: 1fr 1fr }
+  .booking-order .race-tools button { font-size: 15px; padding: 8px 4px }
+}
+@media print {
+  .booking-order .race-tools { display: none }
+  .booking-order .pending::after { content: " → " }
+  .booking-order .order-print { display: block }
 }
