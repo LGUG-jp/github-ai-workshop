@@ -23,13 +23,16 @@
         : 'C｜043と重なるため、042は承認できず、申請中のままです。'
     ][step];
   }
+  function select(group, button) {
+    for (const item of group.children) item.setAttribute('aria-pressed', String(item === button));
+    render();
+  }
   for (const group of [steps, versions]) {
     for (const button of group.children) {
-      button.addEventListener('click', () => {
-        for (const item of group.children) item.setAttribute('aria-pressed', String(item === button));
-        render();
-      });
+      button.addEventListener('click', () => select(group, button));
     }
   }
-  render();
+  // 第6回の現行仕様の確認ではC、第5回の不具合探しではBから始める。
+  const fixed = new URLSearchParams(location.search).get('version') === 'C';
+  select(versions, fixed ? versions.lastElementChild : versions.firstElementChild);
 })();

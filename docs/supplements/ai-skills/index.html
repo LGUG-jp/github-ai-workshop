@@ -17,7 +17,7 @@
     <section class="slide cover active" data-note="実際の予約や業務情報は使いません。第 4 回と同じ開始版 A を用意します。スキルを導入せずに参加できます。">
       <small>GITHUB × AI WORKSHOP　／　補足教材　 第 4・6 回</small>
       <h1>AIスキルの<br><em>管理と共有</em></h1>
-      <p>会議室の受付番号 042 を例に、<br>同じ手順で同じ結果を確かめます。</p>
+      <p>会議室の予約を例に、誰が試しても<br>同じ結果を確かめられる手順を作ります。</p>
       <ol class="cover-map"><li>申請と確定を見分ける</li><li>手順書の版をそろえる</li><li>重なった申請を確認する</li></ol>
       <p><a href="guide.html">チェック表と配布の実習ガイド →</a></p>
       <footer><span>01 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
@@ -39,21 +39,21 @@
       <p class="takeaway">共通ルールは原本を参照し、個人設定や秘密情報は配りません。</p>
       <footer><span>02 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-model="application" data-note="「042 を申請」で止め、次に誰の操作が必要かを聞きます。「042 を承認」で両一覧の変化を比べます。操作模型と開始版 A の実測結果は区別してください。">
+    <section class="slide" data-model="application" data-note="午前の予約は最初からあります。「午後の利用を申請」で止め、両一覧で新しい受付番号を探します。「職員が承認」を選び、番号と状態のどちらが変わったか聞きます。開始版 A の実測結果とは区別します。">
       <small>補足教材　／　第 4・6 回</small>
-      <h2>受付番号 042 を両方の一覧で追う</h2>
-      <p class="lead">操作模型　R01　会議室 A ／ 2027 年 4 月 1 日　申請しただけで使えるでしょうか。</p>
+      <h2>会議室を申し込んだら、もう使える？</h2>
+      <p class="lead">操作模型　2027 年 4 月 1 日、会議室 A の午後の利用を申し込みます。仕様書のテスト R01 です。</p>
       <table class="paper">
         <thead>
           <tr><th scope="col">開始版 A の操作</th><th scope="col">利用者の一覧</th><th scope="col">職員の一覧</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">初期入力で申請</th><td>042　申請中（未確定）</td><td>042　申請中（未確定）</td></tr>
-          <tr><th scope="row">職員が 042 を承認</th><td>042　予約確定</td><td>042　予約確定</td></tr>
-          <tr><th scope="row">初期化して別の例へ</th><td>041 だけ予約確定</td><td>041 だけ予約確定</td></tr>
+          <tr><th scope="row">申請前</th><td>午前の 041 だけ予約確定</td><td>午前の 041 だけ予約確定</td></tr>
+          <tr><th scope="row">13:00〜14:00 を申請</th><td>042　申請中（未確定）</td><td>042　申請中（未確定）</td></tr>
+          <tr><th scope="row">職員が承認</th><td>042　予約確定</td><td>042　予約確定</td></tr>
         </tbody>
       </table>
-      <p class="takeaway">仕様の R01 で照合します。受付番号が出た時点では、まだ使えません。</p>
+      <p class="takeaway">受付番号は、両一覧で同じ申請を探す目印です。使えるかどうかは状態で確認します。</p>
       <footer><span>03 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
     <section class="slide" data-note="仕様を読んだだけの回答と、実際に操作した記録を見分けます。担当者が仕様と結果を照合します。">
@@ -67,7 +67,7 @@
     <section class="slide" data-model="distribution" data-note="「手元に配布」で止め、どこで R05 が抜けるかを聞きます。「クラウドに配布」の後、新しい会話で両方の確認項目を照合します。模型はファイルを送信しません。">
       <small>補足教材　／　第 4・6 回</small>
       <h2>原本から配布先ごとに版を確認する</h2>
-      <p class="lead">操作模型　手順書に R05 を加えます。手元を更新すると、クラウドも変わるでしょうか。</p>
+      <p class="lead">操作模型　二組の時間が重なるテスト（R05）を手元に加えると、クラウドも変わる？</p>
       <table class="paper">
         <thead><tr><th>GitHub の原本</th><th>手元</th><th>クラウド</th></tr></thead>
         <tbody>
@@ -79,16 +79,18 @@
       <p class="takeaway">自動でそろうとは限りません。配布先ごとに新しい会話で R01 と R05 を確かめます。</p>
       <footer><span>05 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-model="conflict" data-note="「043 を承認」で止め、042 を承認できるか聞きます。「042 の承認を試す」で重複理由を両一覧で確認します。実物では R01 の後に再読み込みし、初期状態から申請します。">
+    <section class="slide" data-model="conflict" data-note="開始版 A を再読み込みしてから実演します。二組目が申請した時点で重なる 30 分間を探します。「二組目を承認」で予想を聞き、一組目の承認も試して、両一覧で番号と状態を比べます。">
       <small>補足教材　／　第 4・6 回</small>
-      <h2>043 を先に承認すると、042 はどうなる？</h2>
-      <p class="lead">操作模型　R05　会議室 A ／ 2027 年 4 月 1 日　13:30〜14:00 が重なります。</p>
+      <h2>後から申し込んだ組を先に承認すると？</h2>
+      <p class="lead">操作模型　R05　初期状態に戻し、同じ日の会議室 A に二組が申し込みます。</p>
+      <p class="step-detail" role="status"></p>
       <ol class="paper">
-        <li>初期状態から 042 を 13:00〜14:00、043 を 13:30〜14:30 で申請します。</li>
-        <li>職員が 043 を先に承認し、次に 042 の承認を試します。</li>
-        <li>両一覧で 043 だけが新たに確定し、042 に重なった理由が出るかを調べます。</li>
+        <li>再読み込み後、一組目が 13:00〜14:00 に申し込み、受付番号 042 が付きます。</li>
+        <li>二組目が 13:30〜14:30 に申し込むと 043 が付きます。13:30〜14:00 が重なります。</li>
+        <li>職員が二組目を承認し、次に一組目の承認を試します。</li>
+        <li>両一覧で 043 は予約確定、042 は重複の理由付きで申請中のままです。</li>
       </ol>
-      <p class="takeaway">先に承認した 043 が予約確定。042 は 043 と重なるため、申請中のままです。</p>
+      <p class="takeaway">二重予約を防げるか確かめるには、一組目の承認まで試します。</p>
       <footer><span>06 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
     <section class="slide" data-note="外部のスキルは出所、権利、実行コード、権限、通信を導入前に確認します。復旧後も R05 を省略しません。">

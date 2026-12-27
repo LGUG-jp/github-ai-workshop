@@ -477,23 +477,23 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   <div class="scene" data-scene="更新の担当も承認の記録も不明。責任者に相談し、公式の案内を参照する。"><b>半年後</b><span>作成者が異動。後任にはコードだけが残った。</span></div>
 </div><div class="w-note">作成時の会話を読めない後任は、何を根拠に変更できるでしょうか。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
-<section class="slide light booking" data-note="左は現行のR05、右は未決の提案。斜線は希望が重なる30分間。破線の043は受け付けられない申請の例。仮押さえと予約確定を区別し、変更前に業務担当に期限と取消の扱いを聞く。">
+<section class="slide light booking" data-note="左は現行のR05、右は未決の提案。斜線は希望が重なる30分間。破線は二組目の希望時間。仮押さえの案では申し込めないため、受付番号を付けていません。仮押さえと予約確定を区別し、変更前に業務担当に期限と取消の扱いを聞く。">
 <div class="kicker"><span class="line"></span>01 · 作成者が異動したら（10分）</div>
-<h2 class="title">「申請した時点で枠を確保したい」</h2>
-<p class="subtitle">会議室Aを希望する二組。斜線の30分間が重なると、後から申し込む人はどうなりますか？</p>
+<h2 class="title">会議室を申し込んだ時点で仮押さえする？</h2>
+<p class="subtitle">会議室予約アプリを引き継ぎました。同じ日の会議室Aを希望する二組の利用時間が、斜線の30分間だけ重なります。</p>
 <div class="w-body">
 <div class="hold-pair">
   <div class="hold-case">
     <h3>現行｜承認時に枠を確保</h3>
-    <div class="slot"><span>042　13:00〜14:00</span></div>
-    <div class="slot later"><span>043　13:30〜14:30</span></div>
-    <p>両方とも申請中。職員が043を先に承認すれば、043だけが確定します。</p>
+    <div class="slot"><span>一組目　13:00〜14:00</span></div>
+    <div class="slot later"><span>二組目　13:30〜14:30</span></div>
+    <p>二組とも申し込めます。二組目を先に承認すると、一組目は承認できません。</p>
   </div>
   <div class="hold-case proposal">
     <h3>提案｜申請時に仮押さえ</h3>
-    <div class="slot held"><span>042　13:00〜14:00</span></div>
-    <div class="slot later blocked"><span>043　13:30〜14:30</span></div>
-    <p>042の申請で枠を仮押さえ。次の申請（043）は受け付けられません。</p>
+    <div class="slot held"><span>一組目　13:00〜14:00</span></div>
+    <div class="slot later blocked"><span>二組目　13:30〜14:30</span></div>
+    <p>一組目が申し込むと、承認を待つ間も枠を確保します。二組目は申し込めません。</p>
   </div>
 </div>
 <p class="hold-question">後任のあなたは、仮押さえの期限や取消のルールを誰に確認しますか？</p>
@@ -508,9 +508,9 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <section class="slide light booking" data-note="要望の背景はデモ#13、今回の検証記録はデモPR #16を開く。">
 <div class="kicker"><span class="line"></span>02 · チームの情報整理（20分）</div>
 <h2 class="title">要望から検証記録までをたどる</h2>
-<p class="subtitle">同じルールを複数の文書に書き写すと、どれが新しいか迷います。</p>
+<p class="subtitle">現行のアプリでは、申請ごとに受付番号が付きます。初期状態から順に申し込むと、一組目が 042、二組目が 043 です。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>仕様書</h3><p>meeting-room/ のREADME.mdで、重なる条件と承認の順番を読む。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>具体例</h3><p>R05で042と043の順番、期待する状態を確かめる。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>実装と記録</h3><p>rules.js とテストを照合し、PRで対象版と実測を確認する。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>仕様書</h3><p>meeting-room/ のREADME.mdで、重なる条件と承認の順番を読む。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>具体例</h3><p>テスト R05 で、二組目を承認した後に一組目の承認を試す。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>実装と記録</h3><p>rules.js とテストを照合し、PRで対象版と実測を確認する。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="srcは実装、testsはテスト。Skillの置き場はツールに合わせる。LICENSEは利用・再配布の条件を確認して選ぶ。"><div class="kicker"><span class="line"></span>02 · チームの情報整理（20分）</div><h2 class="title">リポジトリの見取り図</h2><p class="subtitle">操作模型｜右の項目を選び、チーム用に資料を分けた仮想例です。デモの仕様は meeting-room/README.md にあります。</p><div class="w-body"><div class="w-split repo-view"><div class="w-prompt neutral"><div class="w-prompt-head"><b>フォルダ構成の例</b><button class="copy-button" type="button">コピー</button></div><pre style="font-size:15px;line-height:1.42">meeting-room-app/
 ├── <span data-file="readme">README.md</span> / <span data-file="agents">AGENTS.md</span>
@@ -547,7 +547,8 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <div class="w-prompt"><div class="w-prompt-head"><b>README の記入例</b><button type="button" class="copy-button">コピー</button></div><pre>使い方　meeting-room/index.html を開く。再読み込みで初期化。
 仕様　申請だけでは確定しない。職員が承認時に空きを確認する。
 理由　申請後に別の予約が確定しても、二重に確保しないため。
-確認　R05で043を先に承認し、042が申請中のままかを見る。
+確認　R05で043を承認し、次に042の承認を試す。
+　　　両一覧で043は予約確定、042は重複の理由付きで申請中かを見る。
 変更時　申請順に変える場合は、利用者と承認担当に影響を確認する。</pre><span class="copy-status" aria-live="polite"></span></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="本教材の CONTRIBUTING.md で「採用準備中」を示す。標準の参照と正式採用は別。会議室予約のチーム例では AGENTS.md から要件と検証手順の正本をたどる。個人の手順にない承認も確認する。"><div class="kicker"><span class="line"></span>02 · チームの情報整理（20分）</div><h2 class="title">どこを読めば迷わない？</h2><p class="subtitle">本教材は LGUG-jp 共通開発標準 v1.1 を参照し、正式採用を準備中です。</p><div class="w-body">
@@ -608,7 +609,7 @@ docs/testing.md に沿って確認し、対象版・結果・未確認事項を�
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="再読み込みで消えても保存なしの証明にはならない。実データは使わない。"><div class="kicker"><span class="line"></span>03 · 開発ルールと共通の確認手順（20分）</div><h2 class="title">「保存しない」をどう確かめる？</h2><p class="subtitle">docs/security-requirements.md に対象、許可範囲、検証方法を書く。</p><div class="w-body">
-<div class="example-pair"><div class="specimen card"><b>申請前 → 申請後の期待例</b><p>画面内の結果<br><strong>041のみ → 042を追加</strong></p><p>端末の履歴と外部への送信<br><strong>どちらも追加なし</strong></p>再読込で消えるだけでは判断できない。</div><div class="criteria"><div><b>許可範囲</b>申請内容と状態は画面を開いている間だけ保持。履歴の永続保存・外部送信なし。</div>
+<div class="example-pair"><div class="specimen card"><b>申請前 → 申請後の期待例</b><p>画面内の結果<br><strong>午前の予約のみ → 午後の申請を追加</strong></p><p>端末の履歴と外部への送信<br><strong>どちらも追加なし</strong></p>再読込で消えるだけでは判断できない。</div><div class="criteria"><div><b>許可範囲</b>申請内容と状態は画面を開いている間だけ保持。履歴の永続保存・外部送信なし。</div>
 <div><b>確認方法</b>差分で保存・通信処理を確認。開発者ツールのストレージと通信記録を申請前後で比較。</div>
 <div><b>例外の扱い</b>履歴機能の提案は別Issueへ。目的、閲覧権限、保持期間、削除方法を合意してから変更。</div></div></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
@@ -637,12 +638,12 @@ docs/testing.md に沿って確認し、対象版・結果・未確認事項を�
   <div><dt>受入テスト（ATDD）</dt><dd>作る前に、利用者と開発者が「043だけが確定し、042には理由が出る」と合意する。</dd></div>
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
-<section class="slide light booking" data-note="操作の前に期待結果を言葉にする。仮押さえの提案を混ぜない。">
+<section class="slide light booking" data-note="現行仕様の期待結果を聞き、リンクから修正版Cを開きます。②ではBもCも同じ状態です。③で一組目の承認を試し、両一覧を比べます。仮押さえの提案とは区別します。">
 <div class="kicker"><span class="line"></span>04 · 仕様をテストと自動検査に（25分）</div>
-<h2 class="title">同じR05を、誰でも試せる例にする</h2>
-<p class="subtitle">4月1日の会議室A。各自が同じ初期状態から始めます。</p>
+<h2 class="title">二組の申請を、誰でも試せる手順にする</h2>
+<p class="subtitle">テスト R05｜4月1日の会議室A。各自が同じ初期状態から始めます。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>前提</h3><p>042は13〜14時。043は13時半〜14時半。どちらも申請中。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>操作</h3><p>043を承認する。次に042を承認しようとする。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>期待</h3><p>043だけが確定。042は理由付きで申請中。両一覧で確認。</p></div></div><div class="booking-tip"><a href="../05/index.html#slide-4">第5回の操作模型で順番を追う</a></div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>前提</h3><p>一組目（042）は13〜14時。二組目（043）は13時半〜14時半。どちらも申請中。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>操作</h3><p>二組目を先に承認する。次に一組目も承認しようとする。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>期待</h3><p>043だけが確定。042は理由付きで申請中。両一覧で確認。</p></div></div><div class="booking-tip"><a href="../05/index.html?version=C#slide-4">第5回の操作模型を修正版Cで開く</a>　②の後に③まで試し、両一覧を比べます。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light booking" data-note="実際の開発順と混同しない。期待値を変えず、どの原因で失敗したかを説明する。">
 <div class="kicker"><span class="line"></span>04 · 仕様をテストと自動検査に（25分）</div>
@@ -728,7 +729,7 @@ R05とR08、案内表示への影響を挙げてください。
 <div class="w-body">
 <dl class="booking-rows">
   <div><dt>回答①</dt><dd>「可能です。重なる申請をすべて拒否します」</dd></div>
-  <div><dt>回答②</dt><dd>「R05は両方を受け付けます。申請順に変えると、043を申し込めません。期限を誰が決めますか」</dd></div>
+  <div><dt>回答②</dt><dd>「今は二組とも申請できます。仮押さえすると二組目は申し込めません。期限は誰が決めますか」</dd></div>
   <div><dt>人が確かめる</dt><dd>仕様の記述と照合する。業務担当と合意するまで、提案は未決のまま残す。</dd></div>
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
@@ -739,7 +740,7 @@ R05とR08、案内表示への影響を挙げてください。
 <div class="w-body">
 <dl class="booking-rows">
   <div><dt>根拠と版</dt><dd>READMEのR05。正常版C（cb03e4e）を開き、初期化する。</dd></div>
-  <div><dt>試し方と結果</dt><dd>043→042の順に承認。043だけ確定し、042には理由が出た。</dd></div>
+  <div><dt>試し方と結果</dt><dd>043を承認し、042の承認を試した。両一覧で043は確定、042は重複の理由付きで申請中。</dd></div>
   <div><dt>残件と相談先</dt><dd>仮押さえは未合意。期限と取消後の扱いを業務担当に確認する。</dd></div>
 </dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>

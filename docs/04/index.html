@@ -412,29 +412,30 @@
   <main id="deck" aria-label="GitHub × AI 勉強会 第4回スライド">
 <section class="slide dark active" data-note="指示する端末と作業場所を区別し、次の環境に残す条件を考えます。スキルを入れるだけの講座ではありません。会議室予約は講師の画面で試します。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>発展編 第4回｜GITHUB × AI WORKSHOP</div><h1 class="hero-title">AIを使い分け、<br>自分の開発環境を<br><span class="intro-highlight">育てる。</span></h1><p class="hero-lead">別の環境でも、同じ条件で<br>作業を続けるには？</p><div class="hero-side"><div class="mini-panel"><b>AGENTS.md</b><p>プロジェクトで守ること</p></div><div class="mini-panel"><b>SKILL.md</b><p>必要なときに使う知識・手順</p></div><div class="mini-panel"><b>カスタム指示</b><p>自分の説明の好み</p></div></div><div class="hero-footer"><span class="hero-metric">90分</span><span class="tag white">解説 × 実演 × 実習</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
-第3回で結果の確定時刻を表示した際、AIに繰り返し伝えた条件を一つ聞く。未参加者は教材の参照か実演で補う。操作をもう一度全部説明しない。"><div class="kicker"><span class="line"></span>01 · 振り返りと作業場所（5分）</div><h2 class="title">ここまでの流れ</h2><p class="subtitle">個人で開発できるようになったら、繰り返す仕事を仕組みにする。</p><div class="w-body">
+第3回で結果の確定時刻を表示した際、AIに繰り返し伝えた条件を一つ聞く。未参加者は教材の参照か実演で補う。操作をもう一度全部説明しない。"><div class="kicker"><span class="line"></span>01 · 振り返りと作業場所（5分）</div><h2 class="title">ここまでの流れ</h2><p class="subtitle">基礎編のおみくじから、発展編では会議室予約アプリの改善に進みます。</p><div class="w-body">
 <dl class="s3-list s3-track">
   <div><dt>第1・2回</dt><dd>開発の流れ → Issue案と完了条件</dd></div>
   <div><dt>第3回</dt><dd>自分の環境で時刻表示を実装・確認し、マージ</dd></div>
-  <div class="s3-focus"><dt>第4回｜今回</dt><dd>AIを使い分け、自分の開発環境を育てる</dd></div>
-  <div><dt>第5・6回</dt><dd>品質を高める → 共同開発に展開</dd></div>
+  <div class="s3-focus"><dt>第4回｜今回</dt><dd>申請後の案内をどう直すか、別の環境のAIにも伝える</dd></div>
+  <div><dt>第5・6回</dt><dd>二重予約を防げるか試す → 確認手順をチームに引き継ぐ</dd></div>
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
-<section class="slide light booking" data-note="AのZIPを展開し meeting-room/index.html を開く。初期入力で申請。利用者と職員の042を指し、再読み込みで戻す。架空の一画面で実際の認証や通知はない。">
+<section class="slide light booking" data-note="練習用アプリの開始版Aを開きます。初めからある午前の予約が受付番号041です。午後の申請を追加し、利用者と職員の一覧で同じ042を探します。職員が承認する前後で、番号と状態のどちらが変わるか聞きます。最後に再読み込みで戻します。">
 <div class="kicker"><span class="line"></span>01 · 振り返りと作業場所（5分）</div>
-<h2 class="title">受付番号042。もう使っていい？</h2>
-<p class="subtitle">会議室Aを13時から使いたい人が、開始版Aで申請しました。</p>
+<h2 class="title">会議室を申し込んだら、もう使える？</h2>
+<p class="subtitle">練習用アプリで、利用者が会議室Aを13時から14時まで使いたいと申請します。</p>
 <div class="w-body">
 <dl class="booking-rows">
-  <div><dt>画面の表示</dt><dd>受付番号 042・申請中（未確定）</dd></div>
-  <div><dt>利用者の疑問</dt><dd>もう一度申し込む？　このまま待つ？</dd></div>
-  <div><dt>今回の依頼</dt><dd>職員の承認を待つことを伝える。承認後は待機案内を消す。</dd></div>
+  <div><dt>申請すると</dt><dd><strong>受付番号</strong>は申請を見分ける目印です。今回は <strong>042</strong> が付きます。</dd></div>
+  <div><dt>申請直後</dt><dd>受付番号 042　<strong>申請中（未確定）</strong>　まだ使えません。</dd></div>
+  <div><dt>職員が承認すると</dt><dd>受付番号 042　<strong>予約確定</strong>　この時間に使えます。</dd></div>
+  <div><dt>今回の依頼</dt><dd>申請直後に「職員の承認をお待ちください」と案内したい。</dd></div>
 </dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
-<section class="slide light" data-note="許可済みの練習環境を想定。両方ともスマホから指示します。042の案内をPCだけに保存したと仮定し、電源を切った後に作業できるのはどちらか、追加した文を読めるのはどちらかを別々に聞きます。同じ行をもう一度選ぶと経路をたどり直せます。 同期なし・クラウドはGitHubから別に取得した条件です。AIモデルの処理場所とファイルの編集場所は区別します。">
+<section class="slide light" data-note="許可済みの練習環境を想定。両方ともスマホから指示します。承認待ちの案内をPCだけに保存したと仮定し、電源を切った後に作業できるのはどちらか、追加した文を読めるのはどちらかを別々に聞きます。同じ行をもう一度選ぶと経路をたどり直せます。 同期なし・クラウドはGitHubから別に取得した条件です。AIモデルの処理場所とファイルの編集場所は区別します。">
 <div class="kicker"><span class="line"></span>01 · 振り返りと作業場所（5分）</div>
 <h2 class="title">スマホで頼むと、どこで作業する？</h2>
-<p class="subtitle">操作模型｜042の案内を自分のPCだけに保存しました。電源を切ったら？　行を選んで比べます。</p>
+<p class="subtitle">操作模型｜承認待ちの案内を自分のPCだけに保存しました。電源を切ったら？　行を選んで比べます。</p>
 <div class="w-body handoff">
   <div class="handoff-paths" role="group" aria-label="遠隔操作とクラウドの作業場所の比較">
     <button type="button" class="handoff-path" aria-pressed="true" data-detail="PCの電源を切ると遠隔操作はできません。電源を入れ直すと、保存した案内を読めます。">
@@ -489,24 +490,24 @@ MCPやExtensionは導入実習をしない。製品名称は例。スキル内�
 <dl class="booking-rows">
   <div><dt>短い依頼</dt><dd>予約画面を分かりやすくしてください。</dd></div>
   <div><dt>誰が困る？</dt><dd>申請中の人が、承認前に使えると誤解する。</dd></div>
-  <div><dt>案内の条件</dt><dd>承認待ちを伝える。競合時は理由と取消後の再申請方法を示す。承認後は待機案内を消す。</dd></div>
+  <div><dt>案内の条件</dt><dd>申請直後は承認待ちを案内する。競合時は理由と取消後の再申請方法に切り替える。承認後は案内を消す。</dd></div>
   <div><dt>変更の範囲</dt><dd>手元の meeting-room/ の表示だけ。予約判定・保存・通信は変えず、公開やマージもしない。</dd></div>
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="「承認後も待機案内が残ったら、完了と言えますか」と聞きます。下段を選び、実習カードの4行目と仕様で根拠を確認します。個人スキルが使えない環境でも同じ条件を渡せます。実際のAIの出力や性能比較ではありません。外部投稿・編集は不要です。">
 <div class="kicker"><span class="line"></span>02 · 開発スタイルの使い分け（10分）</div>
-<h2 class="title">別の環境でも、042の案内を直せる？</h2>
-<p class="subtitle">比較模型｜どちらも開始版Aで「042の案内を直して」と依頼。前の会話は読めません。各行を選んで比べます。</p>
+<h2 class="title">別の環境でも、申請後の案内を直せる？</h2>
+<p class="subtitle">比較模型｜どちらも「申請後の案内を直して」と依頼。前の会話を読めない環境で、各行を比べます。</p>
 <div class="w-body handoff">
   <div class="handoff-paths" role="group" aria-label="会話だけに残した場合とIssue案で引き継いだ場合の比較">
-    <button type="button" class="handoff-path" aria-pressed="true" data-detail="開始版Aで042が申請中だと分かっても、どんな案内を出し、いつ消すかは分かりません。">
+    <button type="button" class="handoff-path" aria-pressed="true" data-detail="変更前のアプリ（開始版A）を見ても、どんな案内を出し、いつ消すかは分かりません。">
       <strong>会話だけ</strong><span>前の会話に記録</span><i aria-hidden="true">→</i><span>新しい会話</span><i aria-hidden="true">→</i><span>条件を聞き直す</span>
     </button>
-    <button type="button" class="handoff-path" aria-pressed="false" data-detail="例「職員の承認をお待ちください」。042の承認後もこの案内が残っていたら、修正は未完了です。">
+    <button type="button" class="handoff-path" aria-pressed="false" data-detail="例「職員の承認をお待ちください」。予約確定後もこの案内が残っていたら、修正は未完了です。">
       <strong>4行を共有</strong><span>Issue案に条件を記録</span><i aria-hidden="true">→</i><span>仕様と版を照合</span><i aria-hidden="true">→</i><span>同じ手順で確認</span>
     </button>
   </div>
-  <p class="handoff-detail" role="status">開始版Aで042が申請中だと分かっても、どんな案内を出し、いつ消すかは分かりません。</p>
+  <p class="handoff-detail" role="status">変更前のアプリ（開始版A）を見ても、どんな案内を出し、いつ消すかは分かりません。</p>
   <p class="handoff-summary">個人スキルがなくても、<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a>で「承認前・競合時・承認後」を順に確認できます。</p>
 </div>
 <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
@@ -960,15 +961,15 @@ commitやpushは行わないでください。</pre><span class="copy-status" ar
   <div><dt>誰が困る？</dt><dd>受付番号を見て予約が確定したと思う申請者。</dd></div>
   <div><dt>変えること</dt><dd>承認待ちと、競合したときの次の操作を案内する。</dd></div>
   <div><dt>変えないこと</dt><dd>承認時に枠を確保する。保存や外部通知は追加しない。</dd></div>
-  <div><dt>確認方法</dt><dd>042の承認前後と、043が先に確定した場合を両一覧で見る。</dd></div>
+  <div><dt>確認方法</dt><dd>承認の前後と、別の予約と時間が重なった場合の表示を比べる。</dd></div>
 </dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light booking" data-note="042を承認しようとするとどうなるか予想を聞き、第5回のR05につなげる。">
 <div class="kicker"><span class="line"></span>08 · まとめと次回予告（5分）</div>
-<h2 class="title">次回｜1件の成功で安心できる？</h2>
-<p class="subtitle">申請中の重複は許可。予約が確定するのは承認時です。</p>
+<h2 class="title">次回｜同じ時間に二組が申し込んだら？</h2>
+<p class="subtitle">同じ日の会議室Aを希望する二組がいます。申請中なら時間が重なっても申し込めます。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>042を申請</h3><p>13:00〜14:00</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>043を申請</h3><p>13:30〜14:30</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>043を先に承認</h3><p>043は予約確定。では042は？</p></div></div><div class="booking-tip">同じ会議室・同じ日に、13:30〜14:00が重なります。</div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>一組目が申請</h3><p>13:00〜14:00<br>受付番号 042</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>二組目が申請</h3><p>13:30〜14:30<br>受付番号 043</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>職員が二組目を先に承認</h3><p>受付番号 043 が予約確定。</p></div></div><div class="booking-tip">13:30〜14:00 が重なります。一組目の申請（042）も承認できてしまったら？</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide dark" data-note="今日の振り返り。AIに任せられる部分は任せ、必要な知識やルールは保ち、不要になった仕組みを見直す。質疑応答。"><div class="grain"></div><div class="kicker"><span class="line"></span>TAKEAWAY</div><h2 class="outro-title">AIに仕事を頼むだけでなく、<br><span class="intro-highlight">AIが仕事をしやすい環境を育てる。</span></h2><div class="outro-flow"><span>任せる</span><i>→</i><span>補う</span><i>→</i><span>確かめる</span><i>→</i><span>見直す</span></div><p class="takeaway">毎回守ることはルールに。繰り返す仕事はSkillに。<br>今のAIに必要なものを、自分で選ぶ。</p><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #04</div></section>
 <section class="slide light" data-note="【トークスクリプト】
