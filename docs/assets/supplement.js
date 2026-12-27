@@ -158,7 +158,7 @@
     get('notesText').textContent = slides[current].dataset.note;
     get('prevButton').disabled = current === 0;
     get('nextButton').disabled = current === slides.length - 1;
-    history.replaceState(null, '', '#slide-' + (current + 1));
+    try { history.replaceState(null, '', '#slide-' + (current + 1)); } catch {}
   }
 
   slides.forEach((slide, i) => {
