@@ -1,7 +1,7 @@
 # 発展編 第4回 GitHub × AI 勉強会：AIを使い分け、自分の開発環境を育てる — 講師用進行ノート
 90分（付録は時間外）。HTMLのNキーで同じスライドごとのノートを表示できます。
 
-5 枚目の経路を試す場合は[開発環境の実習ガイド](../supplements/ai-environments/guide.html)、自作スキルを共有する場合は[手動チェック表と配布手順](../supplements/ai-skills/guide.html)を使います。どちらも任意です。
+5 枚目の経路を試す場合は[電源と手元の変更を切り替える図](../supplements/ai-environments/index.html#slide-9)と[開発環境の実習ガイド](../supplements/ai-environments/guide.html)、自作スキルを共有する場合は[手動チェック表と配布手順](../supplements/ai-skills/guide.html)を使います。どちらも任意です。
 
 ## タイムテーブル
 |セクション|分|累計|

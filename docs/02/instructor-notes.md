@@ -1,6 +1,6 @@
 # 基礎編 第2回｜AI を使いこなす：講師用ノート
 
-相談からファイルの編集に進む人には、[開発環境の実習ガイド](../supplements/ai-environments/guide.html)を案内します。
+相談からファイルの編集に進む人には、[同じ依頼で受け取るものの違い](../supplements/ai-environments/index.html#slide-4)と[開発環境の実習ガイド](../supplements/ai-environments/guide.html)を案内します。
 
 ## 事前準備
 

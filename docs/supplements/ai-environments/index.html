@@ -4,121 +4,443 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI開発環境の選び方と始め方｜GitHub × AI 勉強会</title>
-  <link rel="stylesheet" href="../../assets/handoff.css">
-  <script defer src="../../assets/handoff.js"></script>
-  <link rel="stylesheet" href="../../assets/supplement.css">
   <link rel="stylesheet" href="../../assets/slide-swipe.css">
-  <style>@page { size:1280px 720px; margin:0 }</style>
+  <link rel="stylesheet" href="../../assets/supplement.css">
+  <link rel="stylesheet" href="lesson.css">
+  <link rel="stylesheet" href="paths.css">
   <script defer src="../../assets/supplement.js"></script>
   <script defer src="../../assets/slide-swipe.js"></script>
+  <script defer src="paths.js"></script>
+  <script defer src="lesson.js"></script>
 </head>
 <body class="slides">
 <div id="stage" data-slide-swipe>
   <a class="mobile-guide" href="guide.html">実習ガイドを読む</a>
   <main id="deck">
-    <section class="slide cover active" data-note="所属団体の利用許可と送信できる範囲を最初に確認します。許可が不明な場合は、ログインせず 6 枚目の差分を一緒に読みます。">
-      <small>GITHUB × AI WORKSHOP　／　補足教材　 第 2〜4 回</small>
+    <section class="slide cover active" data-note="まず接続せずに、同じ名前のファイルが二つあることを見せます。端末だけから答えを決められるか聞きます。">
+      <small>補足教材　／　第 2〜4 回　　始める前に</small>
       <h1>AI開発環境の<br><em>選び方と始め方</em></h1>
-      <p>スマホから「直して」と頼むと、<br>どのファイルが変わるでしょうか。</p>
-      <ol class="cover-map"><li>作業場所を選ぶ</li><li>手元とクラウドを比べる</li><li>おみくじの変更を確かめる</li></ol>
-      <p><a href="guide.html">環境別の準備と実習ガイド →</a></p>
-      <footer><span>01 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+      <p>スマホから「直して」と頼んだら、<br>どのファイルが変わる？</p><div class="cover-route"><b>スマホから指示</b><div><span>手元の PC<strong>index.html</strong></span><span>クラウド<strong>index.html</strong></span></div></div>
+      <p class="safety">まず所属団体の利用許可と外部へ送れる範囲を確認します。</p><a href="guide.html#e1">実習ガイドを開く →</a>
+      <footer><span>01 / 36</span><a href="guide.html#e1">実習ガイド E1　始める前に ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
     </section>
-    <section class="slide" data-note="第 2 回の相談と第 3 回の編集を区別します。ローカルで編集しても、入力やコードを外部に送る場合があります。">
-      <small>補足教材　／　第 2〜4 回</small>
-      <h2>どこまで任せるかを決める</h2>
+    <section class="slide" data-note="実際の端末名や所属先を答えてもらう必要はありません。判断できない方は紙の差分に進めます。">
+      <small>補足教材　／　第 2〜4 回　　始める前に</small>
+      <h2>この端末で、何を試してよい？</h2>
+      <p class="lead">まだログインもインストールもしません。架空のおみくじだけを使います。</p>
       <table>
-        <thead>
-          <tr><th scope="col">やりたいこと</th><th scope="col">最初に選ぶ方法</th><th scope="col">受け取るもの</th></tr>
-        </thead>
+        <thead><tr><th scope="col">確認すること</th><th scope="col">自分で確かめる範囲</th></tr></thead>
         <tbody>
-          <tr><th scope="row">依頼を整理する</th><td>チャットに架空の例を渡す</td><td>修正案と確認項目</td></tr>
-          <tr><th scope="row">PC に保存した続きを直す</th><td>手元の同じフォルダを開く</td><td>その中のファイルと差分</td></tr>
-          <tr><th scope="row">PC を閉じて作業を頼む</th><td>クラウドに練習用の版を用意する</td><td>別の作業場所にある差分</td></tr>
-          <tr><th scope="row">環境を使えない</th><td>配布例を読み、変更前後を比べる</td><td>自分で書いた確認結果</td></tr>
+          <tr><th scope="row">使う端末とアカウント</th><td>この PC やスマホで、どのアカウントを使えるか</td></tr>
+          <tr><th scope="row">サービスと費用</th><td>利用を認められた機能か。追加料金がかからないか</td></tr>
+          <tr><th scope="row">送ってよい情報</th><td>依頼文だけか、練習用ファイルも渡せるか</td></tr>
+          <tr><th scope="row">許可された操作</th><td>閲覧、保存、編集、接続のどこまでできるか</td></tr>
         </tbody>
       </table>
-      <p class="takeaway">所属団体が許可した端末、サービス、データの範囲で選びます。</p>
-      <footer><span>02 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+      <p class="takeaway">手元で編集しても外部に送信する場合があります。不明なら <a href="#slide-29">閲覧だけの練習 →</a></p>
+      <footer><span>02 / 36</span><a href="guide.html#e1">実習ガイド E1　始める前に ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
     </section>
-    <section class="slide handoff" data-note="遠隔操作とクラウドの行を順に選び、最後に読める見出しを比べます。PC にだけ保存し、GitHub にはまだ送っていない（未 Push）例です。同じ PC でも別のコピーを選べば内容は異なります。">
-      <small>補足教材　／　第 2〜4 回</small>
-      <h2>スマホから同じ指示を送ると？</h2>
-      <p class="lead">模式図　新しい見出しを PC にだけ保存しました。経路を選んで比べます。</p>
-      <div class="handoff-paths" role="group" aria-label="スマホからの依頼先">
-        <button class="handoff-path" aria-pressed="true" data-detail="PC を起動して接続し、保存したフォルダを開きます。GitHub に送る前の変更も読めます。">
-          <strong>遠隔操作</strong><span>スマホで指示</span><i aria-hidden="true">→</i><span>手元の PC</span><i aria-hidden="true">→</i><span>今日のおみくじ</span>
-        </button>
-        <button class="handoff-path" aria-pressed="false" data-detail="PC は停止できます。GitHub から取得したコピーには、PC だけに保存した変更は含まれません。">
-          <strong>クラウド</strong><span>スマホで指示</span><i aria-hidden="true">→</i><span>GitHub のコピー</span><i aria-hidden="true">→</i><span>おみくじアプリ</span>
-        </button>
-      </div>
-      <p class="handoff-detail" aria-live="polite">PC を起動して接続し、保存したフォルダを開きます。GitHub に送る前の変更も読めます。</p>
-      <p class="handoff-summary">編集前に、作業場所と今の見出しを読んでもらいます。</p>
-      <footer><span>03 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    <section class="slide" data-note="タブと本文は最初は同じ文字です。タブ名も直すのか、依頼者に確認してから選びます。">
+      <small>補足教材　／　第 2〜4 回　　受け取るもの</small>
+      <h2>「見出し」は画面のどこ？</h2>
+      <p class="lead">変更するのは 1 か所。ブラウザの上端と、ページの中を見比べます。</p>
+      <div class="pair"><div><div class="screen"><div>タブ名　おみくじアプリ</div><strong>おみくじアプリ</strong><p>まだ引いていません</p></div></div><div><dl><dt>タブ名　title</dt><dd>「おみくじアプリ」のまま</dd><dt>本文の見出し　h1</dt><dd>「今日のおみくじ」に変更</dd><dt>抽選の仕組み</dt><dd>今までどおり 2 回引ける</dd></dl></div></div>
+      <p class="takeaway">同じ文字でも役割が違います。まとめて置き換えないようにします。</p>
+      <footer><span>03 / 36</span><a href="guide.html#e2">実習ガイド E2　受け取るもの ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
     </section>
-    <section class="slide" data-note="2026 年 12 月 27 日確認。Chat と Work は統合が進んでいます。Gemini のリポジトリ取り込みは自動同期しません。タスクで使う機能ごとに権限を点検します。">
-      <small>補足教材　／　第 2〜4 回</small>
-      <h2>相談とファイル作成を使い分ける</h2>
-      <table>
-        <thead>
-          <tr><th scope="col">使い方</th><th scope="col">渡すもの</th><th scope="col">どこで確認するか</th></tr>
-        </thead>
+    <section class="slide" data-note="第 2 回の依頼を練る段階です。次の 2 枚と依頼の前半をそろえ、許可した範囲の違いを聞きます。">
+      <small>補足教材　／　第 2〜4 回　　受け取るもの</small>
+      <h2>相談したら、もう直った？</h2>
+      <p class="lead">「おみくじの見出しを『今日のおみくじ』に変えたい」</p>
+      <div class="pair"><div><div class="speech">変更の手順だけ教えてください。ファイルは編集しません。</div><p class="speaker">依頼に加える一言</p></div><div><div class="sample"><b>会話に残るもの　／　回答例</b>本文の見出しを探し、<br>その文字だけを変えます。<br>タブ名は変えません。</div></div></div>
+      <p class="takeaway">受け取ったのは手順です。この相談ではファイルを開いていません。</p>
+      <footer><span>04 / 36</span><a href="guide.html#e2">実習ガイド E2　受け取るもの ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="元のファイルを残します。受け取ったファイルは内容を点検してから開きます。">
+      <small>補足教材　／　第 2〜4 回　　受け取るもの</small>
+      <h2>修正版を受け取ると、元も変わる？</h2>
+      <p class="lead">「おみくじの見出しを『今日のおみくじ』に変えたい」</p>
+      <div class="pair"><div><div class="speech">渡した見本から、別のファイルを作ってください。</div><p class="speaker">依頼に加える一言</p></div><div><div class="sample"><b>受け取り欄　／　別のファイル</b><strong>after.html</strong>今日のおみくじ</div></div></div>
+      <p class="origin">元のフォルダ　／　before.html　　おみくじアプリ</p>
+      <p class="takeaway">新しいファイルを保存しても、元のファイルはそのままです。</p>
+      <footer><span>05 / 36</span><a href="guide.html#e2">実習ガイド E2　受け取るもの ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="回答だけでは編集したことは分かりません。差分は修正前と後の違いです。細かい記号は 24 枚目で扱います。">
+      <small>補足教材　／　第 2〜4 回　　受け取るもの</small>
+      <h2>直接編集した証拠はどこにある？</h2>
+      <p class="lead">「おみくじの見出しを『今日のおみくじ』に変えたい」</p>
+      <div class="speech narrow">練習用フォルダの index.html を直接編集してください。</div>
+      <p class="lead">指定したフォルダで見る差分（変更前と変更後の違い）</p>
+      <div class="delta"><span>− &lt;h1 class="title"&gt;<b>おみくじアプリ</b>&lt;/h1&gt;</span><span>＋ &lt;h1 class="title"&gt;<b>今日のおみくじ</b>&lt;/h1&gt;</span></div>
+      <p class="takeaway">回答や別ファイルではなく、指定したコピーで確かめます。動作の確認はこれからです。</p>
+      <footer><span>06 / 36</span><a href="guide.html#e2">実習ガイド E2　受け取るもの ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="ここでは保存だけで止めます。コミットしても Push していない場合も、GitHub から別に取得した側には届きません。実際には送信しません。">
+      <small>補足教材　／　第 2〜4 回　　読めるコピー</small>
+      <h2>保存したのに、なぜ別の場所では古い？</h2>
+      <p class="lead">GitHub はファイルと変更の履歴を共有する場所です。次の 3 つは別の操作です。</p>
+      <ol class="track"><li><strong>保存</strong>PC のファイルに<br>書き込む</li><li><strong>コミット</strong>手元の履歴に<br>変更を記録する</li><li><strong>Push（プッシュ）</strong>記録した変更を<br>GitHub に送る</li></ol>
+      <p>ブランチは、作業ごとに分けた履歴です。ここでは同じブランチを比べます。</p>
+      <p class="takeaway">今回は PC にだけ保存。GitHub には元の見出しが残ります。</p>
+      <footer><span>07 / 36</span><a href="guide.html#e3">実習ガイド E3　読めるコピー ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="線を指でたどります。実行場所とはファイルを開いて編集する場所で、AI モデルが計算する場所とは限りません。">
+      <small>補足教材　／　第 2〜4 回　　読めるコピー</small>
+      <h2>スマホは指示役。ファイルを開くのは？</h2>
+      <p class="lead">模式図　スマホは同じでも、実行場所（ファイルを開いて編集する場所）を選べます。</p>
+      <div class="fork"><b>スマホで指示</b><span>遠隔操作</span><strong>手元の PC</strong><span>クラウドに依頼</span><strong>クラウドの作業場所</strong><i>GitHub から<br>別に取得</i></div>
+      <p class="takeaway">この例では自動同期も添付もなし。編集結果は、ファイルを開いた場所に残ります。</p>
+      <footer><span>08 / 36</span><a href="guide.html#e3">実習ガイド E3　読めるコピー ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="遠隔の経路を選び、何を読み、どこに残すか聞きます。電源オンは接続もできる前提です。">
+      <small>補足教材　／　第 2〜4 回　　読めるコピー</small>
+      <h2>PC にだけある見出しを、遠隔で読める？</h2>
+      <p class="lead">電源をオン、手元だけの変更を「あり」にします。遠隔操作でどの見出しが読めるでしょう？</p>
+      <div class="path-lab" data-case="9"></div>
+      <div class="on-paper"><table>
+        <thead><tr><th scope="col">電源</th><th scope="col">PC だけの変更</th><th scope="col">遠隔で読む行</th><th scope="col">クラウドで読む行</th></tr></thead>
         <tbody>
-          <tr><th scope="row">ChatGPT の Chat</th><td>架空の見出しと目的</td><td>会話に返った文案</td></tr>
-          <tr><th scope="row">ChatGPT の Work 機能</th><td>許可した資料と作業の範囲</td><td>クラウドで作ったファイル</td></tr>
-          <tr><th scope="row">Gemini のチャット</th><td>架空の例や読み込んだ版</td><td>回答と元の資料</td></tr>
-          <tr><th scope="row">Gemini Task</th><td>作業の条件と必要な資料</td><td>タスクの履歴と成果物</td></tr>
+          <tr><th scope="row">オン</th><td>あり</td><td>今日のおみくじ</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オフ</th><td>あり</td><td>接続不可</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オン</th><td>なし</td><td>おみくじアプリ</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オフ</th><td>なし</td><td>接続不可</td><td>おみくじアプリ</td></tr>
+        </tbody>
+      </table><p>編集先：遠隔なら PC、クラウドなら GitHub から取得した別のコピー。同期なし。</p></div>
+      <p class="takeaway">変更を保存した PC に接続し、同じフォルダを開けば、手元だけの変更も読めます。</p>
+      <footer><span>09 / 36</span><a href="guide.html#e3">実習ガイド E3　読めるコピー ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="手元の変更を残したまま、経路だけを切り替えます。クラウドの変更は自動では PC に戻りません。">
+      <small>補足教材　／　第 2〜4 回　　読めるコピー</small>
+      <h2>同じスマホで、クラウドに頼むと？</h2>
+      <p class="lead">電源はオン、手元だけの変更は「あり」。GitHub から別のコピーを取ると、どちらの見出し？</p>
+      <div class="path-lab" data-case="10"></div>
+      <div class="on-paper"><table>
+        <thead><tr><th scope="col">電源</th><th scope="col">PC だけの変更</th><th scope="col">遠隔で読む行</th><th scope="col">クラウドで読む行</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">オン</th><td>あり</td><td>今日のおみくじ</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オフ</th><td>あり</td><td>接続不可</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オン</th><td>なし</td><td>おみくじアプリ</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オフ</th><td>なし</td><td>接続不可</td><td>おみくじアプリ</td></tr>
+        </tbody>
+      </table><p>編集先：遠隔なら PC、クラウドなら GitHub から取得した別のコピー。同期なし。</p></div>
+      <p class="takeaway">GitHub に送っていない変更は、このクラウドのコピーに含まれません。</p>
+      <footer><span>10 / 36</span><a href="guide.html#e3">実習ガイド E3　読めるコピー ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="作業できるか、手元の新しい行を読めるかを分けて聞きます。実際の電源操作は不要です。">
+      <small>補足教材　／　第 2〜4 回　　読めるコピー</small>
+      <h2>PC の電源を切ったら？</h2>
+      <p class="lead">電源を切り替えて、遠隔操作とクラウドの両方を試しましょう。</p>
+      <div class="path-lab" data-case="11"></div>
+      <div class="on-paper"><table>
+        <thead><tr><th scope="col">電源</th><th scope="col">PC だけの変更</th><th scope="col">遠隔で読む行</th><th scope="col">クラウドで読む行</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">オン</th><td>あり</td><td>今日のおみくじ</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オフ</th><td>あり</td><td>接続不可</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オン</th><td>なし</td><td>おみくじアプリ</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オフ</th><td>なし</td><td>接続不可</td><td>おみくじアプリ</td></tr>
+        </tbody>
+      </table><p>編集先：遠隔なら PC、クラウドなら GitHub から取得した別のコピー。同期なし。</p></div>
+      <p class="takeaway">PC がオフでもクラウドは動きますが、PC にだけある行は読めません。</p>
+      <footer><span>11 / 36</span><a href="guide.html#e3">実習ガイド E3　読めるコピー ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="4 通りの条件で読めた行を E3 に記録します。同期ありの場合まで一般化しません。">
+      <small>補足教材　／　第 2〜4 回　　読めるコピー</small>
+      <h2>手元だけの変更がなければ？</h2>
+      <p class="lead">変更なしで電源を切り替えます。次に、手元だけの変更を加えて比べます。</p>
+      <div class="path-lab" data-case="12"></div>
+      <div class="on-paper"><table>
+        <thead><tr><th scope="col">電源</th><th scope="col">PC だけの変更</th><th scope="col">遠隔で読む行</th><th scope="col">クラウドで読む行</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">オン</th><td>あり</td><td>今日のおみくじ</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オフ</th><td>あり</td><td>接続不可</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オン</th><td>なし</td><td>おみくじアプリ</td><td>おみくじアプリ</td></tr>
+          <tr><th scope="row">オフ</th><td>なし</td><td>接続不可</td><td>おみくじアプリ</td></tr>
+        </tbody>
+      </table><p>編集先：遠隔なら PC、クラウドなら GitHub から取得した別のコピー。同期なし。</p></div>
+      <p class="takeaway">同じ見出しを読めても、編集結果が残る場所は別です。</p>
+      <footer><span>12 / 36</span><a href="guide.html#e3">実習ガイド E3　読めるコピー ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="分岐は上から順に見ます。個人契約や権限追加で制約を回避しません。スマホでも使える画面と許可の両方が必要です。">
+      <small>補足教材　／　第 2〜4 回　　始める前に</small>
+      <h2>この端末で使える方法を絞ろう</h2>
+      <div class="branch"><div><b>端末と送信の許可はある？</b><span>不明 →</span>29　接続せずに差分を読む</div><div><b>予算・利用枠と管理者設定は合う？</b><span>いいえ →</span>28　許可された手作業だけで試す</div><div><b>PC の練習用コピーを開ける？</b><span>はい →</span>15　直接編集 ／ 16　スマホで遠隔操作</div><div><b>クラウドと教材の GitHub 接続は可能？</b><span>はい →</span>17　取得する版を選んで作業する</div></div>
+      <p class="takeaway">どちらのコピーにも届かなければ、相談か別ファイルで試します。保存もできなければ閲覧へ。</p>
+      <footer><span>13 / 36</span><a href="guide.html#e1">実習ガイド E1　始める前に ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="Chat と Work は統合が進んでいます。タブ名でなく受け取りたいものを先に決めます。今回はブラウザ操作や外部アプリの連携は不要です。">
+      <small>補足教材　／　第 2〜4 回　　方法を選ぶ</small>
+      <h2>相談とファイル作成、どこから始める？</h2>
+      <p class="lead">2026 年 12 月 28 日に公式資料を確認。提供条件と手順は <a href="guide.html#e4">実習ガイド E4</a> へ。</p>
+      <table>
+        <thead><tr><th scope="col">使える場合の例</th><th scope="col">相談なら</th><th scope="col">確認表をファイルにするなら</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ChatGPT</th><td>Chat で案を読む</td><td>Work があれば選ぶ。統合後は同じ会話で依頼し、成果物を開く</td></tr>
+          <tr><th scope="row">Gemini</th><td>会話で案を読む</td><td>Task で一度だけ作成を頼み、タスクの履歴から回収する</td></tr>
         </tbody>
       </table>
-      <p class="takeaway">ファイルを受け取ったら、手元の版と比べます。<a href="guide.html#chat">利用条件と出典</a></p>
-      <footer><span>04 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+      <p>Gemini の Task は、職場・学校のアカウントでは使えません。</p>
+      <p class="takeaway">使えない場合は回答を自分で表にまとめます。個人契約への切り替えは不要です。</p>
+      <footer><span>14 / 36</span><a href="guide.html#e4">実習ガイド E4　方法を選ぶ ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
     </section>
-    <section class="slide" data-note="練習用リポジトリを接続する例です。Remote Agents は手元とは別に権限を確認します。Request Review でも読み取り専用にはなりません。必要な制限を設定できなければ差分を読む練習に切り替えます。">
-      <small>補足教材　／　第 2〜4 回</small>
-      <h2>ファイルを編集する場所を選ぶ</h2>
+    <section class="slide" data-note="導入の前に利用許可を確認します。上位フォルダごとではなく、練習用のフォルダだけを開きます。">
+      <small>補足教材　／　第 2〜4 回　　方法を選ぶ</small>
+      <h2>手元のフォルダを直接開くには？</h2>
+      <p class="lead">2026 年 12 月 28 日に公式資料を確認。提供条件と手順は <a href="guide.html#e4">実習ガイド E4</a> へ。</p>
       <table>
-        <thead>
-          <tr><th scope="col">作業場所</th><th scope="col">製品での選択例</th><th scope="col">開くもの</th></tr>
-        </thead>
+        <thead><tr><th scope="col">手元で編集する例</th><th scope="col">開く場所</th><th scope="col">目印</th></tr></thead>
         <tbody>
-          <tr><th scope="row">手元の PC</th><td>Codex ローカル<br>Antigravity App（This Computer）</td><td>練習用フォルダ</td></tr>
-          <tr><th scope="row">遠隔操作する PC</th><td>Antigravity Remote Control</td><td>起動中の PC の作業画面</td></tr>
-          <tr><th scope="row">クラウド</th><td>Codex Cloud<br>Antigravity Remote Agents</td><td>対象ブランチから取得した別のコピー</td></tr>
+          <tr><th scope="row">Codex ローカル</th><td>デスクトップアプリの Codex</td><td>練習用のフォルダ名と場所</td></tr>
+          <tr><th scope="row">Antigravity ローカル</th><td>アプリのプロジェクト</td><td>This Computer とフォルダ名</td></tr>
         </tbody>
       </table>
-      <p class="takeaway">権限を絞り、まず読み取りだけを頼みます。<a href="guide.html#edit">環境別の手順</a></p>
-      <footer><span>05 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+      <p class="origin">手元の PC　→　練習用フォルダ　→　index.html</p>
+      <p class="takeaway">取得済みのコピーを直すだけなら、開発用 AI と GitHub を連携する必要はありません。</p>
+      <footer><span>15 / 36</span><a href="guide.html#e4">実習ガイド E4　方法を選ぶ ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
     </section>
-    <section class="slide" data-note="変更前と変更後を交互に選び、タブ名が変わらないことを示します。模型は実際のファイルを編集しません。実習 A では抽選を 2 回試し、実習 B と閲覧だけの場合は抽選を未確認と記録します。">
-      <small>補足教材　／　第 2〜4 回</small>
-      <h2>見出し以外も変わっていないか</h2>
-      <p class="lead">操作模型　変更前と変更後の行を選び、タブ名とページの見出しを比べます。</p>
-      <div class="comparison">
-        <div class="diff" role="group" aria-label="表示する版">
-          <button aria-pressed="true">− 変更前<code>&lt;h1 class="title"&gt;<b>おみくじアプリ</b>&lt;/h1&gt;</code></button>
-          <button aria-pressed="false">＋ 変更後<code>&lt;h1 class="title"&gt;<b>今日のおみくじ</b>&lt;/h1&gt;</code></button>
+    <section class="slide" data-note="本人の端末以外とは接続しません。組織で無効なら管理者に相談します。PC のスリープでも操作できなくなることがあります。">
+      <small>補足教材　／　第 2〜4 回　　方法を選ぶ</small>
+      <h2>スマホから、あの PC を使うには？</h2>
+      <p class="lead">2026 年 12 月 28 日に公式資料を確認。提供条件と手順は <a href="guide.html#e4">実習ガイド E4</a> へ。</p>
+      <p><strong>Antigravity Remote Control</strong>　許可された PC を遠隔操作する例</p>
+      <ol class="track"><li><strong>PC で準備</strong>起動と通信を確認。<br>遠隔操作を有効にする</li><li><strong>スマホで接続</strong>本人の端末だけを接続。<br>PC 名とフォルダを照合</li><li><strong>PC で回収</strong>差分を残して切断。<br>今回の設定を元に戻す</li></ol>
+      <p class="takeaway">接続用のコードやリンクは投影・共有しません。対象の PC が違えば止めます。</p>
+      <footer><span>16 / 36</span><a href="guide.html#e4">実習ガイド E4　方法を選ぶ ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="Remote Agents の GitHub 接続は確認時点で個人向けです。職場の制限を個人契約で回避しません。クラウドの権限は手元と別に見ます。">
+      <small>補足教材　／　第 2〜4 回　　方法を選ぶ</small>
+      <h2>PC を閉じて、別の場所に頼むには？</h2>
+      <p class="lead">2026 年 12 月 28 日に公式資料を確認。提供条件と手順は <a href="guide.html#e4">実習ガイド E4</a> へ。</p>
+      <table>
+        <thead><tr><th scope="col">クラウドの例</th><th scope="col">依頼を送る前に</th><th scope="col">結果を探す先</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Codex Cloud</th><td>利用できる環境と対象のブランチを照合</td><td>そのタスクの変更一覧</td></tr>
+          <tr><th scope="row">Antigravity Remote Agents</th><td>Remote の対象と権限を確認。GitHub 接続は個人向け</td><td>対象の作業の Review Changes</td></tr>
+        </tbody>
+      </table>
+      <p>通信先と編集権限を確認します。承認を求める設定でも、読み取り専用とは限りません。</p>
+      <p class="takeaway">必要な制限を設定できない場合は、依頼を送らず閲覧に切り替えます。</p>
+      <footer><span>17 / 36</span><a href="guide.html#e4">実習ガイド E4　方法を選ぶ ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="全経路の導入は不要です。スマホで表示ができない場合は差分だけを回収し、未確認を記入して終了します。">
+      <small>補足教材　／　第 2〜4 回　　始める前に</small>
+      <h2>どの実習を始める？</h2>
+      <p class="lead">許可がある範囲で一つ選びます。ページ番号を選ぶと移動できます。</p>
+      <table>
+        <thead><tr><th scope="col">できること</th><th scope="col">選ぶ実習</th><th scope="col">最後に残すもの</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PC で練習用コピーを準備できる</th><td><a href="#slide-19">19　実習 A →</a></td><td>差分と抽選 2 回の結果</td></tr>
+          <tr><th scope="row">スマホで許可済みの作業場所を開ける</th><td><a href="guide.html#e4">E4 で準備</a> → <a href="#slide-21">21 →</a></td><td>差分と確認できた範囲</td></tr>
+          <tr><th scope="row">ファイルを保存・全文比較・表示できる</th><td><a href="#slide-28">28　実習 B →</a></td><td>変更前後のファイル</td></tr>
+          <tr><th scope="row">相談だけ、または閲覧だけ</th><td><a href="#slide-29">29　差分を読む →</a></td><td>文字の違いと未確認点</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">実物を開けなければ、表示と抽選は「未確認」です。相談を終えるときは <a href="#slide-33">33 へ →</a></p>
+      <footer><span>18 / 36</span><a href="guide.html#e1">実習ガイド E1　始める前に ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="初参加の方は E5 の取得手順から始めます。既存の作業に触れず、固定版から新しいブランチを用意します。Git がなければ実習 B へ。">
+      <small>補足教材　／　第 2〜4 回　　実習 A　準備</small>
+      <h2>練習用のファイルはどれ？</h2>
+      <p class="lead">実習 A　許可された別フォルダに、デモの固定版から作業用のコピーを用意します。</p>
+      <div class="pair"><div><pre class="tree">練習用のフォルダ
+├─ <b>index.html</b>　← 見出し
+├─ style.css　    見た目
+├─ script.js　    抽選
+└─ meeting-room/　別の教材</pre></div><div><div class="sample"><b>今回の作業場所</b>元の版　<b>277205a</b> で始まる ID<br>ブランチ　<b>practice-title</b><br><br><a href="guide.html#e5">E5　コピーの準備手順 →</a></div></div></div>
+      <p class="takeaway">開くのは直下の index.html です。コピーを準備できなければ <a href="#slide-28">実習 B へ →</a></p>
+      <footer><span>19 / 36</span><a href="guide.html#e5">実習ガイド E5　実習 A　準備 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="Codex は実演の一例です。導入やログインの画面は共有しません。別の許可済みの編集環境でも同じ判定を使います。">
+      <small>補足教材　／　第 2〜4 回　　実習 A　準備</small>
+      <h2>手元で編集する準備はできた？</h2>
+      <p class="lead">実習 A　まず <a href="guide.html#identify">E5 の手順 2</a> で取得元、版、作業中の変更を自分で照合。違えば開きません。</p>
+      <ol class="track"><li><strong>利用条件を見る</strong>契約・利用枠を確認。<br>導入済みなら再利用</li><li><strong>ログインする</strong>許可済みのアカウントで<br>Codex を選ぶ</li><li><strong>作業先を選ぶ</strong>この PC で 19 の<br>練習用フォルダを開く</li></ol>
+      <p><a href="guide.html#e4">公式の導入元と設定手順</a>で、使う方法だけを確認します。</p>
+      <p class="takeaway">親フォルダや業務用のフォルダは開きません。まず、読み取りだけを許可します。</p>
+      <footer><span>20 / 36</span><a href="guide.html#e5">実習ガイド E5　実習 A　準備 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="ID はコミットした版の目印です。自分のエディターで未保存の変更も確認します。読み取り依頼と技術的な権限設定は別です。">
+      <small>補足教材　／　第 2〜4 回　　実習 A　準備</small>
+      <h2>まだ編集せず、版を照合しよう</h2>
+      <p class="lead">実習 A　<a href="guide.html#e5">読み取り用の依頼文</a> を使い、回答を自分の画面と比べます。</p>
+      <table>
+        <thead><tr><th scope="col">確認するもの</th><th scope="col">練習用コピーで期待する表示</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">作業場所と取得元</th><td>選んだ場所 ／ github-ai-workshop-demo</td></tr>
+          <tr><th scope="row">ブランチとコミット ID</th><td>PC は practice-title、遠隔・クラウドは指定のもの<br>元の版は 277205a で始まる ID を全桁照合</td></tr>
+          <tr><th scope="row">自分の未保存・未コミットの変更</th><td>どちらもなし</td></tr>
+          <tr><th scope="row">直下の index.html の見出し</th><td>おみくじアプリ</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">どれかが違う、または確認できないときは止めます。既存の変更は消しません。</p>
+      <footer><span>21 / 36</span><a href="guide.html#e5">実習ガイド E5　実習 A　準備 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="許可された練習用ファイルだけを開きます。プレビューを起動した人は、後で停止できるように場所を記録します。">
+      <small>補足教材　／　第 2〜4 回　　実習 A　準備</small>
+      <h2>元の版では、もう一度引ける？</h2>
+      <p class="lead">実習 A　変更前の基準を残します。同じフォルダの index.html をブラウザで開きます。</p>
+      <div class="pair"><div><div class="screen"><div>タブ名　おみくじアプリ</div><strong>おみくじアプリ</strong><p>まだ引いていません</p></div></div><div><ol><li>タブと本文の文字を控えます。</li><li>「おみくじを引く」を押し、結果を待ちます。</li><li>「もう一度引く」を押し、2 回目の結果も確かめます。</li></ol></div></div>
+      <p class="takeaway">元から動かなければ、編集前に <a href="guide.html#e8">表示元とファイルを確認</a>。この図では抽選できません。</p>
+      <footer><span>22 / 36</span><a href="guide.html#e5">実習ガイド E5　実習 A　準備 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="許可を広げる前に、対象のファイルと変更範囲を再確認します。依頼文と関係のない設定変更やコマンドは認めません。">
+      <small>補足教材　／　第 2〜4 回　　実習 A　編集と確認</small>
+      <h2>どこまで編集を頼む？</h2>
+      <p class="lead">実習 A　版が一致したら、練習用のファイル 1 件の編集だけを許可します。</p>
+      <blockquote>直下の index.html の h1「おみくじアプリ」だけを<br>「今日のおみくじ」に変えてください。<br>タブ名と抽選処理は維持し、変更した行を示してください。<br>コミット、Push、PR 作成、公開はしません。</blockquote>
+      <p class="takeaway"><a href="guide.html#e6">E6 の依頼文を使う</a>　変更を確認してから、自分で画面を開きます。</p>
+      <footer><span>23 / 36</span><a href="guide.html#e6">実習ガイド E6　実習 A　編集と確認 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="変更ファイルの一覧で新規ファイルも確認します。抜粋だけでなく全体を見て、タブ名の変更や不要な通信が加わっていないことを確認します。">
+      <small>補足教材　／　第 2〜4 回　　実習 A　編集と確認</small>
+      <h2>変更は本当に 1 行だけ？</h2>
+      <p class="lead">実習 A　変更ファイルの一覧を開き、直下の index.html だけか確かめます。</p>
+      <div class="delta"><span>− &lt;h1 class="title"&gt;<b>おみくじアプリ</b>&lt;/h1&gt;</span><span>＋ &lt;h1 class="title"&gt;<b>今日のおみくじ</b>&lt;/h1&gt;</span></div>
+      <p>「−」が変更前、「＋」が変更後。同じ行の文字を入れ替えた例です。<br>class（見た目の指定に使う名前）、タブ名、抽選処理に変更はありませんか。</p>
+      <p class="takeaway">ほかの行やファイルも変わっていたら、まだ開かずに <a href="#slide-32">32 へ →</a></p>
+      <footer><span>24 / 36</span><a href="guide.html#e6">実習ガイド E6　実習 A　編集と確認 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="模型で変更前後を選んだら、実際に変更した版を別のタブで開き、タブ名と見出しを指してもらいます。">
+      <small>補足教材　／　第 2〜4 回　　実習 A　編集と確認</small>
+      <h2>どこが変わり、どこが残る？</h2>
+      <p class="lead">操作模型　行を選んで予想を確かめたら、実際に編集したファイルを開き直します。</p>
+      <div class="comparison"><div class="diff" role="group" aria-label="表示する版"><button aria-pressed="true">− 変更前<code>&lt;h1 class="title"&gt;<b>おみくじアプリ</b>&lt;/h1&gt;</code></button><button aria-pressed="false">＋ 変更後<code>&lt;h1 class="title"&gt;<b>今日のおみくじ</b>&lt;/h1&gt;</code></button></div><div class="preview"><span>タブ名　おみくじアプリ</span><strong aria-live="polite">おみくじアプリ</strong></div></div>
+      <p class="takeaway">実物でも本文は「今日のおみくじ」、タブ名は「おみくじアプリ」。古ければ <a href="#slide-30">30 へ →</a></p>
+      <footer><span>25 / 36</span><a href="guide.html#e6">実習ガイド E6　実習 A　編集と確認 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="抽選中の時間や運勢の違いで判定しません。動きを抑えた場合はすぐに結果が出ることがあります。">
+      <small>補足教材　／　第 2〜4 回　　実習 A　編集と確認</small>
+      <h2>同じ運勢が続いたら失敗？</h2>
+      <p class="lead">実習 A　修正版のブラウザで 2 回引きます。下の表示は一例です。</p>
+      <ol class="track"><li><strong>初期画面</strong>まだ引いていません<br>「おみくじを引く」を押す</li><li><strong>1 回目の結果</strong>例：大吉<br>「もう一度引く」を押す</li><li><strong>2 回目の結果</strong>例：大吉<br>もう一度押せる状態</li></ol>
+      <p class="takeaway">毎回結果が出て、再び操作できれば合格。同じ運勢が続いても構いません。</p>
+      <footer><span>26 / 36</span><a href="guide.html#e6">実習ガイド E6　実習 A　編集と確認 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="元のコミット ID と編集後の差分を組にします。画面を開けなかった方は未確認の項目を残してから終了へ進みます。">
+      <small>補足教材　／　第 2〜4 回　　実習 A　編集と確認</small>
+      <h2>別の人も同じ版を確かめられる？</h2>
+      <p class="lead">実習 A　<a href="guide.html#e6">記録欄</a> に自分の結果を残します。下は、2 回目をまだ試していない記入例です。</p>
+      <table>
+        <thead><tr><th scope="col">記録すること</th><th scope="col">記入例（架空）</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">場所と版</th><td>PC の練習用コピー ／ practice-title ／ 277205a</td></tr>
+          <tr><th scope="row">元からの差分</th><td>合格　index.html の見出しだけ変更。差分を添付</td></tr>
+          <tr><th scope="row">表示と初回抽選</th><td>合格　本文は新しい見出し、タブ名は元のまま。結果が出た</td></tr>
+          <tr><th scope="row">2 回目の抽選</th><td>未確認　再抽選前に中断。全体の判断は保留</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">合格・不合格・未確認を分けます。記録したら <a href="#slide-33">33　終了へ →</a></p>
+      <footer><span>27 / 36</span><a href="guide.html#e6">実習ガイド E6　実習 A　編集と確認 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="実習 B は Git を使いません。テキストエディターで 2 ファイルを全文比較します。保存や表示が難しい場合は次のページへ。">
+      <small>補足教材　／　第 2〜4 回　　ファイルと閲覧</small>
+      <h2>ファイルだけなら、どこまで試せる？</h2>
+      <p class="lead">実習 B　<a href="guide.html#e7">3 行の見本</a> を空の練習用フォルダに保存。元を残し、別名で作成します。</p>
+      <div class="pair"><div><div class="sample"><b>before.html　／　元のまま</b><div class="screen"><div>タブ名　おみくじアプリ</div><strong>おみくじアプリ</strong><p></p></div></div></div><div><div class="sample"><b>after.html　／　見出しだけ変更</b><div class="screen"><div>タブ名　おみくじアプリ</div><strong>今日のおみくじ</strong><p></p></div></div></div></div>
+      <p>全文を比べてから両方を開きます。見出しが古ければ <a href="#slide-30">30 へ →</a></p>
+      <p class="takeaway">タブ名が同じか確認。抽選機能がないため、抽選は未確認です。<a href="#slide-33">33　終了へ →</a></p>
+      <footer><span>28 / 36</span><a href="guide.html#e7">実習ガイド E7　ファイルと閲覧 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="紙でも変更された文字だけに印を付けてもらいます。必要な情報がないことと、不合格とは違います。">
+      <small>補足教材　／　第 2〜4 回　　ファイルと閲覧</small>
+      <h2>この 2 行から言えることは？</h2>
+      <p class="lead">閲覧だけの練習　違いに印を付け、下から確かめられることを選んでください。</p>
+      <div class="delta"><span>− &lt;h1 class="title"&gt;<b>おみくじアプリ</b>&lt;/h1&gt;</span><span>＋ &lt;h1 class="title"&gt;<b>今日のおみくじ</b>&lt;/h1&gt;</span></div>
+      <div class="explore"><div class="choices" role="group" aria-label="抜粋で確認できること"><button type="button" aria-pressed="false" data-answer="確認できます。「今日の」が加わり、末尾の「アプリ」がなくなりました。">見出しの文字</button><button type="button" aria-pressed="false" data-answer="抜粋だけでは、ほかの行やファイルの変更は分かりません。">ほかの変更はない</button><button type="button" aria-pressed="false" data-answer="実物を開いていないので、表示と抽選はどちらも未確認です。">抽選が動いた</button></div><p role="status">判断材料はこの抜粋だけです。実物で試していないことは「未確認」と記録します。</p><ul class="on-paper"><li>見出しの文字：確認できます。「今日の」が加わり、末尾の「アプリ」がなくなりました。</li><li>ほかの変更はない：抜粋だけでは、ほかの行やファイルの変更は分かりません。</li><li>抽選が動いた：実物を開いていないので、表示と抽選はどちらも未確認です。</li></ul></div>
+      <p class="takeaway">未接続なら停止・解除は不要です。<a href="#slide-35">35　引き継ぎ例 →</a>　途中まで接続した人は <a href="#slide-33">33 へ →</a></p>
+      <footer><span>29 / 36</span><a href="guide.html#e7">実習ガイド E7　ファイルと閲覧 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="模型で元のコピーを選びます。実物でも、タブを再読み込みする前に場所を確認してもらいます。">
+      <small>補足教材　／　第 2〜4 回　　困ったとき</small>
+      <h2>開き直しても、見出しが古いのはなぜ？</h2>
+      <p class="lead">操作模型　保存したのは「練習用」です。開く場所を変えてみましょう。</p>
+      <div class="pair" id="copies">
+        <div class="choices" role="group" aria-label="表示するコピー">
+          <button aria-pressed="true">元のコピー ／ index.html</button>
+          <button aria-pressed="false">練習用 ／ index.html</button>
         </div>
-        <div class="preview"><span>タブ名　おみくじアプリ</span><strong aria-live="polite">おみくじアプリ</strong></div>
+        <div class="screen" role="status" aria-atomic="true">
+          <div>タブ名　おみくじアプリ</div><strong>おみくじアプリ</strong><p>表示した場所：元のコピー</p>
+        </div>
       </div>
-      <p class="takeaway">変わるのは見出しだけ。タブ名は「おみくじアプリ」のままです。<br>抽選は実物で 2 回試します。差分やファイルだけなら「未確認」です。</p>
-      <footer><span>06 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+      <p>実物では保存先 → ブランチまたはファイル名 → 表示元の順に照合します。</p>
+      <p class="takeaway">「今日のおみくじ」は練習用だけです。表示確認に戻る：<a href="#slide-25">A は 25 →</a>　<a href="#slide-28">B は 28 →</a></p>
+      <footer><span>30 / 36</span><a href="guide.html#e8">実習ガイド E8　困ったとき ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
     </section>
-    <section class="slide" data-note="セッションを閉じても、遠隔の処理や連携が残る場合があります。個人用の練習接続だけを確認し、共有設定は管理者に相談します。">
-      <small>補足教材　／　第 2〜4 回</small>
-      <h2>次の人が同じ版を開けるようにする</h2>
-      <ol>
-        <li>作業場所を記録し、ブランチ名と版、または変更前後のファイル名を添えます。</li>
-        <li>変更したファイルと、試した操作の結果を添えます。</li>
-        <li>差分を回収し、作業を止めて、一時的な接続を解除します。</li>
-      </ol>
-      <p class="takeaway">次は <a href="guide.html#practice">練習手順</a> へ。<a href="../../04/index.html#slide-10">第 4 回</a> では、会議室の申請後に出す案内の修正を別の AI に引き継ぎます。</p>
-      <footer><span>07 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    <section class="slide" data-note="契約を変えたり全リポジトリへのアクセスを許可したりせず、管理者へ確認します。">
+      <small>補足教材　／　第 2〜4 回　　困ったとき</small>
+      <h2>接続できない。どこを調べる？</h2>
+      <p class="lead">症状を選んで、別の原因に対する操作をしていないか確かめます。</p>
+      <div class="explore"><div class="choices" role="group" aria-label="症状"><button type="button" aria-pressed="false" data-answer="アカウントの種類、契約、提供地域、年齢条件、管理者設定を確認します。">機能が見えない</button><button type="button" aria-pressed="false" data-answer="対象の PC 名、電源、スリープ、通信、接続状態を確認します。">遠隔操作が切れた</button><button type="button" aria-pressed="false" data-answer="接続を許可した教材と対象のブランチを確認します。手元だけの変更は届きません。">教材を取得できない</button></div><p role="status">例えば、PC の電源が切れていても、GitHub の権限を増やす必要はありません。</p><ul class="on-paper"><li>機能が見えない：アカウントの種類、契約、提供地域、年齢条件、管理者設定を確認します。</li><li>遠隔操作が切れた：対象の PC 名、電源、スリープ、通信、接続状態を確認します。</li><li>教材を取得できない：接続を許可した教材と対象のブランチを確認します。手元だけの変更は届きません。</li></ul></div>
+      <p class="takeaway">分からないときは再接続を止め、管理者に相談します。<a href="#slide-29">閲覧に切り替える →</a></p>
+      <footer><span>31 / 36</span><a href="guide.html#e8">実習ガイド E8　困ったとき ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="結果を見失っただけか、実際に処理が継続中かを区別します。変更の一括破棄はしません。">
+      <small>補足教材　／　第 2〜4 回　　困ったとき</small>
+      <h2>結果が見つからない。もう一度頼む？</h2>
+      <p class="lead">同じ依頼を重ねず、まず対象のアカウントと処理の状態を確かめます。</p>
+      <table>
+        <thead><tr><th scope="col">頼んだこと</th><th scope="col">探す場所</th><th scope="col">確認するもの</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ファイル作成</th><td>元の会話・タスクの履歴</td><td>受取欄と保存したファイル名</td></tr>
+          <tr><th scope="row">手元の編集・遠隔操作</th><td>対象の PC</td><td>フォルダ、ブランチ、変更一覧</td></tr>
+          <tr><th scope="row">クラウドの編集</th><td>対象の作業の履歴</td><td>取得した版、変更一覧、テスト結果</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">余計な変更があれば止めて差分を保全します。元を消さず、必要なら別のコピーで再開します。</p>
+      <footer><span>32 / 36</span><a href="guide.html#e8">実習ガイド E8　困ったとき ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="接続を解除する前に成果を回収します。今回プレビューを起動していない場合は停止作業は不要です。">
+      <small>補足教材　／　第 2〜4 回　　終了と解除</small>
+      <h2>画面を閉じたら、作業も止まる？</h2>
+      <p class="lead">実際に使ったものだけを確かめます。クラウドでは画面を閉じた後も作業が続く場合があります。</p>
+      <ol class="track"><li><strong>止める</strong>実行中なら停止。<br>プレビューも終了</li><li><strong>状態を見る</strong>同じ作業の履歴で<br>完了・停止を確認</li><li><strong>回収する</strong>差分・ファイル・結果を<br>許可された場所に保存</li></ol>
+      <p>中断した操作や、結果を回収できなかった項目には「未確認」と書きます。</p>
+      <p class="takeaway">停止と保存は別々に確認します。<a href="guide.html#e9">E9　使った方法ごとの終了手順 →</a></p>
+      <footer><span>33 / 36</span><a href="guide.html#e9">実習ガイド E9　終了と解除 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="既存の共有設定は変えません。権限の解除と、作成したファイルの処分は別に判断します。">
+      <small>補足教材　／　第 2〜4 回　　終了と解除</small>
+      <h2>どの接続を元に戻す？</h2>
+      <p class="lead">最初の状態と比べ、今回の練習のために追加したものだけを対象にします。</p>
+      <table>
+        <thead><tr><th scope="col">確認する場所</th><th scope="col">終了時の操作</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">スマホと PC</th><td>遠隔操作を切断し、今回オンにした PC 側の設定をオフにする</td></tr>
+          <tr><th scope="row">AI サービス</th><td>自分で追加した練習用の連携を解除し、接続一覧を見直す</td></tr>
+          <tr><th scope="row">GitHub</th><td>アプリの対象と本人が許可した連携を別々に確認する</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">追加していなければ「該当なし」。共有の接続は自分で外さず、管理者に確認します。</p>
+      <footer><span>34 / 36</span><a href="guide.html#e9">実習ガイド E9　終了と解除 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="講師の使い分けの一例です。製品の優劣や性能比較ではなく、次の担当に情報が届くかに注目します。">
+      <small>補足教材　／　第 2〜4 回　　次の担当へ</small>
+      <h2>講師は、どこで相談から編集に移る？</h2>
+      <p class="lead">講師の事例　ブラウザやスマホで依頼を整理し、PC の開発環境で編集します。</p>
+      <ol class="track"><li><strong>スマホで相談</strong>誰が困るか、どこを<br>変えないかを決める</li><li><strong>PC で編集</strong>場所と版を確認し、<br>差分を見て動かす</li><li><strong>次の人へ</strong>元の版と差分、結果、<br>未確認点を渡す</li></ol>
+      <p><a href="../../04/ai-workspace.html#overview">AI Workspace で講師の作業場所を比べる →</a></p>
+      <p class="takeaway">PC にだけ残る変更は、別のコピーを使う人には見えません。何を渡せるか確認します。</p>
+      <footer><span>35 / 36</span><a href="guide.html#e10">実習ガイド E10　次の担当へ ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="第 4 回の開始版 A で、予約の判定は変えずに案内を改善する想定です。案内を消す条件も伝わったか確認します。実際の予約や投稿はしません。">
+      <small>補足教材　／　第 2〜4 回　　次の担当へ</small>
+      <h2>「申請後の案内を直して」で伝わる？</h2>
+      <p class="lead">第 4 回の会議室予約へ。利用者が申し込んでも、職員が承認するまでは未確定です。</p>
+      <table>
+        <thead><tr><th scope="col">練習版と一緒に渡す条件</th><th scope="col">画面で確かめること</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">申請した直後</th><td>まだ使えないので、職員の承認を待つよう案内する</td></tr>
+          <tr><th scope="row">別の予約と時間が重なったとき</th><td>理由と、取り消して時間を変え再申請する方法を示す</td></tr>
+          <tr><th scope="row">職員が承認した後</th><td>承認を待つ案内を消す</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">予約の判定は変えません。<a href="guide.html#e10">E10　引き継ぎの記入例</a>　<a href="../../04/index.html#slide-10">第 4 回で比べる →</a></p>
+      <footer><span>36 / 36</span><a href="guide.html#e10">実習ガイド E10　次の担当へ ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
     </section>
   </main>
 </div>
 <aside id="notesPanel" hidden aria-label="講師ノート">
-  <button id="notesClose" aria-label="講師ノートを閉じる">閉じる</button>
+  <button id="notesClose" aria-label="閉じる">閉じる</button>
   <strong>講師ノート</strong><p id="notesText"></p>
 </aside>
 <p id="notice" role="status"></p>
@@ -144,7 +466,7 @@
   <h2 id="helpTitle">操作方法</h2>
   <p>左右キーかスワイプで移動。Home で先頭、End で末尾へ。</p>
   <p>O で一覧、N で講師ノートを切り替えます。ノートを開いたまま移動できます。Esc で閉じます。F で全画面（対応端末）、P で印刷できます。</p>
-  <p>3 枚目は依頼先、6 枚目は変更前後の行を選びます。Tab で選び、Enter でも操作できます。</p>
+  <p>9〜12 枚目で電源、変更、経路を選びます。25、29〜31 枚目でも選択肢を試せます。Tab で移動し、Enter で決定します。</p>
   <a href="guide.html">スマホで読める実習ガイドを開く</a>
 </dialog>
 </body>
