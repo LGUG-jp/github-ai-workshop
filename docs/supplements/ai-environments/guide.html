@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI開発環境の選び方と始め方｜実習ガイド</title>
+  <link rel="stylesheet" href="../../assets/supplement.css">
+</head>
+<body>
+<main class="guide">
+  <nav aria-label="教材"><a href="../../index.html">教材一覧</a><a href="index.html">投影用スライド</a><a href="#chat">相談と作業依頼</a><a href="#edit">ファイル編集</a><a href="#practice">実習</a><a href="#stop">終了と解除</a></nav>
+  <h1>AI開発環境の選び方と始め方</h1>
+  <p>最初に所属団体のルールで、利用できる端末、アカウント、サービス、外部へ送ってよい情報を確認します。
+    手元で編集する場合も、入力やファイルの内容を外部に送ることがあります。
+    許可が不明なら、接続やインストールをせず、<a href="#read">差分を読む練習</a>に進みます。</p>
+  <p>ここでは<strong>実行場所</strong>を、ファイルを開いて変更したり、テストを動かしたりする場所と呼びます。
+    スマホから指示を出す場合も、依頼画面で選んだ作業場所を先に確かめます。</p>
+  <table>
+    <thead><tr><th>必要な作業</th><th>方法を一つ選ぶ</th><th>受け取り先</th></tr></thead>
+    <tbody>
+      <tr><th>依頼文を練る</th><td><a href="#chat">会話で相談</a></td><td>回答を読む</td></tr>
+      <tr><th>手元だけの変更を使う</th><td><a href="#local">同じ PC で編集</a>、または<a href="#remote">その PC を遠隔操作</a></td><td>元の作業フォルダ</td></tr>
+      <tr><th>PC を閉じて編集を頼む</th><td><a href="#cloud">クラウドに別のコピーを用意</a></td><td>クラウドの変更一覧</td></tr>
+    </tbody>
+  </table>
+  <p>手元で保存しても、GitHub に送る操作（Push）をしていない変更は、GitHub から取得した別のコピーには含まれません。
+    この比較では、同期や追加の端末接続を使いません。</p>
+
+  <h2 id="chat">相談する、資料を作ってもらう</h2>
+  <p>下の例では GitHub に接続せず、架空の文だけを渡します。
+    依頼例は「おみくじアプリの見出しを『今日のおみくじ』に変えます。動作確認の項目を二つ挙げてください」です。
+    返ってきた案と<a href="#read">確認例</a>を比べます。</p>
+  <h3>ChatGPT の Chat と Work</h3>
+  <p>利用を許可されたアカウントでサインインし、<a href="https://learn.chatgpt.com/docs/pricing">プランと利用枠</a>、組織の管理者が許可した機能を確認します。
+    Chat で案を相談し、Work の機能を使える場合は「確認表をファイルにしてください」と続けます。
+    別のタブがある場合は Work を選びます。
+    <a href="https://learn.chatgpt.com/docs/whats-new/chat-and-work">統合後の画面</a>では同じ会話で依頼でき、対応する推論設定でクラウド上のファイル作成やブラウザ操作を使えます。
+    今回はブラウザ操作も外部アプリも不要です。会話内で成果物を開き、内容を確認してから保存します。</p>
+  <h3>Gemini と Gemini Task</h3>
+  <p>Gemini にログインし、<a href="https://support.google.com/gemini/answer/16275805?hl=en">利用枠と対象機能</a>を確認します。
+    チャットで案を読みます。PC 版で任意の<a href="https://support.google.com/gemini/answer/16176929?hl=en">GitHub 取り込み</a>を使う場合は 18 歳以上、履歴設定、組織では対象契約と管理者の許可が必要です。
+    取り込んだ版は更新に追従しません。</p>
+  <p><a href="https://support.google.com/gemini/answer/17094507?hl=en">Gemini の Task</a> は確認日時点で対象地域の 18 歳以上、個人の Google アカウント、履歴オンが条件です。
+    職場や学校のアカウントでは選べません。業務の制限を個人アカウントで回避しません。
+    許可された練習では入力欄の Task を選び、確認表を一度だけ作るよう頼みます。
+    <a href="https://support.google.com/gemini/answer/18789153?hl=en">遠隔コンピューター</a>で処理する場合、外部ネットワーク接続は初期状態でオフです。
+    今回はオフのまま、連携アプリや手元のブラウザも使わず、タスクの履歴からファイルを開いて回収します。</p>
+
+  <h2 id="edit">練習用ファイルを編集する</h2>
+  <p>導入するのは使うものだけです。
+    OpenAI の場合は組織の Codex 利用許可と<a href="https://learn.chatgpt.com/docs/pricing">プラン</a>、Google の場合は<a href="https://antigravity.google/docs/plans/">対象契約と利用枠</a>を確認します。
+    組織で機能が無効なら、管理者に確認します。共有設定は変更しません。</p>
+  <h3 id="local">手元の PC で作業する</h3>
+  <ul>
+    <li><strong>Codex ローカル</strong>　<a href="https://learn.chatgpt.com/docs/app">デスクトップアプリ</a>を導入し、ログインして Codex を選びます。
+      練習用フォルダを開き、作業場所がこの PC であることを確認します。
+      <a href="https://learn.chatgpt.com/docs/codex/cli">ターミナル版</a>を使う場合は、同じフォルダで起動します。</li>
+    <li><strong>Antigravity ローカル</strong>　<a href="https://antigravity.google/docs/getting-started/">公式の導入手順</a>に従ってアプリを入れ、サインインします。
+      練習用フォルダをプロジェクトに追加し、Local mode で開きます。</li>
+  </ul>
+  <p>どちらも PC を起動したまま使います。取得済みのフォルダを編集するだけなら、開発用 AI と GitHub の連携は不要です。
+    変更後は同じフォルダで差分を見て、<a href="../web-app-preview/index.html">Web 補足の表示手順</a>に沿って画面を開きます。</p>
+  <h3 id="remote">スマホで手元の PC を操作する</h3>
+  <p><a href="https://antigravity.google/docs/remote-control/">Antigravity Remote Control</a> は対象の個人アカウント、または管理者が有効にした職場アカウントで使います。
+    許可済みの PC のアプリで Settings → System → Environments から Remote Control を有効にします。
+    本人のスマホだけを案内に従って接続し、端末名とフォルダを照合します。接続用のコードやリンクは投影しません。</p>
+  <p>ホスト（操作される PC）は起動とネット接続が必要です。
+    同じフォルダなら未 Push の変更も対象になります。結果は PC に残るので、そこで差分を回収します。
+    この操作自体に GitHub 連携は不要です。</p>
+  <h3 id="cloud">スマホや PC からクラウドに頼む</h3>
+  <ul>
+    <li><strong>Codex Cloud</strong>　<a href="https://learn.chatgpt.com/docs/cloud">Cloud</a> を選び、利用可能な環境を開きます。
+      既定の環境が使えれば、リポジトリなしでも開始できます。組織では利用できる公開済み環境を確認します。
+      練習用の GitHub リポジトリを取得する場合は、接続先と対象ブランチを指定し、<a href="https://learn.chatgpt.com/docs/environments/cloud-environments">環境の通信先と権限</a>を点検します。</li>
+    <li><strong>Antigravity Remote Agents</strong>　<a href="https://antigravity.google/docs/remote-agents/">公式ガイド</a>から Web 版を開き、ログインしてクラウド側のプロジェクトを選びます。
+      個人アカウントのほか、対象の職場契約では管理者による有効化が必要です。
+      確認日時点で GitHub リポジトリ接続は個人向けです。許可された場合だけ対象を選びます。
+      接続できなければ、許可された架空のファイルで試すか閲覧に切り替えます。</li>
+  </ul>
+  <p>どちらも手元の PC を閉じて作業を続けられます。手元の変更を前提にせず、クラウド側で取得した版を確かめます。
+    変更一覧で差分を開き、変更した行とテスト結果を回収します。
+    この実習では、外部サイトの操作、追加パッケージの取得、GitHub への書き込みは依頼しません。</p>
+
+  <h2 id="practice">おみくじの見出しを一つ変える</h2>
+  <ol>
+    <li><a href="../../03/index.html">第 3 回</a>の手順で用意した自分の練習用コピーを使います。
+      <a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/277205acb1c07c0fdb33fcc62fb66e532e4e52df/index.html">おみくじの元のファイル</a>と同じ見出しがある版を選びます。
+      作業ブランチの例は practice-title です。クラウドでは取得できるブランチを選びます。</li>
+    <li>最初は読み取りだけを許可します。次の依頼で、対象のコピー、ブランチ、編集中の変更の有無を自分の画面と照合します。</li>
+  </ol>
+  <blockquote>編集はまだしません。作業場所、リポジトリ名、ブランチ名、現在のコミット ID、未コミットの変更の有無、直下の index.html の h1 を報告してください。確認できない点はそのまま示してください。</blockquote>
+  <p>別のコピーや作業中の変更があれば止めます。一致したら、そのファイルの編集と対象のコピーの表示確認だけを許可します。</p>
+  <blockquote>直下の index.html の h1「おみくじアプリ」だけを「今日のおみくじ」に変えてください。タブ名と抽選処理は維持します。変更差分と、表示を開いて 2 回引いた結果を示してください。実行できない項目は未確認とします。コミット、Push、PR 作成はしません。</blockquote>
+  <h3 id="read">差分を読む練習</h3>
+  <p>環境を使えない人は、次の例で変わった部分に印を付けます。上が変更前、下が変更後です。</p>
+  <pre>− &lt;h1 class="title"&gt;おみくじアプリ&lt;/h1&gt;
+＋ &lt;h1 class="title"&gt;今日のおみくじ&lt;/h1&gt;</pre>
+  <p>確認例　見出しの文字だけが変わり、書式を指定する class は同じです。
+    この 2 行からは、ほかのファイルの変更や抽選結果を判定できません。</p>
+  <p>実行した人は変更ファイルの一覧を開き、差分がこの 1 行だけか確かめます。
+    変更した版をブラウザで開き、見出しが「今日のおみくじ」、タブ名が「おみくじアプリ」のままかを見ます。
+    「おみくじを引く」「もう一度引く」の順に押し、毎回結果が出れば合格です。同じ運勢が続いても構いません。</p>
+  <pre>記録欄
+作業場所 ／ ブランチ ／ 元のコミット ID ／ 未コミットの差分
+見出しとタブ名 ／ 1 回目 ／ 2 回目
+各項目の結果（合格・不合格・未確認）と理由</pre>
+
+  <h2 id="stop">作業を止め、接続を見直す</h2>
+  <ul>
+    <li>会話やタスクの停止操作を使い、処理が終了したことを履歴で確認します。生成したファイルと記録を許可された場所に保存します。Gemini Task では入力欄の停止を使い、予定を設定した場合は予定も確認します。</li>
+    <li>ローカルでは動かしたプレビューも終了します。Remote Control ではスマホ側を切断し、今回有効にした PC 側の設定をオフにします。元の PC で処理が残っていないか確認します。</li>
+    <li>クラウドでは対象の作業を開き、停止状態と残った変更を確認します。画面を閉じるだけでは終了を確認できません。</li>
+    <li>練習用に追加した接続を <a href="https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt">ChatGPT のアプリ設定</a>や <a href="https://support.google.com/gemini/answer/13695044?hl=en">Gemini の Connected Apps</a> で解除します。
+      GitHub 側でも Settings → Applications で、<a href="https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps">インストールしたアプリの対象</a>と<a href="https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/reviewing-your-authorized-oauth-apps">個人が許可した連携</a>を別々に点検します。共有の接続は管理者に相談します。</li>
+  </ul>
+  <h3>うまくいかないとき</h3>
+  <p>機能が見えないときは契約、地域、年齢、組織の設定を確認します。
+    ファイルがないときはアカウント、接続対象、ブランチ、フォルダ、未 Push の順に確認します。
+    遠隔操作が途切れたら PC のスリープと通信を調べます。
+    テストが動かなければエラーと未確認項目を記録し、権限を広げずに担当者へ渡します。</p>
+
+  <h2>出典と確認範囲</h2>
+  <p>各節の公式ガイドは 2026 年 12 月 27 日に確認しました。
+    この実習では練習用コピーの見出しを変更し、変更前後の抽選を Chromium で確認しました。
+    各製品の契約、導入、スマホ接続、クラウドでの作業や解除は未実測です。
+    研修では全製品の導入や教材サイトの配信設定は必要ありません。</p>
+  <nav aria-label="関連教材"><a href="../../02/index.html">第 2 回の依頼</a><a href="../../04/index.html#slide-5">第 4 回の作業場所</a><a href="../ai-skills/guide.html">AIスキルの管理と共有</a></nav>
+</main>
+</body>
+</html>

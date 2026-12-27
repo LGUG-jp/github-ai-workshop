@@ -1,0 +1,78 @@
+:root { --navy:#14213b; --accent:#006f65; --line:#cddae5; color:#202e44; background:#edf2f7; font:18px/1.75 "Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif }
+* { box-sizing:border-box }
+body, h1, h2, p { margin:0 }
+a { color:var(--accent); text-underline-offset:.18em }
+button { font:inherit; color:inherit; cursor:pointer }
+:focus-visible { outline:3px solid #e58416; outline-offset:3px }
+.guide { max-width:960px; margin:auto; padding:clamp(16px,4vw,54px); background:white; overflow-wrap:anywhere }
+.guide h1 { font-size:clamp(28px,4vw,40px); line-height:1.4; margin:24px 0 }
+.guide h2 { border-top:3px solid var(--accent); padding-top:12px; margin-top:38px; line-height:1.45 }
+.guide h3 { margin-bottom:6px }
+.guide p, .guide ul, .guide ol { margin:12px 0 }
+.guide li + li { margin-top:8px }
+.guide nav { display:flex; flex-wrap:wrap; gap:6px 20px }
+pre, blockquote { margin:18px 0; padding:16px 20px; background:#eef6fa; border-left:5px solid var(--accent); white-space:pre-wrap; overflow-wrap:anywhere; font-size:inherit }
+.guide label { display:block; padding:9px 0; border-bottom:1px solid var(--line) }
+input { width:20px; height:20px; accent-color:var(--accent); vertical-align:middle }
+table { width:100%; border-collapse:collapse; text-align:left }
+th, td { padding:.5em .7em; border-bottom:1px solid var(--line) }
+thead { color:white; background:var(--navy) }
+tbody th { color:var(--accent); background:#e4f5f2 }
+#stage { height:calc(100dvh - 72px); position:relative; overflow:hidden }
+#deck { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(var(--scale,1)); width:1280px; height:720px; background:white; box-shadow:0 10px 48px #14213b22 }
+.slide { display:none; position:relative; padding:52px 70px; width:1280px; height:720px; font-size:25px; line-height:1.55; background:white }
+.slide::before { content:""; position:absolute; inset:0 0 auto; height:10px; background:linear-gradient(100deg,#008f83,#4b8ccc,#dce5f4) }
+.slide.active { display:block }
+.slide small { color:var(--accent); font-size:18px; font-weight:800; letter-spacing:.06em }
+.slide h2 { font-size:46px; line-height:1.3; margin:16px 0 30px; color:var(--navy) }
+.slide footer { display:flex; justify-content:space-between; position:absolute; inset:auto 70px 24px; font-size:16px; color:#52647a }
+.cover { background:radial-gradient(circle at 93% 12%,#174960 0 16%,#17334f 16% 26%,#14213b 26%); color:white }
+.cover h1 { font-size:64px; line-height:1.4; margin:78px 0 28px }
+.cover small, .cover a { color:#91f5dc }
+.cover footer { color:#c2d1e4 }
+.cover p { font-size:29px; margin:24px 0 }
+.slide ol { padding-left:1.5em }
+.slide li { padding:10px }
+.slide li::marker { font-weight:800; color:var(--accent) }
+.slide table { font-size:24px }
+.takeaway { background:#e6f7f2; color:#075e58; font-weight:700; padding:16px 24px; margin-top:26px; border-radius:10px }
+.route { display:grid; grid-template-columns:1fr 64px 1.4fr 64px 1.4fr; align-items:center; margin:26px 0; text-align:center }
+.route b, .route span { border:2px solid var(--line); padding:20px 8px; border-radius:14px }
+.route b { background:var(--navy); color:white }
+.route i { font:36px system-ui; color:var(--accent) }
+.route strong { display:block; color:var(--accent) }
+#toolbar { display:flex; align-items:center; justify-content:center; gap:10px; height:72px; background:var(--navy); color:white; font-size:16px }
+#toolbar button, dialog button { border:1px solid #8994a6; border-radius:8px; background:transparent; min-height:44px; padding:4px 12px }
+#toolbar button:hover:enabled { background:#28506a }
+#toolbar button:disabled { opacity:.5; cursor:default }
+#toolbar #prevButton, #toolbar #nextButton { width:48px; font-size:22px }
+#page-count { text-align:center; min-width:60px }
+dialog { width:min(90%,700px); border:0; border-radius:14px; padding:24px; color:var(--navy) }
+dialog form { float:right }
+dialog::backdrop { background:#0c172caa }
+dialog h2 { margin-bottom:20px }
+#list button { width:100%; text-align:left; margin:5px 0 }
+#list [aria-current] { background:#d9f7f0 }
+.mobile-guide { display:none }
+@media screen and (max-aspect-ratio:4/5) and (min-height:460px) {
+  .mobile-guide { display:block; position:absolute; top:8%; left:50%; transform:translateX(-50%); padding:10px; white-space:nowrap; font-weight:700 }
+}
+@media screen and (max-width:600px) {
+  #toolbar { gap:4px; font-size:14px }
+  #toolbar button { padding:2px 5px }
+  #toolbar #prevButton, #toolbar #nextButton { width:44px }
+  .guide table { font-size:15px }
+  .guide th, .guide td { padding:6px }
+}
+@media print {
+  :root { background:white; print-color-adjust:exact }
+  .slides #stage, #deck { position:static; height:auto; width:auto; transform:none; overflow:visible; box-shadow:none }
+  .slide { display:block; break-after:page }
+  .slide:last-child { break-after:auto }
+  #toolbar, dialog { display:none }
+  .guide { padding:0; font-size:11pt; line-height:1.62 }
+  .guide nav { display:none }
+  .guide li { break-inside:avoid }
+  h2,h3 { break-after:avoid }
+  tr, pre, blockquote, .guide label { break-inside:avoid }
+}

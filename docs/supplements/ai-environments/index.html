@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI開発環境の選び方と始め方｜GitHub × AI 勉強会</title>
+  <link rel="stylesheet" href="../../assets/supplement.css">
+  <link rel="stylesheet" href="../../assets/slide-swipe.css">
+  <style>@page { size:1280px 720px; margin:0 }</style>
+  <script defer src="../../assets/supplement.js"></script>
+  <script defer src="../../assets/slide-swipe.js"></script>
+</head>
+<body class="slides">
+<div id="stage" data-slide-swipe>
+  <a class="mobile-guide" href="guide.html">実習ガイドを読む</a>
+  <main id="deck">
+    <section class="slide cover active" data-note="所属団体の利用許可と送信できる範囲を最初に確認します。許可が不明な場合は、ログインせず 6 枚目の差分を一緒に読みます。">
+      <small>補足教材　／　第 2〜4 回</small>
+      <h1>AI開発環境の選び方と始め方</h1>
+      <p>スマホから「直して」と頼むと、どのファイルが変わるか。<br>架空のおみくじを使い、作業場所と変更の受け取り方を確かめます。</p>
+      <p><a href="guide.html">環境別の準備と実習ガイド →</a></p>
+      <footer><span>01 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="第 2 回の相談と第 3 回の編集を区別します。ローカルで編集しても、入力やコードを外部に送る場合があります。">
+      <small>補足教材　／　第 2〜4 回</small>
+      <h2>どこまで任せるかを決める</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">やりたいこと</th><th scope="col">最初に選ぶ方法</th><th scope="col">受け取るもの</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">依頼を整理する</th><td>チャットに架空の例を渡す</td><td>修正案と確認項目</td></tr>
+          <tr><th scope="row">PC に保存した続きを直す</th><td>手元の同じフォルダを開く</td><td>その中のファイルと差分</td></tr>
+          <tr><th scope="row">PC を閉じて作業を頼む</th><td>クラウドに練習用の版を用意する</td><td>別の作業場所にある差分</td></tr>
+          <tr><th scope="row">環境を使えない</th><td>配布例を読み、変更前後を比べる</td><td>自分で書いた確認結果</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">所属団体が許可した端末、サービス、データの範囲で選びます。</p>
+      <footer><span>02 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="PC への追加接続なしで比較。未 Push は GitHub にまだ送っていない変更です。別の作業コピーを選ぶと、同じ PC でも内容が異なります。">
+      <small>補足教材　／　第 2〜4 回</small>
+      <h2>スマホから同じ指示を送ると？</h2>
+      <p>模式図　おみくじの新しい見出しは PC にだけ保存。同期はしていません。</p>
+      <div class="route"><b>スマホ<br>遠隔操作</b><i>→</i><span>手元の PC<br>起動と接続が必要</span><i>→</i><span>同じフォルダ<strong>新しい見出し</strong></span></div>
+      <div class="route"><b>スマホ<br>クラウドに依頼</b><i>→</i><span>クラウドの作業環境<br>PC は停止可</span><i>→</i><span>GitHub から取得<strong>以前の見出し</strong></span></div>
+      <p class="takeaway">どちらの経路でも、編集前に見出しを読んでもらいます。</p>
+      <footer><span>03 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="2026 年 12 月 27 日確認。Chat と Work は統合が進んでいます。Gemini のリポジトリ取り込みは自動同期しません。タスクで使う機能ごとに権限を点検します。">
+      <small>補足教材　／　第 2〜4 回</small>
+      <h2>相談とファイル作成を使い分ける</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">使い方</th><th scope="col">渡すもの</th><th scope="col">どこで確認するか</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">ChatGPT の Chat</th><td>架空の見出しと目的</td><td>会話に返った文案</td></tr>
+          <tr><th scope="row">ChatGPT の Work 機能</th><td>許可した資料と作業の範囲</td><td>クラウドで作ったファイル</td></tr>
+          <tr><th scope="row">Gemini のチャット</th><td>架空の例や読み込んだ版</td><td>回答と元の資料</td></tr>
+          <tr><th scope="row">Gemini Task</th><td>作業の条件と必要な資料</td><td>タスクの履歴と成果物</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">ファイルを受け取ったら、手元の版と比べます。<a href="guide.html#chat">利用条件と出典</a></p>
+      <footer><span>04 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="練習用リポジトリを接続する例です。GitHub に接続しない使い方もあります。Remote Agents での GitHub 利用はアカウント条件を確認します。">
+      <small>補足教材　／　第 2〜4 回</small>
+      <h2>ファイルを編集する場所を選ぶ</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">作業場所</th><th scope="col">製品での選択例</th><th scope="col">開くもの</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">手元の PC</th><td>Codex ローカル<br>Antigravity の Local mode</td><td>練習用フォルダ</td></tr>
+          <tr><th scope="row">遠隔操作する PC</th><td>Antigravity Remote Control</td><td>起動中の PC の作業画面</td></tr>
+          <tr><th scope="row">クラウド</th><td>Codex Cloud<br>Antigravity Remote Agents</td><td>対象ブランチから取得した別のコピー</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">権限を絞り、まず読み取りだけを頼みます。<a href="guide.html#edit">環境別の手順</a></p>
+      <footer><span>05 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="この例は教材用に作った差分です。見出しとブラウザのタブ名を区別します。実際の見出しが違えば、置換する前に止まります。">
+      <small>補足教材　／　第 2〜4 回</small>
+      <h2>見出し以外も変わっていないか</h2>
+      <p>練習例　practice-title ブランチの index.html だけを変更します。</p>
+      <pre>− &lt;h1 class="title"&gt;おみくじアプリ&lt;/h1&gt;
+＋ &lt;h1 class="title"&gt;今日のおみくじ&lt;/h1&gt;</pre>
+      <ol>
+        <li>変更前の見出しと、作業場所を照合します。</li>
+        <li>変更後のページを開き、見出しと抽選ボタンの動作を確かめます。</li>
+      </ol>
+      <p class="takeaway">差分だけを読んだ場合、抽選の動作は「未確認」と記録します。</p>
+      <footer><span>06 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+    <section class="slide" data-note="セッションを閉じても、遠隔の処理や連携が残る場合があります。個人用の練習接続だけを確認し、共有設定は管理者に相談します。">
+      <small>補足教材　／　第 2〜4 回</small>
+      <h2>次の人が同じ版を開けるようにする</h2>
+      <ol>
+        <li>作業場所、ブランチ、確認した版を書きます。</li>
+        <li>変更したファイルと、試した操作の結果を添えます。</li>
+        <li>差分を回収し、作業を止めて、一時的な接続を解除します。</li>
+      </ol>
+      <p class="takeaway">次は <a href="guide.html#practice">練習手順</a> へ。引き継ぎは <a href="../../04/index.html#slide-10">第 4 回の受付番号 042</a> で試します。</p>
+      <footer><span>07 / 07</span><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
+    </section>
+  </main>
+</div>
+<nav id="toolbar" aria-label="スライド操作">
+  <button id="overviewButton" title="一覧（O）">一覧</button>
+  <button id="notesButton" title="講師ノート（N）">ノート</button>
+  <button id="fullButton" title="全画面（F）">全画面</button>
+  <button id="printButton" title="印刷（P）">印刷</button>
+  <button id="helpButton" aria-label="操作方法">?</button>
+  <button id="prevButton" aria-label="前へ">←</button>
+  <span id="page-count" aria-live="polite"></span>
+  <button id="nextButton" aria-label="次へ">→</button>
+</nav>
+<dialog id="overview" aria-labelledby="overviewTitle">
+  <form method="dialog"><button>閉じる</button></form>
+  <h2 id="overviewTitle">スライド一覧</h2>
+  <div id="list"></div>
+</dialog>
+<dialog id="notesPanel" aria-labelledby="notesTitle">
+  <form method="dialog"><button>閉じる</button></form>
+  <h2 id="notesTitle">講師ノート</h2>
+  <p id="notesText"></p>
+</dialog>
+<dialog id="helpPanel" aria-labelledby="helpTitle">
+  <form method="dialog"><button>閉じる</button></form>
+  <h2 id="helpTitle">操作方法</h2>
+  <p>左右キーかスワイプで移動。Home で先頭、End で末尾へ。</p>
+  <p>O で一覧、N で講師ノート、Esc で閉じます。F で全画面（対応端末）、P で印刷できます。</p>
+  <a href="guide.html">スマホで読める実習ガイドを開く</a>
+</dialog>
+</body>
+</html>

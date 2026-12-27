@@ -1,5 +1,7 @@
 # 基礎編 第2回｜AI を使いこなす：講師用ノート
 
+相談からファイルの編集に進む人には、[開発環境の実習ガイド](../supplements/ai-environments/guide.html)を案内します。
+
 ## 事前準備
 
 [配布用プロンプト](prompts.md) と [実習カード](../resources/acceptance-card.md) を案内します。

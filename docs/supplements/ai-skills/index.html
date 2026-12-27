@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AIスキルの管理と共有｜GitHub × AI 勉強会</title>
+  <link rel="stylesheet" href="../../assets/supplement.css">
+  <link rel="stylesheet" href="../../assets/slide-swipe.css">
+  <style>@page { size:1280px 720px; margin:0 }</style>
+  <script defer src="../../assets/supplement.js"></script>
+  <script defer src="../../assets/slide-swipe.js"></script>
+</head>
+<body class="slides">
+<div id="stage" data-slide-swipe>
+  <a class="mobile-guide" href="guide.html">実習ガイドを読む</a>
+  <main id="deck">
+    <section class="slide cover active" data-note="実際の予約や業務情報は使いません。第 4 回と同じ開始版 A を用意します。スキルを導入せずに参加できます。">
+      <small>補足教材　／　第 4・6 回</small>
+      <h1>AIスキルの管理と共有</h1>
+      <p>会議室の受付番号 042 を、利用者と職員の両方の画面で追います。<br>手順書を使う人も、スキルを使う人も、同じ結果を確かめます。</p>
+      <p><a href="guide.html">チェック表と配布の実習ガイド →</a></p>
+      <footer><span>01 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="第 4 回の自作スキルと結び付けます。スキルは繰り返す作業の手順です。予約の条件はプロジェクトの仕様を読みます。">
+      <small>補足教材　／　第 4・6 回</small>
+      <h2>どこに何を残すか</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">範囲</th><th scope="col">置き場所</th><th scope="col">仕分け例</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">自分だけ</th><td>個人設定 ／ 個人用スキル</td><td>文体の好み ／ 自分用の要約手順</td></tr>
+          <tr><th scope="row">複数のプロジェクト</th><td>GitHub の共有原本</td><td>仕様と画面を照合する手順</td></tr>
+          <tr><th scope="row">このプロジェクト</th><td>案内ファイル → 仕様書</td><td>申請中は未確定という取り決め</td></tr>
+          <tr><th scope="row">今回の変更</th><td>Issue → PR</td><td>案内の改善依頼 → 差分と検証結果</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">共通ルールは原本を参照し、個人設定や秘密情報は配りません。</p>
+      <footer><span>02 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="申請直後に止め、次に誰の操作が必要かを聞きます。予約の状態と、次の行動の案内が十分かどうかを分けます。">
+      <small>補足教材　／　第 4・6 回</small>
+      <h2>受付番号 042 を両方の一覧で追う</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">開始版 A の操作</th><th scope="col">利用者の一覧</th><th scope="col">職員の一覧</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">初期入力で申請</th><td>042　申請中（未確定）</td><td>042　申請中（未確定）</td></tr>
+          <tr><th scope="row">職員が 042 を承認</th><td>042　予約確定</td><td>042　予約確定</td></tr>
+          <tr><th scope="row">初期化して別の例へ</th><td>041 だけ予約確定</td><td>041 だけ予約確定</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">仕様の R01 で照合します。受付番号が出た時点では、まだ使えません。</p>
+      <footer><span>03 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="仕様を読んだだけの回答と、実際に操作した記録を見分けます。担当者が仕様と結果を照合します。">
+      <small>補足教材　／　第 4・6 回</small>
+      <h2>同じ仕様から、同じ項目を確認する</h2>
+      <div class="route"><b>担当者</b><i>→</i><span>手動チェック表<br>R01 を操作</span><i>→</i><span>両一覧を記録<strong>番号と状態</strong></span></div>
+      <div class="route"><b>スキル利用者</b><i>→</i><span>SKILL.md<br>R01 を参照</span><i>→</i><span>両一覧を記録<strong>番号と状態</strong></span></div>
+      <p class="takeaway">画面を操作できなければ「未確認」とし、<a href="guide.html#check">手動チェック表</a> を使います。</p>
+      <footer><span>04 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="一覧に名前が出るだけでは版を判断できません。配置したファイルの差分と、選んだスキルの確認項目を照合します。">
+      <small>補足教材　／　第 4・6 回</small>
+      <h2>原本から配布先ごとに版を確認する</h2>
+      <div class="route"><b>GitHub の原本<br>レビュー済み v2</b><i>→</i><span>手元のコピー<br>v2 を配置</span><i>→</i><span>新しい会話<strong>R01 と R05</strong></span></div>
+      <div class="route"><b>同じ原本<br>レビュー済み v2</b><i>→</i><span>クラウドのコピー<br>まだ v1</span><i>→</i><span>古い手順<strong>R01 だけ</strong></span></div>
+      <p class="takeaway">配布例　クラウドでも v2 を取得し、読み込んだ内容を確かめます。</p>
+      <footer><span>05 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="R01 の直後は再読み込みが必要です。承認の順番を指定し、先に申請した 042 の方を誤って承認しないようにします。">
+      <small>補足教材　／　第 4・6 回</small>
+      <h2>更新で加えた例を試す</h2>
+      <ol>
+        <li>初期状態から 042 を申請。時間を 13:30〜14:30 に変え、043 も申請します。</li>
+        <li>職員が 043 を先に承認し、次に 042 の承認を試します。</li>
+        <li>両一覧で 043 だけが新たに確定し、042 に重なった理由が出るかを調べます。</li>
+      </ol>
+      <p class="takeaway">R05 の期待結果は「042 は申請中、043 は予約確定」です。</p>
+      <footer><span>06 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="外部のスキルは出所、権利、実行コード、権限、通信を導入前に確認します。復旧後も R05 を省略しません。">
+      <small>補足教材　／　第 4・6 回</small>
+      <h2>引き継ぐ前に配布記録を見直す</h2>
+      <ol>
+        <li>原本の版、配布先、使った版、確認結果を並べます。</li>
+        <li>誤りがあれば配布を止め、前の版を戻して再確認します。</li>
+        <li>古い版にない項目は手動で確認し、不要になった手順は配布先からも外します。</li>
+      </ol>
+      <p class="takeaway"><a href="guide.html#update">更新と復旧を試す</a>　／　<a href="../../06/index.html">第 6 回で次の担当者へ渡す</a></p>
+      <footer><span>07 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+  </main>
+</div>
+<nav id="toolbar" aria-label="スライド操作">
+  <button id="overviewButton" title="一覧（O）">一覧</button>
+  <button id="notesButton" title="講師ノート（N）">ノート</button>
+  <button id="fullButton" title="全画面（F）">全画面</button>
+  <button id="printButton" title="印刷（P）">印刷</button>
+  <button id="helpButton" aria-label="操作方法">?</button>
+  <button id="prevButton" aria-label="前へ">←</button>
+  <span id="page-count" aria-live="polite"></span>
+  <button id="nextButton" aria-label="次へ">→</button>
+</nav>
+<dialog id="overview" aria-labelledby="overviewTitle">
+  <form method="dialog"><button>閉じる</button></form>
+  <h2 id="overviewTitle">スライド一覧</h2>
+  <div id="list"></div>
+</dialog>
+<dialog id="notesPanel" aria-labelledby="notesTitle">
+  <form method="dialog"><button>閉じる</button></form>
+  <h2 id="notesTitle">講師ノート</h2>
+  <p id="notesText"></p>
+</dialog>
+<dialog id="helpPanel" aria-labelledby="helpTitle">
+  <form method="dialog"><button>閉じる</button></form>
+  <h2 id="helpTitle">操作方法</h2>
+  <p>左右キーかスワイプで移動。Home で先頭、End で末尾へ。</p>
+  <p>O で一覧、N で講師ノート、Esc で閉じます。F で全画面（対応端末）、P で印刷できます。</p>
+  <a href="guide.html">スマホで読める実習ガイドを開く</a>
+</dialog>
+</body>
+</html>
