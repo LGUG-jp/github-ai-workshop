@@ -13,10 +13,10 @@ html { overscroll-behavior-x: contain }
     color: #354d6e;
     pointer-events: none;
   }
-  .viewport[data-slide-swipe]::after { color: #d0dbea }
+  :is(.viewport, .deck-viewport)[data-slide-swipe]::after { color: #d0dbea }
 }
 @media screen and (pointer: coarse) {
-  #toolbar #prevButton, #toolbar #nextButton, .controls #prevBtn, .controls #nextBtn {
+  #toolbar #prevButton, #toolbar #nextButton, #toolbar #prev, #toolbar #next, .controls #prevBtn, .controls #nextBtn {
     min-width: 44px;
     min-height: 44px;
     font-size: 20px;
@@ -27,7 +27,7 @@ html { overscroll-behavior-x: contain }
   #toolbar { padding-inline: 4px; gap: 3px }
   #toolbar .toolbar-group { gap: 3px }
   #toolbar .tool-button { min-width: clamp(30px, 9.6vw, 44px); min-height: 44px; padding-inline: 4px }
-  #toolbar #page-count { min-width: 50px; font-size: 13px; white-space: nowrap }
+  #toolbar #page-count, #toolbar #counter { min-width: 50px; font-size: 13px; white-space: nowrap }
   #helpPanel .help-keys { grid-template-columns: 105px 1fr; font-size: 16px; gap: 12px }
   #helpPanel kbd { font-size: 14px; padding: 4px 6px }
 }

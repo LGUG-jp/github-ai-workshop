@@ -57,21 +57,25 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
 
   function branch() {
     title.textContent = '元のアプリを守りながら、改善する';
-    const phases = ['分ける','変更を記録','PRで確認','取り込む'];
+    subtitle.textContent = '作業ブランチに追加した時刻表示は、どの工程で main に入るでしょうか？';
+    const phases = ['分ける','コミット・Push','PRで確認','マージ'];
     body.innerHTML = `<div class="branch">
       <div class="tools">${phases.map((label,i)=>button(`${i+1} ${label}`)).join('')}</div>
       <svg viewBox="0 0 1100 225" role="img" aria-label="mainから作業ブランチを分け、変更を記録してPRで確認し、承認後にmainに取り込む模式図">
       <text x="18" y="44">main</text><path d="M125 38H1060" stroke="#244b75" stroke-width="6"/>
       <path id="track" pathLength="100" d="M184 38C260 38 224 160 314 160H796C886 160 864 38 938 38" fill="none" stroke-width="7" stroke-linecap="round"/>
       <use id="route" href="#track"/>
-      <text x="376" y="88">作業中、main の表示は変わらない</text>
+      <text x="376" y="88">マージするまで main は変わらない</text>
       <text x="18" y="169">作業ブランチ</text><text x="18" y="202" font-size="20">feature/issue-1</text>
       ${[[184,38],[454,160],[745,160],[938,38]].map(([x,y],i)=>`<g><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+48}" text-anchor="middle">${i+1} ${phases[i]}</text></g>`).join('')}</svg>
       <div class="states" aria-live="polite"><span></span><span></span></div>
     </div>`;
-    choose('.tools button', i => {
+    playSteps(slide, all('.tools button'), i => {
       find('#route').style.strokeDashoffset = [78,59,27,0][i];
-      all('g').forEach((g,j)=>g.classList.toggle('done',j<=i));
+      all('g').forEach((g,j) => {
+        g.classList.toggle('done',j<=i);
+        g.classList.toggle('at-step',j===i);
+      });
       const [main,work] = all('.states span');
       main.textContent='main　'+(i===3?'抽選時刻あり':'抽選時刻なし');
       work.textContent=['作業側　抽選時刻なし','作業側　抽選時刻あり','PR　時刻表示を確認','Merge　確認した変更を反映'][i];
@@ -132,9 +136,9 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
     const messages = [
       '「いつ引いたか分からない」と記録する',
       '元の版から、作業用の版を分ける',
-      'AIが時刻を追加し、テストを支援する',
-      '人が表示を試し、取り込んでよいか判断する',
-      '確認した変更が、元の版にも入る'
+      'AIと一緒に作業用の版に時刻を追加する',
+      '人が引き直し、時刻が更新されるか試す',
+      'マージすると、元の版にも時刻が出る'
     ];
     body.innerHTML = `<div class="journey"><div class="steps">${stages.join('')}</div>
       <div class="versions"><b>おみくじの表示例</b>
@@ -142,8 +146,8 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
         <div class="version"><b>元の版</b><span></span></div>
         <div class="version"><b>作業用の版</b><span></span></div>
       </div><p>取り込みと、利用者への公開は別の操作です。</p></div></div>
-      <div class="paper">実装で作業用の版に時刻を追加。人が確認し、Merge で元の版に反映します。</div>`;
-    choose('.steps button', i => {
+      <div class="paper">実装で作業用の版に時刻を追加。人が確認してマージすると元の版に反映されます。公開は別の操作です。</div>`;
+    playSteps(slide, all('.steps button'), i => {
       const [main,work] = all('.version span');
       const result = timed => timed ? '大吉　抽選時刻 09:00:00' : '大吉　時刻なし';
       find('h3').textContent = messages[i];
@@ -181,3 +185,55 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
   lessons[slide.dataset.lesson]();
   if(note)body.append(note);
 });
+
+// 会話のどの言葉が実習カードのどの条件に対応するかを示す。
+document.querySelectorAll('.request-card').forEach(card => {
+  const rows = card.querySelectorAll('[data-condition]');
+  playSteps(card.closest('.slide'), [...card.querySelectorAll('.bubble')], index => {
+    rows.forEach((row, i) => {
+      const matched = i === index;
+      row.classList.toggle('matched', matched);
+      if (matched) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
+    });
+  });
+});
+
+// 再生と直接選択で同じ表示処理を使う。ページを離れたら勝手に先へ進めない。
+function playSteps(slide, steps, render) {
+  const controls = document.createElement('div');
+  controls.className = 'lesson-playback';
+  controls.innerHTML = '<button type="button"></button><button type="button">最初へ</button>';
+  slide.querySelector('.title').after(controls);
+  const [play, reset] = controls.children;
+  let current = 0;
+  let timer;
+  function pause() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = current === steps.length - 1 ? 'もう一度' : current ? '再開' : '順に再生';
+  }
+  function select(index) {
+    current = index;
+    steps.forEach((step, i) => step.setAttribute('aria-pressed', String(i === index)));
+    render(index);
+    if (!timer || index === steps.length - 1) pause();
+  }
+  steps.forEach((step, i) => step.addEventListener('click', () => {
+    pause();
+    select(i);
+  }));
+  reset.onclick = () => { pause(); select(0); };
+  play.onclick = () => {
+    if (timer) return pause();
+    if (current === steps.length - 1) select(0);
+    play.textContent = '一時停止';
+    timer = setInterval(() => select(current + 1), 2800);
+  };
+  new MutationObserver(() => {
+    if (!slide.classList.contains('active')) pause();
+  }).observe(slide, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+  window.addEventListener('beforeprint', pause);
+  select(0);
+}

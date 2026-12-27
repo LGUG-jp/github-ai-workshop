@@ -90,3 +90,42 @@
 }
 @media(prefers-reduced-motion:reduce),print{.branch #route{transition:none}}
 @media print{.lesson .tools,.lesson .story,.lesson .writing button{display:none}.lesson .paper,.lesson .timeline small{display:block;font-size:18px}.lesson .timeline small{padding:0 10px}.branch #route{stroke-dashoffset:0!important}.lesson .current{box-shadow:none}.lottery .result{height:165px}.lesson .experiment{padding:0}.lesson .paths{gap:75px}.lesson .paper{border-top:1px solid var(--rule);padding:7px 0}.lesson .timeline button{color:var(--ink)!important}}
+
+/* 第1〜3回で、工程を直接選ぶ操作と通し再生を併用する。 */
+.lesson-playback { position:absolute; top:36px; right:70px; display:flex; gap:10px }
+.lesson-playback button {
+  padding:8px 18px; min-height:46px; font-size:20px; font-weight:750;
+  border-radius:9px; border:2px solid #07695e; color:#075e57; background:white;
+}
+.lesson-playback button:first-child { min-width:130px; background:#075e57; color:white }
+.lesson-playback button:focus-visible, .request-card button:focus-visible {
+  outline:4px solid #ab4800; outline-offset:4px
+}
+.request-card .stack { width:43% }
+.scene.request-card { gap:24px }
+.scene.request-card .sheet { padding:16px 21px; gap:8px }
+.request-card .bubble, .request-card [data-condition] { display:flex; gap:12px; align-items:baseline }
+.request-card .bubble b, .request-card .sheet strong { flex:none }
+.request-card .bubble { font:inherit; color:inherit; border:3px solid transparent; text-align:left }
+.request-card .bubble[aria-pressed=true] { border-color:#066b60 }
+.request-card [data-condition] { padding:6px 12px; border-left:6px solid transparent; font-size:23px }
+.request-card .matched { border-left-color:#066b60; background:#dcf6ee }
+.branch .at-step circle { stroke:#142f4c; stroke-width:6px }
+.branch .at-step text { fill:var(--sea); text-decoration:underline }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .active .request-card .matched, .active .journey .version .current,
+  .active .branch .at-step circle { animation:lesson-focus .4s ease-out }
+  @keyframes lesson-focus { from { transform:translateX(-12px); background-color:#acf0d9 } }
+}
+@media print {
+  .lesson-playback { display:none }
+  .request-card .bubble[aria-pressed=true], .request-card .matched { border-color:transparent }
+  .request-card .matched { background:none }
+}
+@media print {
+  .branch .states, .journey .versions { display:none }
+  .branch .at-step text { fill:var(--ink); text-decoration:none }
+  .branch .tools + svg circle { fill:var(--sea); stroke:var(--sea); stroke-width:4 }
+  .journey { grid-template-columns:1fr }
+  .journey .steps { display:grid; grid-template-columns:1fr 1fr; gap:10px 25px }
+}

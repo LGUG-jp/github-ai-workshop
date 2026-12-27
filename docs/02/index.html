@@ -343,7 +343,7 @@
     .scene .track {display:flex;justify-content:space-between;background:linear-gradient(#7b9fb6,#7b9fb6) center/100% 3px no-repeat}
     .scene .track b {background:white;border:2px solid #829eb8;padding:10px 24px;border-radius:35px;font-size:23px}
     .scene .track b:last-child {background:#d7f4ed;border-color:var(--sea)}
-    @media (prefers-reduced-motion:no-preference) and screen {
+    @media screen and (prefers-reduced-motion:no-preference) {
       .active .scene .rail figure,.active .scene .bubble {animation:arrive .32s ease backwards}
       .active .scene :is(.rail figure:nth-of-type(2),.bubble:nth-child(2)){animation-delay:.18s}
       .active .scene :is(.rail figure:nth-of-type(3),.bubble:nth-child(3)){animation-delay:.36s}
@@ -764,27 +764,28 @@ AI が挙げた場面に、初回、待機、再抽選、再読み込みが含�
   <div class="slide-index">23 / 39</div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #02</div>
 </section>
 <section class="slide light" data-note="【トークスクリプト】
-相談の全文ではなく、誰のどんな困りごとが解決するのかを書きます。
+吹き出しを順に選び、誰の困りごとがどの条件に変わるかをたどります。「履歴を残さない」と決めた根拠を聞きます。
 
 【進行】
 未決事項がなければ「なし」と記入します。例の質問を必須要件にしないよう伝えます。">
   <div class="kicker"><span class="line"></span>PART 05 · 実習カードの記入</div>
   <h2 class="title">実習カードに変更範囲を書く</h2>
-  <p class="subtitle">【45–60分】「変更前に決める」の各欄に、相談で決めたことを記入します。</p>
+  <p class="subtitle">【45–60分】吹き出しを選び、相談で決めたことを実習カードに移しましょう。</p>
   <div class="w-body">
-    <div class="scene">
-      <div class="stack">
-        <p class="bubble reply"><b>人　</b>いつ引いた結果か知りたい。</p>
-        <p class="bubble"><b>AI　</b>履歴も必要ですか？</p>
-        <p class="bubble reply"><b>人　</b>いいえ、今の結果だけです。</p>
+    <div class="scene request-card">
+      <div class="stack" role="group" aria-label="会話から実習カードの該当箇所を選ぶ">
+        <button type="button" class="bubble reply"><b>人</b><span>いつ引いた結果か知りたい。</span></button>
+        <button type="button" class="bubble"><b>AI</b><span>結果が出た時刻を表示して、<br>履歴も残しますか？</span></button>
+        <button type="button" class="bubble reply"><b>人</b><span>時刻は表示して。履歴は不要です。</span></button>
       </div>
       <span class="arrow" aria-hidden="true">→</span>
       <div class="sheet">
         <div class="caption">実習カード　／　変更前に決める</div>
-        <h3>結果欄に確定時刻を表示</h3>
-        <p>端末時刻を固定：<strong>HH:mm:ss</strong>（24時間制）</p>
-        <hr><p>対象外：日付・履歴・保存・外部通信<br>変更なし：抽選と演出</p>
-        <small>未決の例：結果欄のどこに置く？</small>
+        <p data-condition><strong>目的</strong><span>いつ引いたか分かる</span></p>
+        <p data-condition><strong>表示</strong><span>結果確定時の端末時刻を<br>HH:mm:ss（24時間制）で固定</span></p>
+        <p data-condition><strong>範囲</strong><span>今の結果だけ。履歴は残さない</span></p>
+        <small>日付・保存・外部通信は加えず、抽選と演出は維持。</small>
+        <small>未決：結果欄のどこに置く？</small>
       </div>
     </div>
     <div class="w-note"><a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード ↗</a> の「実装後に証拠を残す」欄はまだ記入しません。</div>
