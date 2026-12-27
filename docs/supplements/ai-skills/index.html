@@ -15,9 +15,10 @@
   <a class="mobile-guide" href="guide.html">実習ガイドを読む</a>
   <main id="deck">
     <section class="slide cover active" data-note="実際の予約や業務情報は使いません。第 4 回と同じ開始版 A を用意します。スキルを導入せずに参加できます。">
-      <small>補足教材　／　第 4・6 回</small>
-      <h1>AIスキルの管理と共有</h1>
-      <p>会議室の受付番号 042 を、利用者と職員の両方の画面で追います。<br>手順書を使う人も、スキルを使う人も、同じ結果を確かめます。</p>
+      <small>GITHUB × AI WORKSHOP　／　補足教材　 第 4・6 回</small>
+      <h1>AIスキルの<br><em>管理と共有</em></h1>
+      <p>会議室の受付番号 042 を例に、<br>同じ手順で同じ結果を確かめます。</p>
+      <ol class="cover-map"><li>申請と確定を見分ける</li><li>手順書の版をそろえる</li><li>重なった申請を確認する</li></ol>
       <p><a href="guide.html">チェック表と配布の実習ガイド →</a></p>
       <footer><span>01 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
@@ -38,10 +39,11 @@
       <p class="takeaway">共通ルールは原本を参照し、個人設定や秘密情報は配りません。</p>
       <footer><span>02 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-note="申請直後に止め、次に誰の操作が必要かを聞きます。予約の状態と、次の行動の案内が十分かどうかを分けます。">
+    <section class="slide" data-model="application" data-note="「042 を申請」で止め、次に誰の操作が必要かを聞きます。「042 を承認」で両一覧の変化を比べます。操作模型と開始版 A の実測結果は区別してください。">
       <small>補足教材　／　第 4・6 回</small>
       <h2>受付番号 042 を両方の一覧で追う</h2>
-      <table>
+      <p class="lead">操作模型　R01　会議室 A ／ 2027 年 4 月 1 日　申請しただけで使えるでしょうか。</p>
+      <table class="paper">
         <thead>
           <tr><th scope="col">開始版 A の操作</th><th scope="col">利用者の一覧</th><th scope="col">職員の一覧</th></tr>
         </thead>
@@ -62,23 +64,31 @@
       <p class="takeaway">画面を操作できなければ「未確認」とし、<a href="guide.html#check">手動チェック表</a> を使います。</p>
       <footer><span>04 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-note="一覧に名前が出るだけでは版を判断できません。配置したファイルの差分と、選んだスキルの確認項目を照合します。">
+    <section class="slide" data-model="distribution" data-note="「手元に配布」で止め、どこで R05 が抜けるかを聞きます。「クラウドに配布」の後、新しい会話で両方の確認項目を照合します。模型はファイルを送信しません。">
       <small>補足教材　／　第 4・6 回</small>
       <h2>原本から配布先ごとに版を確認する</h2>
-      <div class="route"><b>GitHub の原本<br>レビュー済み v2</b><i>→</i><span>手元のコピー<br>v2 を配置</span><i>→</i><span>新しい会話<strong>R01 と R05</strong></span></div>
-      <div class="route"><b>同じ原本<br>レビュー済み v2</b><i>→</i><span>クラウドのコピー<br>まだ v1</span><i>→</i><span>古い手順<strong>R01 だけ</strong></span></div>
-      <p class="takeaway">配布例　クラウドでも v2 を取得し、読み込んだ内容を確かめます。</p>
+      <p class="lead">操作模型　手順書に R05 を加えます。手元を更新すると、クラウドも変わるでしょうか。</p>
+      <table class="paper">
+        <thead><tr><th>GitHub の原本</th><th>手元</th><th>クラウド</th></tr></thead>
+        <tbody>
+          <tr><th>v2 を承認</th><td>v1　R01 だけ</td><td>v1　R01 だけ</td></tr>
+          <tr><th>手元に配布</th><td>v2　R01 と R05</td><td>v1　R01 だけ</td></tr>
+          <tr><th>クラウドにも配布</th><td>v2　R01 と R05</td><td>v2　R01 と R05</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">自動でそろうとは限りません。配布先ごとに新しい会話で R01 と R05 を確かめます。</p>
       <footer><span>05 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-note="R01 の直後は再読み込みが必要です。承認の順番を指定し、先に申請した 042 の方を誤って承認しないようにします。">
+    <section class="slide" data-model="conflict" data-note="「043 を承認」で止め、042 を承認できるか聞きます。「042 の承認を試す」で重複理由を両一覧で確認します。実物では R01 の後に再読み込みし、初期状態から申請します。">
       <small>補足教材　／　第 4・6 回</small>
-      <h2>更新で加えた例を試す</h2>
-      <ol>
-        <li>初期状態から 042 を申請。時間を 13:30〜14:30 に変え、043 も申請します。</li>
+      <h2>043 を先に承認すると、042 はどうなる？</h2>
+      <p class="lead">操作模型　R05　会議室 A ／ 2027 年 4 月 1 日　13:30〜14:00 が重なります。</p>
+      <ol class="paper">
+        <li>初期状態から 042 を 13:00〜14:00、043 を 13:30〜14:30 で申請します。</li>
         <li>職員が 043 を先に承認し、次に 042 の承認を試します。</li>
         <li>両一覧で 043 だけが新たに確定し、042 に重なった理由が出るかを調べます。</li>
       </ol>
-      <p class="takeaway">R05 の期待結果は「042 は申請中、043 は予約確定」です。</p>
+      <p class="takeaway">先に承認した 043 が予約確定。042 は 043 と重なるため、申請中のままです。</p>
       <footer><span>06 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
     <section class="slide" data-note="外部のスキルは出所、権利、実行コード、権限、通信を導入前に確認します。復旧後も R05 を省略しません。">
@@ -94,9 +104,16 @@
     </section>
   </main>
 </div>
+<aside id="notesPanel" hidden aria-label="講師ノート">
+  <button id="notesClose" aria-label="講師ノートを閉じる">閉じる</button>
+  <strong>講師ノート</strong><p id="notesText"></p>
+</aside>
+<p id="notice" role="status"></p>
 <nav id="toolbar" aria-label="スライド操作">
+  <div id="progress" aria-hidden="true"></div>
+  <span class="toolbar-title">GitHub × AI 勉強会　·　補足教材</span>
   <button id="overviewButton" title="一覧（O）">一覧</button>
-  <button id="notesButton" title="講師ノート（N）">ノート</button>
+  <button id="notesButton" title="講師ノート（N）" aria-expanded="false" aria-controls="notesPanel">ノート</button>
   <button id="fullButton" title="全画面（F）">全画面</button>
   <button id="printButton" title="印刷（P）">印刷</button>
   <button id="helpButton" aria-label="操作方法">?</button>
@@ -109,16 +126,12 @@
   <h2 id="overviewTitle">スライド一覧</h2>
   <div id="list"></div>
 </dialog>
-<dialog id="notesPanel" aria-labelledby="notesTitle">
-  <form method="dialog"><button>閉じる</button></form>
-  <h2 id="notesTitle">講師ノート</h2>
-  <p id="notesText"></p>
-</dialog>
 <dialog id="helpPanel" aria-labelledby="helpTitle">
   <form method="dialog"><button>閉じる</button></form>
   <h2 id="helpTitle">操作方法</h2>
   <p>左右キーかスワイプで移動。Home で先頭、End で末尾へ。</p>
-  <p>O で一覧、N で講師ノート、Esc で閉じます。F で全画面（対応端末）、P で印刷できます。</p>
+  <p>O で一覧、N で講師ノートを切り替えます。ノートを開いたまま移動できます。Esc で閉じます。F で全画面（対応端末）、P で印刷できます。</p>
+  <p>3・5・6 枚目は工程を直接選ぶか、「順に再生」を押します。「一時停止」「再開」「最初へ」も使えます。</p>
   <a href="guide.html">スマホで読める実習ガイドを開く</a>
 </dialog>
 </body>

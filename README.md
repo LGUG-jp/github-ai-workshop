@@ -53,8 +53,8 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 - [Webアプリはどうやって動くの？](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)：ブラウザ・localhost・Python/PHPの導入と起動、ブランチ・Worktreeでの画面比較（第3回の補足）。[実践ガイド](docs/supplements/web-app-preview/guide.md)・[AIへの依頼文集](docs/supplements/web-app-preview/prompts.md)・[講師用ノート](docs/supplements/web-app-preview/instructor-notes.md)。
 - [AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html)：AI開発環境と作業工程の動く図解。
-- [AI開発環境の選び方と始め方](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-environments/)（第 2〜4 回）　作業場所を選び、おみくじの見出しの差分と動作を確認します。[実習ガイド](docs/supplements/ai-environments/guide.html)・[講師用ノート](docs/supplements/ai-environments/instructor-notes.md)
-- [AIスキルの管理と共有](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-skills/)（第 4・6 回）　会議室予約の確認手順を共有し、配布した版を更新して元に戻します。[実習ガイド](docs/supplements/ai-skills/guide.html)・[講師用ノート](docs/supplements/ai-skills/instructor-notes.md)
+- [AI開発環境の選び方と始め方](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-environments/)（第 2〜4 回）　作業場所を選び、おみくじの見出しの差分と動作を確認します。[実習ガイド](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-environments/guide.html)・[講師用ノート](docs/supplements/ai-environments/instructor-notes.md)
+- [AIスキルの管理と共有](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-skills/)（第 4・6 回）　会議室予約の確認手順を共有し、配布した版を更新して元に戻します。[実習ガイド](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-skills/guide.html)・[講師用ノート](docs/supplements/ai-skills/instructor-notes.md)
 - [補足教材　並行開発（第6回から）](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/index.html)：ブランチの起点、Worktree、合流後の再確認（35分）。
 
 [自治体実践編（90分特別回）](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/index.html) は本編とは別の勉強会です。試作から業務利用までの判断を練習し、庁内ルールの草案を作ります。
@@ -64,7 +64,8 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 - 全6回・補足教材「並行開発」・自治体実践編のスマホ操作には、`docs/assets/slide-swipe.js` と `docs/assets/slide-swipe.css` が必要です。
 - [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/instructor-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
 - 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。第4回の比較図には `assets/handoff.css` と `assets/handoff.js`、発展編では `assets/booking.css`、第5回では `assets/booking.js` も使います。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
-- 開発環境とスキル管理の補足教材は、各フォルダと `docs/assets/` の `supplement.css`、`supplement.js`、`slide-swipe.css`、`slide-swipe.js` を一緒に保存してください。左右のスワイプにも対応しています。
+- 開発環境とスキル管理の補足教材は、各フォルダと `docs/assets/` の `supplement.css`、`supplement.js`、`slide-swipe.css`、`slide-swipe.js` を一緒に保存してください。開発環境の経路図には、同じ場所の `handoff.css` と `handoff.js` も必要です。
+- どちらの補足教材も、講師ノートを開いたまま左右キーやスワイプで移動できます。スマホの縦画面では、下に続く内容を縦にスクロールして読めます。
 - スライドを作成・修正する方は、[教材デザインガイド](planning/slide-design.md)を参照してください。
 - 各回の学習目標・時間配分と今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
 
