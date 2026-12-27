@@ -5,8 +5,8 @@
     ['01/index.html', '知る', 'AIと人の役割を説明する'],
     ['02/index.html', '考える', '相談して完了条件を決める'],
     ['03/index.html', 'つくる', '自分の端末で実装して試す'],
-    ['04/index.html', '育てる', 'よく使う手順を整理する'],
-    ['05/index.html', '確かめる', '変更の受け入れを判断する'],
+    ['04/index.html', '育てる', '申請案内の改善を頼む'],
+    ['05/index.html', '確かめる', '競合を試し、受入を判断する'],
     ['06/index.html', '共有する', '仕様と確認方法を引き継ぐ']
   ];
   const slide = document.createElement('section');
@@ -25,8 +25,8 @@
   slide.innerHTML = `
     <div class="kicker"><span class="line"></span>全6回</div>
     <h2 class="title">この勉強会で学ぶこと</h2>
-    ${stage('基礎編', 'AIと一緒に、安全にアプリを開発できる', 0)}
-    ${stage('発展編', '品質を確かめ、チームで継続的に開発・改善できる', 3)}
+    ${stage('基礎編', 'おみくじを作り、変更して試せる', 0)}
+    ${stage('発展編', '会議室予約の改善を確かめ、チームで引き継げる', 3)}
     <a class="course-home" href="../index.html">教材ポータルへ</a>
     <div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP</div>`;
   document.querySelector('#deck .slide').after(slide);
