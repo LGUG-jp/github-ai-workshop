@@ -11,14 +11,30 @@
   <a class="skip-link" href="#main">本文へ移動</a>
   <nav class="top wrap" aria-label="サイト情報">
     <a class="brand" href="https://github.com/LGUG-jp">LGUG-jp</a>
+    <div class="pro-nav serious-only">
+      <a href="#roadmap-heading">勉強会シリーズ</a>
+      <a href="#supplements-heading">補足教材</a>
+      <a href="#workshop-heading">体験研修</a>
+      <a href="#lt-heading" aria-label="LT（ライトニングトーク）">LT</a>
+      <a href="#links-heading">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M5 6v8m0-3h6q4 0 4-5"/><circle cx="5" cy="4" r="2.2"/><circle cx="5" cy="16" r="2.2"/><circle cx="15" cy="4" r="2.2"/>
+        </svg>リポジトリ</a>
+    </div>
     <button id="serious-mode" type="button" aria-pressed="false" hidden>真面目モード</button>
   </nav>
   <header class="hero wrap">
     <div class="hero-copy">
-      <h1>GitHub × AI <span>勉強会</span></h1>
-      <p class="subtitle">便利なアプリをつくろう！</p>
-      <p>自治体職員・開発初心者のためのAI開発入門</p>
-      <ul class="links-list">
+      <div class="eyebrow serious-only" aria-hidden="true" lang="en">AI-DRIVEN DEVELOPMENT</div>
+      <h1>GitHub <span class="cross">×</span> <span class="ai">AI</span> <span class="event-name">勉強会</span></h1>
+      <p class="serious-only">自治体職員・初心者のためのAI駆動開発入門。<br>身近な課題を、AIと一緒にアプリで解決しよう。</p>
+      <div class="start-links serious-only">
+        <a class="button" href="01/index.html">第1回から始める <span aria-hidden="true">→</span></a>
+        <a class="hero-link" href="#roadmap-heading">全6回を見る <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="subtitle pop-only">便利なアプリをつくろう！</p>
+      <p class="pop-only">自治体職員・開発初心者のためのAI開発入門</p>
+      <ul class="links-list pop-only">
         <li><a class="button" href="#workshop-heading">まずはアプリ開発を体験</a></li>
         <li><a class="hero-link" href="#roadmap-heading">第1回から順に学ぶ</a></li>
       </ul>
@@ -29,7 +45,7 @@
   <main class="wrap" id="main">
     <p class="practice-note"><strong>実習の前に：</strong>所属先で利用が認められた環境で、架空のデータだけを使いましょう。個人情報や実際の業務データは入力しないでください。</p>
     <section aria-labelledby="workshop-heading">
-      <h2 id="workshop-heading">職場研修・イベント向け</h2>
+      <h2 id="workshop-heading"><span class="eyebrow serious-only" aria-hidden="true" lang="en">Workshops</span><span class="pop-only">職場研修・イベント向け</span><span class="serious-only">体験研修・自治体実践編</span></h2>
       <article class="card">
         <p class="session-label">単独開催・事前知識不要</p>
         <h3 class="session-title">「あったらいいな」を自分でつくる — 自治体職員のためのAIアプリ開発体験</h3>
@@ -54,10 +70,14 @@
       </article>
     </section>
     <section aria-labelledby="roadmap-heading">
-      <h2 id="roadmap-heading">継続学習：GitHub × AI 勉強会シリーズ</h2>
-      <p>初めての方は第1回から。自分の端末で実習する方は第3回へ。旧第2.5回まで受講した方は<a href="04/index.html">発展編 第4回</a>から始めてください。</p>
-      <p>スマホでは、スライドや余白を左にスワイプすると次へ、右にスワイプすると前へ戻れます。</p>
-      <details><summary>以前の教材との対応（個別のブックマークは更新してください）</summary>
+      <h2 id="roadmap-heading"><span class="eyebrow serious-only" aria-hidden="true" lang="en">Curriculum</span><span class="pop-only">継続学習：GitHub × AI 勉強会シリーズ</span><span class="serious-only">勉強会シリーズ</span></h2>
+      <p class="pop-only">初めての方は第1回から。自分の端末で実習する方は第3回へ。旧第2.5回まで受講した方は<a href="04/index.html">発展編 第4回</a>から始めてください。</p>
+      <p class="pop-only">スマホでは、スライドや余白を左にスワイプすると次へ、右にスワイプすると前へ戻れます。</p>
+      <details><summary><span class="pop-only">以前の教材との対応（個別のブックマークは更新してください）</span><span class="serious-only">受講のヒント・旧教材との対応</span></summary>
+        <div class="serious-only">
+          初めての方は第1回から。自分の端末で実習する方は第3回へ。旧第2.5回まで受講した方は<a href="04/index.html">発展編 第4回</a>から始めてください。以前のブックマークは更新してください。
+          スマホではスライドや余白を左にスワイプすると次へ、右で前へ戻れます。
+        </div>
         <table><thead><tr><th>旧</th><th>現在</th><th>内容</th></tr></thead>
           <tbody><tr><td>第1・2回</td><td>基礎編 第1・2回</td><td>実演・AIとの相談</td></tr>
           <tr><td>第2.5回</td><td>基礎編 第3回</td><td>開発実習</td></tr>
@@ -70,29 +90,43 @@
       <div class="roadmap-grid">
         <article class="session-card">
           <div>
-            <div class="session-label">第1回</div>
+            <div class="session-label"><span class="pop-only">第1回</span><span class="serious-only">01</span></div>
             <h3 class="session-title">GitHub × AIではじめるアプリ開発</h3>
             <p>講師の実演を見て、人とAIの役割を説明する。</p>
           </div>
-          <a class="btn-link" href="01/index.html">第1回のスライドを開く</a>
+          <a class="btn-link" href="01/index.html" aria-label="第1回のスライドを開く"><span class="pop-only">第1回のスライドを開く</span><span class="serious-only">スライドを開く <span aria-hidden="true">→</span></span></a>
+          <div class="serious-only companions">
+            <span>関連</span>
+            <a href="01/lt/smartphone-chatgpt-github.pdf">第1回のLT（PDF）</a>
+          </div>
         </article>
 
         <article class="session-card">
           <div>
-            <div class="session-label">第2回</div>
+            <div class="session-label"><span class="pop-only">第2回</span><span class="serious-only">02</span></div>
             <h3 class="session-title">AIを使いこなす</h3>
             <p>おみくじの改善案と完了条件をIssue案にまとめる。</p>
           </div>
-          <a class="btn-link" href="02/index.html">第2回のスライドを開く</a>
+          <a class="btn-link" href="02/index.html" aria-label="第2回のスライドを開く"><span class="pop-only">第2回のスライドを開く</span><span class="serious-only">スライドを開く <span aria-hidden="true">→</span></span></a>
+          <div class="serious-only companions">
+            <span>関連</span>
+            <a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/02/prompts.md">プロンプト集</a>
+            <a href="supplements/ai-environments/index.html">開発環境</a>
+          </div>
         </article>
 
         <article class="session-card">
           <div>
-            <div class="session-label">第3回</div>
+            <div class="session-label"><span class="pop-only">第3回</span><span class="serious-only">03</span></div>
             <h3 class="session-title">AIと一緒にアプリを開発する</h3>
             <p>自分の端末で抽選時刻を表示し、動作を確かめて変更を取り込む。</p>
           </div>
-          <a class="btn-link" href="03/index.html">第3回のスライドを開く</a>
+          <a class="btn-link" href="03/index.html" aria-label="第3回のスライドを開く"><span class="pop-only">第3回のスライドを開く</span><span class="serious-only">スライドを開く <span aria-hidden="true">→</span></span></a>
+          <div class="serious-only companions">
+            <span>関連</span>
+            <a href="supplements/web-app-preview/index.html">Webアプリの仕組み</a>
+            <a href="supplements/ai-environments/index.html">開発環境</a>
+          </div>
         </article>
       </div>
       <h3 class="course-stage">発展編｜品質を確かめ、チームで継続的に開発・改善できる</h3>
@@ -100,36 +134,51 @@
 
         <article class="session-card">
           <div>
-            <div class="session-label">第4回</div>
+            <div class="session-label"><span class="pop-only">第4回</span><span class="serious-only">04</span></div>
             <h3 class="session-title">AIを使い分け、自分の開発環境を育てる</h3>
             <p>会議室予約の案内を例に、別の環境でも同じ条件で作業できるようにする。</p>
           </div>
-          <a class="btn-link" href="04/index.html">第4回のスライドを開く</a>
+          <a class="btn-link" href="04/index.html" aria-label="第4回のスライドを開く"><span class="pop-only">第4回のスライドを開く</span><span class="serious-only">スライドを開く <span aria-hidden="true">→</span></span></a>
+          <div class="serious-only companions">
+            <span>関連</span>
+            <a href="04/ai-workspace.html">AI Workspace</a>
+            <a href="supplements/ai-environments/index.html">開発環境</a>
+            <a href="supplements/ai-skills/index.html">スキル管理</a>
+          </div>
         </article>
 
         <article class="session-card">
           <div>
-            <div class="session-label">第5回</div>
+            <div class="session-label"><span class="pop-only">第5回</span><span class="serious-only">05</span></div>
             <h3 class="session-title">AI開発の品質を高める</h3>
             <p>重なる予約を順に承認し、二重確定を見逃さないテストとレビューを学ぶ。</p>
           </div>
-          <a class="btn-link" href="05/index.html">第5回のスライドを開く</a>
+          <a class="btn-link" href="05/index.html" aria-label="第5回のスライドを開く"><span class="pop-only">第5回のスライドを開く</span><span class="serious-only">スライドを開く <span aria-hidden="true">→</span></span></a>
+          <div class="serious-only companions">
+            <span>関連</span>
+            <a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md">実習カード</a>
+          </div>
         </article>
 
         <article class="session-card">
           <div>
-            <div class="session-label">第6回</div>
+            <div class="session-label"><span class="pop-only">第6回</span><span class="serious-only">06</span></div>
             <h3 class="session-title">AIと一緒につくる共同開発基盤</h3>
             <p>申請時に枠を確保する案を検討し、仕様・テスト・判断を後任に渡す。</p>
           </div>
-          <a class="btn-link" href="06/index.html">第6回のスライドを開く</a>
+          <a class="btn-link" href="06/index.html" aria-label="第6回のスライドを開く"><span class="pop-only">第6回のスライドを開く</span><span class="serious-only">スライドを開く <span aria-hidden="true">→</span></span></a>
+          <div class="serious-only companions">
+            <span>関連</span>
+            <a href="supplements/parallel-development/index.html">並行開発</a>
+            <a href="supplements/ai-skills/index.html">スキル管理</a>
+          </div>
         </article>
       </div>
       <p class="practice-links"><a href="https://lgug-jp.github.io/github-ai-workshop-demo/">基礎編のおみくじ</a> · <a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md">発展編の会議室予約（A・B・C）</a> · <a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md">実習カード</a> · <a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/planning/workshop-roadmap.md">各回の学習目標を見る</a> · <a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/README.md#講師教材を配布する方へ">講師・教材配布向け資料</a></p>
     </section>
 
     <section aria-labelledby="supplements-heading">
-      <h2 id="supplements-heading">補足教材・技術図解</h2>
+      <h2 id="supplements-heading"><span class="eyebrow serious-only" aria-hidden="true" lang="en">Resources</span>補足教材・技術図解</h2>
       <div class="lt-grid supplement-grid">
         <article class="card">
           <p class="session-label">第2回の関連教材</p>
@@ -182,7 +231,7 @@
     </section>
 
     <section aria-labelledby="lt-heading">
-      <h2 id="lt-heading">ライトニングトーク（LT）</h2>
+      <h2 id="lt-heading"><span class="eyebrow serious-only" aria-hidden="true" lang="en">Lightning talks</span>ライトニングトーク（LT）</h2>
       <div class="lt-grid">
         <article class="card lt-card">
           <p class="session-label">第1回 LT</p>
@@ -236,16 +285,16 @@
     </section>
 
     <section aria-labelledby="links-heading">
-      <h2 id="links-heading">関連リポジトリ</h2>
+      <h2 id="links-heading"><span class="eyebrow serious-only" aria-hidden="true" lang="en">Repositories</span>関連リポジトリ</h2>
       <ul class="links-list">
         <li>
           <a class="btn-link" href="https://github.com/LGUG-jp/github-ai-workshop">
-            資料管理リポジトリ (github-ai-workshop)
+            <span class="pop-only">資料管理リポジトリ (github-ai-workshop)</span><span class="serious-only">教材の原稿・講師ノート・配布資料<small>LGUG-jp/github-ai-workshop</small></span>
           </a>
         </li>
         <li>
           <a class="btn-link" href="https://github.com/LGUG-jp/github-ai-workshop-demo">
-            開発実習用リポジトリ (github-ai-workshop-demo)
+            <span class="pop-only">開発実習用リポジトリ (github-ai-workshop-demo)</span><span class="serious-only">実習コード（おみくじ・会議室予約）<small>LGUG-jp/github-ai-workshop-demo</small></span>
           </a>
         </li>
       </ul>

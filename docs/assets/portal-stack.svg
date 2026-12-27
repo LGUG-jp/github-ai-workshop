@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#627dff"/><stop offset=".49" stop-color="#3952df"/>
+      <stop offset=".53" stop-color="#1837bf"/><stop offset="1" stop-color="#233ed3"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".9" y2=".8">
+      <stop stop-color="#60dafa"/><stop offset=".47" stop-color="#426efe"/><stop offset="1" stop-color="#4132df"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".85" y2=".8">
+      <stop stop-color="white"/><stop offset=".55" stop-color="#eaf7ff"/><stop offset="1" stop-color="#a8c4ff"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#e0f5ff"/><stop offset=".48" stop-color="#adceff"/>
+      <stop offset=".53" stop-color="#7095f8"/><stop offset="1" stop-color="#c6e3ff"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#637eef" stop-opacity=".5"/><stop offset="1" stop-color="#829af9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="1.5" fill="#587bee"/>
+    </pattern>
+    <path id="surface" d="M-172-9 -16-99 Q0-108 16-99 L172-9 Q188 0 172 9 L16 99 Q0 108-16 99 L-172 9 Q-188 0-172-9Z"/>
+    <path id="side" d="M-180 0V14 Q-180 19-172 23 L-16 113 Q0 122 16 113 L172 23 Q180 19 180 14 V0Z"/>
+    <g id="plate">
+      <use xlink:href="#side" fill="url(#rim)" stroke="#819ffb"/>
+      <use xlink:href="#surface" fill="url(#glass)" stroke="#7997fb"/>
+      <use xlink:href="#surface" transform="scale(.98)" stroke="white" stroke-width="2"/>
+    </g>
+    <g id="pin" stroke="#3956ed" fill="white">
+      <circle r="6"/><circle r="2" fill="#3956ed"/>
+    </g>
+    <g id="satellite" stroke="none">
+      <ellipse cy="18" rx="93" ry="46" fill="url(#halo)"/>
+      <use xlink:href="#plate" transform="scale(.34 .37)" stroke-width="2"/>
+    </g>
+    <path id="spark" d="M0-45 Q6-8 44 0 Q6 7 0 45 Q-7 7-44 0 Q-6-8 0-45Z"/>
+    <g id="traces" stroke="#6188ff" stroke-width="1.4">
+      <path d="M0 0 35 20H80L170 72 M15-9 53 13H95L168 55 M27-16 66 6H111L156 32 M44-24 86 0H125L168 25"/>
+      <circle cx="170" cy="72" r="4"/><circle cx="168" cy="55" r="3"/><circle cx="156" cy="32" r="4"/>
+    </g>
+  </defs>
+  <!-- 四方に延びる配線と分岐 -->
+  <g stroke="#adbcf3" stroke-linejoin="round">
+    <path d="M12 213 106 267H172L485 86H556L625 46 M21 232 102 279H174L487 98H562L629 59"/>
+    <path d="M14 383 93 337H153L493 141H568L636 180 M24 401 113 350H161L498 155H564L628 192"/>
+    <path d="M58 94 151 148H202L511 326H572L635 290 M30 96 142 161H194L504 340H578L630 310"/>
+    <path d="M48 429 194 345H272L548 186H587L635 214 M343 321 499 411H543L594 441"/>
+    <path stroke-dasharray="4 5" d="M45 302 497 41 M106 67 619 363 M83 124 565 402 M174 437 632 173"/>
+  </g>
+  <path stroke="#495ff4" stroke-width="2" d="M86 151 153 190H207L477 346H538L619 393 M41 355 89 327H145L522 109"/>
+  <g fill="#566dff">
+    <circle cx="106" cy="267" r="4"/><circle cx="562" cy="98" r="4"/><circle cx="153" cy="190" r="4"/>
+    <circle cx="499" cy="411" r="4"/><circle cx="578" cy="340" r="4"/><circle cx="89" cy="327" r="4"/>
+  </g>
+  <use xlink:href="#pin" x="485" y="86"/><use xlink:href="#pin" x="93" y="337"/>
+  <use xlink:href="#pin" x="572" y="326"/><use xlink:href="#pin" x="106" y="67"/>
+  <g transform="translate(311 295)">
+    <ellipse cy="41" rx="250" ry="138" fill="url(#halo)"/>
+    <use xlink:href="#side" fill="url(#edge)"/>
+    <use xlink:href="#surface" fill="url(#blue)" stroke="#2131d8"/>
+    <use xlink:href="#surface" transform="scale(.92)" stroke="#9efbff" stroke-width="2"/>
+    <path stroke="#9affff" stroke-width="4" stroke-linecap="round" d="M-92 61-72 73 M-60 80-56 82 M-45 89-41 91"/>
+    <use xlink:href="#plate" y="-45"/>
+    <use xlink:href="#surface" transform="translate(0 -45) scale(.91)" fill="url(#dots)"/>
+    <g stroke="#7382f9" stroke-dasharray="4 4">
+      <path d="M-170-63V-117 M170-63V-117 M0 53V-11"/>
+    </g>
+    <use xlink:href="#plate" y="-107" opacity=".95"/>
+    <g transform="translate(0 -107)">
+      <use xlink:href="#traces" transform="scale(.78) translate(0 44)"/>
+      <use xlink:href="#traces" transform="scale(-.78 .78) translate(0 44)"/>
+      <use xlink:href="#traces" transform="scale(.78 -.78) translate(0 44)"/>
+      <use xlink:href="#traces" transform="scale(-.78) translate(0 44)"/>
+      <ellipse rx="135" ry="71" fill="url(#halo)"/>
+      <use xlink:href="#side" transform="translate(0 -23) scale(.59 .65)" fill="url(#edge)"/>
+      <use xlink:href="#surface" transform="translate(0 -23) scale(.59 .65)" fill="url(#blue)" stroke="#ddfbff" stroke-width="3"/>
+      <g fill="white" transform="translate(-8 -22) scale(1 .84)">
+        <use xlink:href="#spark"/><use xlink:href="#spark" transform="translate(36 -29) scale(.39)"/>
+        <use xlink:href="#spark" transform="translate(36 23) scale(.24)"/>
+      </g>
+    </g>
+  </g>
+  <g stroke="#304cdf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(89 155)">
+      <use xlink:href="#satellite"/>
+      <path d="m-14-9-13 9 13 9 M14-9 27 0 14 9 M6-15-6 15"/>
+    </g>
+    <g transform="translate(522 109)">
+      <use xlink:href="#satellite"/>
+      <path d="M-14-8V9 M-14 7H0Q14 7 14-6"/>
+      <circle cx="-14" cy="-12" r="5" fill="white"/><circle cx="14" cy="-10" r="5" fill="white"/>
+      <circle cx="-14" cy="10" r="5" fill="white"/>
+    </g>
+    <g transform="translate(538 346)">
+      <use xlink:href="#satellite"/>
+      <path d="M-16 0-5 10 17-11"/>
+    </g>
+  </g>
+</svg>
