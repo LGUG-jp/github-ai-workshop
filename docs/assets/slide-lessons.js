@@ -190,7 +190,12 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
 document.querySelectorAll('.request-card').forEach(card => {
   const rows = card.querySelectorAll('[data-condition]');
   playSteps(card.closest('.slide'), [...card.querySelectorAll('.bubble')], index => {
-    rows.forEach((row, i) => row.classList.toggle('matched', i === index));
+    rows.forEach((row, i) => {
+      const matched = i === index;
+      row.classList.toggle('matched', matched);
+      if (matched) row.setAttribute('aria-current', 'true');
+      else row.removeAttribute('aria-current');
+    });
   });
 });
 

@@ -59,7 +59,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 ### 講師・教材を配布する方へ
 
-[第1回の開発の流れ](docs/01/index.html#slide-5)、[第2回の実習カード](docs/02/index.html#slide-24)、[第3回のブランチ](docs/03/index.html#slide-25) は「順に再生」で図解が進みます。「一時停止」で受講者に問いかけたり、工程や吹き出しを直接選んだりできます。「最初へ」で最初の状態に戻ります。
+[第1回の開発の流れ](https://lgug-jp.github.io/github-ai-workshop/01/index.html#slide-5)、[第2回の実習カード](https://lgug-jp.github.io/github-ai-workshop/02/index.html#slide-24)、[第3回のブランチ](https://lgug-jp.github.io/github-ai-workshop/03/index.html#slide-25) は「順に再生」で図解が進みます。「一時停止」で受講者に問いかけたり、工程や吹き出しを直接選んだりできます。「最初へ」で最初の状態に戻ります。
 
 - 全6回・補足教材「Webアプリはどうやって動くの？」「並行開発」・AIアプリ開発体験・自治体実践編のスマホ操作には、`docs/assets/slide-swipe.js` と `docs/assets/slide-swipe.css` が必要です。AI Workspaceの工程切り替えにも同じJSを使います。
 - [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/instructor-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
