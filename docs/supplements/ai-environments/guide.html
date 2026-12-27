@@ -183,8 +183,11 @@ h1 の文字だけを変えて保存し、変更した行を示してくださ�
     <h3 id="agents">Antigravity Remote Agents：クラウドのプロジェクトを選ぶ</h3>
     <ol>
       <li><a href="https://antigravity.google/docs/remote-agents/">提供条件</a>は個人、または対象の Gemini Team、Workspace 従量課金で管理者が Hosted remote agents を有効にした職場です。<a href="https://antigravity.google/docs/plans/">契約と利用枠</a>を確認します。GitHub リポジトリの接続は個人向けに限られます。</li>
-      <li>PC かスマホで <a href="https://antigravity.google.com/">Web 版</a>にログインし、クラウドのプロジェクトを開きます。個人利用と連携の許可がある場合だけ、準備済みの GitHub リポジトリとブランチを選びます。</li>
-      <li>新しい会話を始める前に、対象ブランチの <code>.agents/environment.json</code>（<code>install</code> と <code>terminals</code>）と、Project Settings → Environment → Setup script を調べます。
+      <li>個人利用と連携の許可がある場合だけ、<a href="https://antigravity.google.com/">Web 版</a>で準備済みの練習用プロジェクトを選びます。
+        新しい会話を始める前に、Project Settings → Resources で接続先をすべて確認します。
+        指定の練習用リポジトリ 1 件だけで、ブランチも指定どおりの場合に限り、次に進みます。
+        接続先がない、別のリポジトリや資料もある、または照合できない場合は、設定を変えず B か閲覧に切り替えます。</li>
+      <li>会話を始める前に、そのブランチの <code>.agents/environment.json</code>（<code>install</code> と <code>terminals</code>）と、Project Settings → Environment → Setup script を調べます。
         設定があると、読むだけの依頼でも環境の起動時に<a href="https://antigravity.google/docs/remote-agents/#environment-and-credentials">自動で処理が走ります</a>。
         パッケージの取得やサーバーの起動など、許可外の処理がある場合や設定を確認できない場合は、会話を始めず B か閲覧に切り替えます。</li>
       <li>Google のクラウドでは PC と別の権限が適用されます。Settings → Permissions の初期設定 Always proceed（Turbo）は確認なしでコマンドを実行します。送信前に入力欄で Request Review を選びます。慎重な操作の前に確認を求めますが、読み取り専用ではありません。接続先、追加の認証情報、ブラウザや外部アプリの利用範囲を制限できる場合だけ<a href="#identify">照合</a>します。</li>
