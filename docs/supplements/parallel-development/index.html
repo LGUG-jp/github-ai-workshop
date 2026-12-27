@@ -363,6 +363,8 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   .active .parallel-example .record-lines{animation-delay:1.2s}
 }
 </style>
+  <link rel="stylesheet" href="../../assets/slide-swipe.css">
+  <script defer src="../../assets/slide-swipe.js"></script>
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -388,7 +390,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
     <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
   </svg>
-  <div id="stage">
+  <div id="stage" data-slide-swipe>
   <main id="deck" aria-label="GitHub × AI 勉強会 補足教材　並行開発">
 
 <section class="slide dark active" data-note="第6回から案内する補足教材（35分）。複数人や複数のAIで作業を分けるとき、着手順・作業場所・合流後の確認を模型で試す。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div><h1 class="hero-title">補足教材　<br><span class="intro-highlight">並行開発</span></h1><p class="hero-lead">分けて進める変更と、<br>そろえて確かめる手順</p><div class="hero-side"><div class="mini-panel"><b>依存関係</b><p>今できる作業と待つ作業</p></div><div class="mini-panel"><b>作業場所</b><p>ブランチとWorktreeの使い分け</p></div><div class="mini-panel"><b>合流判断</b><p>反映後の再確認と引き継ぎ</p></div></div><div class="hero-footer"><span class="hero-metric">35分</span><span class="tag white">第6回の補足 · 模型 × 任意演習1問</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP · SUPPLEMENT</div></section>
@@ -551,7 +553,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
       <div class="overview-grid" id="overviewGrid"></div>
     </div>
   </dialog>
-  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
+  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div>スワイプ</div><div>左へ払うと次へ、右へ払うと前へ</div><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
   <nav id="toolbar" aria-label="スライド操作">
     <div class="toolbar-group"><span class="toolbar-title">補足教材　並行開発</span></div>
     <div class="toolbar-group">

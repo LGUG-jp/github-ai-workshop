@@ -404,6 +404,8 @@
 @media screen and (prefers-reduced-motion:no-preference){.revealed .destination{animation:trace .35s ease-out}}
 @media print,(scripting:none){#verdict,#acceptance button{display:none}#acceptance>div{grid-template-columns:1fr;min-height:45px}}
 </style>
+  <link rel="stylesheet" href="../assets/slide-swipe.css">
+  <script defer src="../assets/slide-swipe.js"></script>
   <link rel="stylesheet" href="../assets/course-map.css">
 <link rel="stylesheet" href="../assets/booking.css">
 </head>
@@ -431,7 +433,7 @@
     <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="ico-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1.5-2 3M12 17.5h.01"/></symbol>
   </svg>
-  <div id="stage">
+  <div id="stage" data-slide-swipe>
   <main id="deck" aria-label="GitHub × AI 勉強会 第5回スライド">
 
 <section class="slide dark active" data-note="第4回で整えた確認手順を使い、第4回の会議室予約の案内改善を題材に、レビューの指摘を確かめて受入可否を判断する。所属団体が許可した環境で架空例を使う。実習カードの完了条件を開く。模型の操作は講師が担当し、参加者は表示の変化を予想する。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>発展編 第5回｜GITHUB × AI WORKSHOP</div><h1 class="hero-title">AI開発の品質を<br><span class="intro-highlight">高める。</span></h1><p class="hero-lead">レビューの指摘を確かめ、<br>変更を受け入れるか決める。</p><div class="hero-side"><div class="mini-panel"><b>受入条件</b><p>何ができれば完了か</p></div><div class="mini-panel"><b>テスト</b><p>同じ条件で修正前後を確認</p></div><div class="mini-panel"><b>レビュー</b><p>元の依頼から見直す</p></div></div><div class="hero-footer"><span class="hero-metric">90分</span><span class="tag white">解説 × 実演 × 任意演習1問</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
@@ -859,7 +861,7 @@ R05と周辺条件を再確認し、結果と未確認点を分けてくださ�
       <div class="overview-grid" id="overviewGrid"></div>
     </div>
   </dialog>
-  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
+  <div id="helpPanel" role="dialog" aria-modal="true" aria-label="操作方法"><div style="max-width:850px;margin:auto"><div class="overlay-heading">操作方法 <span style="font-size:17px;color:#9fb2ca">Escで閉じる</span></div><div class="help-keys"><div>スワイプ</div><div>左へ払うと次へ、右へ払うと前へ</div><div><kbd>→</kbd> <kbd>Space</kbd></div><div>次のスライド</div><div><kbd>←</kbd></div><div>前のスライド</div><div><kbd>Home</kbd> <kbd>End</kbd></div><div>先頭・最後のスライド</div><div><kbd>O</kbd></div><div>スライド一覧</div><div><kbd>N</kbd></div><div>講師用ノートの表示／非表示</div><div><kbd>F</kbd></div><div>全画面表示</div><div><kbd>P</kbd></div><div>印刷・PDFとして保存</div></div></div></div>
   <nav id="toolbar" aria-label="スライド操作">
     <div class="toolbar-group"><span class="toolbar-title">GitHub × AI 勉強会 発展編 第5回</span></div>
     <div class="toolbar-group">

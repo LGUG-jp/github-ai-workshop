@@ -1,0 +1,33 @@
+/* 横スワイプでブラウザの履歴まで移動するのを防ぐ。 */
+html { overscroll-behavior-x: contain }
+
+/* 縦持ちでスライド下に余白があるときだけ案内する。 */
+@media screen and (pointer: coarse) and (max-aspect-ratio: 4/5) and (min-height: 460px) {
+  [data-slide-swipe]::after {
+    content: "左にスワイプで次へ　·　右で前へ";
+    position: absolute;
+    inset: auto 0 22px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #354d6e;
+    pointer-events: none;
+  }
+  .viewport[data-slide-swipe]::after { color: #d0dbea }
+}
+@media screen and (pointer: coarse) {
+  #toolbar #prevButton, #toolbar #nextButton, .controls #prevBtn, .controls #nextBtn {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 20px;
+  }
+  #click-next { display: none }
+}
+@media screen and (max-width: 480px) {
+  #toolbar { padding-inline: 4px; gap: 3px }
+  #toolbar .toolbar-group { gap: 3px }
+  #toolbar .tool-button { min-width: clamp(30px, 9.6vw, 44px); min-height: 44px; padding-inline: 4px }
+  #toolbar #page-count { min-width: 50px; font-size: 13px; white-space: nowrap }
+  #helpPanel .help-keys { grid-template-columns: 105px 1fr; font-size: 16px; gap: 12px }
+  #helpPanel kbd { font-size: 14px; padding: 4px 6px }
+}
