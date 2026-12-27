@@ -184,8 +184,11 @@ h1 の文字だけを変えて保存し、変更した行を示してくださ�
     <ol>
       <li><a href="https://antigravity.google/docs/remote-agents/">提供条件</a>は個人、または対象の Gemini Team、Workspace 従量課金で管理者が Hosted remote agents を有効にした職場です。<a href="https://antigravity.google/docs/plans/">契約と利用枠</a>を確認します。GitHub リポジトリの接続は個人向けに限られます。</li>
       <li>PC かスマホで <a href="https://antigravity.google.com/">Web 版</a>にログインし、クラウドのプロジェクトを開きます。個人利用と連携の許可がある場合だけ、準備済みの GitHub リポジトリとブランチを選びます。</li>
+      <li>新しい会話を始める前に、対象ブランチの <code>.agents/environment.json</code>（<code>install</code> と <code>terminals</code>）と、Project Settings → Environment → Setup script を調べます。
+        設定があると、読むだけの依頼でも環境の起動時に<a href="https://antigravity.google/docs/remote-agents/#environment-and-credentials">自動で処理が走ります</a>。
+        パッケージの取得やサーバーの起動など、許可外の処理がある場合や設定を確認できない場合は、会話を始めず B か閲覧に切り替えます。</li>
       <li>Google のクラウドでは PC と別の権限が適用されます。Settings → Permissions の初期設定 Always proceed（Turbo）は確認なしでコマンドを実行します。送信前に入力欄で Request Review を選びます。慎重な操作の前に確認を求めますが、読み取り専用ではありません。接続先、追加の認証情報、ブラウザや外部アプリの利用範囲を制限できる場合だけ<a href="#identify">照合</a>します。</li>
-      <li>Web 版の Overview → Review で差分を回収します。処理を止め、<a href="#stop">E9</a> で連携を確認。GitHub が使えない場合は職場の制限を回避せず B か閲覧を選びます。</li>
+      <li>PC の Web 版なら Overview → Review を開き、<a href="#compare">変更全体を確認</a>します。処理を止め、<a href="#stop">E9</a> で連携を確認。GitHub が使えない場合は職場の制限を回避せず B か閲覧を選びます。</li>
     </ol>
     <nav aria-label="準備のスライド"><a href="index.html#slide-14">14 相談と作成</a><a href="index.html#slide-15">15 手元</a><a href="index.html#slide-16">16 遠隔</a><a href="index.html#slide-17">17 クラウド</a><a href="index.html#slide-20">20 編集環境</a></nav>
   </section>
@@ -234,7 +237,8 @@ git status --short --untracked-files=all --ignored</code></pre>
     <p>読み取り専用の設定があれば使います。確認のために書き込みや追加の外部接続を求められたら許可しません。</p>
     <pre data-copy="読み取り依頼">まだ編集しないでください。今開いている作業場所の種類とフォルダ名、取得元のリポジトリ名、ブランチ名、現在のコミット ID 全桁、未コミットの変更と新規ファイルの有無、直下の index.html の h1 と title を報告してください。
 個人名を含むパスや接続 URL、認証情報は出さず、外部への接続や書き込みはしないでください。分からない項目は未確認としてください。</pre>
-    <p>回答を手順 2 の結果と比べ、一致しない項目や不明点があれば編集せず <a href="#e8">E8</a> へ進みます。</p>
+    <p id="read-result">回答を手順 2 の結果と比べ、作業先の変更一覧も開き直します。
+      変更がある、一致しない項目がある、全体を確認できない場合は、実行も編集もせず <a href="#stop">E9</a> へ進みます。</p>
     <h3 id="baseline">4　変更前の画面で 2 回引く</h3>
     <p>ファイル管理画面で同じフォルダの <code>index.html</code> を右クリックし、ブラウザで開きます。
       アドレス欄の末尾が <code>/omikuji-practice/index.html</code> で、親フォルダも同じか確かめます。GitHub 上のコード表示や公開ページではありません。</p>
@@ -254,12 +258,17 @@ git status --short --untracked-files=all --ignored</code></pre>
 title、書式、抽選処理、ほかのファイルは変えず、変更前後の行を示してください。表示確認は私が行います。
 追加取得、外部サイトの操作、コミット、Push、変更を取り込む依頼（PR）の作成、公開はしないでください。想定外の変更があれば止めて報告してください。</pre>
     <h3 id="compare">2　実行前に変更の全体を読む</h3>
-    <p>同じターミナルで E5 のブランチと ID を再確認し、次の 2 行を順に実行します。
-      変更一覧には新規ファイルも含め、差分は記録済みの版と比較します。続きがあれば末尾まで読み、ページ送り画面では q で戻ります。</p>
+    <p>編集した場所で、ブランチとコミット ID が E5 の記録と同じか確認します。
+      最後の依頼だけでなく、記録した版からの変更をすべて調べます。別のコピーでは判定できません。</p>
+    <p>作業先のターミナルが使える場合は、次の 2 行を順に実行します。続きがあれば末尾まで読み、ページ送り画面では q で戻ります。</p>
     <pre><code>git status --short --untracked-files=all --ignored
 git diff HEAD --</code></pre>
-    <p>一覧には変更を示す M と <code>index.html</code> だけが出ます。
-      差分のファイル名や行番号を除き、削った行（−）と足した行（＋）が下の 1 組だけなら合格です。スマホでも変更一覧の全ファイルを開いて比較します。</p>
+    <p>スマホの <a href="https://antigravity.google/docs/mobile/workflows/">Antigravity Mobile の Review Changes</a> は、その依頼で変わったファイルだけを表示します。
+      例えば、前の依頼で抽選処理が変わっても、最後の依頼の一覧には見出ししか出ないことがあります。</p>
+    <p>画面で調べる場合は、同じ作業先の変更一覧で新規ファイルも含めて全件を開きます。
+      例えば PC の <a href="https://antigravity.google/docs/review-changes/">Antigravity App</a> では Review の For Turn を解除し、Uncommitted（未コミットの変更）を選びます。
+      元の版や変更全体を確かめられなければ「未確認」と記録し、修正版を開かずに<a href="#stop">停止と回収</a>へ進みます。</p>
+    <p>合格の条件は、一覧に直下の <code>index.html</code> の変更（Git では M）だけがあり、差分のファイル名や行番号を除いて、削った行（−）と足した行（＋）が下の 1 組だけであることです。</p>
     <pre>-    &lt;h1 class="title"&gt;おみくじアプリ&lt;/h1&gt;
 +    &lt;h1 class="title"&gt;今日のおみくじ&lt;/h1&gt;</pre>
     <p>不合格例：さらに <code>&lt;title&gt;今日のおみくじ&lt;/title&gt;</code> に変わっている。
@@ -334,7 +343,8 @@ git diff HEAD --</code></pre>
       <tbody>
         <tr><th>見出しが古い</th><td>エディターの保存状態、フォルダ、ブランチか別名、ブラウザのアドレスを順に照合。別のコピーなら正しい方を開き、同じなら再読み込み。保存した行が違えば再依頼せず差分を確認。</td><td><a href="#display">A の表示</a>／<a href="#file-display">B の表示</a></td></tr>
         <tr><th>機能がない</th><td>アカウント、地域、年齢、契約、利用枠、管理者設定を確認。許可が不明なら契約や設定を変えず管理者に相談。</td><td><a href="#e1">方法選択</a></td></tr>
-        <tr><th>遠隔が切れた</th><td>接続先の端末名、電源、スリープ、通信、接続許可を確認。処理は PC で続く場合があるので、状態が分かるまで再送しない。</td><td><a href="#remote">遠隔設定</a></td></tr>
+        <tr><th>依頼前に遠隔接続できない</th><td>接続先の端末名、電源、スリープ、通信、接続許可を確認。初めに控えた設定は書き換えない。</td><td>設定を確認済みなら<a href="#remote">接続手順</a>へ。不明なら<a href="#stop">終了確認</a></td></tr>
+        <tr><th>送信後に遠隔が切れた</th><td>PC 側で処理が続くことがあります。再送せず、同じ PC の元の会話を開き、フォルダ、ブランチ、ID と処理状況を確認します。今回の変更は消しません。</td><td>編集完了なら<a href="#compare">E6 の差分確認</a>。読み取り完了なら<a href="#read-result">E5 の回答照合</a>。処理中や状態不明なら<a href="#stop">E9 の停止と回収</a></td></tr>
         <tr><th>取得できない・版が違う</th><td>取得元、GitHub の接続対象、ブランチと ID、手元だけの変更を確認。必要な版がなければ Push せず中止。</td><td><a href="#practice">別の練習用コピー</a>／<a href="#file">B</a></td></tr>
         <tr><th>結果がない</th><td>同じアカウントの会話の受取欄、PC の保存先、クラウドのタスク履歴と変更一覧を確認。処理中なら停止し、回収できなければ未確認と記録。</td><td><a href="#stop">終了確認</a></td></tr>
         <tr><th>抽選できない</th><td>A の 3 ファイルが同じ階層にあるか、正しい場所を開いたか確認。それでも結果やボタンが出なければ、その版の動作を不合格と記録。編集や追加修正はせず終了。</td><td>場所を直したら<a href="#baseline">変更前</a>／<a href="#display">修正版</a>。直らなければ <a href="#stop">E9</a></td></tr>

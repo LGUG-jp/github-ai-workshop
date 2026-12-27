@@ -214,7 +214,7 @@
         <thead><tr><th scope="col">クラウドの例</th><th scope="col">依頼を送る前に</th><th scope="col">結果を探す先</th></tr></thead>
         <tbody>
           <tr><th scope="row">Codex Cloud</th><td>利用できる環境と対象のブランチを照合</td><td>そのタスクの変更一覧</td></tr>
-          <tr><th scope="row">Antigravity Remote Agents</th><td>Remote の対象と権限を確認。GitHub 接続は個人向け</td><td>対象の作業の Review Changes</td></tr>
+          <tr><th scope="row">Antigravity Remote Agents</th><td>起動時の自動処理と権限を確認。GitHub 接続は個人向け</td><td>同じ作業先の Review</td></tr>
         </tbody>
       </table>
       <p>通信先と編集権限を確認します。承認を求める設定でも、読み取り専用とは限りません。</p>
@@ -293,10 +293,10 @@
     <section class="slide" data-note="変更ファイルの一覧で新規ファイルも確認します。抜粋だけでなく全体を見て、タブ名の変更や不要な通信が加わっていないことを確認します。">
       <small>補足教材　／　第 2〜4 回　　実習 A　編集と確認</small>
       <h2>変更は本当に 1 行だけ？</h2>
-      <p class="lead">実習 A　変更ファイルの一覧を開き、直下の index.html だけか確かめます。</p>
+      <p class="lead">実習 A　最後の依頼だけでなく、元の版からの変更が直下の index.html だけか確かめます。</p>
       <div class="delta"><span>− &lt;h1 class="title"&gt;<b>おみくじアプリ</b>&lt;/h1&gt;</span><span>＋ &lt;h1 class="title"&gt;<b>今日のおみくじ</b>&lt;/h1&gt;</span></div>
       <p>「−」が変更前、「＋」が変更後。同じ行の文字を入れ替えた例です。<br>class（見た目の指定に使う名前）、タブ名、抽選処理に変更はありませんか。</p>
-      <p class="takeaway">ほかの行やファイルも変わっていたら、まだ開かずに <a href="#slide-32">32 へ →</a></p>
+      <p class="takeaway">余計な変更がある、または全体が分からないときは、開かずに <a href="guide.html#compare">E6 の判定へ →</a></p>
       <footer><span>24 / 36</span><a href="guide.html#e6">実習ガイド E6　実習 A　編集と確認 ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
     </section>
     <section class="slide" data-note="模型で変更前後を選んだら、実際に変更した版を別のタブで開き、タブ名と見出しを指してもらいます。">
@@ -371,7 +371,7 @@
       <h2>接続できない。どこを調べる？</h2>
       <p class="lead">症状を選んで、別の原因に対する操作をしていないか確かめます。</p>
       <div class="explore"><div class="choices" role="group" aria-label="症状"><button type="button" aria-pressed="false" data-answer="アカウントの種類、契約、提供地域、年齢条件、管理者設定を確認します。">機能が見えない</button><button type="button" aria-pressed="false" data-answer="対象の PC 名、電源、スリープ、通信、接続状態を確認します。">遠隔操作が切れた</button><button type="button" aria-pressed="false" data-answer="接続を許可した教材と対象のブランチを確認します。手元だけの変更は届きません。">教材を取得できない</button></div><p role="status">例えば、PC の電源が切れていても、GitHub の権限を増やす必要はありません。</p><ul class="on-paper"><li>機能が見えない：アカウントの種類、契約、提供地域、年齢条件、管理者設定を確認します。</li><li>遠隔操作が切れた：対象の PC 名、電源、スリープ、通信、接続状態を確認します。</li><li>教材を取得できない：接続を許可した教材と対象のブランチを確認します。手元だけの変更は届きません。</li></ul></div>
-      <p class="takeaway">分からないときは再接続を止め、管理者に相談します。<a href="#slide-29">閲覧に切り替える →</a></p>
+      <p class="takeaway">送信後に切れたら、再送せず元の会話を確認します。<a href="guide.html#e8">E8 で戻り先を選ぶ →</a></p>
       <footer><span>31 / 36</span><a href="guide.html#e8">実習ガイド E8　困ったとき ↗</a><span>GitHub × AI 勉強会　／　AI開発環境の選び方と始め方</span></footer>
     </section>
     <section class="slide" data-note="結果を見失っただけか、実際に処理が継続中かを区別します。変更の一括破棄はしません。">
