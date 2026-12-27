@@ -1,0 +1,44 @@
+/* 第4回の二つの比較図。行を直接選び、印刷時は両方の解説を残す。 */
+.handoff-paths { display: grid; gap: 16px }
+.handoff-path {
+  display: grid;
+  grid-template-columns: 175px 1fr 48px 1fr 48px 1fr;
+  align-items: center;
+  padding: 18px;
+  min-height: 112px;
+  color: var(--navy);
+  background: white;
+  border: 2px solid #becadb;
+  border-radius: 16px;
+  font-size: 23px;
+  font-weight: 700;
+}
+.handoff-path strong { color: #176158; text-align: left; font-size: 26px }
+.handoff-path span { background: #edf2fa; padding: 16px 0; border-radius: 10px }
+.handoff-path i { color: #34617d; font: bold 34px/1 sans-serif }
+.handoff-path[aria-pressed=true] { border: 3px solid #08776e; padding: 17px }
+.handoff-path[aria-pressed=true] strong { text-decoration: underline; text-underline-offset: 7px }
+.handoff-path[aria-pressed=true] span:last-child { background: #075e57; color: white }
+.handoff-summary a { color: #075a58; text-decoration: underline }
+.handoff :is(button,a):focus-visible { outline: 4px solid #a64500; outline-offset: 3px }
+.handoff-detail, .handoff-summary { margin: 0; font-size: 24px; font-weight: 650; line-height: 1.45 }
+.handoff-detail { padding: 12px 22px; background: #d9f4ee; border-radius: 12px; min-height: 94px }
+.handoff-summary { color: var(--navy) }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .slide.active .handoff-path[aria-pressed=true] span:not(:last-child) { animation: handoff-step .48s ease-out both }
+  .slide.active .handoff-path[aria-pressed=true] span:nth-of-type(2) { animation-delay: .48s }
+  .slide.active .handoff-path[aria-pressed=true] i { animation: handoff-arrow .3s .2s ease-out both }
+  .slide.active .handoff-path[aria-pressed=true] i:last-of-type { animation-delay: .68s }
+  .slide.active .handoff-path[aria-pressed=true] span:last-child { animation: handoff-result .32s .96s both }
+  @keyframes handoff-step { 45% { background: #b3ecde; box-shadow: inset 0 -5px #08776e } }
+  @keyframes handoff-arrow { from { transform: translateX(-10px); opacity: .2 } }
+  @keyframes handoff-result { from { background: #edf2fa; color: var(--navy) } }
+}
+@media print {
+  .handoff-detail { display: none }
+  .handoff-path, .handoff-path[aria-pressed=true] { padding: 10px 16px; border: 2px solid #becadb }
+  .handoff-path[aria-pressed=true] strong { text-decoration: none }
+  .handoff-path[aria-pressed=true] span:last-child { background: #edf2fa; color: var(--navy) }
+  .handoff-path span { padding: 6px 0 }
+  .handoff-path::after { content: attr(data-detail); grid-column: 1/-1; text-align: left; font-size: 22px; margin-top: 8px }
+}

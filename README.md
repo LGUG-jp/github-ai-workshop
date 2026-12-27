@@ -41,7 +41,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 | 基礎編 第1回 | 第1回 | GitHub × AIではじめるアプリ開発 | [スライド](https://lgug-jp.github.io/github-ai-workshop/01/index.html) |
 | 基礎編 第2回 | 第2回 | AIを使いこなす | [スライド](https://lgug-jp.github.io/github-ai-workshop/02/index.html)・[実習プロンプト](docs/02/prompts.md) |
 | 基礎編 第3回 | 第2.5回 | AIと一緒にアプリを開発する | [スライド](https://lgug-jp.github.io/github-ai-workshop/03/index.html) |
-| 発展編 第4回 | 第3回 | AIの開発環境を育てる | [スライド](https://lgug-jp.github.io/github-ai-workshop/04/index.html)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html) |
+| 発展編 第4回 | 第3回 | AIを使い分け、自分の開発環境を育てる | [スライド](https://lgug-jp.github.io/github-ai-workshop/04/index.html)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html) |
 | 発展編 第5回 | 第4回 | AI開発の品質を高める | [スライド案](https://lgug-jp.github.io/github-ai-workshop/05/index.html)・[講師ノート](docs/05/instructor-notes.md) |
 | 発展編 第6回 | 第5回 | AIと一緒につくる共同開発基盤 | [スライド案](https://lgug-jp.github.io/github-ai-workshop/06/index.html)・[講師ノート](docs/06/instructor-notes.md) |
 
@@ -60,7 +60,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 ### 講師・教材を配布する方へ
 
 - [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/instructor-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
-- 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。発展編では `assets/booking.css`、第5回では `assets/booking.js` も使います。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
+- 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。第4回の比較図には `assets/handoff.css` と `assets/handoff.js`、発展編では `assets/booking.css`、第5回では `assets/booking.js` も使います。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
 - スライドを作成・修正する方は、[教材デザインガイド](planning/slide-design.md)を参照してください。
 - 各回の学習目標・時間配分と今後の構成は [ロードマップ](planning/workshop-roadmap.md) を参照してください。
 
