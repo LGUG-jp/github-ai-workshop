@@ -487,7 +487,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
     <h3>現行｜承認時に枠を確保</h3>
     <div class="slot"><span>一組目　13:00〜14:00</span></div>
     <div class="slot later"><span>二組目　13:30〜14:30</span></div>
-    <p>二組とも申し込めます。職員が二組目を先に承認すると、二組目だけが確定します。</p>
+    <p>二組とも申し込めます。二組目を先に承認すると、一組目は承認できません。</p>
   </div>
   <div class="hold-case proposal">
     <h3>提案｜申請時に仮押さえ</h3>
@@ -508,9 +508,9 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <section class="slide light booking" data-note="要望の背景はデモ#13、今回の検証記録はデモPR #16を開く。">
 <div class="kicker"><span class="line"></span>02 · チームの情報整理（20分）</div>
 <h2 class="title">要望から検証記録までをたどる</h2>
-<p class="subtitle">現行のアプリでは、申請ごとに受付番号が付きます。一組目が 042、二組目が 043 です。</p>
+<p class="subtitle">現行のアプリでは、申請ごとに受付番号が付きます。初期状態から順に申し込むと、一組目が 042、二組目が 043 です。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>仕様書</h3><p>meeting-room/ のREADME.mdで、重なる条件と承認の順番を読む。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>具体例</h3><p>仕様書のテスト R05 で、二組目を先に承認する例を確かめる。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>実装と記録</h3><p>rules.js とテストを照合し、PRで対象版と実測を確認する。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>仕様書</h3><p>meeting-room/ のREADME.mdで、重なる条件と承認の順番を読む。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>具体例</h3><p>テスト R05 で、二組目を承認した後に一組目の承認を試す。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>実装と記録</h3><p>rules.js とテストを照合し、PRで対象版と実測を確認する。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="srcは実装、testsはテスト。Skillの置き場はツールに合わせる。LICENSEは利用・再配布の条件を確認して選ぶ。"><div class="kicker"><span class="line"></span>02 · チームの情報整理（20分）</div><h2 class="title">リポジトリの見取り図</h2><p class="subtitle">操作模型｜右の項目を選び、チーム用に資料を分けた仮想例です。デモの仕様は meeting-room/README.md にあります。</p><div class="w-body"><div class="w-split repo-view"><div class="w-prompt neutral"><div class="w-prompt-head"><b>フォルダ構成の例</b><button class="copy-button" type="button">コピー</button></div><pre style="font-size:15px;line-height:1.42">meeting-room-app/
 ├── <span data-file="readme">README.md</span> / <span data-file="agents">AGENTS.md</span>
@@ -547,7 +547,8 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <div class="w-prompt"><div class="w-prompt-head"><b>README の記入例</b><button type="button" class="copy-button">コピー</button></div><pre>使い方　meeting-room/index.html を開く。再読み込みで初期化。
 仕様　申請だけでは確定しない。職員が承認時に空きを確認する。
 理由　申請後に別の予約が確定しても、二重に確保しないため。
-確認　R05で043を先に承認し、042が申請中のままかを見る。
+確認　R05で043を承認し、次に042の承認を試す。
+　　　両一覧で043は予約確定、042は重複の理由付きで申請中かを見る。
 変更時　申請順に変える場合は、利用者と承認担当に影響を確認する。</pre><span class="copy-status" aria-live="polite"></span></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="本教材の CONTRIBUTING.md で「採用準備中」を示す。標準の参照と正式採用は別。会議室予約のチーム例では AGENTS.md から要件と検証手順の正本をたどる。個人の手順にない承認も確認する。"><div class="kicker"><span class="line"></span>02 · チームの情報整理（20分）</div><h2 class="title">どこを読めば迷わない？</h2><p class="subtitle">本教材は LGUG-jp 共通開発標準 v1.1 を参照し、正式採用を準備中です。</p><div class="w-body">
@@ -637,12 +638,12 @@ docs/testing.md に沿って確認し、対象版・結果・未確認事項を�
   <div><dt>受入テスト（ATDD）</dt><dd>作る前に、利用者と開発者が「043だけが確定し、042には理由が出る」と合意する。</dd></div>
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
-<section class="slide light booking" data-note="操作の前に期待結果を言葉にする。仮押さえの提案を混ぜない。">
+<section class="slide light booking" data-note="現行仕様の期待結果を聞き、リンクから修正版Cを開きます。②ではBもCも同じ状態です。③で一組目の承認を試し、両一覧を比べます。仮押さえの提案とは区別します。">
 <div class="kicker"><span class="line"></span>04 · 仕様をテストと自動検査に（25分）</div>
 <h2 class="title">二組の申請を、誰でも試せる手順にする</h2>
 <p class="subtitle">テスト R05｜4月1日の会議室A。各自が同じ初期状態から始めます。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>前提</h3><p>一組目（042）は13〜14時。二組目（043）は13時半〜14時半。どちらも申請中。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>操作</h3><p>二組目を先に承認する。次に一組目も承認しようとする。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>期待</h3><p>043だけが確定。042は理由付きで申請中。両一覧で確認。</p></div></div><div class="booking-tip"><a href="../05/index.html#slide-4">第5回の操作模型で順番を追う</a></div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>前提</h3><p>一組目（042）は13〜14時。二組目（043）は13時半〜14時半。どちらも申請中。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>操作</h3><p>二組目を先に承認する。次に一組目も承認しようとする。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>期待</h3><p>043だけが確定。042は理由付きで申請中。両一覧で確認。</p></div></div><div class="booking-tip"><a href="../05/index.html?version=C#slide-4">第5回の操作模型を修正版Cで開く</a>　②の後に③まで試し、両一覧を比べます。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light booking" data-note="実際の開発順と混同しない。期待値を変えず、どの原因で失敗したかを説明する。">
 <div class="kicker"><span class="line"></span>04 · 仕様をテストと自動検査に（25分）</div>
@@ -739,7 +740,7 @@ R05とR08、案内表示への影響を挙げてください。
 <div class="w-body">
 <dl class="booking-rows">
   <div><dt>根拠と版</dt><dd>READMEのR05。正常版C（cb03e4e）を開き、初期化する。</dd></div>
-  <div><dt>試し方と結果</dt><dd>043→042の順に承認。043だけ確定し、042には理由が出た。</dd></div>
+  <div><dt>試し方と結果</dt><dd>043を承認し、042の承認を試した。両一覧で043は確定、042は重複の理由付きで申請中。</dd></div>
   <div><dt>残件と相談先</dt><dd>仮押さえは未合意。期限と取消後の扱いを業務担当に確認する。</dd></div>
 </dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>

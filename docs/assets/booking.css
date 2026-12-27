@@ -103,6 +103,39 @@
   @keyframes booking-overlap { 40% { box-shadow: inset 0 0 0 5px #ffbc42 } }
   @keyframes booking-request { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
 }
+/* 小さな画面では操作模型を縮小せず、スライドの中を縦に読めるようにする。 */
+@media screen and (max-width: 700px),
+       screen and (pointer: coarse) and (max-width: 960px) {
+  #deck:has(.slide.active :is(.race, .handoff)) {
+    inset: 0;
+    width: auto;
+    height: auto;
+    transform: none;
+    border-radius: 0;
+  }
+  #stage:has(.slide.active :is(.race, .handoff))::after { display: none }
+  .slide.active:has(.race, .handoff) {
+    overflow: auto;
+    padding: 22px 12px 14px;
+    overflow-wrap: anywhere;
+    & .kicker { font-size: 12px; letter-spacing: 0 }
+    & .title { font-size: 24px; margin: 10px 0; text-wrap: balance }
+    & .subtitle, & .booking-tip, & .handoff-detail, & .handoff-summary { font-size: 16px }
+    & .w-body { height: auto; margin-top: 14px; gap: 10px }
+    & .brand { display: none }
+    & .slide-index { position: static; margin-top: 16px }
+  }
+  .race .booking-tip { padding: 10px }
+  .race { grid-template-columns: minmax(0, 1fr); gap: 10px; font-size: 16px }
+  .race-tools { gap: 8px; flex-wrap: wrap }
+  .race button { flex: 1 0 auto; min-height: 44px; padding: 6px 8px }
+  .race-grid { grid-template-columns: repeat(3, 1fr); padding: 10px 4px; row-gap: 8px }
+  .race-grid b, .race-grid strong, .race .slot { font-size: 14px }
+  .race-axis { display: none }
+  .race .slot { grid-column: 1/-1; grid-row: 3 }
+  .race .later { grid-row: 5 }
+  .race .slot span { padding-block: 5px }
+}
 @media print {
   .slot { print-color-adjust: exact }
   .slot span { border-color: currentColor }

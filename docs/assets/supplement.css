@@ -74,6 +74,10 @@ tbody th { color:var(--accent); background:#e4f5f2 }
 .model td, .model tbody th { height:74px; border:3px solid white; background:#eef2f8; color:var(--navy) }
 .model .confirmed { color:#065f50; background:#d9f6ee }
 .model .warning { color:#784107; background:#fff0cc }
+.model td strong:not(:empty), .model td span { display:inline-block }
+.model td strong:not(:empty) { padding:0 .3em; margin-right:.4em; background:white; border-radius:6px }
+.step-detail { margin-top:10px; padding-inline:12px; border-left:5px solid var(--accent); font-size:23px; font-weight:700 }
+.model ~ .takeaway { margin-top:14px; padding-block:12px }
 .slide button:focus-visible { outline:4px solid #aa4600; outline-offset:3px }
 #toolbar { position:relative; display:flex; align-items:center; gap:9px; height:76px; padding-inline:30px; background:#111d32; color:#f4f8ff; font-size:14px; font-weight:750 }
 #progress { position:absolute; inset:0 0 auto; height:4px; background:#aa86db; transform-origin:left }
@@ -119,7 +123,8 @@ dialog h2 { margin-bottom:20px }
   .guide table { font-size:15px }
   .guide th, .guide td { padding:6px }
 }
-@media screen and (max-width:600px) and (orientation:portrait) {
+@media screen and (max-width:600px) and (orientation:portrait),
+       screen and (pointer:coarse) and (max-width:960px) and (max-height:540px) {
   #stage { display:grid; grid-template-rows:auto minmax(0,1fr) auto; grid-template-columns:minmax(0,1fr) }
   #stage[data-slide-swipe]::after { position:static; font-size:13px; line-height:1.8 }
   .mobile-guide { display:block; text-align:center; padding:8px; font-size:16px; font-weight:700 }
@@ -138,6 +143,9 @@ dialog h2 { margin-bottom:20px }
   .cover-map li::before { display:inline; margin-right:10px; font-size:14px }
   .cover a { font-size:16px }
   .slide table { font-size:14px }
+  .model td strong:not(:empty) { display:block; width:fit-content; margin:0 auto 3px }
+  .model tbody th, .model td span { text-wrap:balance }
+  .step-detail { font-size:16px; padding-inline:8px }
   .slide th, .slide td { padding:8px 4px }
   .slide li { padding:4px }
   .takeaway, .handoff-detail, .handoff-summary { padding:10px; margin:10px 0; font-size:16px; min-height:0 }

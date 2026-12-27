@@ -55,22 +55,26 @@
   // 開始版 A の操作模型。二つの一覧には同じ申請の状態を表示する。
   const pending = '申請中（未確定）';
   const approved = '予約確定';
+  const unsubmitted = '未申請';
+  const overlap = '申請中（043 と重複）';
   const models = {
     application: {
-      rows: ['041　10:00〜11:00', '042　13:00〜14:00'],
+      rows: ['午前　10:00〜11:00', '午後　13:00〜14:00'],
+      numbers: ['041', '042'],
       steps: [
-        ['初期状態', approved, '未申請'],
-        ['042 を申請', approved, pending],
-        ['042 を承認', approved, approved]
+        ['初期状態', approved, unsubmitted],
+        ['午後の利用を申請', approved, pending],
+        ['職員が承認', approved, approved]
       ]
     },
     conflict: {
-      rows: ['042　13:00〜14:00', '043　13:30〜14:30'],
+      rows: ['一組目　13:00〜14:00', '二組目　13:30〜14:30'],
+      numbers: ['042', '043'],
       steps: [
-        ['042 を申請', pending, '未申請'],
-        ['043 を申請', pending, pending],
-        ['043 を承認', pending, approved],
-        ['042 の承認を試す', '申請中：043 と重複', approved]
+        ['一組目が申請', pending, unsubmitted, '一組目は申請中です。まだ会議室は使えません。'],
+        ['二組目が申請', pending, pending, '13:30〜14:00 の 30 分間が重なります。申請は両方とも受け付けます。'],
+        ['二組目を承認', overlap, approved, '二組目の予約が確定しました。一組目も承認できるでしょうか。'],
+        ['一組目の承認を試す', overlap, approved, '13:30〜14:00 が重なるため、一組目は承認できず、申請中のままです。']
       ]
     },
     distribution: {
@@ -85,7 +89,7 @@
   };
 
   function setupModel(slide) {
-    const { rows, steps, columns = ['番号と時間', '利用者の一覧', '職員の一覧'] } = models[slide.dataset.model];
+    const { rows, steps, numbers, columns = ['希望時間', '利用者の一覧', '職員の一覧'] } = models[slide.dataset.model];
     const model = document.createElement('div');
     model.className = 'model';
     model.innerHTML = `
@@ -98,26 +102,44 @@
         <thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
         <tbody>${rows.map(label => `<tr><th scope="row">${label}</th><td></td><td></td></tr>`).join('')}</tbody>
       </table>`;
+    const detail = slide.querySelector('.step-detail');
+    if (detail) model.append(detail);
     slide.querySelector('.paper').before(model);
     const choices = model.querySelectorAll('[role="group"] button');
     const play = model.querySelector('.play');
     const cells = model.querySelectorAll('td');
+    if (numbers) {
+      for (const cell of cells) cell.append(document.createElement('strong'), document.createElement('span'));
+    }
     let currentStep = 0;
 
     function select(index) {
       currentStep = index;
       choices.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
       cells.forEach((cell, i) => {
-        const state = steps[index][1 + Math.floor(i / 2)];
-        const version = slide.dataset.model === 'distribution';
-        const value = version && i % 2 ? (state === 'v2' ? 'R01 と R05' : 'R01 だけ') : state;
-        if (cell.textContent === value) return;
-        const changed = cell.textContent !== '';
-        cell.textContent = value;
+        const row = Math.floor(i / 2);
+        const state = steps[index][1 + row];
+        const label = numbers ? cell.lastElementChild : cell;
+        const value = !numbers && i % 2 ? (state === 'v2' ? 'R01 と R05' : 'R01 だけ') : state;
+        if (label.textContent === value) return;
+        const changed = label.textContent !== '';
+        if (numbers) {
+          const number = cell.firstElementChild;
+          const id = state === unsubmitted ? '' : numbers[row];
+          if (number.textContent !== id) {
+            number.textContent = id;
+            if (changed && id) highlight(number);
+          }
+        }
+        label.textContent = value;
         cell.classList.toggle('confirmed', state === approved || state === 'v2');
-        cell.classList.toggle('warning', state.includes('重複') || state === 'v1');
-        if (changed) highlight(cell);
+        cell.classList.toggle('warning', state === overlap || state === 'v1');
+        if (changed) highlight(label);
       });
+      if (detail) {
+        detail.textContent = steps[index][3];
+        if (index === 1) highlight(detail);
+      }
       if (index === steps.length - 1) {
         pause();
         play.textContent = 'もう一度';

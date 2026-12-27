@@ -444,7 +444,7 @@
 <div class="w-body">
 <div class="s3-flow"><div class="s3-node"><small>01</small><h3>利用者が申し込む</h3><p>4月1日の会議室Aを、13時から14時まで使いたい。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>受付番号が付く</h3><p>この申請の目印は 042。利用者と職員の一覧に「申請中」と出る。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>職員が承認する</h3><p>同じ 042 が「予約確定」に変わり、承認待ちの案内が消える。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light booking" data-note="①→②→③と選ぶ。③のままCに切り替え、斜線の30分間を指し、両一覧で042だけが申請中に戻る理由を聞く。模型と実物は別。BとCのZIPでも同じ操作を実演する。">
+<section class="slide light booking" data-note="第5回はB、第6回の現行仕様の確認はCから始めます。①→②→③と選び、③のまま版を切り替えます。斜線の30分間を指し、一組目の結果が異なる理由を聞きます。模型と実物は別です。BとCのZIPでも同じ操作を実演します。">
 <div class="kicker"><span class="line"></span>01 · 同じ表示、違う動き（10分）</div>
 <h2 class="title">後から申し込んだ組を先に承認すると？</h2>
 <p class="subtitle">操作模型 R05｜初期状態に戻し、同じ日の会議室Aに二組が申請します。斜線は時間が重なる部分です。</p>
@@ -474,7 +474,7 @@
 <div class="w-body">
 <dl class="booking-rows">
   <div><dt>R01　単独</dt><dd>どちらの版でも、1件だけなら承認して予約できた。</dd></div>
-  <div><dt>R05　競合</dt><dd>二組目を先に承認。Bは一組目も確定し、Cは一組目を申請中に保った。</dd></div>
+  <div><dt>R05　競合</dt><dd>二組目を承認し、一組目の承認も試した。Bでは両方が確定し、Cでは一組目は申請中のまま。</dd></div>
   <div><dt>利用者への影響</dt><dd>二組とも使えると思って集まる。Bの取り込みは保留する。</dd></div>
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
