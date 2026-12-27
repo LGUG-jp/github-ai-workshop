@@ -437,34 +437,34 @@
   <main id="deck" aria-label="GitHub × AI 勉強会 第5回スライド">
 
 <section class="slide dark active" data-note="第4回で整えた確認手順を使い、第4回の会議室予約の案内改善を題材に、レビューの指摘を確かめて受入可否を判断する。所属団体が許可した環境で架空例を使う。実習カードの完了条件を開く。模型の操作は講師が担当し、参加者は表示の変化を予想する。"><div class="grain"></div><div class="intro-ring"></div><div class="kicker"><span class="line"></span>発展編 第5回｜GITHUB × AI WORKSHOP</div><h1 class="hero-title">AI開発の品質を<br><span class="intro-highlight">高める。</span></h1><p class="hero-lead">レビューの指摘を確かめ、<br>変更を受け入れるか決める。</p><div class="hero-side"><div class="mini-panel"><b>受入条件</b><p>何ができれば完了か</p></div><div class="mini-panel"><b>テスト</b><p>同じ条件で修正前後を確認</p></div><div class="mini-panel"><b>レビュー</b><p>元の依頼から見直す</p></div></div><div class="hero-footer"><span class="hero-metric">90分</span><span class="tag white">解説 × 実演 × 任意演習1問</span></div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
-<section class="slide light booking" data-note="版BのZIPを展開し meeting-room/index.html を直接開く。R01を実演。まだ他の申請がないことを指摘し、初期化する。">
+<section class="slide light booking" data-note="版BのZIPを展開し meeting-room/index.html を開く。受付番号で利用者と職員が同じ申請を探せます。承認しても番号は同じで、状態が変わります。R01の後は再読み込みで初期状態に戻します。">
 <div class="kicker"><span class="line"></span>01 · 同じ表示、違う動き（10分）</div>
-<h2 class="title">042が確定した。これで合格？</h2>
-<p class="subtitle">R01｜版Bで初期入力のまま申請し、職員の一覧から承認します。</p>
+<h2 class="title">会議室を1件予約できたら、テストは十分？</h2>
+<p class="subtitle">レビュー用のアプリ（B）で、申請から予約確定までを試します。仕様書ではこのテストを R01 と呼びます。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>申請前</h3><p>4月1日・会議室A。確定済みは10時からの041だけ。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>申請直後</h3><p>13時からの042は両一覧で申請中。まだ使えない。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>承認後</h3><p>同じ042が予約確定。待機案内が消える。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>利用者が申し込む</h3><p>4月1日の会議室Aを、13時から14時まで使いたい。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>受付番号が付く</h3><p>この申請の目印は 042。利用者と職員の一覧に「申請中」と出る。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>職員が承認する</h3><p>同じ 042 が「予約確定」に変わり、承認待ちの案内が消える。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light booking" data-note="①→②→③と選ぶ。③のままCに切り替え、斜線の30分間を指し、両一覧で042だけが申請中に戻る理由を聞く。模型と実物は別。BとCのZIPでも同じ操作を実演する。">
 <div class="kicker"><span class="line"></span>01 · 同じ表示、違う動き（10分）</div>
-<h2 class="title">043を先に承認すると、042は？</h2>
-<p class="subtitle">R05の操作模型｜会議室Aで、希望時間が重なる30分間（13:30〜14:00）を斜線で示します。</p>
+<h2 class="title">後から申し込んだ組を先に承認すると？</h2>
+<p class="subtitle">操作模型 R05｜初期状態に戻し、同じ日の会議室Aに二組が申請します。斜線は時間が重なる部分です。</p>
 <div class="w-body">
 <div class="race">
   <div class="race-tools" role="group" aria-label="承認順を追う">
     <button type="button" aria-pressed="true">① 2件を申請</button>
-    <button type="button" aria-pressed="false">② 043を承認</button>
-    <button type="button" aria-pressed="false">③ 042も承認してみる</button>
+    <button type="button" aria-pressed="false">② 二組目を承認</button>
+    <button type="button" aria-pressed="false">③ 一組目も承認してみる</button>
   </div>
   <div class="race-tools" role="group" aria-label="比較する版">
     <button type="button" aria-pressed="true">B レビュー用</button><button type="button" aria-pressed="false">C 修正版</button>
   </div>
   <div class="race-grid" aria-label="利用者と職員の受付状況">
     <b>受付番号</b><b class="race-axis"><span>13:00</span><span>13:30</span><span>14:00</span><span>14:30</span></b><b>利用者の一覧</b><b>職員の一覧</b>
-    <strong>042</strong><div class="slot"><span>13:00〜14:00</span></div><output>申請中</output><output>申請中</output>
-    <strong>043</strong><div class="slot later"><span>13:30〜14:30</span></div><output>申請中</output><output>申請中</output>
+    <strong>一組目 042</strong><div class="slot"><span>13:00〜14:00</span></div><output>申請中</output><output>申請中</output>
+    <strong>二組目 043</strong><div class="slot later"><span>13:30〜14:30</span></div><output>申請中</output><output>申請中</output>
   </div>
   <p role="status"></p>
-  <div class="booking-tip">実測｜Bは二重確定。Cは043だけが確定し、042は理由付きで申請中。</div>
+  <div class="booking-tip">実測｜Bは二重予約。Cでは二組目だけが確定し、一組目は理由が表示されて申請中のままです。</div>
 </div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light booking" data-note="別室や翌日ならどうかも聞く。R04は両方確定できる。">
@@ -473,8 +473,8 @@
 <p class="subtitle">同じ会議室・同じ日の確定枠を守れるかを比べます。</p>
 <div class="w-body">
 <dl class="booking-rows">
-  <div><dt>R01　単独</dt><dd>BもCも、申請した042を承認できた。</dd></div>
-  <div><dt>R05　競合</dt><dd>043を先に承認。Bは042も確定し、Cは042を申請中に保った。</dd></div>
+  <div><dt>R01　単独</dt><dd>どちらの版でも、1件だけなら承認して予約できた。</dd></div>
+  <div><dt>R05　競合</dt><dd>二組目を先に承認。Bは一組目も確定し、Cは一組目を申請中に保った。</dd></div>
   <div><dt>利用者への影響</dt><dd>二組とも使えると思って集まる。Bの取り込みは保留する。</dd></div>
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
@@ -526,7 +526,7 @@ R01は042が確定、R05は043だけが確定する想定です。
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="一つの画面から想定できる三つの別々の例。上は表示で止まり、中は端末に残り、下は外部へ届く。今回の仕様に合うのはどれか聞く。">
 <div class="kicker"><span class="line"></span>03 · AI が作ったアプリの安全性（20分）</div>
-<h2 class="title">受付番号042は、どこに残る？</h2><p class="subtitle">デモと仮想の仕組みを比べる模型です。画面を見ただけで、裏の処理を見分けられますか？</p>
+<h2 class="title">会議室の申請情報は、どこに残る？</h2><p class="subtitle">デモと仮想の仕組みを比べる模型です。画面を見ただけで、裏の処理を見分けられますか？</p>
 <div class="w-body">
 <svg class="safety-figure destinations" viewBox="0 0 1140 340" role="group">
   <rect class="frame" x="32" y="54" width="310" height="206" rx="14"/>
@@ -644,7 +644,7 @@ R01は042が確定、R05は043だけが確定する想定です。
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light booking" data-note="最後の行を先に読まず、参加者に判断とその根拠を聞きます。色を見なくても、使えるか、次に何をするか分かるか。">
 <div class="kicker"><span class="line"></span>04 · 品質・セキュリティ・UI の専門レビュー（15分）</div>
-<h2 class="title">三つの観点で同じ042を追う</h2>
+<h2 class="title">一つの申請を三つの観点で調べる</h2>
 <p class="subtitle">専門ごとに調べた結果を、利用者が困る場面に戻して考えます。</p>
 <div class="w-body">
 <dl class="booking-rows">
@@ -658,7 +658,7 @@ R01は042が確定、R05は043だけが確定する想定です。
 <h2 class="title">品質｜空き状況はいつ変わった？</h2>
 <p class="subtitle">申請した時点の判定だけを使うと、後から確定した予約を見落とします。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>042の申請時</h3><p>確定済みの041とは重ならない。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>043が先に確定</h3><p>13:30から14:00までが重なる。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>042の承認時</h3><p>最新の確定枠を調べ直す。重なれば状態を変えない。</p></div></div><div class="booking-tip">開始が相手の終了より前、かつ終了が相手の開始より後なら重複。</div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>一組目が申請</h3><p>13時からの申請は、午前の予約（受付番号 041）と重ならない。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>二組目が先に確定</h3><p>一組目の希望と13:30から14:00までが重なる。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>一組目の承認時</h3><p>最新の確定枠を調べ直す。重なれば申請中のままにする。</p></div></div><div class="booking-tip">開始が相手の終了より前、かつ終了が相手の開始より後なら重複。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light booking" data-note="見た目だけで保存なしと断言しない。1画面の模擬操作であり、本人確認や権限管理はない。">
 <div class="kicker"><span class="line"></span>04 · 品質・セキュリティ・UI の専門レビュー（15分）</div>
@@ -753,10 +753,10 @@ R05と周辺条件を再確認し、結果と未確認点を分けてくださ�
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light booking" data-note="R06では取消確認の「戻る」も試す。">
 <div class="kicker"><span class="line"></span>05 · テストと修正結果の確認（20分）</div>
-<h2 class="title">取消後、042は自動で確定する？</h2>
-<p class="subtitle">R08｜版CでR05を試した直後から続けます。</p>
+<h2 class="title">先に確定した予約を取り消すと、もう一組は？</h2>
+<p class="subtitle">R08｜修正版Cで二組目（043）が予約確定、一組目（042）が申請中の状態から続けます。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>043を取消</h3><p>確定していた枠が空く。043の行は取消済みで残る。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>042を見る</h3><p>まだ申請中。勝手に確定していない。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>042を手動承認</h3><p>ここで初めて予約確定。再承認はできない。</p></div></div><div class="booking-tip">誤操作の確認も忘れずに。二重取消で既存の予約は変わらない。</div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>二組目が取り消す</h3><p>確定していた枠が空く。043の行は取消済みで残る。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>一組目を確認する</h3><p>042はまだ申請中。自動では確定しない。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>職員が一組目を承認</h3><p>ここで初めて042が予約確定。再承認はできない。</p></div></div><div class="booking-tip">誤操作の確認も忘れずに。二重取消で既存の予約は変わらない。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light booking" data-note="実習専用Bで実演する。正常版に不具合を混ぜない。">
 <div class="kicker"><span class="line"></span>05 · テストと修正結果の確認（20分）</div>
