@@ -6,7 +6,8 @@
   <title>AIスキルの管理と共有｜GitHub × AI 勉強会</title>
   <link rel="stylesheet" href="../../assets/supplement.css">
   <link rel="stylesheet" href="../../assets/slide-swipe.css">
-  <style>@page { size:1280px 720px; margin:0 }</style>
+  <link rel="stylesheet" href="lesson.css">
+  <script defer src="lesson.js"></script>
   <script defer src="../../assets/supplement.js"></script>
   <script defer src="../../assets/slide-swipe.js"></script>
 </head>
@@ -14,35 +15,90 @@
 <div id="stage" data-slide-swipe>
   <a class="mobile-guide" href="guide.html">実習ガイドを読む</a>
   <main id="deck">
-    <section class="slide cover active" data-note="実際の予約や業務情報は使いません。第 4 回と同じ開始版 A を用意します。スキルを導入せずに参加できます。">
-      <small>GITHUB × AI WORKSHOP　／　補足教材　 第 4・6 回</small>
+    <section class="slide cover active" data-note="接続せず、二つの依頼の共通部分を見つけます。両方とは利用者と職員の一覧です。">
+      <small>補足教材　／　第 4・6 回　　開始前</small>
       <h1>AIスキルの<br><em>管理と共有</em></h1>
-      <p>会議室の予約を例に、誰が試しても<br>同じ結果を確かめられる手順を作ります。</p>
-      <ol class="cover-map"><li>申請と確定を見分ける</li><li>手順書の版をそろえる</li><li>重なった申請を確認する</li></ol>
-      <p><a href="guide.html">チェック表と配布の実習ガイド →</a></p>
-      <footer><span>01 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+      <p>どうして毎回、同じ確認を頼むの？</p>
+      <div class="requests"><div><b>昨日</b>申請後の案内を直して。<br><mark>両方の一覧で同じ申請の状態を比べて。</mark></div><div><b>今日</b>承認後の案内を直して。<br><mark>両方の一覧で同じ申請の状態を比べて。</mark></div></div>
+      <p class="safety">まず所属団体の利用許可と外部送信の範囲を確認します。<br>実際の予約や業務データは使いません。</p>
+      <a href="guide.html">実習ガイドを開く →</a>
+      <footer><span>01 / 38</span><a href="guide.html#s1">実習ガイド S1　開始前 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-note="第 4 回の自作スキルと結び付けます。スキルは繰り返す作業の手順です。予約の条件はプロジェクトの仕様を読みます。">
-      <small>補足教材　／　第 4・6 回</small>
-      <h2>どこに何を残すか</h2>
+    <section class="slide" data-note="クラウドへの送信も別の許可が必要です。製品の導入や契約は求めません。">
+      <small>補足教材　／　第 4・6 回　　開始前</small>
+      <h2>この環境では何を試せる？</h2>
+      <p class="lead">許可された操作だけを選びます。下の行ほど、追加で確認する条件が増えます。</p>
       <table>
-        <thead>
-          <tr><th scope="col">範囲</th><th scope="col">置き場所</th><th scope="col">仕分け例</th></tr>
-        </thead>
+        <thead><tr><th scope="col">許可されたこと</th><th scope="col">試せること</th><th scope="col">始める場所</th></tr></thead>
         <tbody>
-          <tr><th scope="row">自分だけ</th><td>個人設定 ／ 個人用スキル</td><td>文体の好み ／ 自分用の要約手順</td></tr>
-          <tr><th scope="row">複数のプロジェクト</th><td>GitHub の共有原本</td><td>仕様と画面を照合する手順</td></tr>
-          <tr><th scope="row">このプロジェクト</th><td>案内ファイル → 仕様書</td><td>申請中は未確定という取り決め</td></tr>
-          <tr><th scope="row">今回の変更</th><td>Issue → PR</td><td>案内の改善依頼 → 差分と検証結果</td></tr>
+          <tr><th scope="row">閲覧だけ</th><td>紙で手順と記録を比べる</td><td><a href="#slide-3">3　報告例 →</a></td></tr>
+          <tr><th scope="row">架空デモを開く</th><td>申請と承認を手で試す</td><td><a href="#slide-9">9　開始版 A →</a></td></tr>
+          <tr><th scope="row">ファイルも保存できる</th><td>2 フォルダで配布と復旧を試す</td><td><a href="#slide-9">09 から</a>。記録済みなら <a href="#slide-14">14 へ</a></td></tr>
+          <tr><th scope="row">開発用 AI の利用と送信</th><td>スキルの有無で結果を比べる</td><td><a href="#slide-9">09 から</a>。記録済みなら <a href="#slide-13">13 へ</a></td></tr>
         </tbody>
       </table>
-      <p class="takeaway">共通ルールは原本を参照し、個人設定や秘密情報は配りません。</p>
-      <footer><span>02 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+      <p class="takeaway">許可が不明な操作はしません。実データ、個人設定、認証情報を渡しません。</p>
+      <footer><span>02 / 38</span><a href="guide.html#s1">実習ガイド S1　開始前 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-model="application" data-note="午前の予約は最初からあります。「午後の利用を申請」で止め、両一覧で新しい受付番号を探します。「職員が承認」を選び、番号と状態のどちらが変わったか聞きます。開始版 A の実測結果とは区別します。">
-      <small>補足教材　／　第 4・6 回</small>
-      <h2>会議室を申し込んだら、もう使える？</h2>
-      <p class="lead">操作模型　2027 年 4 月 1 日、会議室 A の午後の利用を申し込みます。仕様書のテスト R01 です。</p>
+    <section class="slide" data-note="架空の報告です。29 枚目で版の違いを作り、31 枚目で記録を見直します。">
+      <small>補足教材　／　第 4・6 回　　開始前</small>
+      <h2>別の場所では、なぜ確認が一つ減った？</h2>
+      <p class="lead">スキルは、繰り返す作業の手順をまとめたものです。同じ名前でも、次の報告は違います。</p>
+      <div class="dual">
+        <div><b>手元　／　booking-review</b><strong>2 件を確認</strong>申請と確定の表示<br>希望時間の重なり</div>
+        <div><b>相手　／　booking-review</b><strong>1 件を確認</strong>申請と確定の表示<br>重なりの記録なし</div>
+      </div>
+      <p class="takeaway">版が違う？　試していない？　保存した手順書と実行記録を別々に調べます。</p>
+      <footer><span>03 / 38</span><a href="guide.html#s1">実習ガイド S1　開始前 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="答えを聞いてから選びます。もう一度押すと答えを隠せます。">
+      <small>補足教材　／　第 4・6 回　　依頼の仕分け</small>
+      <h2>今回だけの依頼はどれ？</h2>
+      <p class="lead">一文ずつ、今回の依頼、自分の好み、繰り返す確認に分けます。押すと答えが出ます。</p>
+      <div class="checks">
+        <div><button type="button" aria-expanded="false">今日の案内を直して</button><span>今回の依頼です。直す場所はその都度指定します。</span></div>
+        <div><button type="button" aria-expanded="false">毎回、両一覧を比べて</button><span>繰り返す確認です。共有する手順の候補です。</span></div>
+        <div><button type="button" aria-expanded="false">私への返事は短くして</button><span>自分だけの好みです。個人設定に残します。</span></div>
+      </div>
+      <p class="takeaway">別の担当者も同じ条件で試せる部分だけを、手順書に残します。</p>
+      <footer><span>04 / 38</span><a href="guide.html#s2">実習ガイド S2　依頼の仕分け ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="Issue は相談の記録、PR は変更を取り込むための提案です。実際の投稿はしません。">
+      <small>補足教材　／　第 4・6 回　　依頼の仕分け</small>
+      <h2>予約を認める条件はどこで調べる？</h2>
+      <p class="lead">申請後に「もう使える」と誤解した人がいました。どの資料で何を確かめますか。</p>
+      <ol class="flow"><li><strong>仕様書を読む</strong>申請中は未確定。<br>職員の承認で確定する</li><li><strong>Issue で相談する</strong>「承認を待つ」と<br>案内を加えたい</li><li><strong>PR で照合する</strong>変更案と差分を読み、<br>両一覧の確認結果を見る</li></ol>
+      <p>最後に、変更した版を開き、仕様どおりの表示かを自分で確かめます。</p>
+      <p class="takeaway">予約の条件は仕様書で調べます。今回の要望を、すでに決まった仕様と混ぜません。</p>
+      <footer><span>05 / 38</span><a href="guide.html#s2">実習ガイド S2　依頼の仕分け ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="製品によって読むファイルや設定が違います。共通ルールの適用範囲も先に確かめます。">
+      <small>補足教材　／　第 4・6 回　　依頼の仕分け</small>
+      <h2>いつものルールと作業別の手順、どう分ける？</h2>
+      <p class="lead">このプロジェクトの例です。いつ読むか、誰が使うかで置き場所を決めます。</p>
+      <div class="dual">
+        <div><b>AGENTS.md　／　共通ルール</b><strong>実データを使わない</strong>どの作業でも守ること。<br>仕様書の場所も案内します。</div>
+        <div><b>SKILL.md　／　作業別の手順</b><strong>承認の前後を比べる</strong>会議室予約を調べるときに使う<br>操作と記録の手順です。</div>
+      </div>
+      <p class="takeaway">手順書だけでは権限を制限できません。操作と送信の範囲は環境側でも確認します。</p>
+      <footer><span>06 / 38</span><a href="guide.html#s2">実習ガイド S2　依頼の仕分け ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="何を繰り返していて、どの作業で漏れが出るのか、先に聞きます。">
+      <small>補足教材　／　第 4・6 回　　依頼の仕分け</small>
+      <h2>スキルを作らない方がよいのは？</h2>
+      <p class="lead">新しい手順を配ると、更新や復旧も必要です。場面を選んで、理由を確かめます。</p>
+      <div class="checks">
+        <div><button type="button" aria-expanded="false">一度だけ文言を直す</button><span>今回の依頼文で足ります。新しい手順は配りません。</span></div>
+        <div><button type="button" aria-expanded="false">既存の表で確認できる</button><span>その表を使います。正しい手順を二重に管理しません。</span></div>
+        <div><button type="button" aria-expanded="false">毎回、片方の確認を忘れる</button><span>まず手で両方を調べ、繰り返せる手順にします。</span></div>
+      </div>
+      <p class="takeaway">今回は、利用者と職員の一覧を毎回比べる手順を作ります。</p>
+      <footer><span>07 / 38</span><a href="guide.html#s2">実習ガイド S2　依頼の仕分け ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-model="application" data-note="午前の 041 は最初から予約確定です。番号は承認しても変わりません。模型の結果は実習記録に転記しません。">
+      <small>補足教材　／　第 4・6 回　　手で確かめる</small>
+      <h2>申請したら、もう部屋を使える？</h2>
+      <p class="lead">操作模型　午後の利用を申請して止めます。職員が承認すると、何が変わるでしょう？</p>
       <table class="paper">
         <thead>
           <tr><th scope="col">開始版 A の操作</th><th scope="col">利用者の一覧</th><th scope="col">職員の一覧</th></tr>
@@ -53,21 +109,263 @@
           <tr><th scope="row">職員が承認</th><td>042　予約確定</td><td>042　予約確定</td></tr>
         </tbody>
       </table>
-      <p class="takeaway">受付番号は、両一覧で同じ申請を探す目印です。使えるかどうかは状態で確認します。</p>
-      <footer><span>03 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+      <p class="takeaway">受付番号は同じ申請を探す目印です。「申請中（未確定）」ではまだ使えません。</p>
+      <footer><span>08 / 38</span><a href="guide.html#s3">実習ガイド S3　手で確かめる ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-note="仕様を読んだだけの回答と、実際に操作した記録を見分けます。担当者が仕様と結果を照合します。">
-      <small>補足教材　／　第 4・6 回</small>
-      <h2>同じ仕様から、同じ項目を確認する</h2>
-      <div class="route"><b>担当者</b><i>→</i><span>手動チェック表<br>R01 を操作</span><i>→</i><span>両一覧を記録<strong>番号と状態</strong></span></div>
-      <div class="route"><b>スキル利用者</b><i>→</i><span>SKILL.md<br>R01 を参照</span><i>→</i><span>両一覧を記録<strong>番号と状態</strong></span></div>
-      <p class="takeaway">画面を操作できなければ「未確認」とし、<a href="guide.html#check">手動チェック表</a> を使います。</p>
-      <footer><span>04 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    <section class="slide" data-note="先頭の index.html はおみくじです。デモを開けなければ投影した行を紙で読み、実際の操作は未確認とします。">
+      <small>補足教材　／　第 4・6 回　　手で確かめる</small>
+      <h2>どの画面を開く？</h2>
+      <p class="lead">実習　<a href="guide.html#check">固定版一覧から開始版 A を取得 ↗</a>し、展開した中の meeting-room/index.html を開きます。</p>
+      <ol class="flow"><li><strong>アプリの版を確認</strong>開始版 A<br>277205a で始まる版</li><li><strong>仕様書を開く</strong>指定の「仕様」と<br>「テスト方法」を読む</li><li><strong>再読み込みする</strong>両一覧に午前の<br>予約 041 だけ</li></ol>
+      <p class="stamp">041　予約確定　／　会議室 A　2027 年 4 月 1 日　10:00〜11:00</p>
+      <p class="takeaway">違う版や別の初期状態なら止めます。以後、アプリは A のままです。</p>
+      <footer><span>09 / 38</span><a href="guide.html#s3">実習ガイド S3　手で確かめる ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-model="distribution" data-note="「手元に配布」で止め、どこで R05 が抜けるかを聞きます。「クラウドに配布」の後、新しい会話で両方の確認項目を照合します。模型はファイルを送信しません。">
-      <small>補足教材　／　第 4・6 回</small>
-      <h2>原本から配布先ごとに版を確認する</h2>
-      <p class="lead">操作模型　二組の時間が重なるテスト（R05）を手元に加えると、クラウドも変わる？</p>
+    <section class="slide" data-note="まだ承認しません。両方の 042 を指してもらい、番号だけでなく部屋と日時も記録します。">
+      <small>補足教材　／　第 4・6 回　　手で確かめる</small>
+      <h2>両一覧で、同じ申請を見つけられる？</h2>
+      <p class="lead">実習　R01 は申請から承認までのテストです。初期入力のまま「申請する」を押して止めます。</p>
+      <p class="stamp">会議室 A　／　2027 年 4 月 1 日　／　13:00〜14:00</p>
+      <table>
+        <thead><tr><th scope="col">書き取る欄</th><th scope="col">受付番号</th><th scope="col">部屋と日時</th><th scope="col">状態</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">利用者の一覧</th><td>＿＿＿</td><td>＿＿＿＿＿＿＿＿＿</td><td>＿＿＿＿＿＿＿</td></tr>
+          <tr><th scope="row">職員の一覧</th><td>＿＿＿</td><td>＿＿＿＿＿＿＿＿＿</td><td>＿＿＿＿＿＿＿</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">期待する表示：両方とも 042 が申請中（未確定）。午前の 041 は予約確定のままです。</p>
+      <footer><span>10 / 38</span><a href="guide.html#s3">実習ガイド S3　手で確かめる ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="番号、部屋、日時はそのままで、状態だけが変わります。一覧が違えばそのまま両方を記録します。">
+      <small>補足教材　／　第 4・6 回　　手で確かめる</small>
+      <h2>職員が承認すると何が変わる？</h2>
+      <p class="lead">実習　職員の一覧で 042 の「承認」を押し、さきほどの記録と比べます。</p>
+      <table>
+        <thead><tr><th scope="col">期待する変化</th><th scope="col">申請直後</th><th scope="col">承認後</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">利用者の 042</th><td>申請中（未確定）</td><td><strong>予約確定</strong></td></tr>
+          <tr><th scope="row">職員の 042</th><td>申請中（未確定）</td><td><strong>予約確定</strong></td></tr>
+          <tr><th scope="row">午前の 041</th><td>予約確定</td><td>予約確定</td></tr>
+        </tbody>
+      </table>
+      <p class="stamp">042　会議室 A　2027 年 4 月 1 日　13:00〜14:00　← ここは変わりません</p>
+      <p class="takeaway">片方しか見ていなければ、両一覧の一致はまだ判断できません。</p>
+      <footer><span>11 / 38</span><a href="guide.html#s3">実習ガイド S3　手で確かめる ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="ここまでの表を手動の基準にします。閲覧だけなら紙の記入例と自分が試した事実を分けます。">
+      <small>補足教材　／　第 4・6 回　　手で確かめる</small>
+      <h2>後任が同じ確認をするには何が要る？</h2>
+      <p class="lead">実習　<a href="guide.html#check">手動チェック表 ↗</a>に、開始版 A の識別番号と、再読み込みで 041 だけに戻したことを書きます。</p>
+      <table>
+        <thead><tr><th scope="col">R01 の操作</th><th scope="col">期待（両方）</th><th scope="col">利用者の実際</th><th scope="col">職員の実際</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">13〜14 時を申請</th><td>042 が申請中</td><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td></tr>
+          <tr><th scope="row">042 を承認</th><td>042 が確定</td><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td></tr>
+          <tr><th scope="row">041 を見直す</th><td>午前の予約は不変</td><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td></tr>
+        </tbody>
+      </table>
+      <p class="stamp">判定　＿＿＿＿　　差が出た行、または試せなかった理由　＿＿＿＿＿＿</p>
+      <p class="takeaway">実際に見た内容を記録します。期待と違えば不合格、試せなければ未確認です。</p>
+      <footer><span>12 / 38</span><a href="guide.html#s3">実習ガイド S3　手で確かめる ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="自動選択された場合は「なし」の比較になりません。既存の個人設定を変えず、比較できなければ未確認です。">
+      <small>補足教材　／　第 4・6 回　　手順書を作る</small>
+      <h2>スキルなしで、どこまで確認できる？</h2>
+      <p class="lead">実習　許可された環境で、手順書をまだ置かずに新しい会話を開きます。</p>
+      <blockquote>開始版 A の R01 を初期状態から試し、利用者と職員の一覧で<br>同じ申請の状態を比べてください。操作できなければ未確認としてください。</blockquote>
+      <p><a href="guide.html#s4">比較用の依頼全文 ↗</a>を使い、作業場所、モデル、設定、実際の操作と回答を残します。</p>
+      <p class="takeaway">まだ手順を読んでいないことも確認します。AI を使わない場合は 12 の手動記録で進めます。</p>
+      <footer><span>13 / 38</span><a href="guide.html#s4">実習ガイド S4　手順書を作る ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="実測結果や個人の会話は共有手順に入れません。反例として、すべて合格と書く手順を挙げます。">
+      <small>補足教材　／　第 4・6 回　　手順書を作る</small>
+      <h2>手動チェック表を手順書にするには？</h2>
+      <p class="lead">実習　記入済みの表から操作と記録欄を取り出します。今回の結果を次の答えにしません。</p>
+      <ol class="flow"><li><strong>入力する</strong>R01 の手動表と<br>仕様書の参照先</li><li><strong>文章で依頼する</strong>booking-review の<br>草案だけを作って</li><li><strong>草案を読む</strong>初期化、両一覧の比較、<br>未確認時の報告</li></ol>
+      <p><a href="guide.html#s4">草案を頼む文 ↗</a>を使います。AI を使えなければ次の見本と手動表を照合します。</p>
+      <p class="takeaway">予約条件は指定の仕様書で確かめます。まだ保存も実行もしません。</p>
+      <footer><span>14 / 38</span><a href="guide.html#s4">実習ガイド S4　手順書を作る ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="先頭の区切りもファイルの一部です。本文の v1 は教材で付けた版の目印です。">
+      <small>補足教材　／　第 4・6 回　　手順書を作る</small>
+      <h2>どの部分を読めば使い方が分かる？</h2>
+      <p class="lead">見本　<a href="guide.html#v1">SKILL.md の v1 全文 ↗</a>です。上から名前、用途、本文の順に追います。</p>
+      <pre class="manuscript">---
+<b>name:</b> booking-review
+<b>description:</b> 会議室予約の練習画面で、申請中と予約確定の表示を仕様と照合するときに使う。
+---
+
+# 表示の確認 v1
+
+1. 許可された練習用コピーの版と、指定された仕様書の<mark>「仕様」「テスト方法」</mark>を確認する。
+   版や仕様が不明なら止める。実際の予約、ファイル編集、外部への送信は行わない。
+2. <b>R01</b> を初期状態から試し、申請直後と承認後に、利用者と職員の一覧で同じ番号の状態を比べる。
+3. 版、参照した仕様の項目、操作、両一覧の表示、期待結果との差を項目ごとに報告する。
+   画面を操作できない項目は「未確認」とし、担当者に手動確認を依頼する。</pre>
+      <p class="takeaway">用途は冒頭の description、版と操作は本文、判定の根拠は参照先の仕様書です。</p>
+      <footer><span>15 / 38</span><a href="guide.html#s4">実習ガイド S4　手順書を作る ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="保存前に先頭の区切りやファイル名、拡張子を確認します。既存のものは上書きしません。">
+      <small>補足教材　／　第 4・6 回　　手順書を作る</small>
+      <h2>この草案を保存してよい？</h2>
+      <p class="lead">実習　手動表と一行ずつ比べます。頼んでいない操作が加わっていませんか。</p>
+      <div class="dual">
+        <div><b>残す　／　手動表にある確認</b><strong>R01 と両一覧</strong>版や仕様が不明なら止める。<br>操作できなければ未確認と報告。</div>
+        <div><b>止める　／　余計な処理の例</b><strong>結果を外部に送る</strong>アプリを自動で書き換える。<br>用途不明のプログラムを添える。</div>
+      </div>
+      <p class="takeaway">承認した <a href="guide.html#v1">v1 の見本 ↗</a>を新しい「控え/v1/booking-review/SKILL.md」に保存します。</p>
+      <footer><span>16 / 38</span><a href="guide.html#s4">実習ガイド S4　手順書を作る ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="2 フォルダは配布先の代わりです。実際の導入先ではありません。許可済みの別の練習環境だけで製品の案内を試します。">
+      <small>補足教材　／　第 4・6 回　　配置と比較</small>
+      <h2>どこに置けば選べる？</h2>
+      <p class="lead">実習　まず v1 を原本に写し、そこから手元用と相手用へコピーします。<a href="guide.html#s5">配置手順 ↗</a></p>
+      <div class="split"><strong>原本<br>booking-review</strong><div><span>手元用/booking-review/SKILL.md</span><span>相手用/booking-review/SKILL.md</span></div></div>
+      <p>対応製品のプロジェクト内の例　<code>.agents/skills/booking-review/SKILL.md</code></p>
+      <p class="takeaway">保存と候補表示は別です。手動なら両方の v1 を開き、<a href="#slide-19">19　比較へ →</a></p>
+      <footer><span>17 / 38</span><a href="guide.html#s5">実習ガイド S5　配置と比較 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="Codex CLI なら $、Antigravity の対応環境なら / で明示選択します。確認できる情報は製品によって違います。">
+      <small>補足教材　／　第 4・6 回　　配置と比較</small>
+      <h2>本当にその手順書を読んだ？</h2>
+      <p class="lead">対応環境だけの実習　新しい作業で booking-review を明示的に選び、読み込みを確かめます。</p>
+      <table>
+        <thead><tr><th scope="col">段階</th><th scope="col">自分で確かめるもの</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">保存</th><td>配布先ごとに本文を照合。v1 は R01、v2 は R01 と R05</td></tr>
+          <tr><th scope="row">候補と選択</th><td>候補名を探し、選択した名前と場所を記録</td></tr>
+          <tr><th scope="row">読み込み</th><td>読み取り履歴に出た参照元と、そのファイルの本文を照合</td></tr>
+          <tr><th scope="row">実行</th><td>実際の操作と両一覧の表示を別に記録</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">候補名や自己申告だけなら読み込みは未確認。<a href="#slide-32">32　原因を調べる →</a></p>
+      <footer><span>18 / 38</span><a href="guide.html#s5">実習ガイド S5　配置と比較 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="明示指定の有無を記録します。製品側で操作できない場合は手動の行にだけ結果を残します。">
+      <small>補足教材　／　第 4・6 回　　配置と比較</small>
+      <h2>手順書を使うと何が違った？</h2>
+      <p class="lead">実習　開始版 A を毎回初期化。13 と同じ依頼、モデル、設定で、新しい会話から v1 を指定します。</p>
+      <table>
+        <thead><tr><th scope="col">記録を並べる</th><th scope="col">実際の操作</th><th scope="col">両一覧の 042</th><th scope="col">差と未確認点</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">12　手動表</th><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td></tr>
+          <tr><th scope="row">13　スキルなし</th><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td></tr>
+          <tr><th scope="row">今回　v1 を使用</th><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td></tr>
+        </tbody>
+      </table>
+      <p class="stamp">手動なら v1 を自分で読み、R01 を試します。製品の実行欄には転記しません。</p>
+      <p class="takeaway">手順書の有無で差がなくても構いません。確認できた項目と、抜けた項目を比べます。</p>
+      <footer><span>19 / 38</span><a href="guide.html#s5">実習ガイド S5　配置と比較 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="帯を指し、申請が早い方と承認が早い方のどちらが確定するか聞きます。">
+      <small>補足教材　／　第 4・6 回　　重なる申請</small>
+      <h2>1 組で成功すれば十分？</h2>
+      <p class="lead">R05 は同じ日に同じ部屋を希望する二組のテストです。重なるのは何分間でしょう？</p>
+      <figure class="timeline"><div><time>13:00</time><time>13:30</time><time>14:00</time><time>14:30</time></div><b>一組目　13:00〜14:00</b><b>二組目　13:30〜14:30</b><figcaption>13:30〜14:00 が重なる</figcaption></figure>
+      <p class="takeaway">重なるのは 30 分。R01 では、両方を承認しようとしたときの動きを試していません。</p>
+      <footer><span>20 / 38</span><a href="guide.html#s6">実習ガイド S6　重なる申請 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-model="conflict" data-note="実物も同じ順で試します。042 を先に承認すると条件が変わります。">
+      <small>補足教材　／　第 4・6 回　　重なる申請</small>
+      <h2>申請が早い方が先に確定する？</h2>
+      <p class="lead">操作模型　「二組目を承認」で止めて予想し、次に「一組目の承認を試す」を選びます。</p>
+      <p class="step-detail" role="status"></p>
+      <ol class="paper">
+        <li>再読み込み後、一組目が 13:00〜14:00 に申し込み、受付番号 042 が付きます。</li>
+        <li>二組目が 13:30〜14:30 に申し込むと 043 が付きます。13:30〜14:00 が重なります。</li>
+        <li>職員が二組目を承認し、次に一組目の承認を試します。</li>
+        <li>両一覧で 043 は予約確定、042 は重複の理由付きで申請中のままです。</li>
+      </ol>
+      <p class="takeaway">先に承認した 043 だけが確定する予想です。実物で試すまでは未確認です。</p>
+      <footer><span>21 / 38</span><a href="guide.html#s6">実習ガイド S6　重なる申請 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="2027 年 4 月 1 日です。受付番号や時刻が違ったらそのまま先には進みません。">
+      <small>補足教材　／　第 4・6 回　　重なる申請</small>
+      <h2>時間が重なっていても申請できる？</h2>
+      <p class="lead">実習　R01 の続きではなく、再読み込みして 041 だけの状態から始めます。</p>
+      <ol class="flow"><li><strong>一組目を申請</strong>会議室 A　4 月 1 日<br>13:00〜14:00</li><li><strong>承認せず二組目も申請</strong>同じ部屋、同じ日<br>13:30〜14:30</li><li><strong>両一覧を照合</strong>042 と 043 が<br>ともに申請中</li></ol>
+      <p>先に 042 が確定していると重なる申請を受け付けません。初期状態に戻してやり直します。</p>
+      <p class="takeaway">申請中の二組はまだ部屋を確保していないので、両方の申請を受け付けます。</p>
+      <footer><span>22 / 38</span><a href="guide.html#s6">実習ガイド S6　重なる申請 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="042 の承認をまだ押さず、理由がすでに表示されたことを両方で確認します。">
+      <small>補足教材　／　第 4・6 回　　重なる申請</small>
+      <h2>二組目を先に承認したら？</h2>
+      <p class="lead">実習　職員の一覧で 043 の「承認」だけを押します。042 の行にも変化があるでしょうか。</p>
+      <table>
+        <thead><tr><th scope="col">期待する行</th><th scope="col">利用者の一覧</th><th scope="col">職員の一覧</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">043　二組目</th><td>予約確定</td><td>予約確定</td></tr>
+          <tr><th scope="row">042　一組目</th><td>申請中（未確定）</td><td>申請中（未確定）</td></tr>
+        </tbody>
+      </table>
+      <blockquote>042 の理由欄　「受付番号 043 の確定枠と重なっています。」</blockquote>
+      <p class="takeaway">043 が確定した時点で、両一覧の 042 に相手の番号と重なった理由が出ます。</p>
+      <footer><span>23 / 38</span><a href="guide.html#s6">実習ガイド S6　重なる申請 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="第 4 回で追加を提案する取消や再申請の案内とは分けて判定します。">
+      <small>補足教材　／　第 4・6 回　　重なる申請</small>
+      <h2>その後、一組目も承認したら？</h2>
+      <p class="lead">実習　続けて職員の一覧で 042 の「承認」を押し、両一覧をもう一度見ます。</p>
+      <div class="dual">
+        <div><b>承認を試す前　／　両一覧</b><strong>042　申請中</strong>理由：043 と重複<br>043　予約確定</div>
+        <div><b>試した後の期待　／　両一覧</b><strong>042　申請中のまま</strong>理由：043 と重複<br>043　予約確定のまま</div>
+      </div>
+      <p class="takeaway">両方が確定したら不合格。番号、状態、重複の理由を <a href="guide.html#s6">R05 の記録欄 ↗</a>に残します。</p>
+      <footer><span>24 / 38</span><a href="guide.html#s6">実習ガイド S6　重なる申請 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="元の v1 を変更しません。版名だけを変えた案や R01 を消した案は配りません。">
+      <small>補足教材　／　第 4・6 回　　原本と配布</small>
+      <h2>手順書のどこを直す？</h2>
+      <p class="lead">実習　手動表に R05 を追加し、原本の作業用コピーだけを直します。アプリは A のままです。</p>
+      <table>
+        <thead><tr><th scope="col">照合する行</th><th scope="col">v1 の控え</th><th scope="col">v2 の案</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">名前と用途</th><td>booking-review</td><td>変更なし</td></tr>
+          <tr><th scope="row">見出し</th><td>表示の確認 v1</td><td>表示の確認 v2</td></tr>
+          <tr><th scope="row">確認手順</th><td>R01</td><td>R01 ＋ <b>R05 を初期状態から</b></td></tr>
+          <tr><th scope="row">報告と未確認</th><td>手順 3</td><td>内容はそのまま手順 4 へ</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">R05 は申請が 042 → 043、承認が 043 → 042。両一覧と理由まで <a href="guide.html#update">差分で確認 ↗</a>します。</p>
+      <footer><span>25 / 38</span><a href="guide.html#s7">実習ガイド S7　原本と配布 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="実際の GitHub への投稿は不要です。変更した理由を別の人が説明できるか確認します。">
+      <small>補足教材　／　第 4・6 回　　原本と配布</small>
+      <h2>そのまま配ってよい？</h2>
+      <p class="lead">実習　別の担当者に渡す前に、変更の意図と配るファイルの範囲を確認します。</p>
+      <table>
+        <thead><tr><th scope="col">確認するもの</th><th scope="col">配布できる例</th><th scope="col">止める例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">仕様と差分</th><td>R01 を維持し R05 を追加</td><td>一組目の承認を試していない</td></tr>
+          <tr><th scope="row">ファイル</th><td>確認済みの SKILL.md だけ</td><td>個人設定、会話、認証情報が混入</td></tr>
+          <tr><th scope="row">権限と通信</th><td>練習画面の確認だけ</td><td>不要な編集や外部送信を要求</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">判断できない変更があれば配布を止めます。<a href="guide.html#s7">レビューの依頼文を使う ↗</a></p>
+      <footer><span>26 / 38</span><a href="guide.html#s7">実習ガイド S7　原本と配布 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="チームが管理する原本から二つの配布先へ渡す例です。共用の個人設定を作る意味ではありません。">
+      <small>補足教材　／　第 4・6 回　　原本と配布</small>
+      <h2>原本を更新すると、誰の手元が変わる？</h2>
+      <p class="lead">配布の模式図　チームで承認する場所と、各自が読み込む場所を分けます。</p>
+      <div class="split"><strong>GitHub の原本<br>チームで v2 承認</strong><div><span>個人用　本人が管理する配置　<b>v1</b></span><span>プロジェクト用　担当者が管理する配置　<b>v1</b></span></div></div>
+      <p>実習では「原本」だけを v2 に更新します。手元用と相手用のファイルを開き直しましょう。</p>
+      <p class="takeaway">自動配布のない例です。原本を更新しただけでは、どちらの配布先も v1 のままです。</p>
+      <footer><span>27 / 38</span><a href="guide.html#s7">実習ガイド S7　原本と配布 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="講師例は上の説明だけです。版と配布先は架空で、模型は保存も送信もしません。">
+      <small>補足教材　／　第 4・6 回　　原本と配布</small>
+      <h2>自動バックアップがあれば、配布も済む？</h2>
+      <p class="lead">講師の例　変更を確認した後、許可した手順書の控えを自動で残し、配布先での適用は別に確かめます。</p>
+      <div class="backup"><div class="actions"><button type="button" aria-pressed="false">操作模型　控えを保存</button><button type="button" aria-pressed="true">保存前に戻す</button></div><div class="routes" role="status" aria-atomic="true"><strong>原本 v2</strong><div><b>バックアップ</b>復元用の控え<span>v1 のみ</span></div><div><b>同期</b>指定した相手と内容をそろえる<span>設定なし</span></div><div><b>配布</b>承認版を届け、適用を確認<span>両方 v1</span></div></div></div>
+      <p class="takeaway">控えに v2 が増えても配布先は v1 のままです。同期先に含めていない場所も変わりません。</p>
+      <footer><span>28 / 38</span><a href="guide.html#s7">実習ガイド S7　原本と配布 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-model="distribution" data-note="クラウドに配布する前に、相手が何を試せるかを予想します。模型はファイルを更新しません。">
+      <small>補足教材　／　第 4・6 回　　配布先の照合</small>
+      <h2>片方だけ更新したら、何が抜ける？</h2>
+      <p class="lead">操作模型　「手元に配布」で止めます。クラウドのファイルには何が書かれているでしょう？</p>
       <table class="paper">
         <thead><tr><th>GitHub の原本</th><th>手元</th><th>クラウド</th></tr></thead>
         <tbody>
@@ -76,33 +374,122 @@
           <tr><th>クラウドにも配布</th><td>v2　R01 と R05</td><td>v2　R01 と R05</td></tr>
         </tbody>
       </table>
-      <p class="takeaway">自動でそろうとは限りません。配布先ごとに新しい会話で R01 と R05 を確かめます。</p>
-      <footer><span>05 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+      <p class="takeaway">古い v1 には R05 の指示がありません。配布しただけでは、実行したことにはなりません。</p>
+      <footer><span>29 / 38</span><a href="guide.html#s8">実習ガイド S8　配布先の照合 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-model="conflict" data-note="開始版 A を再読み込みしてから実演します。二組目が申請した時点で重なる 30 分間を探します。「二組目を承認」で予想を聞き、一組目の承認も試して、両一覧で番号と状態を比べます。">
-      <small>補足教材　／　第 4・6 回</small>
-      <h2>後から申し込んだ組を先に承認すると？</h2>
-      <p class="lead">操作模型　R05　初期状態に戻し、同じ日の会議室 A に二組が申し込みます。</p>
-      <p class="step-detail" role="status"></p>
-      <ol class="paper">
-        <li>再読み込み後、一組目が 13:00〜14:00 に申し込み、受付番号 042 が付きます。</li>
-        <li>二組目が 13:30〜14:30 に申し込むと 043 が付きます。13:30〜14:00 が重なります。</li>
-        <li>職員が二組目を承認し、次に一組目の承認を試します。</li>
-        <li>両一覧で 043 は予約確定、042 は重複の理由付きで申請中のままです。</li>
-      </ol>
-      <p class="takeaway">二重予約を防げるか確かめるには、一組目の承認まで試します。</p>
-      <footer><span>06 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    <section class="slide" data-note="この段階で相手用が v1 なら予定どおりです。実際のクラウドでの配置や読み込みは別の確認です。">
+      <small>補足教材　／　第 4・6 回　　配布先の照合</small>
+      <h2>実際のファイルでも違う？</h2>
+      <p class="lead">実習　練習用の「手元用」だけに v2 を配ります。「相手用」はクラウドの代わりです。</p>
+      <div class="dual">
+        <div><b>手元用/booking-review/SKILL.md</b><strong>表示の確認 v2</strong>R01　申請から承認まで<br>R05　二組の重なり</div>
+        <div><b>相手用/booking-review/SKILL.md</b><strong>表示の確認 v1</strong>R01　申請から承認まで<br>R05 の行なし</div>
+      </div>
+      <p class="takeaway">両方を開いて照合します。名前だけでなく、場所、見出し、項目を <a href="guide.html#s8">配布記録 ↗</a>に書きます。</p>
+      <footer><span>30 / 38</span><a href="guide.html#s8">実習ガイド S8　配布先の照合 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
-    <section class="slide" data-note="外部のスキルは出所、権利、実行コード、権限、通信を導入前に確認します。復旧後も R05 を省略しません。">
-      <small>補足教材　／　第 4・6 回</small>
-      <h2>引き継ぐ前に配布記録を見直す</h2>
-      <ol>
-        <li>原本の版、配布先、使った版、確認結果を並べます。</li>
-        <li>誤りがあれば配布を止め、前の版を戻して再確認します。</li>
-        <li>古い版にない項目は手動で確認し、不要になった手順は配布先からも外します。</li>
-      </ol>
-      <p class="takeaway"><a href="guide.html#update">更新と復旧を試す</a>　／　<a href="../../06/index.html">第 6 回で次の担当者へ渡す</a></p>
-      <footer><span>07 / 07</span><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    <section class="slide" data-note="製品では新しい作業で 18 の照合をします。相手側の記録に R05 がないのは、版の違いだけとは限りません。">
+      <small>補足教材　／　第 4・6 回　　配布先の照合</small>
+      <h2>「確認済み」の一言では、何が分からない？</h2>
+      <p class="lead">実習　各場所の手順を読み、項目ごとにデモを初期化して試します。下は架空の記録例です。</p>
+      <table>
+        <thead><tr><th scope="col">作業場所</th><th scope="col">読んだ手順</th><th scope="col">R01 の記録</th><th scope="col">R05 の記録</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">手元用</th><td>v2</td><td>042 の承認前後</td><td>043 だけ確定、042 に理由</td></tr>
+          <tr><th scope="row">相手用</th><td>v1</td><td>042 の承認前後</td><td>空欄 → 未確認</td></tr>
+        </tbody>
+      </table>
+      <p class="stamp">試していない項目は不合格ではありません。読み込みの証拠がないときも区別します。</p>
+      <p class="takeaway">予定どおり相手だけ v1 なら <a href="#slide-33">33　配り直す →</a>　予定と違えば <a href="#slide-32">32　調べる →</a></p>
+      <footer><span>31 / 38</span><a href="guide.html#s8">実習ガイド S8　配布先の照合 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="18、31、34、36 のどこで止まったかを控えてから調べ、同じ項目に戻ります。">
+      <small>補足教材　／　第 4・6 回　　配布先の照合</small>
+      <h2>候補に出ない、配った版と違う。どこを見る？</h2>
+      <p class="lead">作業場所と取得したブランチを先に照合します。症状を選ぶと次の確認先が分かります。</p>
+      <div class="checks">
+        <div><button type="button" aria-expanded="false">候補にない</button><span>配置先、フォルダ名、SKILL.md の形式と利用条件を確認。</span></div>
+        <div><button type="button" aria-expanded="false">候補にあるが古い</button><span>同名の別配置と本文を照合。新しい作業で読み直します。</span></div>
+        <div><button type="button" aria-expanded="false">読んだ証拠がない</button><span>参照元と本文が不明なら未確認。手動で両一覧を調べます。</span></div>
+      </div>
+      <p class="takeaway">上書きや権限追加はしません。<a href="guide.html#diagnose">切り分け手順 ↗</a>で解消したら <a href="#slide-18">18　再照合 →</a></p>
+      <footer><span>32 / 38</span><a href="guide.html#s8">実習ガイド S8　配布先の照合 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="予定外の版があれば 32 へ戻ります。手元用は書き換えずに照合します。">
+      <small>補足教材　／　第 4・6 回　　配布先の照合</small>
+      <h2>どうすれば両方の確認がそろう？</h2>
+      <p class="lead">実習　相手用の場所と現在の v1 を記録と照合し、承認済みの原本から配り直します。</p>
+      <ol class="flow"><li><strong>原本を開く</strong>承認済みの v2<br>R01 と R05 を照合</li><li><strong>相手用へコピー</strong>練習用の v1 を更新<br>ほかの場所は触らない</li><li><strong>両方を開き直す</strong>手元用も相手用も<br>v2、R01、R05</li></ol>
+      <p class="stamp">配布先の保存版　手元用 v2　／　相手用 v2　　　実行結果　まだ未確認</p>
+      <p class="takeaway">配置したファイルと、製品が読み込んだファイルは別々に確かめます。</p>
+      <footer><span>33 / 38</span><a href="guide.html#s8">実習ガイド S8　配布先の照合 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="手元用と相手用でそれぞれ二つの項目を試します。結果の根拠に番号、理由と両一覧の記録を残します。">
+      <small>補足教材　／　第 4・6 回　　配布先の照合</small>
+      <h2>配り直した版で、実際に試した？</h2>
+      <p class="lead">実習　両方で v2 を開きます。対応環境では新しい作業で <a href="#slide-18">18　読み込みを照合 →</a></p>
+      <table>
+        <thead><tr><th scope="col">配布先</th><th scope="col">保存版</th><th scope="col">読み込み版と根拠</th><th scope="col">R01</th><th scope="col">R05</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">手元用</th><td>＿＿＿</td><td>＿＿＿＿＿＿</td><td>＿＿＿＿</td><td>＿＿＿＿</td></tr>
+          <tr><th scope="row">相手用</th><td>＿＿＿</td><td>＿＿＿＿＿＿</td><td>＿＿＿＿</td><td>＿＿＿＿</td></tr>
+        </tbody>
+      </table>
+      <p class="stamp">毎回 041 だけに戻し、<a href="#slide-10">10　R01 →</a>　<a href="#slide-22">22　R05 →</a> の両一覧と比べます。手動の結果は別欄です。</p>
+      <p class="takeaway">読み込みが不明なら <a href="#slide-32">32　切り分け →</a>　手動で試したら <a href="#slide-35">35　復旧の練習 →</a></p>
+      <footer><span>34 / 38</span><a href="guide.html#s8">実習ガイド S8　配布先の照合 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="誤配布を仮定するだけで実際の不具合ではありません。共有履歴の削除や上書きはしません。">
+      <small>補足教材　／　第 4・6 回　　復旧</small>
+      <h2>誤配布に気づいたら何から戻す？</h2>
+      <p class="lead">復旧の練習　v2 の配布後に、問題の連絡を受けたと仮定します。</p>
+      <ol class="flow"><li><strong>利用と配布を止める</strong>配布記録から手元用と<br>相手用を特定</li><li><strong>復旧案を確認する</strong>v1 の控えと配布先、<br>戻す理由を照合</li><li><strong>承認後に原本を戻す</strong>v2 の履歴を残して<br>v1 を戻す変更を追加</li></ol>
+      <p class="stamp">原本の履歴　　v1 を承認　→　v2 を承認　→　新しい変更で v1 の内容に戻す</p>
+      <p class="takeaway">原本だけ戻しても、配った v2 は残ります。対象と手動で補う項目を先に決めます。</p>
+      <footer><span>35 / 38</span><a href="guide.html#s9">実習ガイド S9　復旧 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="アプリは開始版 A のままです。R05 も再初期化して両方で試し、担当者と結果を記録します。">
+      <small>補足教材　／　第 4・6 回　　復旧</small>
+      <h2>旧版に戻したら、確認も終わり？</h2>
+      <p class="lead">実習　<a href="guide.html#s9">復旧手順 ↗</a>で原本と両方のコピーを v1 に戻し、配布先ごとに開き直します。</p>
+      <table>
+        <thead><tr><th scope="col">確かめること</th><th scope="col">復旧前</th><th scope="col">復旧後の期待</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">保存した手順</th><td>両方 v2</td><td>両方 v1、R05 の行なし</td></tr>
+          <tr><th scope="row">製品で読む手順</th><td>v2 を照合</td><td>新しい作業で v1 を照合。不明なら未確認</td></tr>
+          <tr><th scope="row">R01 と R05</th><td>各場所で 2 項目</td><td>R01 を再試行。R05 は手動表で補う</td></tr>
+        </tbody>
+      </table>
+      <p class="takeaway">R01 は両版にあります。成功しても版は分かりません。読み込みが違えば <a href="#slide-32">32　戻る →</a></p>
+      <footer><span>36 / 38</span><a href="guide.html#s9">実習ガイド S9　復旧 ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="信頼できる配布元でも、必要な権限と実行内容が今回の作業に合うとは限りません。">
+      <small>補足教材　／　第 4・6 回　　導入と引き継ぎ</small>
+      <h2>外部のスキルならすぐ使える？</h2>
+      <p class="lead">架空の配布例　実行せず、どこで導入を止めるか選びます。</p>
+      <div class="checks">
+        <div><button type="button" aria-expanded="false">作者は分かるが利用条件がない</button><span>使える範囲や再配布の権利が不明です。確認するまで保留します。</span></div>
+        <div><button type="button" aria-expanded="false">一覧を外部へ送る処理がある</button><span>今回の確認に送信は不要です。導入しません。</span></div>
+        <div><button type="button" aria-expanded="false">付属コードの用途が分からない</button><span>依存先、実行内容、権限を説明できなければ実行しません。</span></div>
+      </div>
+      <p class="takeaway">配布元、版、利用条件、本文と付属物、通信先と送る内容を導入前に確認します。</p>
+      <footer><span>37 / 38</span><a href="guide.html#s10">実習ガイド S10　導入と引き継ぎ ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
+    </section>
+    <section class="slide" data-note="記録を回収し、今回だけの接続や実行を終了します。確認できないことは後任にそのまま伝えます。">
+      <small>補足教材　／　第 4・6 回　　導入と引き継ぎ</small>
+      <h2>後任には何を残し、いつ廃止する？</h2>
+      <p class="lead">引き継ぎ例　開始版 A を調べる手順書を v1 に戻しました。後任が次に試すことは何でしょう？</p>
+      <table>
+        <thead><tr><th scope="col">渡すもの</th><th scope="col">残す内容</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">版と根拠</th><td>原本と両配置先は v1。変更履歴と配布記録を添える</td></tr>
+          <tr><th scope="row">確認の担当</th><td>両一覧の結果、未確認点、R05 を手で補う担当を明記</td></tr>
+          <tr><th scope="row">廃止の条件</th><td><a href="guide.html#standard">標準機能だけで R01 と R05 を試す</a>。自動選択にも注意</td></tr>
+        </tbody>
+      </table>
+      <p>承認後に原本と各配置先から外し、案内を更新。旧手順を呼ばずに両項目を再確認します。</p>
+      <p class="takeaway"><a href="guide.html#s10">記入例と終了確認 ↗</a>　／　<a href="../../06/index.html#slide-32">第 6 回で後任に渡す →</a></p>
+      <footer><span>38 / 38</span><a href="guide.html#s10">実習ガイド S10　導入と引き継ぎ ↗</a><span>GitHub × AI 勉強会　／　AIスキルの管理と共有</span></footer>
     </section>
   </main>
 </div>
@@ -133,7 +520,7 @@
   <h2 id="helpTitle">操作方法</h2>
   <p>左右キーかスワイプで移動。Home で先頭、End で末尾へ。</p>
   <p>O で一覧、N で講師ノートを切り替えます。ノートを開いたまま移動できます。Esc で閉じます。F で全画面（対応端末）、P で印刷できます。</p>
-  <p>3・5・6 枚目は工程を直接選ぶか、「順に再生」を押します。「一時停止」「再開」「最初へ」も使えます。</p>
+  <p>8・21・29 枚目は工程を直接選ぶか、「順に再生」を押します。「一時停止」「再開」「最初へ」も使えます。28 枚目は控えを保存する前後を比べます。</p>
   <a href="guide.html">スマホで読める実習ガイドを開く</a>
 </dialog>
 </body>
