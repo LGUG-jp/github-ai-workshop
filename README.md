@@ -59,6 +59,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 ### 講師・教材を配布する方へ
 
+- 全6回・補足教材「並行開発」・自治体実践編のスマホ操作には、`docs/assets/slide-swipe.js` と `docs/assets/slide-swipe.css` が必要です。
 - [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/instructor-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
 - 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。発展編では `assets/booking.css`、第5回では `assets/booking.js` も使います。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
 - スライドを作成・修正する方は、[教材デザインガイド](planning/slide-design.md)を参照してください。
@@ -126,8 +127,6 @@ github-ai-workshop/
 ```
 
 全6回・補足教材「並行開発」・自治体実践編は、スマホでスライドや余白を左にスワイプすると次へ、右にスワイプすると前へ戻れます。画面端やリンク、ボタンを避け、拡大している場合は元の倍率に戻してください。画面下の矢印やキーボードの左右キーでも移動できます。Nキーで講師ノートを表示します。
-
-オフラインで使うときは、フォルダ構成を保ったまま `docs/assets/slide-swipe.js` と `docs/assets/slide-swipe.css` も保存してください。
 
 ## ライセンス
 
