@@ -53,7 +53,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 - [Webアプリはどうやって動くの？](https://lgug-jp.github.io/github-ai-workshop/supplements/web-app-preview/)：ブラウザ・localhost・Python/PHPの導入と起動、ブランチ・Worktreeでの画面比較（第3回の補足）。[実践ガイド](docs/supplements/web-app-preview/guide.md)・[AIへの依頼文集](docs/supplements/web-app-preview/prompts.md)・[講師用ノート](docs/supplements/web-app-preview/instructor-notes.md)。
 - [AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html)：AI開発環境と作業工程の動く図解。
-- [AI開発環境の選び方と始め方](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-environments/)（第 2〜4 回）　作業場所を選び、おみくじの見出しの差分と動作を確認します。[実習ガイド](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-environments/guide.html)・[講師用ノート](docs/supplements/ai-environments/instructor-notes.md)
+- [AI開発環境の選び方と始め方](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-environments/)（第 2〜4 回）　スマホからどのファイルを直せるかを図で試し、おみくじの見出しを変えて抽選まで確かめます。ファイルだけ、閲覧だけでも参加できます。[実習ガイド](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-environments/guide.html)・[講師用ノート](docs/supplements/ai-environments/instructor-notes.md)
 - [AIスキルの管理と共有](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-skills/)（第 4・6 回）　会議室予約の確認表から手順書を作り、二つの練習用フォルダで版の違いを見つけ、配り直しと復旧を試します。紙でも参加できます。[実習ガイド](https://lgug-jp.github.io/github-ai-workshop/supplements/ai-skills/guide.html)・[講師用ノート](docs/supplements/ai-skills/instructor-notes.md)
 - [補足教材　並行開発（第6回から）](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/index.html)：ブランチの起点、Worktree、合流後の再確認（35分）。
 
