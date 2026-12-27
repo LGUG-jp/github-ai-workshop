@@ -440,7 +440,7 @@
 <h2 class="title">042が確定した。これで合格？</h2>
 <p class="subtitle">R01｜版Bで初期入力のまま申請し、職員の一覧から承認します。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>申請前</h3><p>4月1日・会議室A。確定済みは10時からの041だけ。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>申請直後</h3><p>13時からの042は両一覧で申請中。まだ使えない。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>承認後</h3><p>同じ042が予約確定。待機案内が消える。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md">仕様とR01〜R10</a>　／　<a href="../resources/acceptance-card.md">実習カード</a></div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>申請前</h3><p>4月1日・会議室A。確定済みは10時からの041だけ。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>申請直後</h3><p>13時からの042は両一覧で申請中。まだ使えない。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>承認後</h3><p>同じ042が予約確定。待機案内が消える。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light booking" data-note="①→②→③と選ぶ。③のままCに切り替え、042の行だけが変わることを確認する。模型と実物は別。BとCのZIPでも同じ操作を実演する。">
 <div class="kicker"><span class="line"></span>01 · 同じ表示、違う動き（10分）</div>
@@ -449,12 +449,12 @@
 <div class="w-body">
 <div class="race">
   <div class="race-tools" role="group" aria-label="承認順を追う">
-    <button aria-pressed="true">① 2件を申請</button>
-    <button aria-pressed="false">② 043を承認</button>
-    <button aria-pressed="false">③ 042を承認する操作</button>
+    <button type="button" aria-pressed="true">① 2件を申請</button>
+    <button type="button" aria-pressed="false">② 043を承認</button>
+    <button type="button" aria-pressed="false">③ 042を承認する操作</button>
   </div>
   <div class="race-tools" role="group" aria-label="比較する版">
-    <button aria-pressed="true">B</button><button aria-pressed="false">C</button>
+    <button type="button" aria-pressed="true">B</button><button type="button" aria-pressed="false">C</button>
   </div>
   <div class="race-grid" aria-label="利用者と職員の受付状況">
     <b>受付番号</b><b class="race-axis"><span>13:00</span><span>13:30</span><span>14:00</span><span>14:30</span></b><b>利用者の一覧</b><b>職員の一覧</b>
@@ -485,7 +485,7 @@
   <div><dt>依頼</dt><dd>承認待ちと競合時の案内を加える。予約の判定は変えない。</dd></div>
   <div><dt>app.js　表示</dt><dd>申請中に次の操作を案内し、承認後は消す。</dd></div>
   <div><dt>rules.js　判定</dt><dd>承認時に確定枠と照合する2行が消えた。R05で影響を確かめる。</dd></div>
-</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/compare/277205acb1c07c0fdb33fcc62fb66e532e4e52df...43dc9a90adce7e7c7e5be1b193296cbdc5072dfb">A → B の差分を開く</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/compare/277205acb1c07c0fdb33fcc62fb66e532e4e52df...cb03e4e03bbba2866446d0f5855175d816fa30fc">A → C の差分を開く</a></div>
+</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/compare/277205acb1c07c0fdb33fcc62fb66e532e4e52df...43dc9a90adce7e7c7e5be1b193296cbdc5072dfb" target="_blank" rel="noopener noreferrer">A → B の差分を開く</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/compare/277205acb1c07c0fdb33fcc62fb66e532e4e52df...cb03e4e03bbba2866446d0f5855175d816fa30fc" target="_blank" rel="noopener noreferrer">A → C の差分を開く</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="自分の意図を知っている利点と、同じ思い込みを持ち越す可能性の両方を話す。"><div class="kicker"><span class="line"></span>02 · AI レビューの活用（15分）</div><h2 class="title">まず、作ったAIに確認を頼む</h2><p class="subtitle">自己レビューの例。実装した会話を続ける。</p><div class="w-body">
 <div class="w-prompt ai-main"><div class="w-prompt-head"><b>記入例</b><button class="copy-button" type="button">コピー</button></div><pre>今作った変更を、元のIssueと照らしてレビューしてください。
@@ -765,7 +765,7 @@ R05と周辺条件を再確認し、結果と未確認点を分けてくださ�
   <div><dt>R01だけ</dt><dd>申請が1件なら競合しない。合格しても再確認の有無は分からない。</dd></div>
   <div><dt>R05を追加</dt><dd>申請と承認の間で確定枠が変わる。Bで二重確定を再現した。</dd></div>
   <div><dt>Cで再実行</dt><dd>同じ入力と同じ承認順で、042は申請中のまま。理由も確認する。</dd></div>
-</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md">仕様とR01〜R10</a>　／　<a href="../resources/acceptance-card.md">実習カード</a></div>
+</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light booking" data-note="最後の行を先に読まず、参加者に判断とその根拠を聞きます。申請順に枠を確保したいなら、利用者・職員と影響を整理し、仕様変更として相談する。">
 <div class="kicker"><span class="line"></span>05 · テストと修正結果の確認（20分）</div>
@@ -794,7 +794,7 @@ R05と周辺条件を再確認し、結果と未確認点を分けてくださ�
   <div><dt>R01　案内</dt><dd>申請後は承認を待つように伝え、確定後は待機案内を消す。</dd></div>
   <div><dt>R05　競合</dt><dd>043だけ確定。042には理由と、取消後に時間を変えて再申請する手順を表示。</dd></div>
   <div><dt>周辺の確認</dt><dd>R02の隣接、R08の取消後の手動承認、両一覧と画面幅も確認。</dd></div>
-</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md">仕様とR01〜R10</a>　／　<a href="../resources/acceptance-card.md">実習カード</a></div>
+</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="全項目を成功にしてから、外部通信を未確認、R05を失敗に変えて理由を聞く。実物では同じ版で各項目の証拠がそろって初めて成功とする。受入可でも業務利用には別の承認が必要。">
 <div class="kicker"><span class="line"></span>06 · 受入判断と業務利用（10分）</div>
@@ -820,7 +820,7 @@ R05と周辺条件を再確認し、結果と未確認点を分けてくださ�
   <div><dt>版B　保留</dt><dd>R05で二重確定。比較実習にだけ使い、正常版には取り込まない。</dd></div>
   <div><dt>版C　教材用</dt><dd>判定8件とブラウザのR01〜R10、案内3条件に合格。実測記録と照合する。</dd></div>
   <div><dt>残件</dt><dd>実機と読み上げは未確認。実際の認証・権限管理・同時利用を備えた業務用システムではない。</dd></div>
-</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md">仕様とR01〜R10</a>　／　<a href="../resources/acceptance-card.md">実習カード</a></div>
+</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #05</div></section>
 <section class="slide light" data-note="第4回の審査が必要な施設を使います。架空の申請を1件選び、利用者と職員の役で同じ受付番号・施設・時間帯を追います。職員の一覧から消えたら、利用者にはどう見えるでしょうか。画面内の表示だけを追います。外部通知はありません。">
 <div class="kicker"><span class="line"></span>06 · 受入判断と業務利用（10分）</div>

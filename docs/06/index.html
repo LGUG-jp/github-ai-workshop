@@ -484,7 +484,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   <div><dt>現行の仕様</dt><dd>申請中の重複を認め、職員が承認したときに枠を確保する。</dd></div>
   <div><dt>変わること</dt><dd>先に申請した042が、後から申し込む043を止める。今のR05は同じ手順で試せない。</dd></div>
   <div><dt>最初の一手</dt><dd>誰の何を解決するか、仮押さえの期限や取消の扱いを業務担当に聞く。</dd></div>
-</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md">仕様とR01〜R10</a>　／　<a href="../resources/acceptance-card.md">実習カード</a></div>
+</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="文書が古い可能性もある。食い違えば決定者に確認する。"><div class="kicker"><span class="line"></span>01 · 作成者が異動したら（10分）</div><h2 class="title">同じ依頼を、二つの環境で比べる</h2><p class="subtitle">教材用の想定。後任が確認できる情報に注目。</p><div class="w-body">
 <div class="cases storyboard split-view">
@@ -497,7 +497,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <h2 class="title">要望から検証記録までをたどる</h2>
 <p class="subtitle">同じルールを複数の文書に書き写すと、どれが新しいか迷います。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>仕様書</h3><p>meeting-room/ のREADME.mdで、重なる条件と承認の順番を読む。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>具体例</h3><p>R05で042と043の順番、期待する状態を確かめる。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>実装と記録</h3><p>rules.js とテストを照合し、PRで対象版と実測を確認する。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md">仕様とR01〜R10</a>　／　<a href="../resources/acceptance-card.md">実習カード</a></div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>仕様書</h3><p>meeting-room/ のREADME.mdで、重なる条件と承認の順番を読む。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>具体例</h3><p>R05で042と043の順番、期待する状態を確かめる。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>実装と記録</h3><p>rules.js とテストを照合し、PRで対象版と実測を確認する。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="srcは実装、testsはテスト。Skillの置き場はツールに合わせる。LICENSEは利用・再配布の条件を確認して選ぶ。"><div class="kicker"><span class="line"></span>02 · チームの情報整理（20分）</div><h2 class="title">リポジトリの見取り図</h2><p class="subtitle">操作模型｜右の項目を選び、チーム用に資料を分けた仮想例です。デモの仕様は meeting-room/README.md にあります。</p><div class="w-body"><div class="w-split repo-view"><div class="w-prompt neutral"><div class="w-prompt-head"><b>フォルダ構成の例</b><button class="copy-button" type="button">コピー</button></div><pre style="font-size:15px;line-height:1.42">meeting-room-app/
 ├── <span data-file="readme">README.md</span> / <span data-file="agents">AGENTS.md</span>
@@ -531,7 +531,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <h2 class="title">最初の一枚に、判断の理由を残す</h2>
 <p class="subtitle">会議室予約のREADMEに残す内容の例です。</p>
 <div class="w-body">
-<div class="w-prompt"><div class="w-prompt-head"><b>依頼文の例</b><button type="button" class="copy-button">コピー</button></div><pre>使い方　meeting-room/index.html を開く。再読み込みで初期化。
+<div class="w-prompt"><div class="w-prompt-head"><b>README の記入例</b><button type="button" class="copy-button">コピー</button></div><pre>使い方　meeting-room/index.html を開く。再読み込みで初期化。
 仕様　申請だけでは確定しない。職員が承認時に空きを確認する。
 理由　申請後に別の予約が確定しても、二重に確保しないため。
 確認　R05で043を先に承認し、042が申請中のままかを見る。
@@ -728,7 +728,7 @@ R05とR08、案内表示への影響を挙げてください。
   <div><dt>根拠と版</dt><dd>READMEのR05。正常版C（cb03e4e）を開き、初期化する。</dd></div>
   <div><dt>試し方と結果</dt><dd>043→042の順に承認。043だけ確定し、042には理由が出た。</dd></div>
   <div><dt>残件と相談先</dt><dd>仮押さえは未合意。期限と取消後の扱いを業務担当に確認する。</dd></div>
-</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md">仕様とR01〜R10</a>　／　<a href="../resources/acceptance-card.md">実習カード</a></div>
+</dl><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="例は架空。資料の保管は組織のルールに従う。「作成者が異動したら、誰が管理しますか」と聞く。組織が把握していない「野良アプリ」を防ぐため、自団体の規程に沿って台帳登録の要否、保守・引き継ぎ・廃止の担当と確認先を挙げてもらう。庁内の台帳や連絡先は公開リポジトリに載せない。"><div class="kicker"><span class="line"></span>06 · 引き継ぎと管理判断の演習（20分）</div><h2 class="title">庁内の引き継ぎなら、何を残す？</h2><p class="subtitle">申請案内アプリの作成者が異動。台帳登録・保守・引き継ぎ・廃止は誰に確認する？</p><div class="w-body">
 <div class="cases storyboard brief">

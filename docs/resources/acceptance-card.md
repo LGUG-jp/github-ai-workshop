@@ -105,6 +105,6 @@
 
 - 第2回：[スライド](https://lgug-jp.github.io/github-ai-workshop/02/index.html)・[実習プロンプト](../02/prompts.md)
 - 第3回：[スライド](https://lgug-jp.github.io/github-ai-workshop/03/index.html)
-- 第4回：[スライド](../04/index.html)・[講師ノート](../04/instructor-notes.md)
+- 第4回：[スライド](https://lgug-jp.github.io/github-ai-workshop/04/index.html)・[講師ノート](../04/instructor-notes.md)
 - 第5回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/05/index.html)・[講師ノート](../05/instructor-notes.md)
 - 第6回：[スライド案](https://lgug-jp.github.io/github-ai-workshop/06/index.html)・[講師ノート](../06/instructor-notes.md)

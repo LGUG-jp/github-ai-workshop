@@ -1,7 +1,9 @@
 // R05の説明模型。両一覧を同じ操作・版から描画する。
 (() => {
   const race = document.querySelector('.race');
+  if (!race) return;
   const [steps, versions] = race.querySelectorAll('.race-tools');
+  if (!steps || !versions) return;
   function render() {
     const step = [...steps.children].findIndex(button => button.matches('[aria-pressed=true]'));
     const double = step === 2 && versions.firstElementChild.matches('[aria-pressed=true]');
