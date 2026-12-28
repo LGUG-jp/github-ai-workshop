@@ -1,23 +1,22 @@
 # GitHub × AI 勉強会：全6回のロードマップ・教材制作方針
 
-更新日：2026年12月25日
+更新日：2026年12月28日
 
-## 1. 学ぶ順番と新旧対応表
+## 1. 学ぶ順番と到達目標
 
 - **基礎編 第1〜3回**：AIと一緒に、安全にアプリを開発できる。
 - **発展編 第4〜6回**：品質を確かめ、チームで継続的に開発・改善できる。
 
-旧第2.5回まで受講した方は発展編 第4回から始めてください。
-本編の保存先を `docs/01/index.html` から `docs/06/index.html` までの回番号にそろえる。旧個別URLは廃止し、転送は設けない。配布には教材ポータルのURLを使う。
+配布には[教材ポータル](https://lgug-jp.github.io/github-ai-workshop/)のURLを使う。
 
-| 現在 | 旧 | テーマ（スライド） | 到達目標 | 枚数・時間 | 状況 |
-|---|---|---|---|---|---|
-| 基礎編 第1回 | 第1回 | [GitHub × AIではじめるアプリ開発](https://lgug-jp.github.io/github-ai-workshop/01/index.html) | AIと人の役割、開発の流れを説明できる | 10枚・60分 | 開催済み |
-| 基礎編 第2回 | 第2回 | [AIを使いこなす](https://lgug-jp.github.io/github-ai-workshop/02/index.html) | AIと相談して改善案と完了条件をIssue案にまとめられる | 39枚・90分 | 開催済み |
-| 基礎編 第3回 | 第2.5回 | [AIと一緒にアプリを開発する](https://lgug-jp.github.io/github-ai-workshop/03/index.html) | 自分の環境で小さな変更を実装し、動作確認からPR・マージ後の整理まで進められる | 50枚・120分 | 開催済み |
-| 発展編 第4回 | 第3回 | [AIを使い分け、自分の開発環境を育てる](https://lgug-jp.github.io/github-ai-workshop/04/index.html) | 指示した端末と作業場所を区別し、別の環境でも確認条件を再現できる | 57枚（付録6枚）・90分 | 教材公開済み |
-| 発展編 第5回 | 第4回 | [AI開発の品質を高める](https://lgug-jp.github.io/github-ai-workshop/05/index.html) | 動作と安全性の確認結果をもとに、変更を受け入れるか判断できる | 40枚・90分 | 初稿 |
-| 発展編 第6回 | 第5回 | [AIと一緒につくる共同開発基盤](https://lgug-jp.github.io/github-ai-workshop/06/index.html) | 仕様と検証結果を引き継ぎ、管理・保守・廃止の確認先を説明できる | 40枚・120分 | 初稿 |
+| 回 | テーマ（スライド） | 到達目標 | 枚数・時間 | 状況 |
+|---|---|---|---|---|
+| 基礎編 第1回 | [GitHub × AIではじめるアプリ開発](https://lgug-jp.github.io/github-ai-workshop/01/index.html) | AIと人の役割、開発の流れを説明できる | 10枚・60分 | 開催済み |
+| 基礎編 第2回 | [AIを使いこなす](https://lgug-jp.github.io/github-ai-workshop/02/index.html) | AIと相談して改善案と完了条件をIssue案にまとめられる | 39枚・90分 | 開催済み |
+| 基礎編 第3回 | [AIと一緒にアプリを開発する](https://lgug-jp.github.io/github-ai-workshop/03/index.html) | 自分の環境で小さな変更を実装し、動作確認からPR・マージ後の整理まで進められる | 50枚・120分 | 開催済み |
+| 発展編 第4回 | [AIを使い分け、自分の開発環境を育てる](https://lgug-jp.github.io/github-ai-workshop/04/index.html) | 指示した端末と作業場所を区別し、別の環境でも確認条件を再現できる | 57枚（付録6枚）・90分 | 教材公開済み |
+| 発展編 第5回 | [AI開発の品質を高める](https://lgug-jp.github.io/github-ai-workshop/05/index.html) | 動作と安全性の確認結果をもとに、変更を受け入れるか判断できる | 40枚・90分 | 初稿 |
+| 発展編 第6回 | [AIと一緒につくる共同開発基盤](https://lgug-jp.github.io/github-ai-workshop/06/index.html) | 仕様と検証結果を引き継ぎ、管理・保守・廃止の確認先を説明できる | 40枚・120分 | 初稿 |
 
 途中参加者は[実習カードの記入例](../docs/resources/acceptance-card.md)を使う。
 基礎編はおみくじで第2回の条件を第3回に検証する。発展編は[会議室予約の固定版・比較手順・実測記録](https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md)を使い、申請後の案内、希望時間が重なる二組の検証、後任への引き継ぎを順に扱う。受付番号は画面で同じ申請を探すときに使う。
@@ -34,7 +33,7 @@
 
 ### 共通の実習先
 - 教材用リポジトリ：https://github.com/LGUG-jp/github-ai-workshop-demo
-- 教材用アプリ：https://lgug-jp.github.io/github-ai-workshop-demo/
+- 公開画面：[おみくじ](https://lgug-jp.github.io/github-ai-workshop-demo/)・[会議室予約](https://lgug-jp.github.io/github-ai-workshop-demo/meeting-room/)
 
 ## 2. シリーズの教育方針
 
@@ -205,7 +204,7 @@ AGENTS.md等とSkillsの適用範囲、読み込み方、優先関係はツー�
 
 ## 5. 発展編 第5回：AI開発の品質を高める（90分）
 
-版BでR01の成功とR05の二重確定を比べる。CでR05・R02・R08と案内を再確認する。第4回で整理した手順を使ってレビューの指摘を確かめ、修正後に同じ操作を試す。
+会議室予約の仕様書では、確認項目にR01〜R10の番号を付けている。版Bで一組だけの承認（R01）は成功するが、時間が重なる二組の承認（R05）では両方が確定してしまう。修正版Cで同じ操作を試し、時間が接する場合（R02）、取消後の承認（R08）、画面の案内も確認する。
 
 画面が同じでも、データの保存先や送信先は異なる。架空のアプリで情報の流れを追い、確認できた事実と残った懸念を分ける。必須条件に失敗・未確認があれば受け入れを保留する。変更を受け入れても、業務利用の承認は別に必要になる。
 

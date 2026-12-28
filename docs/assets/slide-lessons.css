@@ -91,14 +91,19 @@
 @media(prefers-reduced-motion:reduce),print{.branch #route{transition:none}}
 @media print{.lesson .tools,.lesson .story,.lesson .writing button{display:none}.lesson .paper,.lesson .timeline small{display:block;font-size:18px}.lesson .timeline small{padding:0 10px}.branch #route{stroke-dashoffset:0!important}.lesson .current{box-shadow:none}.lottery .result{height:165px}.lesson .experiment{padding:0}.lesson .paths{gap:75px}.lesson .paper{border-top:1px solid var(--rule);padding:7px 0}.lesson .timeline button{color:var(--ink)!important}}
 
-/* 第1〜3回で、工程を直接選ぶ操作と通し再生を併用する。 */
-.lesson-playback { position:absolute; top:36px; right:70px; display:flex; gap:10px }
-.lesson-playback button {
+.scene.proofread .stack { width:100% }
+.proofread button {
+  justify-self:start; cursor:pointer;
   padding:8px 18px; min-height:46px; font-size:20px; font-weight:750;
   border-radius:9px; border:2px solid #07695e; color:#075e57; background:white;
 }
-.lesson-playback button:first-child { min-width:130px; background:#075e57; color:white }
-.lesson-playback button:focus-visible, .request-card button:focus-visible {
+.scene.proofread ins { margin-inline-start:.2em; text-decoration:underline; text-underline-offset:4px }
+@media screen {
+  .proofread button[aria-expanded=false] ~ p del { color:inherit; text-decoration:none }
+  .proofread button[aria-expanded=false] ~ p ins,
+  .proofread button[aria-expanded=false] ~ small { display:none }
+}
+.proofread button:focus-visible, .request-card button:focus-visible {
   outline:4px solid #ab4800; outline-offset:4px
 }
 .request-card .stack { width:43% }
@@ -118,7 +123,7 @@
   @keyframes lesson-focus { from { transform:translateX(-12px); background-color:#acf0d9 } }
 }
 @media print {
-  .lesson-playback { display:none }
+  .proofread button { display:none }
   .request-card .bubble[aria-pressed=true], .request-card .matched { border-color:transparent }
   .request-card .matched { background:none }
 }

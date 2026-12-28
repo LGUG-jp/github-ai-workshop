@@ -116,9 +116,12 @@ h3 { font-size: 1.06rem; line-height: 1.5; margin: 0; }
 :where(.advanced) .session-card:nth-child(2) { --chip: #e3d1ff; }
 :where(.advanced) .session-card:nth-child(3) { --chip: #ffc69b; }
 .course-stage { margin: 1.6rem 0 .8rem; }
-#roadmap-heading ~ details summary { cursor: pointer; }
-#roadmap-heading ~ details table { margin-top: .7rem; text-align: left; border-collapse: collapse; }
-#roadmap-heading ~ details :is(th,td) { border-bottom: 1px solid var(--border); padding: .4rem .65rem; }
+[aria-labelledby="workshop-heading"] .card { display: flow-root; }
+.workshop-cover { display: block; width: min(100%, 320px); margin: 0 auto 1rem; }
+.workshop-cover img { display: block; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--border); border-radius: 8px; }
+@media (min-width: 760px) {
+  .workshop-cover { float: right; width: min(32%, 320px); margin: 0 0 1rem 1.5rem; }
+}
 
 .session-card > div { flex: 1; }
 .supplement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -365,16 +368,6 @@ footer { padding: 1rem 1.25rem; text-align: center; border-top: 1px solid var(--
 .serious .links-list a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* シリーズは回数、題名、教材へのリンクを一行にまとめる。 */
-.serious [aria-labelledby="roadmap-heading"] {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: end;
-}
-.serious #roadmap-heading ~ :not(details) { grid-column: 1/-1; }
-.serious summary { min-height: 44px; color: var(--accent); font-size: .94rem; }
-.serious details { padding-bottom: 12px; }
-.serious details[open] { grid-column: 1/-1; }
-.serious details table { width: 100%; }
 .serious .course-stage {
   font-size: 1rem;
   padding: 13px 20px;
@@ -502,7 +495,7 @@ footer { padding: 1rem 1.25rem; text-align: center; border-top: 1px solid var(--
   .serious .session-card .btn-link { grid-area: auto; justify-self: start; }
   .toolkit { grid-template-columns: 1fr; }
   .companions a { min-height: 44px; }
-  .serious [aria-labelledby="roadmap-heading"], .serious .lt-grid .card { display: block; }
+  .serious .lt-grid .card { display: block; }
   .serious h2 { margin-bottom: 14px; }
   .serious .course-stage { padding: 11px; }
   .serious .links-list { gap: 0 16px; }
@@ -536,7 +529,6 @@ footer { padding: 1rem 1.25rem; text-align: center; border-top: 1px solid var(--
   .serious .start-links .button { gap: 8px; padding: .65rem .85rem; }
   .serious :is(.button,.hero-link) { font-size: .9rem; }
   .serious h3 { font-size: 1.1rem; }
-  .serious details table { font-size: .86rem; }
 }
 @media (max-width: 370px) {
   .theme-picker span { display: none; }

@@ -477,7 +477,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   <div class="scene" data-scene="更新の担当も承認の記録も不明。責任者に相談し、公式の案内を参照する。"><b>半年後</b><span>作成者が異動。後任にはコードだけが残った。</span></div>
 </div><div class="w-note">作成時の会話を読めない後任は、何を根拠に変更できるでしょうか。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
-<section class="slide light booking" data-note="左は現行のR05、右は未決の提案。斜線は希望が重なる30分間。破線は二組目の希望時間。仮押さえの案では申し込めないため、受付番号を付けていません。仮押さえと予約確定を区別し、変更前に業務担当に期限と取消の扱いを聞く。">
+<section class="slide light booking" data-note="左は現行の申請手順、右は未決の提案。斜線は希望が重なる30分間。破線は二組目の希望時間。仮押さえの案では申し込めないため、受付番号を付けていません。仮押さえと予約確定を区別し、変更前に業務担当に期限と取消の扱いを聞く。">
 <div class="kicker"><span class="line"></span>01 · 作成者が異動したら（10分）</div>
 <h2 class="title">会議室を申し込んだ時点で仮押さえする？</h2>
 <p class="subtitle">会議室予約アプリを引き継ぎました。同じ日の会議室Aを希望する二組の利用時間が、斜線の30分間だけ重なります。</p>
@@ -497,7 +497,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
   </div>
 </div>
 <p class="hold-question">後任のあなたは、仮押さえの期限や取消のルールを誰に確認しますか？</p>
-<div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
+<div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とテスト一覧</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="現行仕様と対象版、仮押さえの提案理由、期限・取消の未決事項、相談先を記録する。文書と実装が食い違えば決定者に確認する。"><div class="kicker"><span class="line"></span>01 · 作成者が異動したら（10分）</div><h2 class="title">同じ依頼を、二つの環境で比べる</h2><p class="subtitle">教材用の想定。後任が確認できる情報に注目。</p><div class="w-body">
 <div class="cases storyboard split-view">
@@ -508,7 +508,7 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <section class="slide light booking" data-note="要望の背景はデモ#13、今回の検証記録はデモPR #16を開く。">
 <div class="kicker"><span class="line"></span>02 · チームの情報整理（20分）</div>
 <h2 class="title">要望から検証記録までをたどる</h2>
-<p class="subtitle">現行のアプリでは、申請ごとに受付番号が付きます。初期状態から順に申し込むと、一組目が 042、二組目が 043 です。</p>
+<p class="subtitle">受付番号は一組目が 042、二組目が 043 です。R05 は、二組目を先に承認しても二重予約を防げるか試すテストの番号です。</p>
 <div class="w-body">
 <div class="s3-flow"><div class="s3-node"><small>01</small><h3>仕様書</h3><p>meeting-room/ のREADME.mdで、重なる条件と承認の順番を読む。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>具体例</h3><p>テスト R05 で、二組目を承認した後に一組目の承認を試す。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>実装と記録</h3><p>rules.js とテストを照合し、PRで対象版と実測を確認する。</p></div></div><div class="booking-tip"><a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md" target="_blank" rel="noopener noreferrer">固定版A・B・Cと手順</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/README.md" target="_blank" rel="noopener noreferrer">仕様とR01〜R10</a>　／　<a href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/resources/acceptance-card.md" target="_blank" rel="noopener noreferrer">実習カード</a></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
@@ -555,8 +555,8 @@ html,body{overflow:auto;height:auto}#stage,#deck,.slide{position:static;transfor
 <div class="sequence" data-diagram>
   <div class="scene" data-scene="例：変更が既存の動作に与える影響を確認する。"><b>組織の標準</b><span>品質や安全のために共有する原則を読む。</span></div>
   <div class="scene" data-scene="AGENTS.md から要件書と検証手順をたどる。"><b>リポジトリ</b><span>CONTRIBUTING.md で採用状況を確認する。</span></div>
-  <div class="scene" data-scene="例：R01は確認済み。R05は未確認。"><b>Issue と PR</b><span>今回の完了条件と、対象の版での確認結果を照合する。</span></div>
-</div><div class="w-note">個人の手順がR01だけでも、共通の基準にR05が含まれるなら、両方を確認する。</div>
+  <div class="scene" data-scene="例：通常の申請と承認は確認済み。二重予約を防げるかは未確認。"><b>Issue と PR</b><span>今回の完了条件と、対象の版での確認結果を照合する。</span></div>
+</div><div class="w-note">個人の手順が通常の申請と承認（R01）だけでも、チームで二重予約の防止（R05）も求めるなら、両方を確認する。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light" data-note="画面変更を想定してリンクを実際にたどる。小規模な教材に文書一式を移植する必要はない。"><div class="kicker"><span class="line"></span>02 · チームの情報整理（20分）</div><h2 class="title">公開事例｜Netariumの文書をたどる</h2><p class="subtitle">一つの画面変更で、すべての文書を読む必要があるだろうか。</p><div class="w-body">
 <div class="cases storyboard sources">
@@ -647,10 +647,10 @@ docs/testing.md に沿って確認し、対象版・結果・未確認事項を�
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light booking" data-note="実際の開発順と混同しない。期待値を変えず、どの原因で失敗したかを説明する。">
 <div class="kicker"><span class="line"></span>04 · 仕様をテストと自動検査に（25分）</div>
-<h2 class="title">テスト駆動開発（TDD）をR05で考える</h2>
-<p class="subtitle">失敗を確認し、小さく直し、動きを保ったまま整理する練習です。</p>
+<h2 class="title">二重予約の例で学ぶテスト駆動開発（TDD）</h2>
+<p class="subtitle">テスト R05 で二組目（043）を先に承認し、次に一組目（042）の承認を試します。両一覧で 043 だけが確定し、042 に申請中の理由が出るか確認します。</p>
 <div class="w-body">
-<div class="s3-flow"><div class="s3-node"><small>01</small><h3>失敗を確かめる</h3><p>BでR05が失敗。042まで予約確定になることを確認。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>必要な分だけ直す</h3><p>承認直前に確定枠を照合。Cの判定と比べてR05を再実行。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>整理して再確認</h3><p>重複判定を共通化したらR02・R03・R05・R08も再確認する。</p></div></div><div class="booking-tip">進め方の例です。実際のBとCは開始版Aから別々に作りました。</div>
+<div class="s3-flow"><div class="s3-node"><small>01</small><h3>失敗を確かめる</h3><p>不具合版 B では、二組とも予約が確定してしまう。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>02</small><h3>必要な分だけ直す</h3><p>承認直前に確定済みの枠と照合する。修正版 C と比べ、同じ手順で試す。</p></div><span class="s3-arrow">→</span><div class="s3-node"><small>03</small><h3>整理して再確認</h3><p>重複の判定をまとめた後も、承認順や時間の重なり、取消後の承認を試す。</p></div></div><div class="booking-tip">進め方の例です。実際のBとCは開始版Aから別々に作りました。</div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light booking" data-note="CIは変更のたびに検査する仕組み。デモでは手元の実測を使う。自動検査だけでは理由が読めるか分からない。">
 <div class="kicker"><span class="line"></span>04 · 仕様をテストと自動検査に（25分）</div>
@@ -673,7 +673,7 @@ PRで予約判定のテストを実行する最小の変更案を示してくだ
 <div class="w-body">
 <dl class="booking-rows">
   <div><dt>業務担当</dt><dd>申請順にする目的、放置された申請の期限、取消後の扱いを決める。</dd></div>
-  <div><dt>開発担当</dt><dd>既存の申請、状態表示、R05・R08への影響を示す。合意前は現行仕様を保つ。</dd></div>
+  <div><dt>開発担当</dt><dd>既存の申請と表示、承認順（R05）、取消後の手動承認（R08）への影響を示す。合意前は現行仕様を保つ。</dd></div>
   <div><dt>責任者</dt><dd>変更範囲と受入条件を承認し、公開や実運用の可否を別に決める。</dd></div>
 </dl>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
@@ -719,7 +719,7 @@ PRで予約判定のテストを実行する最小の変更案を示してくだ
 <div class="w-body">
 <div class="w-prompt"><div class="w-prompt-head"><b>依頼文の例</b><button type="button" class="copy-button">コピー</button></div><pre>会議室予約で申請した時点から枠を確保したいという要望があります。
 meeting-room/README.md を読み、現行仕様と変更案を分けてください。
-R05とR08、案内表示への影響を挙げてください。
+承認順（R05）、取消後の手動承認（R08）、案内表示への影響を挙げてください。
 決まっていないことと相談先を示し、編集や投稿はしないでください。</pre><span class="copy-status" aria-live="polite"></span></div>
 </div><div class="slide-index"></div><div class="brand"><span class="brand-mark"></span>GITHUB × AI WORKSHOP #06</div></section>
 <section class="slide light booking" data-note="最後の行を先に読まず、参加者に判断とその根拠を聞きます。仕様の記述と照合する。業務担当と合意するまで、提案は未決のまま残す。">
