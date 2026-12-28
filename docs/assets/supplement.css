@@ -67,9 +67,7 @@ tbody th { color:var(--accent); background:#e4f5f2 }
 .preview { border:2px solid #96a9c1; border-radius:14px; overflow:hidden; display:grid; grid-template-rows:auto 1fr; background:#f5f9ff }
 .preview span { padding:12px 20px; background:#dce6f5; font-size:21px }
 .preview strong { display:grid; place-items:center; font-size:38px; color:#402b66 }
-.actions, .actions [role=group] { display:flex; align-items:center; gap:10px; font-size:21px }
-.actions { margin:20px 0 }
-.actions .play { margin-left:auto; min-width:132px; background:#075e58; color:white; border-color:#075e58 }
+.actions { display:flex; align-items:center; gap:10px; font-size:21px; margin:20px 0 }
 .model table { table-layout:fixed; text-align:center; font-weight:700; font-variant-numeric:tabular-nums }
 .model td, .model tbody th { height:74px; border:3px solid white; background:#eef2f8; color:var(--navy) }
 .model .confirmed { color:#065f50; background:#d9f6ee }
@@ -160,11 +158,9 @@ dialog h2 { margin-bottom:20px }
   .diff code { font-size:14px }
   .preview span { padding:6px 12px; font-size:14px }
   .preview strong { font-size:23px; padding:15px 0 }
-  .actions { flex-wrap:wrap; margin:12px 0 }
-  .actions, .actions [role=group] { font-size:14px; gap:7px }
-  .actions [role=group] { width:100%; display:grid; grid-template-columns:1fr 1fr }
+  .actions { flex-wrap:wrap; margin:12px 0; font-size:14px; gap:7px }
+  .model .actions { display:grid; grid-template-columns:1fr 1fr }
   .actions button { padding:4px; min-height:44px }
-  .actions .play, .actions .reset { flex:1; min-width:0 }
   .route { grid-template-columns:1fr 18px 1fr; margin:12px 0 }
   .route b { grid-column:1/-1; padding:6px }
   .route i:first-of-type { display:none }

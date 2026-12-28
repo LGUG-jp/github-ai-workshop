@@ -7,7 +7,6 @@
   const notes = get('notesPanel');
   const notice = get('notice');
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  let playing = null;
 
   const icons = {
     overviewButton: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -27,13 +26,6 @@
     if (!open && notes.contains(document.activeElement)) get('notesButton').focus();
     notes.hidden = !open;
     get('notesButton').setAttribute('aria-expanded', String(open));
-  }
-
-  function pause() {
-    if (!playing) return;
-    clearInterval(playing.timer);
-    playing.button.textContent = '再開';
-    playing = null;
   }
 
   function highlight(element) {
@@ -93,10 +85,8 @@
     const model = document.createElement('div');
     model.className = 'model';
     model.innerHTML = `
-      <div class="actions">
-        <div role="group" aria-label="工程を選ぶ">${steps.map(([name], i) =>
-          `<button type="button">${i + 1} ${name}</button>`).join('')}</div>
-        <button type="button" class="play">順に再生</button><button type="button" class="reset">最初へ</button>
+      <div class="actions" role="group" aria-label="工程を選ぶ">
+        ${steps.map(([name], i) => `<button type="button">${i + 1} ${name}</button>`).join('')}
       </div>
       <table aria-live="polite" aria-atomic="true">
         <thead><tr>${columns.map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead>
@@ -106,15 +96,12 @@
     if (detail) model.append(detail);
     slide.querySelector('.paper').before(model);
     const choices = model.querySelectorAll('[role="group"] button');
-    const play = model.querySelector('.play');
     const cells = model.querySelectorAll('td');
     if (numbers) {
       for (const cell of cells) cell.append(document.createElement('strong'), document.createElement('span'));
     }
-    let currentStep = 0;
 
     function select(index) {
-      currentStep = index;
       choices.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
       cells.forEach((cell, i) => {
         const row = Math.floor(i / 2);
@@ -140,20 +127,9 @@
         detail.textContent = steps[index][3];
         if (index === 1) highlight(detail);
       }
-      if (index === steps.length - 1) {
-        pause();
-        play.textContent = 'もう一度';
-      } else if (!playing) play.textContent = index ? '再開' : '順に再生';
     }
 
-    choices.forEach((button, i) => button.onclick = () => { pause(); select(i); });
-    model.querySelector('.reset').onclick = () => { pause(); select(0); };
-    play.onclick = () => {
-      if (playing) return pause();
-      if (currentStep === steps.length - 1) select(0);
-      play.textContent = '一時停止';
-      playing = { button: play, timer: setInterval(() => select(currentStep + 1), 3000) };
-    };
+    choices.forEach((button, i) => button.onclick = () => select(i));
     select(0);
   }
   document.querySelectorAll('[data-model]').forEach(setupModel);
@@ -166,7 +142,6 @@
 
   function display(index) {
     current = Math.max(0, Math.min(index, slides.length - 1));
-    pause();
     notice.textContent = '';
     get('deck').scrollTop = 0;
     notes.scrollTop = 0;
@@ -196,13 +171,12 @@
   get('prevButton').onclick = () => display(current - 1);
   get('nextButton').onclick = () => display(current + 1);
   get('overviewButton').onclick = () => {
-    pause();
     get('overview').showModal();
     list.children[current].focus();
   };
   get('notesButton').onclick = () => setNotes(notes.hidden);
   get('notesClose').onclick = () => setNotes(false);
-  get('helpButton').onclick = () => { pause(); get('helpPanel').showModal(); };
+  get('helpButton').onclick = () => get('helpPanel').showModal();
   get('printButton').onclick = () => window.print();
   get('fullButton').hidden = !document.fullscreenEnabled;
   get('fullButton').onclick = async () => {
@@ -238,8 +212,6 @@
     display(match ? Number(match[1]) - 1 : 0);
   }
   window.addEventListener('hashchange', fromHash);
-  window.addEventListener('beforeprint', pause);
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
   new ResizeObserver(resize).observe(get('stage'));
   fromHash();
   resize();
