@@ -190,8 +190,8 @@ section{scroll-margin-top:12px}
       <label>配布を一旦保留する理由と、最初の相談先
         <textarea autocomplete="off" placeholder="例：個人情報扱いと誤集計影響が大きいため即時配布は保留し、所属長→情報政策部門の順に相談する"></textarea><span class="print-value"></span>
       </label>
-      <label>集計ミス発覚時と作成者異動時の対応
-        <textarea autocomplete="off" placeholder="例：ミス時は即時停止し手集計で検証。異動1か月前に後任引継ぎか廃止かを所属長が判断する"></textarea><span class="print-value"></span>
+      <label>誤集計の報告先・再開の条件と異動前の備え
+        <textarea autocomplete="off" placeholder="例：直ちに停止し、所属長・情報政策部門・庁内窓口に報告。是正・再検証と必要な審査・承認後に所属長が再開を判断。異動前に代替担当が手集計を試す。"></textarea><span class="print-value"></span>
       </label>
       <label>確認する規程・窓口の種類（固有名詞を書かない）
         <textarea autocomplete="off" placeholder="例：情報セキュリティポリシー、外部AI利用ガイドライン、ソフト導入・媒体持込規程"></textarea><span class="print-value"></span>
@@ -230,7 +230,7 @@ section{scroll-margin-top:12px}
     </label>
     <div class="grid">
       <label>優先課題の条文案
-        <textarea autocomplete="off" placeholder="例（検証と変更）：計算式を変更したときは、配布・利用前に作成者以外の職員が手計算で検算し、結果をレビュー記録票に残す。"></textarea><span class="print-value"></span>
+        <textarea autocomplete="off" placeholder="例：単価が変わったら利用段階と5軸を再判定。作成者以外が検算し、結果が一致して必要な承認を得るまで利用・配布を保留する。"></textarea><span class="print-value"></span>
       </label>
       <label>未決事項・照会先・期限・次の行動
         <textarea autocomplete="off" placeholder="例：独立確認を誰に依頼するか。次回会議までに情報政策担当が支援先を確認する。"></textarea><span class="print-value"></span>
@@ -254,11 +254,11 @@ section{scroll-margin-top:12px}
       <label>利用できるAI・情報・権限（第6〜8条）
         <textarea autocomplete="off" placeholder="例：承認済み環境と架空データに限定。本番へのアクセス、未承認の送信は禁止する。"></textarea><span class="print-value"></span>
       </label>
-      <label>検査と記録（第9条）
-        <textarea autocomplete="off" placeholder="例：様式03で検査し、高リスクなら独立確認の結果を添える。変更時は再確認する。"></textarea><span class="print-value"></span>
+      <label>検査と再検証の記録（第9・10条）
+        <textarea autocomplete="off" placeholder="例：技術レビューは様式03に、制度や判定条件の変更後の再検証は様式02に記録する。"></textarea><span class="print-value"></span>
       </label>
       <label>台帳・異動・停止・見直し（第11・13・14条）
-        <textarea autocomplete="off" placeholder="例：年1回以上棚卸しする。責任者不在なら廃止。異常時は直ちに停止し、所属長と情報政策部門へ報告する。"></textarea><span class="print-value"></span>
+        <textarea autocomplete="off" placeholder="例：毎年の棚卸しと引継ぎで手集計を試す。復帰訓練の結果と、停止後の所属長の再開判断は様式04に残す。"></textarea><span class="print-value"></span>
       </label>
     </div>
     <p class="hint">草案には STEP 4 のみを保存します。選んでいない項目は「未選択」、記述欄の空欄は「未決・要確認」として残します。
@@ -268,7 +268,7 @@ section{scroll-margin-top:12px}
       <button id="print-all" type="button" class="secondary">全体を印刷・PDF保存</button>
       <a class="btn secondary" href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/01_ai-driven-development-guideline-template.md" target="_blank" rel="noopener">様式01の原本 ↗</a>
     </div>
-    <small>LGUG-jp「LG-Security-Lab」様式01 第1.1版（CC BY 4.0）を研修用に要約・改変。正式な規程や決裁の代わりにはなりません。</small>
+    <small id="attribution">LGUG-jp「LG-Security-Lab」様式01 第1.2版（CC BY 4.0）を研修用に要約・改変。正式な規程や決裁の代わりにはなりません。</small>
   </section>
   <p class="end">教材：LGUG-jp GitHub × AI 勉強会【自治体実践編】／原本参照：LG-Security-Lab #118（ガイド 12・様式 01〜05 研究案）</p>
 </main>
@@ -319,7 +319,7 @@ $('save-draft').addEventListener('click', () => {
     const value = field.value.trim() || '［未決・要確認］';
     parts.push('## ' + title, value.split('\n').map(line => '    ' + line).join('\n'));
   }
-  parts.push('参考　LGUG-jp「LG-Security-Lab」様式01 第1.1版（CC BY 4.0）を研修用に要約・改変',
+  parts.push('参考　' + $('attribution').textContent,
     document.querySelector('#step4 a').href);
   const url = URL.createObjectURL(new Blob([parts.join('\n\n') + '\n'], {type:'text/markdown;charset=utf-8'}));
   const link = document.createElement('a');

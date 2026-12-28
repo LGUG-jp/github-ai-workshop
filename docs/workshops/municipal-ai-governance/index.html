@@ -352,7 +352,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
     </section>
 
     <!-- Slide 05 -->
-    <section class="slide" data-note="7項目はこの研修の整理。個別のツールの危険性を調べる5軸とは使い分けます。">
+    <section class="slide" data-note="ガイド12の4.2にある7項目は、自庁のルールを点検するための提案です。個別のツールのリスクを調べる5軸とは使い分けます。">
       <div class="kicker"><span class="bar"></span>01 · 職員が作るツール（5分）</div>
       <h2>庁内のルールで確かめたい7項目</h2>
       <p class="lead">月末に使う集計表を、隣の席の人にも渡したい。どこで迷いそうですか。</p>
@@ -517,7 +517,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
     </section>
 
     <!-- Slide 13 -->
-    <section class="slide" data-note="条文の要旨です。個々の表が対象かは自庁で確認します。保有個人情報には同法66条の安全管理措置も確認。ここから一律の届出・承認方式は導きません。">
+    <section class="slide" data-note="地方自治法第244条の6は、議会・長その他の執行機関に、サイバーセキュリティ確保のための方針の策定と公表などを求めています。保有個人情報は個人情報保護法第66条の安全管理措置も確認します。検算や届出の具体的な方法は自庁で決めます。">
       <div class="kicker"><span class="bar"></span>03 · 法令・指針と庁内規程（10分）</div>
       <h2>自作でも、利用する情報と業務から考える</h2>
       <p class="lead">法令の確認例｜道具の名前だけで適用の有無は決められません。</p>
@@ -828,7 +828,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
     </section>
 
     <!-- Slide 31 -->
-    <section class="slide" data-note="様式04の12項目を4群で表示。台帳の旧表記に注意。利用段階は様式02を参照し、高リスクの個人利用はStage 2以上とする。シートに実名を記載しない。実際の台帳は庁内管理。">
+    <section class="slide" data-note="様式04の12項目を4群で表示。誰の依頼で何のために作ったかを様式02に記録し、台帳IDで結びます。業務資産として登録しても、著作権の帰属が自動的に決まるわけではありません。演習では実名を記載しません。">
       <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
       <h2>台帳を見れば、担当者が休みでも業務を続けられる？</h2>
       <div class="content">
@@ -850,18 +850,18 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
     </section>
 
     <!-- Slide 32 -->
-    <section class="slide" data-note="自庁のインシデント対応手順に従う。確認前の再配布や証跡の消去はしない。">
+    <section class="slide" data-note="法定報告の判断を待たず庁内に報告し、記録を保全します。個人情報の漏えい等のおそれがあれば、情報政策部門から個人情報保護担当部署へ直ちに連絡。個人情報保護委員会への報告と本人通知の要否は別に確認します。">
       <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
       <h2>誤集計を見つけたら、修正より先に止める</h2>
       <p class="lead">架空の対応例（模式図）。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
         <div class="flow sequence">
-          <button type="button" class="card choice" aria-pressed="true" data-tip="いつ、どの版で、どんな異常が出たか、庁内の手順に沿って伝えます。"><strong>1. 停止・報告</strong><span>利用を止め、所属長と情報政策部門へ直ちに連絡。</span></button>
+          <button type="button" class="card choice" aria-pressed="true" data-tip="出力も使わず、発生時刻・対象版・異常の内容を伝えます。法定報告の判断は待ちません。"><strong>1. 停止・報告</strong><span>直ちに止め、所属長・情報政策部門・庁内窓口へ報告。</span></button>
           <button type="button" class="card choice" aria-pressed="false" data-tip="通知や給付に影響する可能性があれば、関係部署と対応を協議します。"><strong>2. 影響の確認</strong><span>主管課が対象の月、申請、出力先を確認。</span></button>
           <button type="button" class="card choice" aria-pressed="false" data-tip="正しい件数と金額を確認し、必要な訂正の担当と期限を決めます。"><strong>3. 代替・検算</strong><span>従来の手順に戻し、別担当者と再集計。</span></button>
-          <button type="button" class="card choice" aria-pressed="false" data-tip="修正した本人だけで再開せず、決裁手順に従って対象の版を確認します。"><strong>4. 再開判断</strong><span>原因と修正内容を記録。再検査後、再開の可否を判断。</span></button>
+          <button type="button" class="card choice" aria-pressed="false" data-tip="再検証の結果は様式02に、所属長の判断と根拠は様式04に記録します。安全を確認できなければ停止を続けます。"><strong>4. 再開判断</strong><span>是正・再検証と必要な審査・承認後、所属長が判断。</span></button>
         </div>
-        <div class="explanation" aria-live="polite" aria-atomic="true"><strong>停止・報告</strong><span>いつ、どの版で、どんな異常が出たか、庁内の手順に沿って伝えます。</span></div>
+        <div class="explanation" aria-live="polite" aria-atomic="true"><strong>停止・報告</strong><span>出力も使わず、発生時刻・対象版・異常の内容を伝えます。法定報告の判断は待ちません。</span></div>
       </div>
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
@@ -878,7 +878,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
           <li><strong>別担当が照合</strong>空欄・重複を含む架空の例で検算する。</li>
           <li><strong>締日に間に合う？</strong>所要時間と必要な人数を記録する。</li>
         </ol>
-        <div class="callout">間に合わない場合は、応援を頼む相手と切替時刻を決め直します。ツールの再開は別に判断します。</div>
+        <div class="callout">毎年の棚卸しと引継ぎで試し、結果・時間・人数を様式04に記録。間に合わなければ応援体制と切替時刻を見直し、もう一度試します。</div>
       </div>
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
@@ -924,7 +924,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
           <tr><td>D　即時停止・廃止</td><td>漏えいの疑い、管理者不在など</td><td>事故の疑いは即時停止。責任者を確保できなければ代替手順に戻して廃止</td></tr>
           </tbody>
         </table>
-        <div class="callout red">漏えい・誤処理の疑い、未承認の外部通信があれば、直ちに止めて所属長と情報政策部門へ報告します。</div>
+        <div class="callout red">漏えい・誤処理の疑いや未承認の外部通信があれば、直ちに止めて所属長・情報政策部門・庁内窓口へ報告します。</div>
       </div>
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
@@ -991,7 +991,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="content diagram">
         <div class="cols-3">
           <button type="button" class="card choice" aria-pressed="true" data-tip="高リスクなのでStage 2以上。個人利用に戻しても独立確認と事前審査・承認は省けません。"><strong>1. 一人で使う</strong><span>氏名と給付決定への影響はそのまま。</span></button>
-          <button type="button" class="card choice" aria-pressed="false" data-tip="直ちに停止し、所属長と情報政策へ報告。主管課が影響を調べ、手集計に戻します。"><strong>2. 誤集計を発見</strong><span>運用開始後、対象件数に差が出た。</span></button>
+          <button type="button" class="card choice" aria-pressed="false" data-tip="直ちに停止し、所属長・情報政策部門・庁内窓口へ報告。主管課が影響を調べ、手集計に戻します。"><strong>2. 誤集計を発見</strong><span>運用開始後、対象件数に差が出た。</span></button>
           <button type="button" class="card choice" aria-pressed="false" data-tip="代替手順に戻して廃止します。利用者への周知、配布物回収、権限失効を記録します。"><strong>3. 後任がいない</strong><span>作成者が異動し、管理責任者も確保できない。</span></button>
         </div>
         <div class="explanation" aria-live="polite" aria-atomic="true"><strong>一人で使う</strong><span>高リスクなのでStage 2以上。個人利用に戻しても独立確認と事前審査・承認は省けません。</span></div>
@@ -1027,13 +1027,13 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
         <table class="table">
           <thead><tr><th>書く順番</th><th>架空市での記入例</th></tr></thead>
           <tbody>
-          <tr><td>① 対象・時点</td><td>課内で使う集計表の計算式を変えたとき、変更版を配る前に</td></tr>
-          <tr><td>② 主体・手続</td><td>主管課は作成者以外の職員に、元の条件から検算を依頼する。</td></tr>
-          <tr><td>③ 記録先</td><td>検算した職員は、対象版・確認日・担当・期待値・結果をレビュー記録票に残す。</td></tr>
+          <tr><td>① 対象・時点</td><td>計算式や制度・単価、入力様式、判定条件が変わったら、利用・配布の前に</td></tr>
+          <tr><td>② 主体・手続</td><td>主管課は利用段階と5軸を再判定し、作成者以外に額が変わる例と変わらない例の検算を依頼する。</td></tr>
+          <tr><td>③ 記録先</td><td>検算した職員は、対象版・確認日・担当・期待値・結果を様式02の再検証欄に残す。</td></tr>
           <tr><td>④ 未決事項</td><td>検算を頼める職員がいない場合の依頼先を、主管課が次の打合せで情報政策部門に相談する。</td></tr>
           </tbody>
         </table>
-        <div class="callout">記入中のシートのSTEP 4へ。条文案と未決事項を分けます。未決のときは、確認先と期限も書きましょう。</div>
+        <div class="callout">式を直していなくても、検算が合い、必要な審査・承認が済むまで新条件での利用・配布は保留。STEP 4に条文案と未決事項を書きます。</div>
         <div class="refs">
           <a href="worksheet.html#step4" target="_blank" rel="noopener">新規シート STEP 4 を開く ↗</a>
           <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/01_ai-driven-development-guideline-template.md" target="_blank" rel="noopener">様式 01　第10条 ↗</a>
