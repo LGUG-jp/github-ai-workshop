@@ -97,7 +97,7 @@
   padding:8px 18px; min-height:46px; font-size:20px; font-weight:750;
   border-radius:9px; border:2px solid #07695e; color:#075e57; background:white;
 }
-.scene.proofread ins { text-decoration:underline; text-underline-offset:4px }
+.scene.proofread ins { margin-inline-start:.2em; text-decoration:underline; text-underline-offset:4px }
 @media screen {
   .proofread button[aria-expanded=false] ~ p del { color:inherit; text-decoration:none }
   .proofread button[aria-expanded=false] ~ p ins,
