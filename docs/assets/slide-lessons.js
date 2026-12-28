@@ -1,3 +1,12 @@
+function choose(buttons, render) {
+  function select(index) {
+    buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === index));
+    render(index);
+  }
+  buttons.forEach((b, i) => b.onclick = () => select(i));
+  select(0);
+}
+
 document.querySelectorAll('section[data-lesson]').forEach(slide => {
   const body = slide.querySelector('.w-body,.glossary,.workflow,.roles');
   const note = slide.querySelector('.w-note,.legend,.roles-note');
@@ -8,16 +17,6 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
   const button = label => `<button type="button">${label}</button>`;
   body.className = 'lesson';
   body.addEventListener('click', event => event.stopPropagation());
-
-  function choose(selector, render) {
-    const buttons = all(selector);
-    function select(index) {
-      buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === index));
-      render(index);
-    }
-    buttons.forEach((b, i) => b.onclick = () => select(i));
-    select(0);
-  }
 
   function draw() {
     title.textContent = '「できました」を、自分の目で確かめる';
@@ -70,7 +69,7 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
       ${[[184,38],[454,160],[745,160],[938,38]].map(([x,y],i)=>`<g><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+48}" text-anchor="middle">${i+1} ${phases[i]}</text></g>`).join('')}</svg>
       <div class="states" aria-live="polite"><span></span><span></span></div>
     </div>`;
-    playSteps(slide, all('.tools button'), i => {
+    choose(all('.tools button'), i => {
       find('#route').style.strokeDashoffset = [78,59,27,0][i];
       all('g').forEach((g,j) => {
         g.classList.toggle('done',j<=i);
@@ -109,7 +108,7 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
       <div aria-live="polite"><h3>③ 本文を読む</h3><small>SKILL.md</small><b></b><p></p></div>
       <div><h3>④ 必要なときだけ</h3><small>追加で参照する例</small><b></b></div></div>
       <div class="paper">${tasks.map(t=>t.join(' → ')).join('<br>')}</div>`;
-    choose('button', i=>{
+    choose(all('button'), i=>{
       all('.paths>div:first-child div').forEach((el,j)=>el.classList.toggle('current',i===j));
       const [name,ref]=all('.paths b');name.textContent=tasks[i][1];find('.paths p').textContent=tasks[i][2];ref.textContent=tasks[i][3];
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -126,7 +125,7 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
     const terms=all('.term-card').map(c=>['.tag','.term','.desc'].map(s=>c.querySelector(s).textContent));
     subtitle.textContent='例：「おみくじを引いた時刻も見たい」。動詞を選ぶと、作業の例が分かります。';
     body.innerHTML=`<div class="timeline">${terms.map(([verb,name,desc],i)=>button(`<b>${verb}</b><span>0${i+1}</span>${name}<small>${desc}</small>`)).join('')}</div><div class="story" aria-live="polite"></div>`;
-    choose('button', i=>{find('.story').innerHTML=`<b>${terms[i][1]}</b><div>${examples[i]}<small>${terms[i][2]}</small></div>`;});
+    choose(all('button'), i=>{find('.story').innerHTML=`<b>${terms[i][1]}</b><div>${examples[i]}<small>${terms[i][2]}</small></div>`;});
   }
   function workflow() {
     subtitle.textContent = '例：抽選した時刻を表示したい。元のアプリが変わるのはいつ？';
@@ -147,7 +146,7 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
         <div class="version"><b>作業用の版</b><span></span></div>
       </div><p>取り込みと、利用者への公開は別の操作です。</p></div></div>
       <div class="paper">実装で作業用の版に時刻を追加。人が確認してマージすると元の版に反映されます。公開は別の操作です。</div>`;
-    playSteps(slide, all('.steps button'), i => {
+    choose(all('.steps button'), i => {
       const [main,work] = all('.version span');
       const result = timed => timed ? '大吉　抽選時刻 09:00:00' : '大吉　時刻なし';
       find('h3').textContent = messages[i];
@@ -172,7 +171,7 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
     )).join('<span aria-hidden="true">→</span>')}</div>
       <div class="transfer" aria-live="polite"><div><small></small><h3></h3><p></p></div><div class="duties"></div></div>
       <div class="paper">${roles.map(role=>`<b>${role.querySelector('h3').textContent}</b>　${role.querySelector('.role-copy').innerHTML.replaceAll('<br>','、')}`).join('<br>')}</div>`;
-    choose('.exchange button', i => {
+    choose(all('.exchange button'), i => {
       const [label,request,answer] = examples[i];
       find('small').textContent = label;
       find('h3').textContent = request;
@@ -189,7 +188,7 @@ document.querySelectorAll('section[data-lesson]').forEach(slide => {
 // 会話のどの言葉が実習カードのどの条件に対応するかを示す。
 document.querySelectorAll('.request-card').forEach(card => {
   const rows = card.querySelectorAll('[data-condition]');
-  playSteps(card.closest('.slide'), [...card.querySelectorAll('.bubble')], index => {
+  choose(card.querySelectorAll('.bubble'), index => {
     rows.forEach((row, i) => {
       const matched = i === index;
       row.classList.toggle('matched', matched);
@@ -199,41 +198,10 @@ document.querySelectorAll('.request-card').forEach(card => {
   });
 });
 
-// 再生と直接選択で同じ表示処理を使う。ページを離れたら勝手に先へ進めない。
-function playSteps(slide, steps, render) {
-  const controls = document.createElement('div');
-  controls.className = 'lesson-playback';
-  controls.innerHTML = '<button type="button"></button><button type="button">最初へ</button>';
-  slide.querySelector('.title').after(controls);
-  const [play, reset] = controls.children;
-  let current = 0;
-  let timer;
-  function pause() {
-    clearInterval(timer);
-    timer = null;
-    play.textContent = current === steps.length - 1 ? 'もう一度' : current ? '再開' : '順に再生';
-  }
-  function select(index) {
-    current = index;
-    steps.forEach((step, i) => step.setAttribute('aria-pressed', String(i === index)));
-    render(index);
-    if (!timer || index === steps.length - 1) pause();
-  }
-  steps.forEach((step, i) => step.addEventListener('click', () => {
-    pause();
-    select(i);
-  }));
-  reset.onclick = () => { pause(); select(0); };
-  play.onclick = () => {
-    if (timer) return pause();
-    if (current === steps.length - 1) select(0);
-    play.textContent = '一時停止';
-    timer = setInterval(() => select(current + 1), 2800);
-  };
-  new MutationObserver(() => {
-    if (!slide.classList.contains('active')) pause();
-  }).observe(slide, { attributes: true, attributeFilter: ['class'] });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
-  window.addEventListener('beforeprint', pause);
-  select(0);
-}
+document.querySelectorAll('.proofread button').forEach(button => {
+  button.addEventListener('click', () => {
+    const show = button.getAttribute('aria-expanded') === 'false';
+    button.setAttribute('aria-expanded', show);
+    button.textContent = show ? '元の回答例に戻す' : '回答例を校正する';
+  });
+});

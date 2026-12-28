@@ -34,16 +34,15 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 ### 継続学習：GitHub × AI 勉強会シリーズ
 
 基礎編では、AIと一緒に安全にアプリを開発します。発展編では、品質を確かめ、チームで継続的に開発・改善します。
-旧第2.5回まで受講した方は発展編 第4回から始めてください。以前の個別教材のURLは廃止しました。教材ポータルから開き直してください。
 
-| 現在 | 旧 | テーマ | 教材 |
-|---|---|---|---|
-| 基礎編 第1回 | 第1回 | GitHub × AIではじめるアプリ開発 | [スライド](https://lgug-jp.github.io/github-ai-workshop/01/index.html) |
-| 基礎編 第2回 | 第2回 | AIを使いこなす | [スライド](https://lgug-jp.github.io/github-ai-workshop/02/index.html)・[実習プロンプト](docs/02/prompts.md) |
-| 基礎編 第3回 | 第2.5回 | AIと一緒にアプリを開発する | [スライド](https://lgug-jp.github.io/github-ai-workshop/03/index.html) |
-| 発展編 第4回 | 第3回 | AIを使い分け、自分の開発環境を育てる | [スライド](https://lgug-jp.github.io/github-ai-workshop/04/index.html)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html) |
-| 発展編 第5回 | 第4回 | AI開発の品質を高める | [スライド案](https://lgug-jp.github.io/github-ai-workshop/05/index.html)・[講師ノート](docs/05/instructor-notes.md) |
-| 発展編 第6回 | 第5回 | AIと一緒につくる共同開発基盤 | [スライド案](https://lgug-jp.github.io/github-ai-workshop/06/index.html)・[講師ノート](docs/06/instructor-notes.md) |
+| 回 | テーマ | 教材 |
+|---|---|---|
+| 基礎編 第1回 | GitHub × AIではじめるアプリ開発 | [スライド](https://lgug-jp.github.io/github-ai-workshop/01/index.html) |
+| 基礎編 第2回 | AIを使いこなす | [スライド](https://lgug-jp.github.io/github-ai-workshop/02/index.html)・[実習プロンプト](docs/02/prompts.md) |
+| 基礎編 第3回 | AIと一緒にアプリを開発する | [スライド](https://lgug-jp.github.io/github-ai-workshop/03/index.html) |
+| 発展編 第4回 | AIを使い分け、自分の開発環境を育てる | [スライド](https://lgug-jp.github.io/github-ai-workshop/04/index.html)・[AI Workspace](https://lgug-jp.github.io/github-ai-workshop/04/ai-workspace.html) |
+| 発展編 第5回 | AI開発の品質を高める | [スライド案](https://lgug-jp.github.io/github-ai-workshop/05/index.html)・[講師ノート](docs/05/instructor-notes.md) |
+| 発展編 第6回 | AIと一緒につくる共同開発基盤 | [スライド案](https://lgug-jp.github.io/github-ai-workshop/06/index.html)・[講師ノート](docs/06/instructor-notes.md) |
 
 基礎編は[おみくじ](https://lgug-jp.github.io/github-ai-workshop-demo/)、発展編は[会議室予約の固定版と比較手順](https://github.com/LGUG-jp/github-ai-workshop-demo/blob/914e09e9f29925a1462507055c3b9c1f42c6f2e7/meeting-room/VERSIONS.md)を使います。第4回は開始版Aで案内改善を依頼し、第5回はBとCで二重確定を検証、第6回は仕様変更の相談と引き継ぎを練習します。
 
@@ -61,10 +60,18 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 ### 講師・教材を配布する方へ
 
-[第1回の開発の流れ](https://lgug-jp.github.io/github-ai-workshop/01/index.html#slide-5)、[第2回の実習カード](https://lgug-jp.github.io/github-ai-workshop/02/index.html#slide-24)、[第3回のブランチ](https://lgug-jp.github.io/github-ai-workshop/03/index.html#slide-25) は「順に再生」で図解が進みます。「一時停止」で受講者に問いかけたり、工程や吹き出しを直接選んだりできます。「最初へ」で最初の状態に戻ります。
+開催前に、投影端末で次の教材と実習用ファイルを開いてください。
+
+| 回 | 準備するもの・確認すること |
+|---|---|
+| 第1〜3回 | [第1回の開発の流れ](https://lgug-jp.github.io/github-ai-workshop/01/index.html#slide-5)、[第2回の実習カード](https://lgug-jp.github.io/github-ai-workshop/02/index.html#slide-24)、[第3回のブランチ](https://lgug-jp.github.io/github-ai-workshop/03/index.html#slide-25)で、図の工程や吹き出しを選んで説明を切り替えます。[第2回の開催準備](docs/02/README.md)・[講師用ノート](docs/02/instructor-notes.md) |
+| 第4回 | [講師用ノート](docs/04/instructor-notes.md)に沿って、会議室予約の開始版Aで申請後の案内を確認します。 |
+| 第5回 | [講師用ノート](docs/05/instructor-notes.md)に沿って、レビュー用Bと修正版Cで同じ二組を申請し、同じ順番で承認を試します。 |
+| 第6回 | [講師用ノート](docs/06/instructor-notes.md)と[実習カード](docs/resources/acceptance-card.md)を用意し、現行仕様と仮押さえの提案を分けて引き継ぐ練習をします。 |
+
+**端末に保存して配布する場合**
 
 - 全6回・補足教材「Webアプリはどうやって動くの？」「並行開発」・AIアプリ開発体験・自治体実践編のスマホ操作には、`docs/assets/slide-swipe.js` と `docs/assets/slide-swipe.css` が必要です。AI Workspaceの工程切り替えにも同じJSを使います。
-- [第2回の開催準備](docs/02/README.md)・[第2回の講師用ノート](docs/02/instructor-notes.md)・[第4回の講師用ノート](docs/04/instructor-notes.md)
 - 端末に保存するときは `docs/` 以下のフォルダ構成を保ってください。第4回の比較図には `assets/handoff.css` と `assets/handoff.js`、発展編では `assets/booking.css`、第5回では `assets/booking.js` も使います。全6回の全体図には `assets/course-map.css` と `assets/course-map.js`、第1〜4回の図解には `assets/slide-lessons.css` と `assets/slide-lessons.js` が必要です。第1・2回は各回の `images/`、第4回は `04/ai-workspace.html` も一緒に保存してください。開催前に投影端末で図解と画像を開いて確認してください。
 - 開発環境とスキル管理の補足教材は、各教材のフォルダ全体と `docs/assets/` の `supplement.css`、`supplement.js`、`slide-swipe.css`、`slide-swipe.js` を一緒に保存してください。開発環境の 9〜12 枚目では、PC の電源と手元だけの変更を切り替えてから、遠隔操作とクラウドを選べます。
 - どちらの補足教材も、講師ノートを開いたまま左右キーやスワイプで移動できます。スマホの縦画面では、下に続く内容を縦にスクロールして読めます。
@@ -100,7 +107,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 ## 実習用リポジトリ
 
 - [github-ai-workshop-demo](https://github.com/LGUG-jp/github-ai-workshop-demo)：おみくじと会議室予約の実習用アプリ
-- [教材用アプリ](https://lgug-jp.github.io/github-ai-workshop-demo/)：動作を確認するための公開ページ
+- 公開画面で試す：[おみくじ](https://lgug-jp.github.io/github-ai-workshop-demo/)・[会議室予約](https://lgug-jp.github.io/github-ai-workshop-demo/meeting-room/)
 
 本リポジトリは教材の管理・公開用です。シリーズでGitHubを使う開発実習では実習用リポジトリを自分のアカウントにForkして使用し、共有リポジトリを無断で変更しないでください。職場研修・体験ワークショップではGitHubの操作を必須としません。
 
