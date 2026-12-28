@@ -39,3 +39,30 @@ modeToggle.addEventListener('click', () => {
 });
 
 modeToggle.hidden = false;
+
+// 「自動」のときだけ端末の配色変更を反映する。かわいいモードの配色は固定。
+const theme = document.querySelector('#portal-theme');
+const themeKey = 'github-ai-workshop-portal-theme';
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyTheme() {
+  const dark = theme.value === 'dark' || (theme.value === 'auto' && systemDark.matches);
+  document.documentElement.classList.toggle('dark-theme', dark);
+}
+
+try {
+  const saved = localStorage.getItem(themeKey);
+  if (saved === 'light' || saved === 'dark') theme.value = saved;
+} catch {
+  // 保存できない場合の初期値は自動。
+}
+applyTheme();
+systemDark.addEventListener('change', applyTheme);
+theme.addEventListener('change', () => {
+  applyTheme();
+  try {
+    localStorage.setItem(themeKey, theme.value);
+  } catch {
+    // 現在のページでは選択を維持する。
+  }
+});
