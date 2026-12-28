@@ -30,20 +30,20 @@
 - **10 枚目：試作と本運用**　サイボウズ「[4 つの自治体に学ぶ！ kintone 全庁 DX 事例集](https://kintone.cybozu.co.jp/material/kintone_local_government_DX.pdf)」の本運用申請と棚卸しの例。特定の製品や申請方式を前提にはしません。
 - **12〜14 枚目：根拠と適用範囲**　総務省「[地方公共団体におけるサイバーセキュリティ対策について](https://www.soumu.go.jp/main_content/001077596.pdf)」の地方自治法第 244 条の 5・第 244 条の 6、個人情報保護委員会「[事務対応ガイド（行政機関等向け）](https://www.ppc.go.jp/files/pdf/261201_koutekibumon_jimutaiou_guide.pdf)」の保有の制限と安全管理措置を参照してください。デジタル庁の[政府向けルールと参考資料](https://www.digital.go.jp/resources/standard_guidelines)は、文書ごとに対象と位置づけが異なります。
 
-七項目はこの研修で庁内のルールを点検するために整理したものです。以下の研究案にある個別ツールの 5 軸判定を置き換えるものではありません。
+個別ツールのリスクは 5 軸で判定し（ガイド 12 の 4.1 節）、庁内のルールは七項目で点検します（4.2 節）。変更時や停止後の再検証は様式 02、技術レビューは様式 03、手作業への復帰訓練と再開判断は様式 04 に記録します。
 
 ## 根拠と参照原本（LG-Security-Lab #118）
 
-本教材の整理は、[LG-Security-Lab（Issue #118）](https://github.com/LGUG-jp/lg-security-lab/issues/118) の公開済み研究成果を原本として参照しています（確認日：2026 年 12 月 26 日）。ガイドおよび様式の原本は LG-Security-Lab 側で管理します。
+[LG-Security-Lab（Issue #118）](https://github.com/LGUG-jp/lg-security-lab/issues/118) の研究成果と[第 1.2 版の改訂内容](https://github.com/LGUG-jp/lg-security-lab/pull/150)を参照しています（確認日：2026 年 12 月 28 日）。ガイドおよび様式の原本は LG-Security-Lab 側で管理します。
 
-- [自治体における安全な AI 駆動開発の実践研究ガイド（ガイド 12・第 1.1 版）](https://lgug-jp.github.io/lg-security-lab/research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html)
+- [自治体における安全な AI 駆動開発の実践研究ガイド（ガイド 12・第 1.2 版）](https://lgug-jp.github.io/lg-security-lab/research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html)
 - [最小運用様式セット（様式 01〜05）](https://github.com/LGUG-jp/lg-security-lab/tree/main/docs/templates/ai-driven-dev)
 
-  - [01 ガイドラインひな形](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/01_ai-driven-development-guideline-template.md)（第1.1版）
-  - [02 利用段階と5軸の判断票](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/02_development-and-usage-triage-checklist.md)（第1.1版）
+  - [01 ガイドラインひな形](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/01_ai-driven-development-guideline-template.md)（第1.2版）
+  - [02 利用段階と5軸の判断票・再検証欄](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/02_development-and-usage-triage-checklist.md)（第1.2版）
   - [03 レビュー基準と記録票](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/03_ai-generated-code-security-review-criteria.md)（第1.1版）
-  - [04 管理台帳と異動・廃止確認票](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/04_inhouse-app-ledger-and-lifecycle.md)（第1.0版）
-  - [05 棚卸しと4分類](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/05_shadow-app-inventory-and-remediation-guide.md)（第1.0版）
+  - [04 管理台帳、異動・廃止確認票、復帰訓練と再開の記録](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/04_inhouse-app-ledger-and-lifecycle.md)（第1.2版）
+  - [05 棚卸しと4分類](https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/05_shadow-app-inventory-and-remediation-guide.md)（第1.2版）
 
 LGUG-jp「LG-Security-Lab」のガイドと様式（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）を研修用に要約・再構成し、架空事例と条文例を追加しました。起案時にはリンク先の版を再確認してください。
 
