@@ -7,9 +7,9 @@
 <style>
 :root{
   --stage-bg:#070d19;
-  --slide-bg:#f8fafc;
-  --navy:#0f172a;
-  --ink:#1e293b;
+  --slide-bg:#f5f8fb;
+  --navy:#102944;
+  --ink:#18344d;
   --muted:#475569;
   --accent:#0f766e;
   --accent-soft:#f0fdfa;
@@ -34,11 +34,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #38bdf8;outline-offset:3p
 
 .slide{position:absolute;inset:0;padding:48px 58px 54px;display:none;flex-direction:column;justify-content:flex-start;background:var(--slide-bg);color:var(--ink)}
 .slide.active{display:flex}
-.slide.dark{background:linear-gradient(135deg,#0f172a 0%,#1e293b 65%,#134e4a 100%);color:#f8fafc}
+.slide{border-top:7px solid var(--accent)}
+.slide.dark{background:radial-gradient(ellipse at 94% 12%,#15585c,transparent 61%),#0c223c;color:#f8fafc;border-color:#51dbc2}
+.slide-index{font-variant-numeric:tabular-nums;letter-spacing:.09em}
+.slide.dark .slide-index{color:#99f6e4}
+.cover-path{position:absolute;right:55px;top:130px;width:415px}
+.cover-title{font-size:53px;line-height:1.36}
+.cover-title span{color:#79efda}
 
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:.05em;color:var(--accent);margin-bottom:10px}
 .slide.dark .kicker{color:#5eead4}
-.kicker .bar{width:28px;height:4px;border-radius:2px;background:currentColor}
+.kicker .bar{width:42px;height:5px;border-radius:3px;background:currentColor}
 h1{margin:0;font-size:48px;line-height:1.25;letter-spacing:-.01em}
 h2{margin:0;font-size:41px;line-height:1.28;color:var(--navy)}
 .slide.dark h2{color:#ffffff}
@@ -50,7 +56,7 @@ h2{margin:0;font-size:41px;line-height:1.28;color:var(--navy)}
 .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .cols-5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 
-.card{background:#ffffff;border:1.5px solid var(--line);border-radius:14px;padding:17px 20px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px 20px;box-shadow:0 5px 14px #173b5709}
 .card.blue{background:var(--blue-soft);border-color:#93c5fd}
 .card.teal{background:var(--accent-soft);border-color:#99f6e4}
 .card.amber{background:var(--amber-soft);border-color:#fcd34d}
@@ -79,7 +85,7 @@ h2{margin:0;font-size:41px;line-height:1.28;color:var(--navy)}
 .choice strong{font-size:24px;color:var(--navy);margin-bottom:10px}
 .choice span{font-size:22px;line-height:1.45}
 .choice:hover{border-color:var(--accent)}
-.choice[aria-pressed="true"]{box-shadow:0 0 0 4px var(--accent);background:var(--accent-soft)}
+.choice[aria-pressed="true"]{box-shadow:0 0 0 3px var(--accent);background:var(--accent-soft)}
 .choice[aria-pressed="true"]::before{content:"✓";position:absolute;top:-14px;right:8px;background:var(--accent);color:white;border-radius:50%;width:28px;line-height:28px;text-align:center;font-weight:bold}
 .choice:focus-visible{outline:4px solid var(--blue);outline-offset:6px}
 .explanation{min-height:108px;font-size:24px;line-height:1.5;padding:18px 22px;border-radius:12px;background:var(--navy);color:white}
@@ -131,6 +137,49 @@ h2{margin:0;font-size:41px;line-height:1.28;color:var(--navy)}
 .footer-meta{position:absolute;left:58px;right:58px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:16px;color:var(--muted)}
 .slide.dark .footer-meta{color:#94a3b8}
 
+.ledger,.seven,.track{margin:0;padding:0;list-style:none;counter-reset:item}
+.ledger{background:white;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.ledger div{display:grid;grid-template-columns:310px 1fr;align-items:center;gap:24px;padding:17px 26px;font-size:24px;line-height:1.45}
+.ledger div+div{border-top:1px solid var(--line)}
+.ledger dt{font-weight:bold;color:var(--accent)}
+.ledger dd{margin:0}
+.track,.seven{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.track li,.seven li{position:relative;font-size:22px;line-height:1.45;background:white;border-radius:15px;padding:20px;border:1px solid var(--line)}
+.track li{padding-top:78px;font-size:24px}
+.track li::before,.seven li::before{counter-increment:item;content:counter(item,decimal-leading-zero);color:var(--accent);font:bold 20px/1.5 monospace}
+.track li::before{position:absolute;top:15px;left:20px;display:grid;place-items:center;background:var(--accent);color:white;border-radius:50%;width:46px;height:46px}
+.track li:not(:last-child)::after{content:"";position:absolute;left:66px;right:-37px;top:36px;height:4px;background:#66b7b0;z-index:1}
+.track strong,.seven strong{display:block;font-size:26px;margin:4px 0 8px;color:var(--navy)}
+.seven li:last-child{grid-column:span 2;background:var(--accent-soft)}
+.card .source{margin-top:20px;font-size:19px;font-weight:bold;color:var(--muted)}
+.safeguards .card{display:grid;grid-template-rows:auto 1fr auto;gap:18px;padding:24px}
+.safeguards h3{display:flex;align-items:center;gap:14px;margin:0}
+.safeguards svg{width:52px;height:52px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.safeguards .card p{margin:0}
+.safeguards p:last-child{padding-top:16px;border-top:2px solid #ffffff}
+.safeguards b{display:block;color:var(--navy);margin-bottom:4px}
+.release-map{display:grid;grid-template-columns:1fr 90px 1.15fr 60px 1fr;align-items:center;row-gap:22px}
+.release-map .origin{grid-row:span 2;background:var(--navy);color:white;padding:32px 24px;border-radius:16px;font-size:24px}
+.release-map .origin strong{display:block;color:#77edda;font-size:30px;margin-bottom:12px}
+.release-map svg{grid-row:span 2;width:100%;height:100%;color:var(--accent)}
+.release-map .card{align-self:stretch;display:grid;align-content:center}
+.release-map .card h3{margin:0 0 6px}
+.release-map .card p{margin:0}
+.release-map .arrow{text-align:center;font-size:40px;color:var(--accent)}
+.audit{display:grid;gap:19px}
+.audit .table :is(td,th){text-align:right;min-width:0;font-size:24px;font-variant-numeric:tabular-nums}
+.audit thead span{margin-left:1em}
+.audit-tabs{display:flex;gap:14px}
+.audit .choice{border-radius:10px;border:1px solid var(--line);background:white;padding:12px 22px}
+.audit .choice strong{margin:0;font-size:22px}
+.audit .choice[aria-pressed=true]{background:var(--accent-soft)}
+@media screen{
+  .audit:has(button:nth-child(2)[aria-pressed=true]) :is(.wrong-rate,.wrong-total),
+  .audit:has(button:nth-child(3)[aria-pressed=true]) .wrong-total{background:#ffe6cb;color:#772a0a;font-weight:bold;text-decoration:underline}
+  .audit:has(button:nth-child(3)[aria-pressed=true]) .right-rate{background:#bef4e6;color:#064c46;font-weight:bold}
+}
+.print-answer{display:none}
+@media print{.print-answer{display:block}}
 /* Presenter Controls */
 .controls{position:fixed;left:0;right:0;bottom:0;height:60px;background:#0f172a;border-top:1px solid #334155;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 18px;gap:12px;z-index:20}
 .controls .group{display:flex;align-items:center;gap:8px}
@@ -168,6 +217,53 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
   .progress-bar{bottom:96px}
   #notesPanel{bottom:106px;right:4vw}
 }
+@media screen and (max-width:760px) and (orientation:portrait){
+  .viewport{display:block;overflow-y:auto;background:var(--slide-bg)}
+  .stage{transform:none;width:100%;height:auto;border-radius:0;box-shadow:none}
+  .slide{position:relative;min-height:calc(100dvh - 96px);padding:22px 18px;gap:14px;overflow-wrap:anywhere}
+  .slide .content{flex:auto;justify-content:flex-start;gap:14px}
+  .slide :is(.cols-2,.cols-3,.cols-5,.flow,.track,.routes),.ledger div{grid-template-columns:1fr;gap:12px}
+  .slide .sequence{gap:36px}
+  .sequence > :not(:last-child)::after{top:auto;bottom:-28px;right:calc(50% - 14px);transform:rotate(90deg)}
+  .slide .seven{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .safeguards .card{gap:10px}
+  .safeguards svg{width:36px;height:36px}
+  .safeguards p:last-child{padding-top:8px}
+  .release-map{grid-template-columns:1fr 30px 1fr;row-gap:14px}
+  .release-map .origin{grid-column:1/-1;grid-row:auto;padding:14px;font-size:16px}
+  .release-map .origin strong{font-size:20px;margin-bottom:4px}
+  .release-map svg{display:none}
+  .release-map .arrow{font-size:24px}
+  .slide :is(.card,.callout,.clause,.explanation,.ledger div,.seven li,.routes strong,.policy-map b){padding:12px}
+  .slide :is(.lead,.card p,.card li,.choice span,.clause,.ledger div,.seven li,.track li,.explanation,.callout,.routes,.policy-map,.refs a,.pill){font-size:16px;line-height:1.55;margin:0}
+  .slide :is(h3,.choice strong,.track strong,.seven strong){font-size:18px;margin:0 0 4px}
+  .slide :is(h1,h2){font-size:26px;line-height:1.4}
+  .slide .kicker,.slide .source{font-size:14px;margin:0}
+  .cover-path{position:static;width:75%;align-self:center}
+  .footer-meta{position:static;font-size:12px;margin-top:auto;gap:10px}
+  .slide-index{flex:none}
+  .slide .track li{padding:12px 10px 12px 60px}
+  .track li::before{width:34px;height:34px;left:12px;top:12px;font-size:16px}
+  .track li:not(:last-child)::after{width:3px;height:auto;inset:46px auto -25px 28px}
+  .routes svg,.policy-map svg{display:none}
+  .routes strong{grid-row:auto}
+  .policy-map>b{margin-top:12px}
+  .slide .table{table-layout:fixed}
+  .slide .table :is(th,td){min-width:0;padding:6px 4px;font-size:14px;line-height:1.45}
+  .audit .table :is(th,td){font-size:13px;padding:6px 2px}
+  .audit .table th:first-child{width:8%}
+  .audit .table th:nth-child(2),.audit .table th:nth-child(4){width:18%}
+  .audit thead span{display:block;margin:0}
+  .audit-tabs{display:grid;grid-template-columns:1fr 1fr}
+  .audit .choice{padding:10px;min-height:48px;justify-content:center}
+  .audit .choice strong{font-size:16px;margin:0}
+  .slide .refs{gap:8px}
+  .slide .refs a{padding:10px;min-height:44px}
+  .controls button{min-height:40px}
+  .controls .group{max-width:100%}
+  .viewport[data-slide-swipe]::after{display:none}
+  #notesPanel{max-height:36vh}
+}
 @media print{
   .screen-only{display:none}
   .slide:last-child{break-after:auto}
@@ -190,19 +286,42 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
 
     <!-- Slide 01 -->
     <section class="slide dark" data-note="本編の受講は不要。庁内の実例を名指ししない。ルール案を持ち帰り、庁内で検討を始めることが目標。">
-      <div class="kicker"><span class="bar"></span>01 · 内製を選ぶ理由（5分）</div>
+      <div class="kicker"><span class="bar"></span>01 · 職員が作るツール（5分）</div>
 
       <div class="content">
-        <h1>安全に始めるAI駆動開発と<br>内製アプリのマネジメント</h1>
-        <p class="lead">職員の改善意欲を生かし、野良アプリを生まない仕組みをつくる</p>
+        <h1 class="cover-title">安全に始めるAI駆動開発と<br><span>内製アプリのマネジメント</span></h1>
+        <p class="lead">月末の集計表を、明日から課内で使ってもよい？</p>
+        <svg class="cover-path" viewBox="0 0 420 430" role="img" aria-label="試作した表を検算し、引き継ぐ流れ">
+          <g fill="none" stroke="#60e1cb" stroke-width="3"><path d="M68 100V202H180V342H280" stroke-dasharray="6 7"/><circle cx="68" cy="202" r="6"/><circle cx="180" cy="342" r="6"/></g>
+          <g fill="#effaf9"><rect x="12" y="18" width="268" height="104" rx="18"/><rect x="106" y="148" width="286" height="104" rx="18"/><rect x="217" y="290" width="196" height="104" rx="18"/></g>
+          <g fill="none" stroke="#08766f" stroke-width="4" stroke-linejoin="round"><rect x="36" y="46" width="56" height="48" rx="4"/><path d="M36 62H92M36 78H92M55 62V94"/><circle cx="155" cy="196" r="24"/><path d="m172 213 17 17m-46-34 9 9 15-19M241 323h41v39h-41zM250 334h23m-23 9h23m-23 9h12"/></g>
+          <g fill="#102944" font-size="26" font-weight="700"><text x="112" y="81">表を作る</text><text x="208" y="210">別の人が検算</text><text x="298" y="352">引継ぎ</text></g>
+        </svg>
         <div class="pill-row"><span class="pill">自治体実践編・90分</span><span class="pill">単独開催・GitHub操作不要</span><span class="pill">職員・管理職・情報政策担当向け</span></div>
       </div>
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
     <!-- Slide 02 -->
+    <section class="slide" data-note="ここでの範囲は研修用の整理です。すべての表を同じ手続に載せる提案ではありません。実在のファイルは開きません。">
+      <div class="kicker"><span class="bar"></span>01 · 職員が作るツール（5分）</div>
+      <h2>関数だけの表も、確認が必要？</h2>
+      <p class="lead">職員が業務のために作ったものを、ここでは「自作ツール」と呼びます。</p>
+      <div class="content">
+        <dl class="ledger">
+          <div><dt>Excel の関数・マクロ</dt><dd>金額を計算する。複数の表を一つにまとめる。</dd></div>
+          <div><dt>RPA</dt><dd>人が繰り返す画面操作を自動化し、申請内容を転記する。</dd></div>
+          <div><dt>ノーコード・申請フォーム</dt><dd>画面の部品を組み合わせて、申込みを受け付ける。</dd></div>
+          <div><dt>AIで作ったアプリ</dt><dd>AIにコードを書かせ、給付の対象者を一覧にする。</dd></div>
+        </dl>
+        <div class="callout">一人で使う計算表でも、給付額を間違えたときに影響を受けるのは誰でしょうか。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 03 -->
     <section class="slide" data-note="架空例。AI駆動開発とは、職員が要件を決め、AIにコードやテストの作成を手伝わせ、人が確認する方法。">
-      <div class="kicker"><span class="bar"></span>01 · 内製を選ぶ理由（5分）</div>
+      <div class="kicker"><span class="bar"></span>01 · 職員が作るツール（5分）</div>
       <h2>月末の申請集計、アプリを作るべき？</h2>
       <p class="lead">AI駆動開発では、AIがコードやテストの作成を手伝います。職員は要件を決め、結果を確かめます。</p>
       <div class="content">
@@ -215,9 +334,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 03 -->
+    <!-- Slide 04 -->
     <section class="slide" data-note="研修では実在の自治体名や設定を聞き出さない。印刷する場合はシートを先に配る。">
-      <div class="kicker"><span class="bar"></span>01 · 内製を選ぶ理由（5分）</div>
+      <div class="kicker"><span class="bar"></span>01 · 職員が作るツール（5分）</div>
       <h2>今日のゴールは、庁内で相談できる一条を書くこと</h2>
       <p class="lead">内製の流れと研修の進め方（模式図）。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -232,9 +351,140 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 04 -->
+    <!-- Slide 05 -->
+    <section class="slide" data-note="7項目はこの研修の整理。個別のツールの危険性を調べる5軸とは使い分けます。">
+      <div class="kicker"><span class="bar"></span>01 · 職員が作るツール（5分）</div>
+      <h2>庁内のルールで確かめたい7項目</h2>
+      <p class="lead">月末に使う集計表を、隣の席の人にも渡したい。どこで迷いそうですか。</p>
+      <div class="content">
+        <ol class="seven">
+          <li><strong>道具と情報</strong>何を使える？</li>
+          <li><strong>個人利用</strong>一人なら？</li>
+          <li><strong>共有と配布</strong>誰に渡せる？</li>
+          <li><strong>役割分担</strong>誰が決める？</li>
+          <li><strong>検証と変更</strong>どう確かめる？</li>
+          <li><strong>継続と異動</strong>誰が引き継ぐ？</li>
+          <li><strong>停止と再開</strong>いつ再開できる？</li>
+        </ol>
+        <div class="callout">今は気になる項目を一つ選びます。最後に、規程に書きたいことを一条にまとめます。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 06 -->
+    <section class="slide" data-note="総務省の自治体DX事例集を要約。公表例の背景と研修上の問いを区別します。AI利用の効果や全国の傾向を示すものではありません。">
+      <div class="kicker"><span class="bar"></span>02 · 改善と誤処理の事例（10分）</div>
+      <h2>避難所の人数報告と商品券の予約を、職員が改善</h2>
+      <p class="lead">自治体の公表事例から｜職員が作った二つの仕組みで、電話に頼っていた仕事が変わりました。</p>
+      <div class="content">
+        <div class="cols-2">
+          <div class="card blue"><h3>避難所ごとの人数を集計</h3>
+            <p>各避難所が本部に電話で人数を伝え、本部の職員が取りまとめていました。</p>
+            <p><strong>各避難所が画面に人数を入力。</strong><br>システムが自動で集計し、住民も避難所ごとの人数を確認できます。</p>
+          </div>
+          <div class="card teal"><h3>プレミアム付き商品券の予約</h3>
+            <p>職員が予約サイトを作り、住民は電話とウェブのどちらでも申し込めるようになりました。</p>
+            <p><strong>住民は夜間も含めて24時間予約可能に。</strong><br>ウェブからの予約が、電話での予約を上回りました。</p>
+          </div>
+        </div>
+        <div class="callout">避難所からの報告が抜けていたら、合計人数だけを見て気づけるでしょうか。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 07 -->
+    <section class="slide" data-note="自治体の算定誤りに関する公表資料を要約。AIの使用や職員による開発が原因とは断定しません。次の演習の数値・原因とは別です。">
+      <div class="kicker"><span class="bar"></span>02 · 改善と誤処理の事例（10分）</div>
+      <h2>計算は動いたのに、なぜ金額が違った？</h2>
+      <p class="lead">自治体の公表事例から｜補助金の算定に使った表で、単価を取り違えた例です。</p>
+      <div class="content">
+        <ol class="track">
+          <li><strong>制度が変わる</strong>補助の項目を見直す。</li>
+          <li><strong>表を直す</strong>使うべき単価とは別の単価を式に入れた。</li>
+          <li><strong>金額が出る</strong>計算は完了したが、本来より高い額になった。</li>
+          <li><strong>照会を受ける</strong>利用先からの問い合わせで、誤りに気づいた。</li>
+        </ol>
+        <div class="callout">制度の変更後、結果の数字だけでなく、単価の根拠まで誰が戻って確かめますか。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 08 -->
+    <section class="slide" data-note="別担当が元の条件から検算します。全員が同じ率だとずれを見つけにくいので、異なる率を含めます。印刷では下段の答えを隠してから問いかけます。">
+      <div class="kicker"><span class="bar"></span>02 · 改善と誤処理の事例（10分）</div>
+      <h2>この給付額、どの行を確かめますか？</h2>
+      <p class="lead">架空の検算演習｜給付額 ＝ 対象額 × その人の補助率。まず手元で計算してください。</p>
+      <div class="content">
+        <div class="diagram audit">
+          <table class="table"><thead><tr><th>行</th><th>A<span>申請者</span></th><th>B<span>対象額</span></th><th>C<span>補助率</span></th><th>D<span>給付額</span></th></tr></thead>
+            <tbody><tr><th>2</th><td>Aさん</td><td>100,000 円</td><td>50 %</td><td>50,000 円</td></tr>
+            <tr><th>3</th><td>Bさん</td><td>200,000 円</td><td class="wrong-rate">50 %</td><td>100,000 円</td></tr>
+            <tr><th>4</th><td>Cさん</td><td>300,000 円</td><td class="right-rate">30 %</td><td class="wrong-total">150,000 円</td></tr></tbody>
+          </table>
+          <div class="audit-tabs screen-only" role="group" aria-label="検算方法">
+            <button type="button" class="choice" aria-pressed="true" data-tip="同じ表を二人で眺めるだけでは、同じ間違いを見逃すかもしれません。"><strong>結果を見る</strong></button>
+            <button type="button" class="choice" aria-pressed="false" data-tip="D4 の式は =B4*C3。Cさんの対象額に、1行上のBさんの補助率を掛けています。"><strong>式をたどる</strong></button>
+            <button type="button" class="choice" aria-pressed="false" data-tip="元の条件で計算すると、30万円 × 30 % ＝ 9万円。表示は6万円多く、正しい式は =B4*C4 です。"><strong>別の方法で検算</strong></button>
+            <button type="button" class="choice" aria-pressed="false" data-tip="Bさんだけを40 %に変えます。Cさんは9万円のままですか。修正した版と確認結果を残します。"><strong>条件を変えて試す</strong></button>
+          </div>
+          <div class="explanation screen-only" aria-live="polite"><strong>結果を見る</strong><span>同じ表を二人で眺めるだけでは、同じ間違いを見逃すかもしれません。</span></div>
+          <div class="callout print-answer">D4 の式 =B4*C3 は前の行を参照しています。正しくは =B4*C4。30万円 × 30 % ＝ 9万円です。Bさんだけの補助率を変えても、Cさんの金額が変わらないことを確かめます。</div>
+        </div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 09 -->
+    <section class="slide" data-note="いずれも架空の例です。完全性には意図しない変更や欠落の防止も含めて説明します。">
+      <div class="kicker"><span class="bar"></span>02 · 改善と誤処理の事例（10分）</div>
+      <h2>給付額の集計表で、何を守る？</h2>
+      <p class="lead">架空の例｜先ほどの「9万円のはずが15万円」は、三つのうちどの問題でしょうか。</p>
+      <div class="content">
+        <div class="cols-3 safeguards">
+          <div class="card blue">
+            <h3><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="20" width="32" height="23" rx="5"/><path d="M14 20v-6a10 10 0 0 1 20 0v6M24 29v5"/></svg>機密性</h3>
+            <p><b>誰が見られる？</b>関係のない人にも申請者の氏名が見える。</p>
+            <p><b>共有前に</b>不要な列を除き、閲覧できる人を確かめる。</p>
+          </div>
+          <div class="card amber">
+            <h3><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="5" width="32" height="36" rx="4"/><path d="M13 14h16M13 22h8M13 30h4m7 2 6 6 13-16"/></svg>完全性</h3>
+            <p><b>金額は正しい？</b>式が別の人の補助率を参照し、給付額が変わる。</p>
+            <p><b>支給を決める前に</b>別の担当者が元の条件から手計算する。</p>
+          </div>
+          <div class="card teal">
+            <h3><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M24 12v13l9 5"/></svg>可用性</h3>
+            <p><b>期限までに使える？</b>作成者が休むと、誰も集計表を開けない。</p>
+            <p><b>締日の前に</b>代わりの担当者が自分の権限で開き、集計を試す。</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide" data-note="製品提供元の事例集で紹介された運用です。現行規程や全自治体共通の義務ではありません。研修や相談で現場を支える方法も検討します。">
+      <div class="kicker"><span class="bar"></span>02 · 改善と誤処理の事例（10分）</div>
+      <h2>試す場所と、業務で使う場所を分ける</h2>
+      <p class="lead">自治体の運用例｜試作を続けながら、管理者の分からないアプリを減らす工夫です。</p>
+      <div class="content">
+        <div class="release-map">
+          <div class="origin"><strong>試作用の場所</strong>職員はここでアプリを作り、動作を試す。</div>
+          <svg viewBox="0 0 90 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H40V23H90M40 50V77H90" fill="none" stroke="currentColor" stroke-width="4" vector-effect="non-scaling-stroke"/></svg>
+          <div class="card teal"><h3>業務で使いたい</h3><p>本運用を申請し、承認を受ける。</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="card teal"><h3>所属部署で利用</h3><p>部署専用の場所で同僚と使う。</p></div>
+          <div class="card amber"><h3>試作したまま</h3><p>一定期間、本運用の申請がない。</p></div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="card amber"><h3>棚卸しの対象</h3><p>試作したアプリの利用状況を見直す。</p></div>
+        </div>
+        <div class="callout">自庁なら、試作したアプリを同僚に渡す前に、誰に相談しますか。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 11 -->
     <section class="slide" data-note="野良アプリとは、組織が存在や管理責任を把握できないツール。共有前にどこへ相談するかを聞く。">
-      <div class="kicker"><span class="bar"></span>02 · 野良アプリと棚卸し（10分）</div>
+      <div class="kicker"><span class="bar"></span>02 · 改善と誤処理の事例（10分）</div>
       <h2>管理者のいない「野良アプリ」はどう生まれる？</h2>
       <p class="lead">どこで立ち止まりますか（模式図）。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -249,42 +499,73 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 05 -->
-    <section class="slide" data-note="様式05の周知例を使う。申告を責めず、未登録を理由に一律に廃止しない。">
-      <div class="kicker"><span class="bar"></span>02 · 野良アプリと棚卸し（10分）</div>
-      <h2>棚卸しで最初に聞くのは「止まると困る仕事は？」</h2>
+    <!-- Slide 12 -->
+    <section class="slide" data-note="対象と拘束力は文書ごとに確認します。総務省のRPA導入ガイドブックは自治体向けですが、対象はRPAです。">
+      <div class="kicker"><span class="bar"></span>03 · 法令・指針と庁内規程（10分）</div>
+      <h2>その手続は、何を根拠に決めますか？</h2>
+      <p class="lead">「表を課内に配りたい」という相談で、読み分ける文書は4種類です。</p>
       <div class="content">
-        <div class="cols-3"><div class="card blue"><h3>主管課が洗い出す</h3><p>昔のマクロや自作ツールも対象。用途、使う人、保管場所、扱う情報を挙げる。</p></div>
-          <div class="card teal"><h3>代替手順を確認する</h3><p>作成者がいない日にも処理できるか。手作業に戻した場合の締日と要員を確認する。</p></div>
-          <div class="card amber"><h3>情報政策と判断する</h3><p>管理責任者、外部通信、誤処理の影響を確認し、対応区分と期限を一緒に決める。</p></div>
-          </div>
-        <div class="callout">周知例「業務を止めないための調査です。初回の申告を理由に不利益を与えません」</div>
+        <dl class="ledger">
+          <div><dt>法令</dt><dd>適用条件と、守るべき義務を確認する。</dd></div>
+          <div><dt>国の指針・手引き</dt><dd>対象と位置づけを読む。政府向けのAI開発手順を自庁の決裁手順とはみなさない。</dd></div>
+          <div><dt>自庁の規程</dt><dd>誰に届け出るか、誰の承認を得るか、どの記録を残すかを調べる。</dd></div>
+          <div><dt>研究案・ひな形</dt><dd>抜けている項目を探す。採用していない案を根拠に利用を許可しない。</dd></div>
+        </dl>
+        <div class="callout">例：デジタル庁の DS-920 は政府向けのルール、DS-930 は政府情報システム開発の参考資料です。</div>
       </div>
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 06 -->
-    <section class="slide" data-note="様式05。Dのうち漏えい等の疑いは期限付き継続の対象にしない。停止後の調査と廃止時の削除を分ける。">
-      <div class="kicker"><span class="bar"></span>02 · 野良アプリと棚卸し（10分）</div>
-      <h2>既存ツールは、継続・改修・移行・停止に分ける</h2>
+    <!-- Slide 13 -->
+    <section class="slide" data-note="条文の要旨です。個々の表が対象かは自庁で確認します。保有個人情報には同法66条の安全管理措置も確認。ここから一律の届出・承認方式は導きません。">
+      <div class="kicker"><span class="bar"></span>03 · 法令・指針と庁内規程（10分）</div>
+      <h2>自作でも、利用する情報と業務から考える</h2>
+      <p class="lead">法令の確認例｜道具の名前だけで適用の有無は決められません。</p>
       <div class="content">
-        <table class="table">
-          <thead><tr><th>区分｜様式05</th><th>判断の例</th><th>次の行動</th></tr></thead>
-          <tbody>
-          <tr><td>A　継続</td><td>保守可能で代替手順もある</td><td>台帳に登録し、コードと手順を共有する</td></tr>
-          <tr><td>B　改修して継続</td><td>手順書の不足を暫定策で補える</td><td>責任者・期限・停止条件・代替手順を決める</td></tr>
-          <tr><td>C　公式ツールへ移行</td><td>既存機能で代替できる</td><td>移行計画を立て、移行までの管理方法を決める</td></tr>
-          <tr><td>D　即時停止・廃止</td><td>漏えいの疑い、管理者不在など</td><td>事故の疑いは即時停止。責任者を確保できなければ代替手順に戻して廃止</td></tr>
-          </tbody>
-        </table>
-        <div class="callout red">漏えい・誤処理の疑い、未承認の外部通信があれば、直ちに止めて所属長と情報政策部門へ報告します。</div>
+        <div class="cols-2"><div class="card blue"><h3>業務で情報システムを使うとき</h3><p>普通地方公共団体は、事務に使う情報システムの安全確保や個人情報の保護などに必要な措置を講じます。</p><p class="source">地方自治法 第244条の5第2項</p></div>
+          <div class="card teal"><h3>行政機関等が個人情報を持つとき</h3><p>所掌事務などに必要な場合に限り、利用目的をできる限り特定します。その達成に必要な範囲を超えて保有できません。</p><p class="source">個人情報保護法 第61条</p></div></div>
+        <div class="callout">集計に氏名まで必要ですか。判断に迷ったら、実データを扱う前に規程の所管部署へ相談します。</div>
       </div>
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 07 -->
+    <!-- Slide 14 -->
+    <section class="slide" data-note="全段階の通過を求める図ではありません。作成と利用、配布と公開を別々に検討するための模式図です。">
+      <div class="kicker"><span class="bar"></span>03 · 法令・指針と庁内規程（10分）</div>
+      <h2>AIを使う許可で、どこまで進めますか？</h2>
+      <p class="lead">操作ごとに確認する例です。試作の許可を得ても、業務で使えるとは限りません。</p>
+      <div class="content">
+        <ol class="track">
+          <li><strong>AIを使う</strong>認められた道具と入力範囲は？</li>
+          <li><strong>試作する</strong>どこで実行し、何を読み書きする？</li>
+          <li><strong>業務で使う</strong>誰が検算し、利用を認める？</li>
+          <li><strong>配布・公開</strong>誰に渡す？ 住民向けの公開審査は？</li>
+        </ol>
+        <div class="callout">課内で配布できても、住民向けの公開は別に確認します。必要な手続が不明なら、その操作の前で止めます。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 15 -->
+    <section class="slide" data-note="自庁の規程体系によって参照関係は異なる。新しい規程の制定を前提にせず、既存規程の改訂や手順書への追記も選択肢にする。">
+      <div class="kicker"><span class="bar"></span>03 · 法令・指針と庁内規程（10分）</div>
+      <h2>生成AIの利用規程で、アプリの配布まで決まっている？</h2>
+      <p class="lead">規程を照らし合わせる例（模式図）。上下関係は自庁の規程で確認します。</p>
+      <div class="content">
+        <div class="policy-map">
+          <div class="cols-3"><b>情報セキュリティポリシー<br>情報の区分・管理</b><b>生成AI利用ガイドライン<br>使えるAI・入力範囲</b><b>ソフトウェア導入規程<br>導入・持込の承認</b></div>
+          <svg viewBox="0 0 1164 56" aria-hidden="true"><path d="M188 0V23H976V0M582 0V49" stroke="currentColor" stroke-width="5" fill="none"/><path d="M570 40h24l-12 16z" fill="currentColor"/></svg>
+          <b>内製アプリの利用手順に不足分を補う（様式01）</b>
+          <p>誰が審査するか　／　どこに登録するか　／　いつ止めるか</p>
+        </div>
+        <div class="callout">まず既存の条文と決裁権者を確認します。重なる部分は参照し、足りない判断と担当だけを書き足します。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 16 -->
     <section class="slide" data-note="様式01 第6〜8条。AIがファイルを読み、操作も行う場合を想定。閉域のAIにも入力制限がある。">
-      <div class="kicker"><span class="bar"></span>03 · 安全な開発環境と手順（15分）</div>
+      <div class="kicker"><span class="bar"></span>04 · 安全な開発環境と手順（10分）</div>
       <h2>AIが読める場所を、試作専用の領域に絞る</h2>
       <p class="lead">AIに何を見せ、どこまで操作させますか。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -299,9 +580,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 08 -->
+    <!-- Slide 17 -->
     <section class="slide" data-note="例は架空の集計仕様。空欄をゼロ扱いするかは業務主管課が決める。">
-      <div class="kicker"><span class="bar"></span>03 · 安全な開発環境と手順（15分）</div>
+      <div class="kicker"><span class="bar"></span>04 · 安全な開発環境と手順（10分）</div>
       <h2>AIに依頼する前に、正解と失敗の条件を決める</h2>
       <div class="content">
         <table class="table">
@@ -318,9 +599,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 09 -->
+    <!-- Slide 18 -->
     <section class="slide" data-note="試作後に自動配布しない。主管課が期待値を用意し、修正したら同じ条件で再確認する。">
-      <div class="kicker"><span class="bar"></span>03 · 安全な開発環境と手順（15分）</div>
+      <div class="kicker"><span class="bar"></span>04 · 安全な開発環境と手順（10分）</div>
       <h2>試作から配布まで、どこで人が確かめる？</h2>
       <p class="lead">開発工程の模式図。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -336,9 +617,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 10 -->
+    <!-- Slide 19 -->
     <section class="slide" data-note="ガイド12。経路がなければ持ち込まない。ファイルの同一性と安全性は別に確認する。">
-      <div class="kicker"><span class="bar"></span>03 · 安全な開発環境と手順（15分）</div>
+      <div class="kicker"><span class="bar"></span>04 · 安全な開発環境と手順（10分）</div>
       <h2>別のネットワークへ持ち込む前に確認すること</h2>
       <div class="content">
         <div class="cols-3"><div class="card blue"><h3>経路の承認</h3><p>インターネット側で作ったものをLGWAN側で使うなら、ソフトウェア導入・持込規程と担当窓口を確認する。</p></div>
@@ -350,26 +631,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 11 -->
-    <section class="slide" data-note="自庁の規程体系によって参照関係は異なる。新しい規程の制定を前提にせず、既存規程の改訂や手順書への追記も選択肢にする。">
-      <div class="kicker"><span class="bar"></span>04 · 庁内ルールと責任分担（20分）</div>
-      <h2>生成AIの利用規程で、アプリの配布まで決まっている？</h2>
-      <p class="lead">規程を照らし合わせる例（模式図）。上下関係は自庁の規程で確認します。</p>
-      <div class="content">
-        <div class="policy-map">
-          <div class="cols-3"><b>情報セキュリティポリシー<br>情報の区分・管理</b><b>生成AI利用ガイドライン<br>使えるAI・入力範囲</b><b>ソフトウェア導入規程<br>導入・持込の承認</b></div>
-          <svg viewBox="0 0 1164 56" aria-hidden="true"><path d="M188 0V23H976V0M582 0V49" stroke="currentColor" stroke-width="5" fill="none"/><path d="M570 40h24l-12 16z" fill="currentColor"/></svg>
-          <b>内製アプリの利用手順に不足分を補う（様式01）</b>
-          <p>誰が審査するか　／　どこに登録するか　／　いつ止めるか</p>
-        </div>
-        <div class="callout">まず既存の条文と決裁権者を確認します。重なる部分は参照し、足りない判断と担当だけを書き足します。</div>
-      </div>
-      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
-    </section>
-
-    <!-- Slide 12 -->
+    <!-- Slide 20 -->
     <section class="slide" data-note="原本は研究案。第12条は委託時の仕様書案。既存規程に合わせて所管部署や決裁権者に確認する。">
-      <div class="kicker"><span class="bar"></span>04 · 庁内ルールと責任分担（20分）</div>
+      <div class="kicker"><span class="bar"></span>05 · 利用範囲と責任分担（15分）</div>
       <h2>様式01を開き、自庁で決める項目を探す</h2>
       <div class="content">
         <table class="table">
@@ -389,9 +653,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 13 -->
+    <!-- Slide 21 -->
     <section class="slide" data-note="3班で行う場合も、作成者と業務主管課の二つの役割を分けて記録する。">
-      <div class="kicker"><span class="bar"></span>04 · 庁内ルールと責任分担（20分）</div>
+      <div class="kicker"><span class="bar"></span>05 · 利用範囲と責任分担（15分）</div>
       <h2>作った職員が異動しても、誰が業務を守る？</h2>
       <p class="lead">庁内の4つの役割（ガイド12 第4章）。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -407,9 +671,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 14 -->
+    <!-- Slide 22 -->
     <section class="slide" data-note="様式02。Stageは利用段階。数字の順にすべてを通るわけではない。高リスクなら個人でもStage 2以上。">
-      <div class="kicker"><span class="bar"></span>04 · 庁内ルールと責任分担（20分）</div>
+      <div class="kicker"><span class="bar"></span>05 · 利用範囲と責任分担（15分）</div>
       <h2>誰が使うかで、手続の出発点を決める</h2>
       <div class="content">
         <table class="table">
@@ -427,9 +691,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 15 -->
+    <!-- Slide 23 -->
     <section class="slide" data-note="様式02 1.2。画面は例示。いずれかに該当すれば高リスク。不明なら調べるまで保留。">
-      <div class="kicker"><span class="bar"></span>04 · 庁内ルールと責任分担（20分）</div>
+      <div class="kicker"><span class="bar"></span>05 · 利用範囲と責任分担（15分）</div>
       <h2>一人で使う場合も、5つの軸でリスクを確認する</h2>
       <p class="lead">5軸で大まかに振り分ける（トリアージ）。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -446,9 +710,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 16 -->
+    <!-- Slide 24 -->
     <section class="slide" data-note="利用範囲とリスクは別々に確認する。これは架空の比較で、自動判定や利用許可ではない。">
-      <div class="kicker"><span class="bar"></span>04 · 庁内ルールと責任分担（20分）</div>
+      <div class="kicker"><span class="bar"></span>05 · 利用範囲と責任分担（15分）</div>
       <h2>同じ集計アプリでも、必要な審査は変わる</h2>
       <p class="lead">架空の比較例。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -466,9 +730,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 17 -->
+    <!-- Slide 25 -->
     <section class="slide" data-note="第10条に対応する架空の追加条項。共通の事前審査規定を別に置き、この一条で全手続を置き換えない。">
-      <div class="kicker"><span class="bar"></span>04 · 庁内ルールと責任分担（20分）</div>
+      <div class="kicker"><span class="bar"></span>05 · 利用範囲と責任分担（15分）</div>
       <h2>「適切に確認する」を、担当者が動ける一条にする</h2>
       <div class="content">
         <div class="clause"><span>変更前</span>課内で使うときは適切に確認する。</div>
@@ -482,9 +746,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 18 -->
+    <!-- Slide 26 -->
     <section class="slide" data-note="ガイド12 第5章・様式03。人数による免除はない。役割を兼務する場合も必要な独立性を確保する。">
-      <div class="kicker"><span class="bar"></span>04 · 庁内ルールと責任分担（20分）</div>
+      <div class="kicker"><span class="bar"></span>05 · 利用範囲と責任分担（15分）</div>
       <h2>審査できる人が足りないときは、どこまで進める？</h2>
       <div class="content">
         <div class="cols-3"><div class="card blue"><h3>ひとり情シス</h3><p>架空情報での試作から始める。主管課に検算を依頼し、専門的な確認先がなければ業務利用を保留する。</p></div>
@@ -496,9 +760,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 19 -->
+    <!-- Slide 27 -->
     <section class="slide" data-note="課内で高リスクのケース。順番は一例。情報政策の審査を所属長承認だけで代替しない。">
-      <div class="kicker"><span class="bar"></span>05 · 審査・承認・管理（15分）</div>
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
       <h2>何をそろえて、誰に承認を求める？</h2>
       <p class="lead">高リスクの課内利用を例にした模式図。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -514,9 +778,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 20 -->
+    <!-- Slide 28 -->
     <section class="slide" data-note="Tierは検査の区分。高リスクでもStage 2ならTier Bに独立確認を追加。事前審査は別に必要。">
-      <div class="kicker"><span class="bar"></span>05 · 審査・承認・管理（15分）</div>
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
       <h2>レビューの深さは、利用段階に合わせて変える</h2>
       <div class="content">
         <table class="table">
@@ -532,9 +796,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 21 -->
+    <!-- Slide 29 -->
     <section class="slide" data-note="様式03の9観点を研修用に3群に整理。全項目と判定は原本で確認。">
-      <div class="kicker"><span class="bar"></span>05 · 審査・承認・管理（15分）</div>
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
       <h2>「動いた」以外に、何をレビューする？</h2>
       <div class="content">
         <div class="cols-3"><div class="card blue"><h3>情報と権限</h3><p>① 秘密情報の書き込み<br>② 意図しない外部送信<br>③ 本人確認と権限の範囲</p></div>
@@ -549,9 +813,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 22 -->
+    <!-- Slide 30 -->
     <section class="slide" data-note="様式02。隔離環境での人による検証を、AIへの実データ入力許可と混同しない。">
-      <div class="kicker"><span class="bar"></span>05 · 審査・承認・管理（15分）</div>
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
       <h2>実データでの検算には別の承認が必要</h2>
       <div class="content">
         <div class="cols-3"><div class="card blue"><h3>まず架空データ</h3><p>端数、空欄、重複、想定外の列を試す。手計算と突き合わせ、不足する検証を明らかにする。</p></div>
@@ -563,9 +827,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 23 -->
+    <!-- Slide 31 -->
     <section class="slide" data-note="様式04の12項目を4群で表示。台帳の旧表記に注意。利用段階は様式02を参照し、高リスクの個人利用はStage 2以上とする。シートに実名を記載しない。実際の台帳は庁内管理。">
-      <div class="kicker"><span class="bar"></span>05 · 審査・承認・管理（15分）</div>
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
       <h2>台帳を見れば、担当者が休みでも業務を続けられる？</h2>
       <div class="content">
         <table class="table">
@@ -585,9 +849,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 24 -->
+    <!-- Slide 32 -->
     <section class="slide" data-note="自庁のインシデント対応手順に従う。確認前の再配布や証跡の消去はしない。">
-      <div class="kicker"><span class="bar"></span>05 · 審査・承認・管理（15分）</div>
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
       <h2>誤集計を見つけたら、修正より先に止める</h2>
       <p class="lead">架空の対応例（模式図）。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -602,9 +866,26 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 25 -->
+    <!-- Slide 33 -->
+    <section class="slide" data-note="自動化後に担当者が替わり、手作業を知る人がいなくなる場面を想定します。バックアップがあっても業務を再現できるとは限りません。">
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
+      <h2>自動化した仕事を、手でやり直せますか？</h2>
+      <p class="lead">復帰訓練の例｜月末の朝、集計ツールが動かず、作成者にも連絡できません。</p>
+      <div class="content">
+        <ol class="track">
+          <li><strong>根拠を探す</strong>代替担当が対象条件と単価表を探す。</li>
+          <li><strong>手で集計</strong>元の一覧から件数と金額を出す。</li>
+          <li><strong>別担当が照合</strong>空欄・重複を含む架空の例で検算する。</li>
+          <li><strong>締日に間に合う？</strong>所要時間と必要な人数を記録する。</li>
+        </ol>
+        <div class="callout">間に合わない場合は、応援を頼む相手と切替時刻を決め直します。ツールの再開は別に判断します。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 34 -->
     <section class="slide" data-note="様式04。廃止時もデータの保存期限や文書管理手順に従う。">
-      <div class="kicker"><span class="bar"></span>05 · 審査・承認・管理（15分）</div>
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
       <h2>異動前に、後任が一人で同じ結果を出せるか試す</h2>
       <div class="content">
         <div class="cols-2"><div class="card blue"><h3>引き継ぐ</h3><p>後任が操作手順をたどり、架空データで再集計する。保管先・権限・障害時の手順も引き継ぐ。</p></div>
@@ -615,9 +896,42 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 26 -->
+    <!-- Slide 35 -->
+    <section class="slide" data-note="様式05の周知例を使う。申告を責めず、未登録を理由に一律に廃止しない。">
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
+      <h2>棚卸しで最初に聞くのは「止まると困る仕事は？」</h2>
+      <div class="content">
+        <div class="cols-3"><div class="card blue"><h3>主管課が洗い出す</h3><p>昔のマクロや自作ツールも対象。用途、使う人、保管場所、扱う情報を挙げる。</p></div>
+          <div class="card teal"><h3>代替手順を確認する</h3><p>作成者がいない日にも処理できるか。手作業に戻した場合の締日と要員を確認する。</p></div>
+          <div class="card amber"><h3>情報政策と判断する</h3><p>管理責任者、外部通信、誤処理の影響を確認し、対応区分と期限を一緒に決める。</p></div>
+          </div>
+        <div class="callout">周知例「業務を止めないための調査です。初回の申告を理由に不利益を与えません」</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 36 -->
+    <section class="slide" data-note="様式05。Dのうち漏えい等の疑いは期限付き継続の対象にしない。停止後の調査と廃止時の削除を分ける。">
+      <div class="kicker"><span class="bar"></span>06 · 審査と運用管理（15分）</div>
+      <h2>既存ツールは、継続・改修・移行・停止に分ける</h2>
+      <div class="content">
+        <table class="table">
+          <thead><tr><th>区分｜様式05</th><th>判断の例</th><th>次の行動</th></tr></thead>
+          <tbody>
+          <tr><td>A　継続</td><td>保守可能で代替手順もある</td><td>台帳に登録し、コードと手順を共有する</td></tr>
+          <tr><td>B　改修して継続</td><td>手順書の不足を暫定策で補える</td><td>責任者・期限・停止条件・代替手順を決める</td></tr>
+          <tr><td>C　公式ツールへ移行</td><td>既存機能で代替できる</td><td>移行計画を立て、移行までの管理方法を決める</td></tr>
+          <tr><td>D　即時停止・廃止</td><td>漏えいの疑い、管理者不在など</td><td>事故の疑いは即時停止。責任者を確保できなければ代替手順に戻して廃止</td></tr>
+          </tbody>
+        </table>
+        <div class="callout red">漏えい・誤処理の疑い、未承認の外部通信があれば、直ちに止めて所属長と情報政策部門へ報告します。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 37 -->
     <section class="slide dark" data-note="演習15分。説明2分、役割別の検討7分、共有4分、答え合わせ2分。実在のファイルを使わない。">
-      <div class="kicker"><span class="bar"></span>06 · 架空事例で判断する（15分）</div>
+      <div class="kicker"><span class="bar"></span>07 · 架空事例で判断する（15分）</div>
       <h2>課内の共有フォルダに、今日置いてよい？</h2>
       <div class="content">
         <div class="card"><h3>架空市の申請集計アプリ</h3><p>職員がExcelの申請一覧を集計するアプリを試作し、架空データで合計を確認しました。課員全員で毎月使いたいと相談がありました。</p></div>
@@ -631,9 +945,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 27 -->
+    <!-- Slide 38 -->
     <section class="slide" data-note="STEP 1〜3。少人数の場合は一人が複数の役を順に担当。作成者と主管課を分けて記入する。">
-      <div class="kicker"><span class="bar"></span>06 · 架空事例で判断する（15分）</div>
+      <div class="kicker"><span class="bar"></span>07 · 架空事例で判断する（15分）</div>
       <h2>3班で、配布を保留する理由と再検討の条件を出す</h2>
       <div class="content">
         <div class="cols-3"><div class="card blue"><h3>A班　作成者・主管課</h3><p>作成者は通信と権限をどう調べる？ 主管課は誰が何と検算し、止まったらどう集計する？</p></div>
@@ -648,9 +962,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 28 -->
+    <!-- Slide 39 -->
     <section class="slide" data-note="様式02と03を見せる。未確認が解消されても、個人情報と給付への影響で高リスク。">
-      <div class="kicker"><span class="bar"></span>06 · 架空事例で判断する（15分）</div>
+      <div class="kicker"><span class="bar"></span>07 · 架空事例で判断する（15分）</div>
       <h2>判断例｜課内利用でも、情報政策部門の事前審査が必要</h2>
       <div class="content">
         <table class="table">
@@ -669,9 +983,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 29 -->
+    <!-- Slide 40 -->
     <section class="slide" data-note="演習の締め。異動や誤集計についても各班の答えを確認。">
-      <div class="kicker"><span class="bar"></span>06 · 架空事例で判断する（15分）</div>
+      <div class="kicker"><span class="bar"></span>07 · 架空事例で判断する（15分）</div>
       <h2>条件を変えたら、判断はどう変わる？</h2>
       <p class="lead">条件ごとの判断例。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -685,18 +999,38 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 30 -->
-    <section class="slide" data-note="4分。STEP 4の最初の条項だけでも書く。研修では架空の部署名や役割名に限る。未決の決裁先は空想で埋めない。">
-      <div class="kicker"><span class="bar"></span>07 · 自庁のルール案を書く（10分）</div>
+    <!-- Slide 41 -->
+    <section class="slide" data-note="決まっていないことと、調べていないことを区別します。実際の内部規程や担当者名を書き込まず、架空の例で試します。">
+      <div class="kicker"><span class="bar"></span>08 · 自庁のルール案を書く（10分）</div>
+      <h2>7項目のうち、先に決めたいのはどれ？</h2>
+      <p class="lead">STEP 4｜個々のツールを調べた5軸から、今度は庁内のルールに目を移します。</p>
+      <div class="content">
+        <ol class="seven">
+          <li><strong>道具と情報</strong>入力できる範囲</li>
+          <li><strong>個人利用</strong>影響が大きいとき</li>
+          <li><strong>共有と配布</strong>届出と承認の境目</li>
+          <li><strong>役割分担</strong>審査と決裁の担当</li>
+          <li><strong>検証と変更</strong>変更後の再検算</li>
+          <li><strong>継続と異動</strong>代替手順と後任</li>
+          <li><strong>停止と再開</strong>報告先と再開判断</li>
+        </ol>
+        <div class="callout">決まっていることと、まだ確認できていないことを分けます。優先する一つを選び、次のページで条文にします。</div>
+      </div>
+      <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
+    </section>
+
+    <!-- Slide 42 -->
+    <section class="slide" data-note="七項目の点検と合わせて4分。STEP 4の優先課題について一条を書く。未決の決裁先は空想で埋めない。">
+      <div class="kicker"><span class="bar"></span>08 · 自庁のルール案を書く（10分）</div>
       <h2>自庁に持ち帰る一条を、今ここで書く</h2>
       <div class="content">
         <table class="table">
           <thead><tr><th>書く順番</th><th>架空市での記入例</th></tr></thead>
           <tbody>
-          <tr><td>① 対象・時点</td><td>職員が内製ツールを課内で使い始める前に</td></tr>
-          <tr><td>② 主体・手続</td><td>主管課は判断票とレビュー記録を添え、所属長の承認を得る</td></tr>
-          <tr><td>③ 記録先</td><td>情報政策担当へ届け出て台帳IDを確認する</td></tr>
-          <tr><td>④ 例外・未決事項</td><td>高リスク・庁内横断以上は事前審査と承認も必要。独立確認の依頼先は誰か</td></tr>
+          <tr><td>① 対象・時点</td><td>課内で使う集計表の計算式を変えたとき、変更版を配る前に</td></tr>
+          <tr><td>② 主体・手続</td><td>主管課は作成者以外の職員に、元の条件から検算を依頼する。</td></tr>
+          <tr><td>③ 記録先</td><td>検算した職員は、対象版・確認日・担当・期待値・結果をレビュー記録票に残す。</td></tr>
+          <tr><td>④ 未決事項</td><td>検算を頼める職員がいない場合の依頼先を、主管課が次の打合せで情報政策部門に相談する。</td></tr>
           </tbody>
         </table>
         <div class="callout">記入中のシートのSTEP 4へ。条文案と未決事項を分けます。未決のときは、確認先と期限も書きましょう。</div>
@@ -708,9 +1042,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 31 -->
+    <!-- Slide 43 -->
     <section class="slide" data-note="3分。明日の予定を一つ決め、草案を保存。日程は例。承認前の試行に実データを持ち込まない。">
-      <div class="kicker"><span class="bar"></span>07 · 自庁のルール案を書く（10分）</div>
+      <div class="kicker"><span class="bar"></span>08 · 自庁のルール案を書く（10分）</div>
       <h2>起案までに誰と、何を確かめる？</h2>
       <p class="lead">導入の進め方の例（模式図）。<span class="screen-only">　項目を選ぶと説明が変わります。</span></p>
       <div class="content diagram">
@@ -725,9 +1059,9 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 32 -->
+    <!-- Slide 44 -->
     <section class="slide" data-note="1分。共有するのは一般化した疑問のみ。シートや草案をそのまま公開しない。">
-      <div class="kicker"><span class="bar"></span>07 · 自庁のルール案を書く（10分）</div>
+      <div class="kicker"><span class="bar"></span>08 · 自庁のルール案を書く（10分）</div>
       <h2>演習で残った疑問を、研究にどう返す？</h2>
       <div class="content">
         <div class="cols-3 sequence">
@@ -751,13 +1085,13 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
       <div class="footer-meta"><span>LGUG-jp GitHub × AI 勉強会【自治体実践編】</span><span class="slide-index"></span></div>
     </section>
 
-    <!-- Slide 33 -->
+    <!-- Slide 45 -->
     <section class="slide dark" data-note="2分。シートの保存と未決事項の確認。原本は改訂されるので起案時に最新版を再確認。">
-      <div class="kicker"><span class="bar"></span>07 · 自庁のルール案を書く（10分）</div>
+      <div class="kicker"><span class="bar"></span>08 · 自庁のルール案を書く（10分）</div>
 
       <div class="content">
         <h1>試すときの境界と、<br>使い続ける責任を決めよう。</h1>
-        <p class="lead">持ち帰るのは、条文案と未決事項、次に相談する相手です。<br>LG-Security-Lab ガイド12・様式セット 第1.1版を研修用に要約・再構成（CC BY 4.0）。</p><div class="refs">
+        <p class="lead">持ち帰るのは、条文案と未決事項、次に相談する相手です。<br>LG-Security-Lab ガイド12・様式01〜05を研修用に要約・再構成（CC BY 4.0）。</p><div class="refs">
           <a href="https://lgug-jp.github.io/lg-security-lab/research/ai-driven-dev/2026/12_safe-ai-driven-development-guide.html" target="_blank" rel="noopener">研究ガイド12 ↗</a>
           <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/01_ai-driven-development-guideline-template.md" target="_blank" rel="noopener">様式 01　規程案 ↗</a>
           <a href="https://github.com/LGUG-jp/lg-security-lab/blob/main/docs/templates/ai-driven-dev/02_development-and-usage-triage-checklist.md" target="_blank" rel="noopener">様式 02　判断票 ↗</a>
@@ -792,7 +1126,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
   </div>
   <div class="group">
     <button id="prevBtn" type="button" aria-label="前のスライド">←</button>
-    <span id="pageCount" aria-live="polite">01 / 33</span>
+    <span id="pageCount" aria-live="polite"></span>
     <button id="nextBtn" type="button" aria-label="次のスライド">→</button>
   </div>
 </nav>
@@ -815,7 +1149,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
 
 <dialog id="overview" aria-labelledby="ovTitle">
   <div class="ov-head">
-    <strong id="ovTitle">スライド一覧（全 33 枚）</strong>
+    <strong id="ovTitle">スライド一覧</strong>
     <form method="dialog"><button type="submit">閉じる (Esc)</button></form>
   </div>
   <div class="ov-grid" id="ovGrid"></div>
@@ -835,6 +1169,8 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
   document.getElementById('helpBtn').addEventListener('click', () => help.showModal());
   const overview = document.getElementById('overview');
   const ovGrid = document.getElementById('ovGrid');
+  document.getElementById('ovTitle').textContent = `スライド一覧（全 ${slides.length} 枚）`;
+  const viewport = document.querySelector('.viewport');
   let current = 0;
 
   slides.forEach((s, i) => {
@@ -874,6 +1210,8 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
     pageCount.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
     progress.style.width = ((current + 1) / slides.length * 100) + '%';
     notesText.textContent = slides[current].dataset.note || '';
+    viewport.scrollTop = 0;
+    notesPanel.scrollTop = 0;
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === slides.length - 1;
     try { history.replaceState(null, '', '#slide-' + (current + 1)); } catch (_) {}
@@ -881,7 +1219,7 @@ dialog::backdrop{background:rgba(7,13,25,.8)}
 
   function resize() {
     const w = window.innerWidth - 28;
-    const h = document.querySelector('.viewport').clientHeight - 24;
+    const h = viewport.clientHeight - 24;
     const scale = Math.max(0.1, Math.min(w / 1280, h / 720));
     document.documentElement.style.setProperty('--scale', String(scale));
   }

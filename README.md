@@ -27,7 +27,7 @@ GitHubと生成AIを活用し、身近な業務課題を解決するアプリの
 
 **[【自治体実践編】安全に始めるAI駆動開発と内製アプリのマネジメント](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/)**（90分・単独開催）
 
-開発する職員・管理職・情報政策担当者が一緒に参加できる特別回です（GitHub操作・本編受講不要）。[LG-Security-Lab #118](https://github.com/LGUG-jp/lg-security-lab/issues/118) の公開済みガイド 12・様式 01〜05 を原本参照し、安全な試作、5軸の判断、審査・承認、台帳・保守・廃止を架空事例で学びます。ワークシートで庁内ルールの条文案と未決事項を作成し、Markdownで持ち帰れます。
+職員・管理職・情報政策担当者が一緒に参加できる特別回です（GitHub操作・本編受講不要）。Excelの集計表やRPAなど、身近な自作ツールから始めます。架空の給付額を検算し、[LG-Security-Lab #118](https://github.com/LGUG-jp/lg-security-lab/issues/118) の研究案を使って、申請集計アプリを課内で共有できるか5軸で判断します。最後に庁内のルールを七項目で点検し、条文案と未決事項をMarkdownで持ち帰れます。
 
 [開催方法・講師用資料・Lab還元手順](docs/workshops/municipal-ai-governance/README.md) ｜ [演習ワークシート](https://lgug-jp.github.io/github-ai-workshop/workshops/municipal-ai-governance/worksheet.html) ｜ [演習回答例](docs/workshops/municipal-ai-governance/exercise-answers.md)
 
