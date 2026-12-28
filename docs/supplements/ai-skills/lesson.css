@@ -32,7 +32,7 @@ mark { color:#075e58; background:#cff5e8; font-weight:700 }
 .checks button[aria-expanded=true] { border-color:var(--accent); background:#ddf7ef }
 .checks button[aria-expanded=true]::after { content:'−' }
 .checks span { font-size:23px }
-.checks button:hover, .actions button:not(.play):hover { border-color:var(--accent); background:#effbf8 }
+.checks button:hover, .actions button:hover { border-color:var(--accent); background:#effbf8 }
 .manuscript { font:20px/1.35 Consolas,monospace; margin:10px 0; padding:10px 16px; white-space:pre-wrap; background:#f1f5fa }
 .manuscript b { color:#624084 }
 .manuscript + .takeaway { margin-top:10px; padding-block:9px }

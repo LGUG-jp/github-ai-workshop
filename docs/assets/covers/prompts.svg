@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="sans-serif">
+  <rect width="800" height="450" fill="#10253d"/>
+  <path d="M0 0H800V10H0Z" fill="#54dcca"/>
+  <g font-weight="700">
+    <text x="52" y="103" font-size="28" fill="#82e8d8">基礎編　第2回</text>
+    <text x="48" y="223" font-size="58" fill="white">配布用<tspan x="48" dy="76">プロンプト集</tspan></text>
+    <text x="52" y="389" font-size="25" fill="#b7cbe1">AIと相談して、Issue案にまとめる</text>
+  </g>
+  <path fill="#fff" d="M503 88H699Q719 88 719 108V200Q719 220 699 220H560L503 261V220Q483 220 483 200V108Q483 88 503 88Z"/>
+  <path fill="none" stroke="#375574" stroke-width="12" stroke-linecap="round" d="M518 134H684M518 174H620"/>
+  <path fill="#74e2ce" d="M578 243H742Q762 243 762 263V332Q762 352 742 352V390L692 352H578Q558 352 558 332V263Q558 243 578 243Z"/>
+  <path stroke="#123f48" stroke-width="18" stroke-linecap="round" d="M618 298h1m40 0h1m40 0h1"/>
+</svg>
