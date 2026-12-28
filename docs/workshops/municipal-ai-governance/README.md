@@ -25,7 +25,7 @@
 2026 年 12 月 28 日確認。事例は実施団体の名前を出さず、業務の内容と確認方法に絞っています。
 リンク先の原資料には団体名があるため、投影にはスライドを使ってください。
 
-- **6 枚目：業務の改善**　総務省「[自治体 DX 推進参考事例集](https://www.soumu.go.jp/main_content/001084126.pdf)」の職員によるシステム構築・RPA 活用例。操作の自動化を検討する際は、同省「[自治体における RPA 導入ガイドブック](https://www.soumu.go.jp/main_content/000731625.pdf)」も参照できます。
+- **6 枚目：業務の改善**　総務省「[自治体 DX 推進参考事例集の個別事例](https://www.soumu.go.jp/denshijiti/digital_transformation_portal/case/pdf/r07_dx3_29.pdf)」で、避難所の人数報告とプレミアム付き商品券の予約を扱っています。2 枚目で紹介する操作の自動化については、同省「[自治体における RPA 導入ガイドブック](https://www.soumu.go.jp/main_content/000731625.pdf)」も参照できます。
 - **7〜8 枚目：算定誤りと検算**　自治体が 2025 年 5 月 22 日に公表した給食費補助の算定誤りでは、計算に使う単価を取り違えました。次の検算演習は別の架空事例です。参照先のずれ、金額、補助率は研修用に設定しました。
 - **10 枚目：試作と本運用**　サイボウズ「[4 つの自治体に学ぶ！ kintone 全庁 DX 事例集](https://kintone.cybozu.co.jp/material/kintone_local_government_DX.pdf)」の本運用申請と棚卸しの例。特定の製品や申請方式を前提にはしません。
 - **12〜14 枚目：根拠と適用範囲**　総務省「[地方公共団体におけるサイバーセキュリティ対策について](https://www.soumu.go.jp/main_content/001077596.pdf)」の地方自治法第 244 条の 5・第 244 条の 6、個人情報保護委員会「[事務対応ガイド（行政機関等向け）](https://www.ppc.go.jp/files/pdf/261201_koutekibumon_jimutaiou_guide.pdf)」の保有の制限と安全管理措置を参照してください。デジタル庁の[政府向けルールと参考資料](https://www.digital.go.jp/resources/standard_guidelines)は、文書ごとに対象と位置づけが異なります。
