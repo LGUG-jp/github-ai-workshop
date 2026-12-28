@@ -56,10 +56,24 @@ section{scroll-margin-top:12px}
 #step4{border-top:5px solid #0f766e}
 #step4 textarea{min-height:140px}
 #step4 .actions{margin-top:14px}
+#step4 h3{font-size:17px;color:#0f766e;margin:16px 0 6px;break-after:avoid}
+#step4 select{min-height:44px;font-size:16px}
+.policy-check label{display:grid;grid-template-columns:9em 1fr 11em;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #cbd5e1}
+.policy-check small{font-weight:400;font-size:14px}
+.priority{margin-bottom:12px}
+@media screen and (max-width:760px){
+  .policy-check label{grid-template-columns:1fr;gap:4px;padding:10px 0}
+}
 @media print{
   #step2,#step4{break-before:page}
   #step4 p{margin:4px 0;font-size:10pt}
-  #step4 .print-value{min-height:95px}
+  #step4 h3{font-size:11pt;margin:6px 0 2px}
+  #step4 .print-value{min-height:48px}
+  #step4 .priority+.grid .print-value{min-height:72px}
+  #step4 .policy-check label,.priority{display:grid;grid-template-columns:8em 1fr 10em;gap:6px;padding:2px 0;margin:0;align-items:center}
+  #step4 .policy-check small{font-size:9.5pt}
+  #step4 .priority .print-value{grid-column:2/-1}
+  #step4 select + .print-value{min-height:0;padding:1px 6px}
   label,tr{break-inside:avoid}
 
   @page{size:A4 portrait;margin:10mm}
@@ -101,7 +115,7 @@ section{scroll-margin-top:12px}
   </div>
 
   <div class="actions">
-    <a class="btn" href="index.html#slide-26" target="_blank" rel="noopener">スライド 26（演習説明）を開く</a>
+    <a class="btn" href="index.html#slide-37" target="_blank" rel="noopener">スライド 37（演習説明）を開く</a>
     <a class="btn secondary" href="https://github.com/LGUG-jp/github-ai-workshop/blob/main/docs/workshops/municipal-ai-governance/exercise-answers.md" target="_blank" rel="noopener">回答例（GitHub）</a>
     <button id="print" type="button">印刷・PDF 保存</button>
     <button id="clear" class="secondary" type="button">すべて消去</button>
@@ -190,9 +204,40 @@ section{scroll-margin-top:12px}
 
   <section id="step4">
     <h2><span>STEP 4</span>庁内ルールの草案（協議用・未承認）</h2>
-    <p class="hint">研修では架空の役職名だけを使います。まず第10条と未決事項を書き、残りは持ち帰って既存規程と照合します。空欄は未決として保存します。</p>
-    <p>例「主管課は課内で利用を始める前に、判断票とレビュー記録を添え、所属長の承認を得る。」</p>
-    <p class="hint">高リスクの個人利用はStage 2以上。高リスクまたはStage 3以上では情報政策部門の事前審査・承認が必要です（研究案）。</p>
+    <h3>庁内の制度を七項目で点検する</h3>
+    <p class="hint">STEP 1 の 5 軸では個別のアプリを調べました。ここでは庁内のルールを点検します。
+      既存の取り決めがあれば「決定済み」、まだ決めていなければ「未決」、規程などを確かめていなければ「未確認」を選びます。</p>
+    <div class="policy-check">
+      <label>道具と情報<small>どの道具で、どの情報を扱えるか</small>
+        <select autocomplete="off"></select><span class="print-value"></span></label>
+      <label>個人利用<small>一人で使う場合も、どんなときに審査が要るか</small>
+        <select autocomplete="off"></select><span class="print-value"></span></label>
+      <label>共有と配布<small>課内で共有する前に、誰の承認を得るか</small>
+        <select autocomplete="off"></select><span class="print-value"></span></label>
+      <label>役割分担<small>誰が作成し、誰が検算し、誰が利用を判断するか</small>
+        <select autocomplete="off"></select><span class="print-value"></span></label>
+      <label>検証と変更<small>変更時に何を再検証し、どこに記録するか</small>
+        <select autocomplete="off"></select><span class="print-value"></span></label>
+      <label>継続と異動<small>作成者の異動時に、誰が引き継ぎや廃止を決めるか</small>
+        <select autocomplete="off"></select><span class="print-value"></span></label>
+      <label>停止と再開<small>いつ手作業に戻し、誰が再開を判断するか</small>
+        <select autocomplete="off"></select><span class="print-value"></span></label>
+    </div>
+    <h3>優先課題を一つ選び、条文を一条書く</h3>
+    <p class="hint">未決や未確認の項目から、先に取り組むものを選びます。架空の役職名だけを使い、誰が、いつ、何をするかを書きます。</p>
+    <label class="priority">優先課題
+      <select id="priority" autocomplete="off"><option value="">選択してください</option></select><span class="print-value"></span>
+    </label>
+    <div class="grid">
+      <label>優先課題の条文案
+        <textarea autocomplete="off" placeholder="例（検証と変更）：計算式を変更したときは、配布・利用前に作成者以外の職員が手計算で検算し、結果をレビュー記録票に残す。"></textarea><span class="print-value"></span>
+      </label>
+      <label>未決事項・照会先・期限・次の行動
+        <textarea autocomplete="off" placeholder="例：独立確認を誰に依頼するか。次回会議までに情報政策担当が支援先を確認する。"></textarea><span class="print-value"></span>
+      </label>
+    </div>
+    <h3>持ち帰って既存規程と照合する（様式 01 の研究案）</h3>
+    <p class="hint">研究案では、高リスクの個人利用は Stage 2 以上です。高リスクまたは Stage 3 以上では情報政策部門の事前審査・承認が必要です。</p>
     <div class="grid">
       <label>課内利用の条文案（第10条）
         <textarea autocomplete="off" placeholder="例：主管課は課内利用の開始前に判断票とレビュー記録を添え、所属長の承認を得る。情報政策部門に届け出て台帳登録を確認する。"></textarea><span class="print-value"></span>
@@ -215,11 +260,9 @@ section{scroll-margin-top:12px}
       <label>台帳・異動・停止・見直し（第11・13・14条）
         <textarea autocomplete="off" placeholder="例：年1回以上棚卸しする。責任者不在なら廃止。異常時は直ちに停止し、所属長と情報政策部門へ報告する。"></textarea><span class="print-value"></span>
       </label>
-      <label>未決事項・照会先・期限・次の行動
-        <textarea autocomplete="off" placeholder="例：独立確認を誰に依頼するか。次回会議までに情報政策担当が支援先を確認する。"></textarea><span class="print-value"></span>
-      </label>
     </div>
-    <p class="hint">保存対象はSTEP 4のみです。演習の回答を含めて残す場合は全体を印刷してください。保存先と取扱いは自庁の規程に従います。</p>
+    <p class="hint">草案には STEP 4 のみを保存します。選んでいない項目は「未選択」、記述欄の空欄は「未決・要確認」として残します。
+      STEP 1〜3 の回答も残す場合は全体を印刷してください。保存先と取扱いは自庁の規程に従います。</p>
     <div class="actions">
       <button id="save-draft" type="button">草案を保存（Markdown）</button>
       <button id="print-all" type="button" class="secondary">全体を印刷・PDF保存</button>
@@ -244,25 +287,35 @@ const $ = id => document.getElementById(id);
 const areas = [...document.querySelectorAll('textarea')];
 const selects = [...document.querySelectorAll('select')];
 
+function fieldTitle(field) {
+  return field.closest('label').firstChild.textContent.trim();
+}
+
+for (const field of document.querySelectorAll('.policy-check select')) {
+  field.add(new Option('選択してください', ''));
+  for (const state of ['決定済み', '未決', '未確認']) field.add(new Option(state));
+  $('priority').add(new Option(fieldTitle(field)));
+}
+
 function syncPrintValues() {
   areas.forEach(a => { a.nextElementSibling.textContent = a.value || '　'; });
   selects.forEach(s => { s.nextElementSibling.textContent = s.value || '未選択'; });
 }
 
-areas.forEach(a => a.addEventListener('input', syncPrintValues));
-selects.forEach(s => s.addEventListener('change', syncPrintValues));
+window.addEventListener('beforeprint', syncPrintValues);
 
-$('print').addEventListener('click', () => {
-  syncPrintValues();
-  window.print();
-});
+$('print').addEventListener('click', () => window.print());
 
 $('print-all').addEventListener('click', () => $('print').click());
 $('save-draft').addEventListener('click', () => {
-  const parts = ['# 内製アプリ利用ルール案（協議用・未承認）',
-    '研究案を参考にした検討用メモです。自庁の規程と決裁手順を確認してください。'];
+  const parts = ['# 業務用の道具の利用ルール案（協議用・未承認）',
+    '研究案を参考にした検討用メモです。自庁の規程と決裁手順を確認してください。',
+    '## 庁内の制度の点検'];
+  for (const field of document.querySelectorAll('#step4 select')) {
+    parts.push('- ' + fieldTitle(field) + '：' + (field.value || '未選択'));
+  }
   for (const field of document.querySelectorAll('#step4 textarea')) {
-    const title = field.closest('label').firstChild.textContent.trim();
+    const title = fieldTitle(field);
     const value = field.value.trim() || '［未決・要確認］';
     parts.push('## ' + title, value.split('\n').map(line => '    ' + line).join('\n'));
   }

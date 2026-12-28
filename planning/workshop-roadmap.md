@@ -28,7 +28,7 @@
 - [AI開発環境の選び方と始め方](../docs/supplements/ai-environments/index.html)は第 2〜4 回の補足（36 枚）。スマホから遠隔操作とクラウドを選び、読める版と結果の保存先を比べる。[実習ガイド](../docs/supplements/ai-environments/guide.html)で利用条件に合う方法を選び、おみくじの差分と抽選を確かめ、作業の終了と接続解除まで行う。ファイルだけ、閲覧だけの場合は未確認の項目を区別する。
 - [AIスキルの管理と共有](../docs/supplements/ai-skills/index.html)は第 4・6 回の補足（38 枚）。[実習ガイド](../docs/supplements/ai-skills/guide.html)で会議室予約の手動確認から手順書を作り、2 フォルダで版ずれ、再配布、旧版への復旧と再確認を試す。製品を使えない場合も、確認できた項目と未確認の項目を分けて後任に渡す。
 - [補足教材　並行開発](https://lgug-jp.github.io/github-ai-workshop/supplements/parallel-development/)は第6回から案内する。作業を分ける順番と合流後の確認を扱う。
-- [自治体実践編](../docs/workshops/municipal-ai-governance/index.html)（[Issue #30](https://github.com/LGUG-jp/github-ai-workshop/issues/30)）は職員・管理職・情報政策担当者による90分の事例演習と庁内ルールの草案作成。第7回とはせず、第6回から案内する。
+- [自治体実践編](../docs/workshops/municipal-ai-governance/index.html)（[Issue #30](https://github.com/LGUG-jp/github-ai-workshop/issues/30)）は職員・管理職・情報政策担当者向けの90分研修。身近な自作ツールの検算、申請集計アプリの5軸判定、庁内ルールの七項目の点検と草案作成を行う。第7回とはせず、第6回から案内する。
 - [LG-Security-Lab #118](https://github.com/LGUG-jp/lg-security-lab/issues/118)でルールや様式を研究する。本編では研究の完了を待たず、自団体の規程と相談先を確かめる練習を各回に組み込む。
 
 ### 共通の実習先
