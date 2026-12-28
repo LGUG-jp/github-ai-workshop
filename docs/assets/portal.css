@@ -510,19 +510,14 @@ footer { padding: 1rem 1.25rem; text-align: center; border-top: 1px solid var(--
   .serious .session-card { display: block; padding: 18px 0; }
   .serious .session-card h3 { text-wrap: balance; }
   .serious .session-card .btn-link {
-    display: flex;
+    display: block;
+    width: min(100%, 280px);
     background: none;
     padding: 0;
-    margin: 12px 0 4px;
-    justify-content: start;
+    margin: 12px auto 4px;
   }
-  .serious .session-card .btn-link > span.serious-only {
-    background: var(--action);
-    padding: 12px 9px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-  .serious .cover { position: static; transform: none; width: min(45%, 176px); }
+  .serious .session-card .btn-link > span.serious-only { display: none; }
+  .serious .cover { display: block; position: static; transform: none; width: 100%; }
   .serious #portal-theme { padding-inline: 3px; margin-right: 6px; font-size: .8rem; }
   .serious #serious-mode { font-size: .75rem; gap: 4px; }
   .serious .hero-copy p { max-width: 100%; }
